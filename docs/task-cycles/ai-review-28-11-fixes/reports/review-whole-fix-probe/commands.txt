@@ -1,4 +1,0 @@
-From the root of the worktree at 744e8b98, on a copy of indented.md:
-python -B task-cycle/handoff_rows_check.py <copy> task.md          -> exit 1, prints both row lines as missing
-python -B task-cycle/handoff_rows_check.py <copy> task.md --fix    -> exit 0, writes 2 lines; result as indented-after-fix.md (the rows stand twice)
-At 26756f33 the same file gave exit 0 (the block ran to the next heading and each line was read with its whitespace folded).
