@@ -23,9 +23,10 @@ The block stands right under the copied section: the marker line
 `Rows of the task's *Settlements to record* that the section above names:` and under it one list
 item for each number, `- row <n> — <the text of that row's cell Settlement>`, with ` — <identifier>`
 after the words where the entry stands. The block ends at the first line under the marker that is
-neither a list item nor blank, so text written under it is no part of it. A line counts for
-row <n> where its text after `- row <n> — ` begins with the cell's words, every run of whitespace
-taken as one space; what follows them is not checked, so the script never checks an identifier.
+neither a list item, indented or not, nor blank, so text written under it is no part of it. A line
+counts for row <n> where its text after `- row <n> — ` begins with the cell's words, every run of
+whitespace taken as one space; what follows them is not checked, so the script never checks an
+identifier.
 
 Exit code: 0 where every number has its line, and after --fix once the lines are written; 1 where
 one or more lack it, printing on stdout the marker line where the section lacks it and each missing
@@ -147,7 +148,7 @@ def block_end(lines: list[str], first: int) -> int:
     """The index of the first line from `first` that is neither a list item nor blank, or the end of
     the file."""
     for index in range(first, len(lines)):
-        if lines[index].strip() and not lines[index].startswith("- "):
+        if lines[index].strip() and not lines[index].strip().startswith("- "):
             return index
     return len(lines)
 

@@ -74,20 +74,20 @@ class CommandTest(unittest.TestCase):
     def test_a_section_naming_a_row_with_no_block_exits_one_and_prints_the_marker_and_line(
         self,
     ) -> None:
-        # decision: WAY-148 "Where the section of the plan that a slice's handoff carries"
+        # decision: WAY-148 "Before the orchestrator sends such a handoff it runs on it"
         code, out, err = self.check(handoff("- **Goal:** the check of row 2.\n"))
         self.assertEqual((code, err), (1, ""))
         self.assertEqual(out, MARKER + "\n" + ROW_TWO + "\n")
 
     def test_a_block_line_lacking_the_words_of_its_row_is_printed_again(self) -> None:
-        # decision: WAY-148 "Where the section of the plan that a slice's handoff carries"
+        # decision: WAY-148 "Before the orchestrator sends such a handoff it runs on it"
         block = "\n" + MARKER + "\n- row 2 — Other words.\n"
         code, out, err = self.check(handoff("- **Goal:** the check of row 2.\n", block))
         self.assertEqual((code, err), (1, ""))
         self.assertEqual(out, ROW_TWO + "\n")
 
     def test_a_block_line_with_the_words_passes_whatever_stands_after_them(self) -> None:
-        # decision: WAY-148 "Where the section of the plan that a slice's handoff carries"
+        # decision: WAY-148 "Before the orchestrator sends such a handoff it runs on it"
         block = (
             "\n" + MARKER + "\n"
             "- row 2 —  Second   settlement,\tplain. — D-419\n"
@@ -124,7 +124,7 @@ class CommandTest(unittest.TestCase):
     def test_fix_on_a_handoff_with_no_block_writes_the_marker_and_the_lines_at_the_end(
         self,
     ) -> None:
-        # decision: WAY-148 "Where the section of the plan that a slice's handoff carries"
+        # decision: WAY-148 "Before the orchestrator sends such a handoff it runs on it"
         text = handoff("- **Goal:** the check of row 2 and row 3.\n")
         expected = handoff(
             "- **Goal:** the check of row 2 and row 3.\n",
@@ -137,7 +137,7 @@ class CommandTest(unittest.TestCase):
         self.assertEqual(again, (0, "", ""))
 
     def test_fix_appends_the_missing_line_to_a_block_that_holds_part_of_them(self) -> None:
-        # decision: WAY-148 "Where the section of the plan that a slice's handoff carries"
+        # decision: WAY-148 "Before the orchestrator sends such a handoff it runs on it"
         block = "\n" + MARKER + "\n- row 2 — Second settlement, plain. — D-419\n"
         text = handoff("- **Goal:** the check of row 2 and row 3.\n", block)
         expected = handoff(
@@ -149,7 +149,7 @@ class CommandTest(unittest.TestCase):
         self.assertEqual((self.root / "handoff.md").read_bytes(), expected.encode("utf-8"))
 
     def test_fix_writes_the_missing_line_right_after_the_last_list_line_of_the_block(self) -> None:
-        # decision: WAY-148 "Where the section of the plan that a slice's handoff carries"
+        # decision: WAY-148 "Before the orchestrator sends such a handoff it runs on it"
         # The description of the script: the missing lines go at the end of the block. Text that
         # follows the block's list, with a blank line before it or none, stays after the new line.
         goal = "- **Goal:** the check of row 2 and row 3.\n"
@@ -166,10 +166,40 @@ class CommandTest(unittest.TestCase):
     def test_a_list_line_that_stands_after_text_under_the_block_is_no_line_of_the_block(
         self,
     ) -> None:
-        # decision: WAY-148 "Where the section of the plan that a slice's handoff carries"
+        # decision: WAY-148 "Before the orchestrator sends such a handoff it runs on it"
         block = (
             "\n" + MARKER + "\n- row 2 — Second settlement, plain.\n"
             "Current ranges: `a.py:1-9` stand now.\n" + ROW_THREE + "\n"
+        )
+        code, out, err = self.check(handoff("- **Goal:** the check of rows 2 and 3.\n", block))
+        self.assertEqual((code, err), (1, ""))
+        self.assertEqual(out, ROW_THREE + "\n")
+
+    def test_a_block_whose_list_lines_are_indented_holds_those_lines(self) -> None:
+        # decision: WAY-148 "Before the orchestrator sends such a handoff it runs on it"
+        # The description of the script: the block ends at the first line that is neither a list
+        # item nor blank, and `covers` reads a list line by its stripped text; an indented
+        # `- row 2 — …` line is a list line of the block, so the row is not printed as missing.
+        block = "\n" + MARKER + "\n  - row 2 — Second settlement, plain. — D-419\n"
+        code, out, err = self.check(handoff("- **Goal:** the check of row 2.\n", block))
+        self.assertEqual((code, out, err), (0, "", ""))
+
+    def test_fix_writes_no_row_twice_into_a_block_whose_list_lines_are_indented(self) -> None:
+        # decision: WAY-148 "Before the orchestrator sends such a handoff it runs on it"
+        goal = "- **Goal:** the check of row 2 and row 3.\n"
+        block = "\n" + MARKER + "\n  - row 2 — Second settlement, plain. — D-419\n"
+        expected = handoff(goal, block + ROW_THREE + "\n")
+        code, _, err = self.check(handoff(goal, block), "--fix")
+        self.assertEqual((code, err), (0, ""))
+        self.assertEqual((self.root / "handoff.md").read_bytes(), expected.encode("utf-8"))
+        again = self.run_command(str(self.root / "handoff.md"), str(self.task))
+        self.assertEqual(again, (0, "", ""))
+
+    def test_an_indented_list_line_after_text_under_the_block_is_no_line_of_the_block(self) -> None:
+        # decision: WAY-148 "Before the orchestrator sends such a handoff it runs on it"
+        block = (
+            "\n" + MARKER + "\n- row 2 — Second settlement, plain.\n"
+            "Current ranges: `a.py:1-9` stand now.\n  - row 3 — Third settlement — with an em dash.\n"
         )
         code, out, err = self.check(handoff("- **Goal:** the check of rows 2 and 3.\n", block))
         self.assertEqual((code, err), (1, ""))
@@ -205,7 +235,7 @@ class CommandTest(unittest.TestCase):
         )
 
     def test_fix_writes_the_lines_into_the_block_of_each_section_that_lacks_them(self) -> None:
-        # decision: WAY-148 "Where the section of the plan that a slice's handoff carries"
+        # decision: WAY-148 "Before the orchestrator sends such a handoff it runs on it"
         before = (
             "# Handoff\n\n### Slice 4 — the check\n\n- **Goal:** row 1.\n"
             "\n### Slice 5 — the next\n\n- **Goal:** rows 2 and 3.\n"
