@@ -1,0 +1,3 @@
+From the root of the worktree, on a copy of handoff.md:
+python -B task-cycle/handoff_rows_check.py <copy of handoff.md> task.md --fix   -> exit 0, "wrote 1 missing line(s)"; result as handoff-after-fix.md (row 3 under the "Current ranges" line)
+python -B task-cycle/handoff_rows_check.py group.md task.md   -> exit 1, lists only "- row 1 — First row words."; rows 2 and 3 of "### Slice 5" not read
