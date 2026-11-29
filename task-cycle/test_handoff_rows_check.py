@@ -74,17 +74,20 @@ class CommandTest(unittest.TestCase):
     def test_a_section_naming_a_row_with_no_block_exits_one_and_prints_the_marker_and_line(
         self,
     ) -> None:
+        # decision: WAY-148 "Where the section of the plan that a slice's handoff carries"
         code, out, err = self.check(handoff("- **Goal:** the check of row 2.\n"))
         self.assertEqual((code, err), (1, ""))
         self.assertEqual(out, MARKER + "\n" + ROW_TWO + "\n")
 
     def test_a_block_line_lacking_the_words_of_its_row_is_printed_again(self) -> None:
+        # decision: WAY-148 "Where the section of the plan that a slice's handoff carries"
         block = "\n" + MARKER + "\n- row 2 — Other words.\n"
         code, out, err = self.check(handoff("- **Goal:** the check of row 2.\n", block))
         self.assertEqual((code, err), (1, ""))
         self.assertEqual(out, ROW_TWO + "\n")
 
     def test_a_block_line_with_the_words_passes_whatever_stands_after_them(self) -> None:
+        # decision: WAY-148 "Where the section of the plan that a slice's handoff carries"
         block = (
             "\n" + MARKER + "\n"
             "- row 2 —  Second   settlement,\tplain. — D-419\n"
@@ -121,6 +124,7 @@ class CommandTest(unittest.TestCase):
     def test_fix_on_a_handoff_with_no_block_writes_the_marker_and_the_lines_at_the_end(
         self,
     ) -> None:
+        # decision: WAY-148 "Where the section of the plan that a slice's handoff carries"
         text = handoff("- **Goal:** the check of row 2 and row 3.\n")
         expected = handoff(
             "- **Goal:** the check of row 2 and row 3.\n",
@@ -133,6 +137,7 @@ class CommandTest(unittest.TestCase):
         self.assertEqual(again, (0, "", ""))
 
     def test_fix_appends_the_missing_line_to_a_block_that_holds_part_of_them(self) -> None:
+        # decision: WAY-148 "Where the section of the plan that a slice's handoff carries"
         block = "\n" + MARKER + "\n- row 2 — Second settlement, plain. — D-419\n"
         text = handoff("- **Goal:** the check of row 2 and row 3.\n", block)
         expected = handoff(
@@ -144,6 +149,7 @@ class CommandTest(unittest.TestCase):
         self.assertEqual((self.root / "handoff.md").read_bytes(), expected.encode("utf-8"))
 
     def test_fix_writes_the_missing_line_right_after_the_last_list_line_of_the_block(self) -> None:
+        # decision: WAY-148 "Where the section of the plan that a slice's handoff carries"
         # The description of the script: the missing lines go at the end of the block. Text that
         # follows the block's list, with a blank line before it or none, stays after the new line.
         goal = "- **Goal:** the check of row 2 and row 3.\n"
@@ -160,6 +166,7 @@ class CommandTest(unittest.TestCase):
     def test_a_list_line_that_stands_after_text_under_the_block_is_no_line_of_the_block(
         self,
     ) -> None:
+        # decision: WAY-148 "Where the section of the plan that a slice's handoff carries"
         block = (
             "\n" + MARKER + "\n- row 2 — Second settlement, plain.\n"
             "Current ranges: `a.py:1-9` stand now.\n" + ROW_THREE + "\n"
@@ -169,6 +176,7 @@ class CommandTest(unittest.TestCase):
         self.assertEqual(out, ROW_THREE + "\n")
 
     def test_the_rows_named_by_the_second_section_of_a_handoff_are_read_too(self) -> None:
+        # decision: WAY-148 "Where the section of the plan that a slice's handoff carries"
         text = (
             "# Handoff\n\n### Slice 4 — the check\n\n- **Goal:** row 1.\n"
             "\n" + MARKER + "\n" + ROW_ONE + "\n"
@@ -182,6 +190,7 @@ class CommandTest(unittest.TestCase):
         )
 
     def test_each_section_of_a_handoff_has_its_rows_checked_against_its_own_block(self) -> None:
+        # decision: WAY-148 "Where the section of the plan that a slice's handoff carries"
         text = (
             "# Handoff\n\n### Slice 4 — the check\n\n- **Goal:** row 1.\n"
             "\n### Slice 5 — the next\n\n- **Goal:** row 1 and row 2.\n"
@@ -196,6 +205,7 @@ class CommandTest(unittest.TestCase):
         )
 
     def test_fix_writes_the_lines_into_the_block_of_each_section_that_lacks_them(self) -> None:
+        # decision: WAY-148 "Where the section of the plan that a slice's handoff carries"
         before = (
             "# Handoff\n\n### Slice 4 — the check\n\n- **Goal:** row 1.\n"
             "\n### Slice 5 — the next\n\n- **Goal:** rows 2 and 3.\n"
