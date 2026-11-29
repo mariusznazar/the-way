@@ -9164,11 +9164,12 @@ spec stays out of that answer.
   findings file named twice, nothing beside its colon), or the record holds the item *Discarded
   attempt* once and it gives the marker `open design choice`, so that each yes stands over the
   unknown that the other item gives and over that of an unmarked round, while a *Review rounds*
-  that is not read gives no yes, nor does a doubled *Discarded attempt*, no where every sub-item
-  carries the mark of none and the item reads `none` or gives only the markers `reserved choice` and
-  `size`, unknown where a sub-item carries no mark, or an item is missing,
-  doubled or not read, and no
-  yes stands, and from no text of a record.
+  that is not read gives no yes, nor does a doubled *Discarded attempt*, no where every sub-item of
+  a code review's round carries the mark of none and the item reads `none` or gives only the markers
+  `reserved choice` and `size`, unknown where a sub-item of a code review's round carries no mark, or
+  an item is missing, doubled or not read, and no yes stands, and from no text of a record. A
+  sub-item that opens with the word `spec` and names a findings file, with no mark, is a fix round
+  whose file is counted and stays out of the answer, and one that carries a mark is in no form.
 - **Origin:** none
 
 *Rationale:* the reviewer has read the entries of the foundation and the task document to find the
