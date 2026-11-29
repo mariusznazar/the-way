@@ -176,17 +176,18 @@ Write the plan in this form; the script reads the slice headings and the fields 
   them, line breaks included — `rg -U` with `\s+` between the words, over the files `git ls-files`
   lists — since the text wraps where its line ends, and a search line by line passes over a sentence
   broken elsewhere. A slice that changes behaviour names the test it starts from. They are the
-  slice's focused checks — its
-  tests, those of the code it reaches and those of the invariants the slice's change may make
-  false, which the planner chooses among the invariants the slice reaches (WAY-62) and not all of
-  them — never the product's gate, which the orchestrator runs once on the finished change, or
-  which CI runs on the request in its place (WAY-160). A slice that writes or changes a test carrying a line `decision:`, or a sentence of a decision a
-  test quotes, names the foundation check among its *Checks*. A slice that writes an invariant whose *Method* reads `test` while a later slice of the
-  same change writes its test (WAY-61) runs in its *Checks* the check of the foundation,
-  `elements/common/foundation_check.py` (in a product `.the-way/elements/common/foundation_check.py`),
-  with the switch `--skip-test-citations`, as the run right after the entry is written that WAY-321
-  exempts, never a test or a command that runs it without the switch, which in the-way is
-  `test_the_way_foundation_passes`, as the compliance example of WAY-321 gives it.
+  slice's focused checks — its tests, those of the code it reaches and those of the invariants the
+  slice's change may make false, which the planner chooses among the invariants the slice reaches
+  (WAY-62) and not all of them — never the product's gate, which the orchestrator runs once on the
+  finished change, or which CI runs on the request in its place (WAY-160). A slice that writes or
+  changes a test carrying a line `decision:`, or a sentence of a decision a test quotes, names the
+  foundation check among its *Checks*. A slice that writes an invariant whose *Method* reads `test`
+  while a later slice of the same change writes its test (WAY-61) runs in its *Checks* the check of
+  the foundation, `elements/common/foundation_check.py` (in a product
+  `.the-way/elements/common/foundation_check.py`), with the switch `--skip-test-citations`, as the
+  run right after the entry is written that WAY-321 exempts, never a test or a command that runs it
+  without the switch, which in the-way is `test_the_way_foundation_passes`, as the compliance
+  example of WAY-321 gives it.
 - A slice may leave tests of the product failing that a later slice of the same plan makes pass; its
   *Goal* names each such test file and the slice that makes it pass; the plan writes the same test
   into the *Checks* of that slice, and no slice between the two holds it in its *Checks*. A test of

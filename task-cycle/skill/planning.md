@@ -39,10 +39,12 @@ from the plan's, the current ones hold.
 Where the copied section names a row of the task's *Settlements to record* by its number — in its
 *Goal*, its *Read* or elsewhere — give beside it the row's words, and beside those words the
 identifier of the entry the foundation step wrote for the row, where that entry stands. Before you
-dispatch a handoff of a slice's executor or of a slice's reviewer, run
-`python -B task-cycle/handoff_rows_check.py HANDOFF TASK` on it, with `--fix` where it reports
-missing lines; the script writes the row's words under the copied section, and you add only the
-identifier to each line where the row's entry stands.
+dispatch a handoff of a slice's executor or of a slice's reviewer, run, from the worktree's root (in
+a product, the path starts with `.the-way/`),
+`python -B task-cycle/handoff_rows_check.py HANDOFF TASK` on it, with HANDOFF the handoff and TASK
+the frozen task of the record, and with `--fix` where it reports missing lines; the script writes
+the row's words under the copied section, and you add only the identifier to each line where the
+row's entry stands.
 
 The handoff of a slice lists no failing test: its executor measures each test that fails for it on
 its slice's base (`task-cycle/change/slice.md`). Where a report shows a test failing on the base

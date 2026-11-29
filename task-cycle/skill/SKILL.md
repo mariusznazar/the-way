@@ -714,7 +714,7 @@ included — read `task-cycle/skill/blocked_finding.md` and follow it.
     and push, so that the request's changed files show only the change and the target branch never
     holds the record. Never force-push: a rejected push is investigated. Put the link to the
     record, by the SHA of the commit that adds it, never by branch name, into the description, and
-    in the same edit fill in under *Checks* the runs of the three checks on the copy; check it again
+    in the same edit fill in under *Checks* the runs of the four checks on the copy; check it again
     by the template's checks, which include the check of private paths, and edit the request with
     it. Where CI runs on the request, which is open for review or waits only for human actions in
     the cycle, its run on the head you pushed last is the final gate (step 10): wait for it, as the

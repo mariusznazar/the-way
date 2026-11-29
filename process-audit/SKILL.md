@@ -166,7 +166,13 @@ next. Show each as the rows of the count quoted word for word with the header ro
 then what follows from them and what does not, then the question that the rows shown answer. Before
 the question, name from the rows what they show as broken or out of date and a step can change — a
 repository on an old version of the process, a count that did not succeed, an issue with no task —
-and put each such thing as a question of decision, as "How a skill asks" gives it (WAY-113). When every matter that will carry a recommendation is prepared, and before you show the first, send them all to one fresh critic in the background, as `critique` gives it for a set: each recommended step with the rows it rests on, and this skill's rules on what a recommendation rests on — not the task a step may join. Check at the source each claim of the critic that would change a recommendation, give each recommendation as it stands after that, and say beside it in one sentence what the critique changed. A recommendation takes no reason from the critic that this skill forbids it to rest on. The
+and put each such thing as a question of decision, as "How a skill asks" gives it (WAY-113). When
+every matter that will carry a recommendation is prepared, and before you show the first, send them
+all to one fresh critic in the background, as `critique` gives it for a set: each recommended step
+with the rows it rests on, and this skill's rules on what a recommendation rests on — not the task a
+step may join. Check at the source each claim of the critic that would change a recommendation, give
+each recommendation as it stands after that, and say beside it in one sentence what the critique
+changed. A recommendation takes no reason from the critic that this skill forbids it to rest on. The
 recommendation rests on what the rows show as broken, never on how often the issue came back, how
 long it has waited or the level of the cost of an occurrence; the rules of working on those two
 stand as they are. Where the rows show nothing to change, say so in one sentence; the question that

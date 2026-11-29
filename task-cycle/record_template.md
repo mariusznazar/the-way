@@ -62,7 +62,7 @@ not authorize running it.
   entries* with their writer's class>
 - Review rounds: <`none` and nothing else after the colon, with no sub-item; or nothing after the
   colon and, under this line, one sub-item for each round of the cycle, each in one of the three
-  forms below, and each naming one findings file. The first form serves every fix round: a fix of a
+  forms below, and each naming one file of `reports/`. The first form serves every fix round: a fix of a
   review's findings and the review of that fix, a slice's round included; the fix of a red gate or a
   red CI, whose errors the cycle writes into a findings file `reports/<…>-findings.md` that the agent
   of the fix and the reviewer of the fix are given; and a correction after the human's remarks, which
