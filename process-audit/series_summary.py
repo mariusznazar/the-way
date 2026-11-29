@@ -2,26 +2,30 @@
 
 The figures that depend on the cycles of a group alone, as `process-audit/version_analysis.py` and
 the image of a series both need them (WAY-339, WAY-350, WAY-417): the median (`median_of`,
-`median_text`, `money`), the number of a mechanism measure (`measure_number`), the times of the
-runs of the gate (`gate_values`), Q1 as the numbers of the cycles that answer each way (`q1_text`)
-and Q2 as the sums of the slices of the plans (`plan_sums`). The image of a series is made of those
-figures over all the cycles of the series, as the cells of its table: `cost_image`, `count_image`,
-`mechanism_image` and `gate_image`, each taking the list of cycles of one series of its kind. An
-image sets no two groups against each other, so it carries no answer Q3 and no fall. The image of a
-series of the cost has a row for each repository that has cycles in the series, the repositories in
-the order of their keys (`by_repository`), since no median joins the cycles of two products
-(WAY-339). The cycles it reads are those of `record_reading.py`; it reads no file and runs no
-command. It is imported, never run, and runs nothing when imported. Standard library only.
+`median_text`, `money`), the number of a mechanism measure (`measure_number`), the times of the runs
+of the gate (`gate_groups`, `gate_values`), Q1 as the numbers of the cycles that answer each way
+(`q1_text`) and Q2 as the sums of the slices of the plans (`plan_sums`). The image of a series is
+made of those figures over all the cycles of the series, as the cells of its table: `cost_image`,
+`count_image`, `mechanism_image` and `gate_image`, each taking the list of cycles of one series of
+its kind. An image sets no two groups against each other, so it carries no answer Q3 and no fall.
+The image of a series of the cost has a row for each repository that has cycles in the series, the
+repositories in the order of their keys (`by_repository`), since no median joins the cycles of two
+products (WAY-339); the image of a series of the gate times has the measure "Total time of the run"
+once for each repository whose runs the series holds, named with its key (`total_measure`), before
+the directories, for the same reason. The cycles it reads are those of `record_reading.py`; it reads
+no file and runs no command. It is imported, never run, and runs nothing when imported. Standard
+library only.
 
-The comparison before and after a fix is made of the same figures for two groups of cycles, those
-on the versions that lack a fix and those on the versions that hold it, both of one series
-(WAY-339, WAY-417): `cost_comparison`, `count_comparison`, `mechanism_comparison` and
-`gate_comparison`, each taking the issue, its fix and the two lists of cycles, and giving the rows
-of a pair for each issue or each measure, with the answer Q3 or the fall where the kind has one,
-and the unknown answers with their reasons; the comparison of the cost gives the pair for each
-repository with cycles on both sides, and none for one with cycles on one side only. Which cycles
-stand on which side is no business of this module: `version_analysis.py` decides it from the
-history of git.
+The comparison before and after a fix is made of the same figures for two groups of cycles, those on
+the versions that lack a fix and those on the versions that hold it, both of one series (WAY-339,
+WAY-417): `cost_comparison`, `count_comparison`, `mechanism_comparison` and `gate_comparison`, each
+taking the issue, its fix and the two lists of cycles, and giving the rows of a pair for each issue
+or each measure, with the answer Q3 or the fall where the kind has one, and the unknown answers with
+their reasons; the comparison of the cost gives the pair for each repository with cycles on both
+sides, and none for one with cycles on one side only; the comparison of the gate times gives the
+total of each repository that has a run on either side, its fall set against the same repository's
+total of the side before. Which cycles stand on which side is no business of this module:
+`version_analysis.py` decides it from the history of git.
 """
 
 from __future__ import annotations
@@ -33,9 +37,15 @@ from record_reading import MEASURE_LABELS, SHARE_LABEL, Cycle
 from stage_pricing import UNKNOWN
 
 MONEY = Decimal("0.000001")
-# The measures of a gate time are the total of the run and each directory it printed (WAY-350).
+# The measures of a gate time are the total of the run, once for each repository whose runs are
+# held, and each directory the runs printed (WAY-339, WAY-350).
 TOTAL_MEASURE = "Total time of the run"
 DIRECTORY_MEASURE = "Directory: "
+
+
+def total_measure(repository: str) -> str:
+    """The label of the total time of the run of one repository: `Total time of the run (<key>)`."""
+    return f"{TOTAL_MEASURE} ({repository})"
 
 
 def median_of(costs: list[Decimal]) -> Decimal | None:
@@ -73,23 +83,40 @@ def measure_values(cycles: list[Cycle], label: str) -> list[Decimal]:
     ]
 
 
-def gate_values(cycles: list[Cycle]) -> dict[str, tuple[list[Decimal], list[Decimal]]]:
-    """The times of the runs of a group of cycles, by measure: the total first and then each
-    directory that any run has, by name. Each measure holds the values of the runs that passed with
-    no other gate and apart those of the runs not compared: with another gate, with an unknown
-    count, that failed or whose exit code is unknown; a run that does not give the time adds to
-    neither (WAY-350)."""
-    found: dict[str, tuple[list[Decimal], list[Decimal]]] = {TOTAL_MEASURE: ([], [])}
+GateTimes = dict[str, tuple[list[Decimal], list[Decimal]]]
+
+
+def gate_groups(cycles: list[Cycle]) -> tuple[GateTimes, GateTimes]:
+    """The times of the runs of a group of cycles as (totals, directories): the totals by the key of
+    each repository that has a run in the group, and the directories by their measure, each with
+    the values of the runs that passed with no other gate and apart those of the runs not
+    compared: with another gate, with an unknown count, that failed or whose exit code is unknown;
+    a run that does not give the time adds to neither (WAY-350). A repository whose runs give no
+    total still has its total, with no value."""
+    totals: GateTimes = {}
+    directories: GateTimes = {}
     for cycle in cycles:
         for run in cycle.gate_timed:
             side = 0 if run.others == 0 and run.code == 0 else 1
+            lists = totals.setdefault(cycle.repository, ([], []))
             if run.total is not None:
-                found[TOTAL_MEASURE][side].append(run.total)
+                lists[side].append(run.total)
             for name, seconds in run.directories:
-                lists = found.setdefault(DIRECTORY_MEASURE + name, ([], []))
+                lists = directories.setdefault(DIRECTORY_MEASURE + name, ([], []))
                 if seconds is not None:
                     lists[side].append(seconds)
-    return {name: found[name] for name in [TOTAL_MEASURE, *sorted(found.keys() - {TOTAL_MEASURE})]}
+    return totals, directories
+
+
+def gate_values(cycles: list[Cycle]) -> GateTimes:
+    """The times of the runs of a group of cycles, by measure: the total of each repository that
+    has a run in the group first, in the order of the keys, and then each directory that any run
+    has, by name. The total of the run stands apart for each repository, since runs of two
+    products check other directories and no median joins them (WAY-339); each measure holds the
+    values `gate_groups` gives."""
+    totals, directories = gate_groups(cycles)
+    found = {total_measure(key): totals[key] for key in sorted(totals)}
+    return found | {name: directories[name] for name in sorted(directories)}
 
 
 def q1_text(cycles: list[Cycle]) -> str:
@@ -204,9 +231,10 @@ def mechanism_image(cycles: list[Cycle]) -> list[list[str]]:
 
 
 def gate_image(cycles: list[Cycle]) -> list[list[str]]:
-    """The image of a series of the gate times: for the total and for each directory any run has,
-    the runs compared (passed with no other gate beside them) with their number and median, and the
-    runs not compared with their number and median, apart (WAY-350)."""
+    """The image of a series of the gate times: for the total of each repository that has a run and
+    for each directory any run has, the runs compared (passed with no other gate beside them) with
+    their number and median, and the runs not compared with their number and median, apart
+    (WAY-339, WAY-350)."""
     return [
         [
             name,
@@ -325,17 +353,28 @@ def mechanism_comparison(
 
 def gate_comparison(name: str, fix: str, before: list[Cycle], after: list[Cycle]) -> Comparison:
     """The comparison of the gate times for a fix: where runs compared stand on both sides of the
-    total, for the total and each directory that any run of either side has, the pair of rows of
-    the issue with the runs compared and not compared of each side, as the image of a series of
-    the gate times gives them, and the fall beside the side after: `yes` where the median of its
-    runs compared is lower (WAY-350)."""
-    sides = [gate_values(before), gate_values(after)]
-    if not all(side[TOTAL_MEASURE][0] for side in sides):
+    total of at least one repository, for the total of each repository that has a run on either
+    side, in the order of the keys, and then each directory that any run of either side has, the
+    pair of rows of the issue with the runs compared and not compared of each side, as the image of
+    a series of the gate times gives them, and the fall beside the side after: `yes` where the
+    median of its runs compared is lower. The fall of a repository's total is set against the same
+    repository's total of the side before, `unknown` where that side has no run compared
+    (WAY-339, WAY-350)."""
+    sides = [gate_groups(before), gate_groups(after)]
+    totals, directories = [[side[kind] for side in sides] for kind in (0, 1)]
+    both = totals[0].keys() & totals[1].keys()
+    if not any(totals[0][key][0] and totals[1][key][0] for key in both):
         return Comparison()
     result = Comparison()
-    measures = [TOTAL_MEASURE, *sorted({*sides[0], *sides[1]} - {TOTAL_MEASURE})]
-    for measure in measures:
-        runs = [side.get(measure, ([], [])) for side in sides]
+    shown = [
+        (total_measure(key), [side.get(key, ([], [])) for side in totals])
+        for key in sorted(totals[0].keys() | totals[1].keys())
+    ]
+    shown += [
+        (measure, [side.get(measure, ([], [])) for side in directories])
+        for measure in sorted(directories[0].keys() | directories[1].keys())
+    ]
+    for measure, runs in shown:
         medians = [median_of(compared) for compared, _ in runs]
         answer, why = falls_between(medians[0], medians[1], "the runs compared")
         if why:

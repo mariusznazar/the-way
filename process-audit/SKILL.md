@@ -293,12 +293,21 @@ one of three outcomes: the human weighs it further, decides on a step, or sets i
    times each apart, one series at a time, each with the line that says why it begins where it
    does. Each opens with an image, as above: for each measure the number of cycles that give a
    value and their median, and for the gate times the runs compared and the runs not compared, each
-   with its number and median, for the total and for each directory any run has. Under it stands,
+   with its number and median, for the total of each repository whose runs the series holds, named
+   `Total time of the run (<repository>)`, and for each directory any run has: the audit shows the
+   total apart for each repository, since the runs of two products check other directories and no
+   median joins them (WAY-339). The totals stand first, in the order of the repositories' keys, and
+   the directories after them, each directory keeping its one row. Under it stands,
    where the series has one, the comparison before and after a fix, a pair of rows for each measure
    with *Falls* beside the side after, `yes` where its median is lower than that of the side
    before; for the mechanism measures it stands where a cycle of either side gives a value of any
-   measure, and for the gate times where runs compared stand on both sides of the total, each side
-   taking only the runs compared for its fall. The image holds no *Falls*. For each
+   measure, and for the gate times where runs compared stand on both sides of the total of at
+   least one repository, each side taking only the runs compared for its fall; the fall of a
+   repository's total is set against the same repository's total of the side before, and is
+   `unknown`, with its reason in *Unknown values*, where that side has no run compared. In the rows
+   per version the fall of a repository's total is set against the same repository's total of the
+   previous version of the series, and is `unknown`, with its reason, where that version has
+   none. The image holds no *Falls*. For each
    series, quote its image, its comparison where it has one and the rows of its table, each with
    the table's header row, in that order; then what follows from them and what does not; then one
    open question for the human that the rows answer, with a recommendation only where the rows

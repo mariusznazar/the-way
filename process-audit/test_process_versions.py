@@ -1139,13 +1139,21 @@ def gate_run(second, others, total, *directories, code=0) -> str:
     )
 
 
-TOTAL = "Total time of the run"
+# The measure of the total time of the gate stands once for each repository, named with its key: the
+# cycles these tests add are those of the repository `product`, but for one test of the-way's own.
+TOTAL = "Total time of the run (product)"
+LOOP2_TOTAL = "Total time of the run (loop2)"
+THE_WAY_TOTAL = "Total time of the run (the-way)"
 
 
 class MeasureVersions(VersionsCase):
     """The series of the mechanism measures and of the gate times, each by the change of its own
     instrument alone, and the median of each measure of each version (WAY-339, WAY-350).
     The helpers are those of ProcessVersions."""
+
+    # The expected rows of this class that hold the total time of the gate name its measure with
+    # the repository, with the requirement that the total stands apart for each repository (the
+    # task's To do 6, WAY-339).
 
     FIRST = ProcessVersions.FIRST
     BASE_FILES = ProcessVersions.BASE_FILES
@@ -1274,10 +1282,10 @@ class MeasureVersions(VersionsCase):
                     self.measure(1, calls if mechanism else "—"),
                 )
                 self.assertEqual(
-                    [[version, TOTAL, "1", "100.000", "unknown", "0", "unknown"]]
+                    [[version, THE_WAY_TOTAL, "1", "100.000", "unknown", "0", "unknown"]]
                     if runs
                     else [[version, "—", "0", "unknown", "unknown", "0", "unknown"]],
-                    self.gate(1, TOTAL if runs else "—"),
+                    self.gate(1, THE_WAY_TOTAL if runs else "—"),
                 )
 
     def test_a_change_of_the_test_runner_starts_a_new_series_of_gate_times_only(self):
@@ -1590,6 +1598,59 @@ class MeasureVersions(VersionsCase):
         self.assertIn(
             "no run of the previous version that passed with no other gate",
             self.reasons_of(unknown, f"Gate time falls: {b}, version {v3}"),
+        )
+
+    def test_each_repository_has_its_own_total_with_its_own_fall_in_the_rows_and_the_image(self):
+        # decision: WAY-339 "Only the cost and the total time of a run of the gate stand apart"
+        # Product has a run on each of three versions: 100.000, 90.000 and 95.000. loop2 has one
+        # on the second and third only: 50.000 and 30.000. The first version has no loop2 total, so
+        # loop2's row of the second version has nothing to be set against: unknown; its third
+        # falls (30 is lower than 50), product's does not (95 is not lower than 90). Together the
+        # medians would be 100, 70 and 62.5, and product's third version would read as a fall. The
+        # image takes each repository over the whole series: loop2 50 and 30 (40.000), product
+        # 90, 95 and 100 (95.000).
+        way = self.the_way()
+        v1 = self.version_at(way, self.day(0))
+        v2 = self.version_at(way, self.day(1), parent=v1)
+        v3 = self.version_at(way, self.day(2), parent=v2)
+        product, loop2 = self.repository(), self.repository("loop2")
+        self.add_measured(
+            product,
+            [
+                ("p1", v1, {}, gate_run(1, 0, "100.000")),
+                ("p2", v2, {}, gate_run(2, 0, "90.000")),
+                ("p3", v3, {}, gate_run(3, 0, "95.000")),
+            ],
+        )
+        self.add_measured(
+            loop2,
+            [("l2", v2, {}, gate_run(4, 0, "50.000")), ("l3", v3, {}, gate_run(5, 0, "30.000"))],
+        )
+        self.run_versions(way, product, loop2=loop2)
+        self.assertEqual(
+            [
+                [v1, TOTAL, "1", "100.000", "unknown", "0", "unknown"],
+                [v2, LOOP2_TOTAL, "1", "50.000", "unknown", "0", "unknown"],
+                [v2, TOTAL, "1", "90.000", "yes", "0", "unknown"],
+                [v3, LOOP2_TOTAL, "1", "30.000", "yes", "0", "unknown"],
+                [v3, TOTAL, "1", "95.000", "no", "0", "unknown"],
+            ],
+            self.section("Gate times", 1),
+        )
+        self.assertEqual(
+            [
+                [LOOP2_TOTAL, "2", "40.000", "0", "unknown"],
+                [TOTAL, "3", "95.000", "0", "unknown"],
+            ],
+            self.image("Gate times", 1),
+        )
+        unknown = self.rows("Unknown values")
+        self.assertIn(
+            "no run of the previous version that passed with no other gate",
+            self.reasons_of(unknown, f"Gate time falls: {LOOP2_TOTAL}, version {v2}"),
+        )
+        self.assertEqual(
+            "", self.reasons_of(unknown, f"Gate time falls: {LOOP2_TOTAL}, version {v3}")
         )
 
     def test_a_version_with_no_cycle_that_gave_a_value_has_one_row_and_one_line_of_reason(self):
@@ -1929,6 +1990,7 @@ class SeriesImages(VersionsCase):
             ["Share of the context in calls above 200000 tokens", "3", "12.5%"],
             mechanism["Share of the context in calls above 200000 tokens"],
         )
+        # The measure of the total names the repository (the task's To do 6, WAY-339).
         self.assertEqual(
             [
                 [TOTAL, "2", "105.000", "3", "200.000"],
@@ -2058,6 +2120,7 @@ class SeriesImages(VersionsCase):
         )
         calls = [row for row in self.image("Mechanism measures", 1) if row[0] == self.CALLS]
         self.assertEqual([[self.CALLS, "1", "4"]], calls)
+        # The measure of the total names the repository (the task's To do 6, WAY-339).
         self.assertEqual(
             [
                 [TOTAL, "1", "110.000", "0", "unknown"],
@@ -2277,7 +2340,8 @@ class SeriesComparisons(VersionsCase):
         way, v1, fix, v2 = self.history()
         self.fixed("slow", fix=fix)
         self.run_specs(way, [v1, v2], self.SPECS)
-        total = "Total time of the run"
+        # The measure of the total names the repository (the task's To do 6, WAY-339).
+        total = TOTAL
         self.assertEqual(
             [
                 ["slow", fix, "before", total, "2", "105.000", "0", "unknown", "—"],
@@ -2293,6 +2357,63 @@ class SeriesComparisons(VersionsCase):
         self.assertEqual("Gate time falls after the fix of an issue: " + self.GATE_B, pair[0])
         self.assertEqual(
             "no median of the runs compared is known on either side of the fix", pair[2]
+        )
+
+    def test_each_repositorys_total_of_the_gate_is_compared_against_its_own_side(self):
+        # decision: WAY-339 "Only the cost and the total time of a run of the gate stand apart"
+        # Product: a on the version before the fix, 100.000 (gate/a 60.0), c after it, 80.000
+        # (gate/a 50.0): falls, yes. loop2: x before, 40.000, y after, 60.000: no. Together the
+        # medians are 70.000 on both sides: a single `no`. The totals stand first, in the order of
+        # the keys, and the directory after them with its one pair.
+        way, v1, fix, v2 = self.history()
+        self.fixed("slow", fix=fix)
+        product, loop2 = self.repository(), self.repository("loop2")
+        none = "none on the one-author route"
+        self.add_images(
+            product,
+            [v1, v2],
+            [
+                (
+                    "a",
+                    0,
+                    "none",
+                    none,
+                    "none",
+                    None,
+                    None,
+                    gate_run(1, 0, "100.000", ("gate/a", "60.0")),
+                ),
+                (
+                    "c",
+                    1,
+                    "none",
+                    none,
+                    "none",
+                    None,
+                    None,
+                    gate_run(2, 0, "80.000", ("gate/a", "50.0")),
+                ),
+            ],
+        )
+        self.add_images(
+            loop2,
+            [v1, v2],
+            [
+                ("x", 0, "none", none, "none", None, None, gate_run(3, 0, "40.000")),
+                ("y", 1, "none", none, "none", None, None, gate_run(4, 0, "60.000")),
+            ],
+        )
+        self.run_versions(way, product, loop2=loop2)
+        self.assertEqual(
+            [
+                ["slow", fix, "before", LOOP2_TOTAL, "1", "40.000", "0", "unknown", "—"],
+                ["slow", fix, "after", LOOP2_TOTAL, "1", "60.000", "0", "unknown", "no"],
+                ["slow", fix, "before", TOTAL, "1", "100.000", "0", "unknown", "—"],
+                ["slow", fix, "after", TOTAL, "1", "80.000", "0", "unknown", "yes"],
+                ["slow", fix, "before", self.GATE_A, "1", "60.0", "0", "unknown", "—"],
+                ["slow", fix, "after", self.GATE_A, "1", "50.0", "0", "unknown", "yes"],
+            ],
+            self.comparison("Gate times", 1),
         )
 
     def test_the_comparison_stands_between_the_image_and_the_table_of_the_versions(self):

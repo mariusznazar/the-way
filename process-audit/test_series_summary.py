@@ -18,7 +18,6 @@ sys.path.insert(0, str(HERE))
 from record_reading import Cycle, GateRun  # noqa: E402
 from series_summary import (  # noqa: E402
     DIRECTORY_MEASURE,
-    TOTAL_MEASURE,
     cost_comparison,
     cost_image,
     count_comparison,
@@ -35,6 +34,11 @@ from series_summary import (  # noqa: E402
 
 CALLS = "Calls in all"
 SHARE = "Share of the context in calls above 200000 tokens"
+# The measure of the total time of the gate, one for each repository, as the label is written: the
+# cycles built here by `cycle` are of the repository `product` (the task's To do 6, WAY-339).
+TOTAL = "Total time of the run (product)"
+LOOP2_TOTAL = "Total time of the run (loop2)"
+THE_WAY_TOTAL = "Total time of the run (the-way)"
 
 
 def cycle(**fields) -> Cycle:
@@ -260,6 +264,9 @@ def run(others, total, *directories, code=0) -> GateRun:
 
 
 class GateImage(unittest.TestCase):
+    # The expected rows of this class name the measure of the total with the repository, with the
+    # requirement that the total time of the gate stands apart for each repository (the task's
+    # To do 6, WAY-339).
     A = DIRECTORY_MEASURE + "gate/a"
     B = DIRECTORY_MEASURE + "gate/b"
 
@@ -287,13 +294,13 @@ class GateImage(unittest.TestCase):
         # gate/a: compared 60.0 and 70.0 (65.0); not compared 120.0 (120.0). gate/b: none compared;
         # not compared 1.0.
         rows = self.rows(self.cycles())
-        self.assertEqual([TOTAL_MEASURE, "2", "105.000", "3", "200.000"], rows[TOTAL_MEASURE])
+        self.assertEqual([TOTAL, "2", "105.000", "3", "200.000"], rows[TOTAL])
         self.assertEqual([self.A, "2", "65.0", "1", "120.0"], rows[self.A])
         self.assertEqual([self.B, "0", "unknown", "1", "1.0"], rows[self.B])
 
     def test_the_total_stands_first_and_then_each_directory_by_name(self):
         names = [row[0] for row in gate_image(self.cycles())]
-        self.assertEqual([TOTAL_MEASURE, self.A, self.B], names)
+        self.assertEqual([TOTAL, self.A, self.B], names)
 
     def test_the_image_holds_no_fall(self):
         self.assertEqual({5}, {len(row) for row in gate_image(self.cycles())})
@@ -305,29 +312,93 @@ class GateImage(unittest.TestCase):
             cycle(gate_timed=[run(0, "100.000"), run(0, "1.000", code=1)]),
             cycle(gate_timed=[run(0, "90.000")]),
         ]
-        self.assertEqual([TOTAL_MEASURE, "2", "95.000", "1", "1.000"], gate_image(cycles)[0])
+        self.assertEqual([TOTAL, "2", "95.000", "1", "1.000"], gate_image(cycles)[0])
 
     def test_a_series_of_one_cycle_with_one_run(self):
         cycles = [cycle(gate_timed=[run(0, "100.000", ("gate/a", "60.0"))])]
         self.assertEqual(
             [
-                [TOTAL_MEASURE, "1", "100.000", "0", "unknown"],
+                [TOTAL, "1", "100.000", "0", "unknown"],
                 [self.A, "1", "60.0", "0", "unknown"],
             ],
             gate_image(cycles),
         )
 
-    def test_a_series_with_no_run_gives_the_total_with_no_run(self):
-        self.assertEqual([[TOTAL_MEASURE, "0", "unknown", "0", "unknown"]], gate_image([cycle()]))
+    def test_a_series_with_no_run_gives_no_total_since_no_repository_has_a_run(self):
+        # The total was a row of the image even with no run; no repository's runs stand in a series
+        # of cycles with none, so no total stands for any repository (the task's To do 6).
+        self.assertEqual([], gate_image([cycle()]))
 
     def test_the_values_are_the_times_of_the_two_sorts_of_run_by_measure(self):
         values = gate_values(self.cycles())
-        self.assertEqual([Decimal("100.000"), Decimal("110.000")], sorted(values[TOTAL_MEASURE][0]))
+        self.assertEqual([Decimal("100.000"), Decimal("110.000")], sorted(values[TOTAL][0]))
         self.assertEqual(
             [Decimal("5.000"), Decimal("200.000"), Decimal("300.000")],
-            sorted(values[TOTAL_MEASURE][1]),
+            sorted(values[TOTAL][1]),
         )
-        self.assertEqual([TOTAL_MEASURE, self.A, self.B], list(values))
+        self.assertEqual([TOTAL, self.A, self.B], list(values))
+
+    def two_repositories(self) -> list[Cycle]:
+        """Five cycles of two repositories, the-way's first. The-way: runs compared 20.000, 40.000
+        and 30.000 (median 30.000), one not compared, with company, 500.000, and gate/a 30.0.
+        loop2: compared 100.000 and 140.000 (median 120.000), one that failed, 60.000, and gate/a
+        10.0. Over all five the compared totals are 20, 30, 40, 100 and 140: a median of 40.000,
+        which is neither repository's."""
+        return [
+            of("the-way", gate_timed=[run(0, "20.000", ("gate/a", "30.0"))]),
+            of("loop2", gate_timed=[run(0, "100.000", ("gate/a", "10.0"))]),
+            of("the-way", gate_timed=[run(0, "40.000"), run(1, "500.000")]),
+            of("loop2", gate_timed=[run(0, "140.000"), run(0, "60.000", code=1)]),
+            of("the-way", gate_timed=[run(0, "30.000")]),
+        ]
+
+    def test_each_repository_has_its_own_total_with_its_own_number_and_median(self):
+        # decision: WAY-339 "Only the cost and the total time of a run of the gate stand apart"
+        # The totals stand first, in the order of the keys of the repositories, then the directory,
+        # which keeps its one row: gate/a, compared 30.0 (the-way) and 10.0 (loop2), median 20.0.
+        self.assertEqual(
+            [
+                [LOOP2_TOTAL, "2", "120.000", "1", "60.000"],
+                [THE_WAY_TOTAL, "3", "30.000", "1", "500.000"],
+                [self.A, "2", "20.0", "0", "unknown"],
+            ],
+            gate_image(self.two_repositories()),
+        )
+
+    def test_the_values_of_two_repositories_stand_apart_by_the_measure_of_each_total(self):
+        # decision: WAY-339 "Only the cost and the total time of a run of the gate stand apart"
+        values = gate_values(self.two_repositories())
+        self.assertEqual([LOOP2_TOTAL, THE_WAY_TOTAL, self.A], list(values))
+        self.assertEqual(
+            [Decimal("20.000"), Decimal("30.000"), Decimal("40.000")],
+            sorted(values[THE_WAY_TOTAL][0]),
+        )
+        self.assertEqual([Decimal("500.000")], values[THE_WAY_TOTAL][1])
+        self.assertEqual([Decimal("60.000")], values[LOOP2_TOTAL][1])
+
+    def test_the_repositories_stand_in_the_order_of_their_keys_not_of_their_labels(self):
+        # Break caught: the totals sorted by their label. Of the keys `a` and `a b`, `a` comes
+        # first; the labels end `(a)` and `(a b)`, where a space sorts before the bracket.
+        cycles = [
+            of("a b", gate_timed=[run(0, "1.000")]),
+            of("a", gate_timed=[run(0, "2.000")]),
+        ]
+        self.assertEqual(
+            ["Total time of the run (a)", "Total time of the run (a b)"],
+            [row[0] for row in gate_image(cycles)],
+        )
+
+    def test_a_repository_whose_runs_give_no_total_has_a_total_with_no_run(self):
+        # The run of `a` gives a directory and no total time; `b` has a cycle and no run at all, so
+        # no total stands for it.
+        cycles = [of("a", gate_timed=[run(0, None, ("gate/a", "1.0"))]), of("b")]
+        self.assertEqual(
+            [
+                ["Total time of the run (a)", "0", "unknown", "0", "unknown"],
+                [self.A, "1", "1.0", "0", "unknown"],
+            ],
+            gate_image(cycles),
+        )
 
 
 FIX = "a" * 40
@@ -542,6 +613,9 @@ class MechanismComparison(unittest.TestCase):
 
 
 class GateComparison(unittest.TestCase):
+    # The expected rows of this class name the measure of the total with the repository, with the
+    # requirement that the total time of the gate stands apart for each repository (the task's
+    # To do 6, WAY-339).
     A = DIRECTORY_MEASURE + "gate/a"
     B = DIRECTORY_MEASURE + "gate/b"
 
@@ -579,8 +653,8 @@ class GateComparison(unittest.TestCase):
         result = self.comparison()
         self.assertEqual(
             [
-                ["slow", FIX, "before", TOTAL_MEASURE, "2", "105.000", "1", "200.000", "—"],
-                ["slow", FIX, "after", TOTAL_MEASURE, "1", "90.000", "2", "152.500", "yes"],
+                ["slow", FIX, "before", TOTAL, "2", "105.000", "1", "200.000", "—"],
+                ["slow", FIX, "after", TOTAL, "1", "90.000", "2", "152.500", "yes"],
                 ["slow", FIX, "before", self.A, "2", "65.0", "1", "120.0", "—"],
                 ["slow", FIX, "after", self.A, "1", "80.0", "0", "unknown", "no"],
                 ["slow", FIX, "before", self.B, "0", "unknown", "0", "unknown", "—"],
@@ -609,6 +683,113 @@ class GateComparison(unittest.TestCase):
     def test_a_side_with_no_cycle_gives_no_comparison(self):
         self.assertEqual(
             [], gate_comparison("slow", FIX, [cycle(gate_timed=[run(0, "1.0")])], []).rows
+        )
+
+    def test_each_repositorys_total_has_its_own_pair_set_against_its_own_side(self):
+        # decision: WAY-339 "Only the cost and the total time of a run of the gate stand apart"
+        # loop2: before 100.000 and 140.000 (median 120.000), after 90.000 and 70.000 (80.000):
+        # yes. the-way: before 20.000 and 30.000 (25.000), after 40.000 and 50.000 (45.000): no.
+        # Together, before 20, 30, 100 and 140 (65.000) and after 40, 50, 70 and 90 (60.000) would
+        # give a single `yes` for both. The directory stands after the totals, with its one pair.
+        before = [
+            of("the-way", gate_timed=[run(0, "20.000")]),
+            of("loop2", gate_timed=[run(0, "100.000", ("gate/a", "60.0"))]),
+            of("the-way", gate_timed=[run(0, "30.000")]),
+            of("loop2", gate_timed=[run(0, "140.000")]),
+        ]
+        after = [
+            of("the-way", gate_timed=[run(0, "40.000")]),
+            of("loop2", gate_timed=[run(0, "90.000", ("gate/a", "50.0"))]),
+            of("the-way", gate_timed=[run(0, "50.000")]),
+            of("loop2", gate_timed=[run(0, "70.000")]),
+        ]
+        result = gate_comparison("slow", FIX, before, after)
+        self.assertEqual(
+            [
+                ["slow", FIX, "before", LOOP2_TOTAL, "2", "120.000", "0", "unknown", "—"],
+                ["slow", FIX, "after", LOOP2_TOTAL, "2", "80.000", "0", "unknown", "yes"],
+                ["slow", FIX, "before", THE_WAY_TOTAL, "2", "25.000", "0", "unknown", "—"],
+                ["slow", FIX, "after", THE_WAY_TOTAL, "2", "45.000", "0", "unknown", "no"],
+                ["slow", FIX, "before", self.A, "1", "60.0", "0", "unknown", "—"],
+                ["slow", FIX, "after", self.A, "1", "50.0", "0", "unknown", "yes"],
+            ],
+            result.rows,
+        )
+        self.assertEqual([], result.unknown)
+
+    def test_a_repository_whose_runs_stand_on_one_side_only_has_its_total_with_an_unknown_fall(
+        self,
+    ):
+        # decision: WAY-339 "Only the cost and the total time of a run of the gate stand apart"
+        # loop2 has runs compared on both sides, so the comparison stands. the-way has runs before
+        # the fix only, new-product after it only: each total is shown, its fall unknown, with the
+        # reason that the other side has no median.
+        before = [
+            of("loop2", gate_timed=[run(0, "100.000")]),
+            of("the-way", gate_timed=[run(0, "20.000")]),
+        ]
+        after = [
+            of("loop2", gate_timed=[run(0, "80.000")]),
+            of("new-product", gate_timed=[run(0, "7.000")]),
+        ]
+        result = gate_comparison("slow", FIX, before, after)
+        new = "Total time of the run (new-product)"
+        self.assertEqual(
+            [
+                ["slow", FIX, "before", LOOP2_TOTAL, "1", "100.000", "0", "unknown", "—"],
+                ["slow", FIX, "after", LOOP2_TOTAL, "1", "80.000", "0", "unknown", "yes"],
+                ["slow", FIX, "before", new, "0", "unknown", "0", "unknown", "—"],
+                ["slow", FIX, "after", new, "1", "7.000", "0", "unknown", "unknown"],
+                ["slow", FIX, "before", THE_WAY_TOTAL, "1", "20.000", "0", "unknown", "—"],
+                ["slow", FIX, "after", THE_WAY_TOTAL, "0", "unknown", "0", "unknown", "unknown"],
+            ],
+            result.rows,
+        )
+        self.assertEqual(
+            [
+                (
+                    f"Gate time falls after the fix of issue `slow`: {new}",
+                    "the median of the runs compared before the fix is not known",
+                ),
+                (
+                    f"Gate time falls after the fix of issue `slow`: {THE_WAY_TOTAL}",
+                    "the median of the runs compared after the fix is not known",
+                ),
+            ],
+            result.unknown,
+        )
+
+    def test_runs_compared_of_different_repositories_on_the_two_sides_give_no_comparison(self):
+        # decision: WAY-339 "Only the cost and the total time of a run of the gate stand apart"
+        # Runs compared stand on both sides of the total of no repository: loop2 before the fix,
+        # the-way after it. Taken together, both sides would have a total, and a comparison would
+        # set the-way's time against loop2's.
+        before = [of("loop2", gate_timed=[run(0, "100.000")])]
+        after = [of("the-way", gate_timed=[run(0, "20.000")])]
+        self.assertEqual([], gate_comparison("slow", FIX, before, after).rows)
+        self.assertEqual([], gate_comparison("slow", FIX, before, after).unknown)
+
+    def test_the_comparison_stands_where_one_repository_has_runs_compared_on_both_sides(self):
+        # loop2 has a run compared on each side; the-way's run after the fix failed, so it is not
+        # compared. The comparison stands for loop2's sake and shows the-way's total with no run
+        # compared after the fix: unknown.
+        before = [
+            of("loop2", gate_timed=[run(0, "100.000")]),
+            of("the-way", gate_timed=[run(0, "20.000")]),
+        ]
+        after = [
+            of("loop2", gate_timed=[run(0, "80.000")]),
+            of("the-way", gate_timed=[run(0, "4.000", code=2)]),
+        ]
+        result = gate_comparison("slow", FIX, before, after)
+        self.assertEqual(
+            [
+                ["slow", FIX, "before", LOOP2_TOTAL, "1", "100.000", "0", "unknown", "—"],
+                ["slow", FIX, "after", LOOP2_TOTAL, "1", "80.000", "0", "unknown", "yes"],
+                ["slow", FIX, "before", THE_WAY_TOTAL, "1", "20.000", "0", "unknown", "—"],
+                ["slow", FIX, "after", THE_WAY_TOTAL, "0", "unknown", "1", "4.000", "unknown"],
+            ],
+            result.rows,
         )
 
 

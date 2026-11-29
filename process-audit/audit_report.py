@@ -278,13 +278,21 @@ def measure_versions_lines(measured: MeasureVersions) -> list[str]:
         "side after, `yes` where its median is lower than that of the side before. For the "
         "mechanism measures the comparison stands where a cycle of either side gives a value of "
         "any measure. For the gate times it stands where runs compared (see below) stand on both "
-        "sides of the total, and each side takes only the runs compared for its fall.",
+        "sides of the total of at least one repository, and each side takes only the runs compared "
+        "for its fall.",
         "",
         "*Mechanism measures*: the median is of the values of the version's cycles that give one, "
         "and *Cycles with a value* counts them; in the image they are the cycles of the whole "
         "series.",
         "",
-        "*Gate times*: the runs are taken together over all the cycles of the version. The median "
+        "*Gate times*: the runs are taken together over all the cycles of the version, except that "
+        "the total time of the run stands apart for each repository whose runs the group holds, "
+        "as the measure `Total time of the run (<repository>)`: the runs of two products check "
+        "other directories, and no median joins them (WAY-339). The totals stand first, in the "
+        "order of the repositories' keys, and then the directories, each with its one row. The "
+        "fall of a repository's total is set against the same repository's total, of the side "
+        "before in a comparison and of the previous version in the rows per version, and is "
+        "`unknown` where that has no run compared. The median "
         "and *Falls* take only the runs that passed (exit code 0) during which no other gate run by "
         "the script was going (*Runs compared*, WAY-350). The runs not compared are those with "
         "another gate, with the count `unknown`, that failed (a failed run's time says how soon "
@@ -294,8 +302,8 @@ def measure_versions_lines(measured: MeasureVersions) -> list[str]:
         "give the time of its row, and a directory's median takes the runs that give its time. A "
         "version in which no cycle gives a value, or no run a time, has one row, with `—` for the "
         "measure, and a value in *Unknown values*. The image of a series takes the runs of all its "
-        "cycles, compared and not compared apart in the same way, for the total and for each "
-        "directory that any of them has.",
+        "cycles, compared and not compared apart in the same way, for the total of each repository "
+        "and for each directory that any of them has.",
         "",
     ]
     for title, blocks, headers in (

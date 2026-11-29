@@ -209,8 +209,14 @@ series for each instrument. As the series above, each opens with an image of all
 has no *Falls*, and has under it, for each fixed issue of the register with cycles on both sides of
 its fix, a comparison before and after it, with *Falls* beside the side after (for the mechanism
 measures, where a cycle of either side gives a value of any measure; for the gate times, where runs
-compared stand on both sides of the total); the rows per version follow. The count reads these
-measures and shows them with a median and a comparison for each version, because the numbers lie in
+compared stand on both sides of the total of at least one repository); the rows per version
+follow. The total time of the run stands once for each repository whose runs the series holds,
+named `Total time of the run (<repository>)`, the totals first, in the order of the repositories'
+keys, and then the directories, each directory keeping its one row: no median joins the runs of two
+products, which check other directories (WAY-339). A total's fall is set against the same
+repository's total, of the side before in a comparison and of the previous version of the series in
+the rows per version, `unknown`, with its reason, where that has no run compared. The count reads
+these measures and shows them with a median and a comparison for each version, because the numbers lie in
 the records of cycles, which the session of the audit does not open, and a comparison of before and
 after made by hand cannot say that a
 change to the process worked. A series of the mechanism measures of `mechanism_measures.md`
@@ -225,9 +231,9 @@ of classes, a change under `task-cycle/change`, `task-cycle/plan`, `task-cycle/r
 series of the cost. The section
 *Measure versions* gives, for each version of a series and each cycle-level measure, the number of
 cycles that give a value, their median (the rule of the median of the cost) and whether it falls
-against the previous version of the series, and for the gate times the total of the run and each
-directory any run of the version has: the median and *Falls* take only the runs that passed (exit
-code 0) during which no other gate run was going, and the runs not compared, those with another
+against the previous version of the series, and for the gate times the total of the run of each
+repository and each directory any run of the version has: the median and *Falls* take only the runs
+that passed (exit code 0) during which no other gate run was going, and the runs not compared, those with another
 gate, with an unknown count, that failed or whose exit code is unknown, are counted and their median
 shown apart, never compared (WAY-350). A version in which no run passed alone, or no cycle gave a
 value, has no comparison; a version in which no cycle gives a value or no run a time has one row,

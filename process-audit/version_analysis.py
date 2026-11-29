@@ -9,7 +9,9 @@ counts them. The row of a version holds its medians, its answer Q1 as the number
 answer yes, no and unknown, its answer Q2 from the sums of its slices and its answer Q3 or its fall
 against the previous version of its series; in a series of the cost the row of a version stands for
 each repository that has cycles on it, its Q3 set against the same repository's row of the previous
-version (WAY-339). Each series holds besides the image of all its cycles,
+version, and in a series of the gate times the measure "Total time of the run" stands once for each
+repository whose runs the version holds, its fall set against the same repository's total of the
+previous version (WAY-339). Each series holds besides the image of all its cycles,
 which `process-audit/series_summary.py` makes (WAY-417), and the comparison before and after each
 fixed issue of the register, between the cycles on the versions that lack its fix and those on the
 versions that hold it, which `Ancestry.holds` decides and never a date (WAY-339). It holds the paths of the scripts whose
@@ -860,7 +862,10 @@ def mechanism_rows(block: Series, unknown: list[tuple[str, str, str, str]]) -> N
 def gate_rows(block: Series, unknown: list[tuple[str, str, str, str]]) -> None:
     """The rows of a series of the gate times: for each version and each measure, the median of the
     runs that passed with no other gate and whether it falls, and the runs not compared apart,
-    never compared (WAY-350). A version no run of which gives a time has one row and one line of
+    never compared (WAY-350). The measures are the total of each repository whose runs the version
+    holds, in the order of the keys, and then each directory; the fall of a repository's total is
+    set against the same repository's total of the previous version, `unknown` where that version
+    has none (WAY-339). A version no run of which gives a time has one row and one line of
     reason. The image of the series is the same over all its cycles, with no fall."""
     block.image = gate_image(block.cycles())
     previous: dict[str, Decimal | None] = {}
