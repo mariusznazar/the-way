@@ -263,7 +263,7 @@ invariant covers it.
   - <stage name>, <full report path from the repository's root>: <an item of that report's
     **Searches not found or unclear** other than `none`, copied word for word>
   - <the orchestrator>: <a remark of its own about the-way, such as a listing of
-    `task-cycle/remarks_check.py` the cycle holds wrong>
+    `task-cycle/remarks_check.py` or of `task-cycle/record_form_check.py` the cycle holds wrong>
 
 The corrections stand as one line for each correction after the request opened, written by the
 orchestrator when the correction's record is prepared; the file in `reports/` holds the
