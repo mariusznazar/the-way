@@ -109,7 +109,8 @@ them and for the definitions of the agent types that run those steps in Claude C
 
 - **Files:** task-cycle/**
 - **Depends on:** decisions · invariants · glossary · part-map · environment-facts ·
-  elements-common · project-level · gate · product-guidelines · installation · foundation-review
+  elements-common · project-level · gate · product-guidelines · installation · foundation-review ·
+  process-audit
 - **Trust boundary:** task-cycle/cycle_stages.py
   task-cycle/stage_transcripts.py
   task-cycle/cycle_measures.py
