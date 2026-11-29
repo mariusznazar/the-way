@@ -140,9 +140,9 @@ def rounds_item(lines: list[str], fenced: list[bool]) -> tuple[list[str] | None,
 
 
 def round_of(text: str) -> Round | None:
-    """The sub-item that `text` is, in one of the two forms, or None. The
-    path stands in the form of a
-    file of `reports/`. A sub-item of the form of a review is a round with no contradiction."""
+    """The sub-item that `text` is, in one of the three forms, or None. The path stands in the form
+    of a file of `reports/`. A sub-item of the form of a review is a round with no contradiction,
+    and one of the form of a spec's round has no mark of a contradiction at all."""
     entry = ROUND_ENTRY.match(text)
     if entry and is_report_file(entry.group(1)):
         return Round(FINDINGS, entry.group(1), entry.group(2))
@@ -156,9 +156,9 @@ def round_of(text: str) -> Round | None:
 
 
 def read_rounds(lines: list[str], fenced: list[bool]) -> tuple[list[Round] | None, str | None]:
-    """The sub-items of the record's item `Review rounds`, in their order, each in one of its two
-    forms; [] where the item reads `none`. None with the reason where the item is not in its form,
-    a sub-item is in neither form, or a findings file is named twice."""
+    """The sub-items of the record's item `Review rounds`, in their order, each in one of its
+    three forms; [] where the item reads `none`. None with the reason where the item is not in its
+    form, a sub-item is in none of its forms, or a findings file is named twice."""
     texts, reason = rounds_item(lines, fenced)
     if texts is None:
         return None, reason

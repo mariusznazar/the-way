@@ -278,9 +278,9 @@ one of three outcomes: the human weighs it further, decides on a step, or sets i
    rounds*, held once and in its form, says `contradiction yes` or *Discarded attempt*, held once,
    gives the reason `open design choice` (in any of its sub-items, where it holds one for each
    discarded attempt); each `yes` stands over the `unknown` that the other item gives, but a *Review
-   rounds* that is not read (doubled, with a sub-item in neither form, with a findings file named
-   twice or with text beside its colon) gives no `yes` of its own, nor does a doubled *Discarded
-   attempt*;
+   rounds* that is not read (doubled, with a sub-item in none of its forms, with a findings file
+   named twice or with text beside its colon) gives no `yes` of its own, nor does a doubled
+   *Discarded attempt*;
    `no` where every sub-item of *Review rounds* says `contradiction no`, is
    a review that passed with
    no fix, or is the round of a spec's review, which has no mark and is left out of Q1 (WAY-404),

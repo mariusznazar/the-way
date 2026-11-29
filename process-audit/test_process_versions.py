@@ -899,7 +899,7 @@ class ProcessVersions(VersionsCase):
         self,
     ):
         # decision: WAY-404 "The cycle writes the mark into the sub-item of the round in the record's item"
-        # A sub-item that is in neither form, a path with a control
+        # A sub-item that is in none of its forms, a path with a control
         # character, a bar or a `..`, a mark
         # that runs on, and forty thousand sub-items give Q1 unknown, or the answer the sub-items
         # state (the mark that runs on is none); no text of a sub-item reaches a cell of the result, which names only fixed reasons.
