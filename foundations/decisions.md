@@ -9160,7 +9160,7 @@ spec stays out of that answer.
   marker of the item *Discarded attempt*: yes where a sub-item of the item
   *Review rounds* carries the
   mark of a contradiction, that item being held once and in its form (no
-  sub-item in neither form, no
+  sub-item in none of its forms, no
   findings file named twice, nothing beside its colon), or the record holds the item *Discarded
   attempt* once and it gives the marker `open design choice`, so that each yes stands over the
   unknown that the other item gives and over that of an unmarked round, while a *Review rounds*

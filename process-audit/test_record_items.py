@@ -719,6 +719,71 @@ class RoundSubItems(unittest.TestCase):
         self.assertEqual(100_000, len(names))
 
 
+SPEC_FILE = "reports/spec-findings.md"
+
+
+def spec_round(details: str = "the fix of the spec and its review, range a..b") -> str:
+    return f"\n  - spec `{SPEC_FILE}`: {details}"
+
+
+class SpecRound(unittest.TestCase):
+    """The round of the review of a spec: a sub-item that opens with the word `spec`, with no mark
+    of a contradiction, whose file stands among the fix rounds and which leaves Q1 out."""
+
+    def test_the_findings_file_of_a_spec_round_stands_among_the_fix_rounds(self):
+        # decision: WAY-404 "The round of the review of a spec — the fix of a spec whose review failed"
+        rounds = spec_round() + findings("b", ", contradiction no")
+        names, why = record_items.review_rounds(*lines_of(f"- Review rounds:{rounds}\n"))
+        self.assertEqual([SPEC_FILE, "reports/b_findings.md"], names)
+        self.assertIsNone(why)
+
+    def test_a_record_whose_only_unmarked_round_is_a_spec_round_answers_no(self):
+        # decision: WAY-404 "The round of the review of a spec — the fix of a spec whose review failed"
+        for discarded in ("none", "reason: `size`", "reason: `reserved choice`"):
+            with self.subTest(discarded):
+                self.assertEqual(("no", None), q1(discarded, spec_round()))
+        self.assertEqual(("yes", None), q1("reason: `open design choice`", spec_round()))
+
+    def test_a_round_of_a_code_review_marked_yes_beside_a_spec_round_answers_yes(self):
+        self.assertEqual(
+            ("yes", None), q1("none", spec_round() + findings("a", ", contradiction yes"))
+        )
+        self.assertEqual(
+            ("no", None), q1("none", spec_round() + findings("a", ", contradiction no"))
+        )
+        self.assertEqual((None, SILENT), q1("none", spec_round() + findings("a")))
+
+    def test_a_spec_sub_item_with_a_field_of_contradiction_or_another_path_is_in_no_form(self):
+        for sub_item in (
+            f"spec `{SPEC_FILE}`, contradiction no: the fix",
+            f"spec `{SPEC_FILE}`, contradiction yes: the fix",
+            f"spec `{SPEC_FILE}` the fix",
+            "spec `reports/../spec.md`: the fix",
+            "spec reports/spec-findings.md: the fix",
+            "specs `reports/spec-findings.md`: the fix",
+        ):
+            with self.subTest(sub_item):
+                answer, why = q1("none", f"\n  - {sub_item}")
+                self.assertIsNone(answer)
+                self.assertIn("does not give its sub-items", why)
+                rounds, why = record_items.read_rounds(
+                    *lines_of(f"- Review rounds:\n  - {sub_item}\n")
+                )
+                self.assertIsNone(rounds)
+                self.assertIn("names no findings file", why)
+
+    def test_a_spec_findings_file_named_again_leaves_the_item_unread(self):
+        again = f"\n  - findings `{SPEC_FILE}`, contradiction no: the fix of the spec"
+        for rounds in (spec_round() + again, again + spec_round(), spec_round() + spec_round()):
+            with self.subTest(rounds[:60]):
+                answer, why = q1("none", rounds)
+                self.assertIsNone(answer)
+                self.assertIn("does not give its sub-items", why)
+                names, why = record_items.review_rounds(*lines_of(f"- Review rounds:{rounds}\n"))
+                self.assertIsNone(names)
+                self.assertIn("names a findings file twice", why)
+
+
 def lines_of(record: str):
     lines = remarks_check.split_lines(record)
     return lines, remarks_check.fenced_flags(lines)

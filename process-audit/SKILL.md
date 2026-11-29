@@ -205,7 +205,9 @@ one of three outcomes: the human weighs it further, decides on a step, or sets i
    A file with one of the two time lines and not the other, or with one of the two columns of the
    cache writes and not the other, is not a form but a missing field: the run ends with exit 1 and
    an `Error:` line that names the field. The share of the cost in fix rounds is `unknown` where the
-   record's *Review rounds* is not in the form `task-cycle/record_template.md` gives, and in forms
+   record's *Review rounds* is not in the form `task-cycle/record_template.md` gives (the round of a
+   spec's review, a sub-item opening with `spec`, is in that form and its findings file counts in the
+   share as any fix round's does, WAY-404), and in forms
    (a) and (c), which have no column *Files named*. A copy with no `mechanism_measures.md` or
    `gate_times.md` is an earlier cycle or one whose measuring script failed, and a copy with no
    `gate_times.md` is also a cycle whose final gate ran in CI, which no script of the cycle timed;
@@ -264,12 +266,13 @@ one of three outcomes: the human weighs it further, decides on a step, or sets i
    rounds* that is not read (doubled, with a sub-item in neither form, with a findings file named
    twice or with text beside its colon) gives no `yes` of its own, nor does a doubled *Discarded
    attempt*;
-   `no` where every sub-item of *Review rounds* says `contradiction no` or is
+   `no` where every sub-item of *Review rounds* says `contradiction no`, is
    a review that passed with
-   no fix, and *Discarded attempt* reads `none` or gives only the reasons `reserved choice` and
-   `size`; `unknown` otherwise: where a sub-item of a round carries no
+   no fix, or is the round of a spec's review, which has no mark and is left out of Q1 (WAY-404),
+   and *Discarded attempt* reads `none` or gives only the reasons `reserved choice` and
+   `size`; `unknown` otherwise: where a sub-item of a code review's round carries no
    mark, where *Review rounds* is
-   missing, doubled or in neither form, or where *Discarded attempt* is missing, doubled or gives no
+   missing, doubled or in none of its forms, or where *Discarded attempt* is missing, doubled or gives no
    reason (a text or a sub-item with no reason at its start, or a text of one attempt that holds a
    second `reason: ` followed by a backtick), which a record written before those marks stood in the
    template does wherever it holds such a sub-item or such a text. Quote

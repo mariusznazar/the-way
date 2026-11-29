@@ -22,7 +22,9 @@ from two marks and never from the words of the record (WAY-404, WAY-405):
 - each sub-item of the item `Review rounds` opens with ``findings `reports/<file>.md`, contradiction
   yes`` or `no` (a round of fixes, marked by the reviewer's mark of contradiction), or with
   ``review `reports/<file>.md`, PASS`` (a review that passed with no fix, a round with no
-  contradiction); a sub-item that says `yes` is a yes where the item is held once and in its form
+  contradiction), or with ``spec `reports/<file>.md` `` and nothing after it but the end or a colon
+  (the round of the review of a spec, a fix round with no mark, which Q1 leaves out, WAY-404); a
+  sub-item that says `yes` is a yes where the item is held once and in its form
   (otherwise its sub-items are not read), and a sub-item of the first form
   with no such mark gives no
   answer.
@@ -44,15 +46,18 @@ import remarks_check  # noqa: E402  the cutting of a record's lines, shared with
 # repetition is bounded and nothing follows it but the end, so no text makes it try again.
 REPORT_FILE = re.compile(r"reports/[A-Za-z0-9_][A-Za-z0-9_.-]{0,116}\.md")
 ROUNDS_LABEL = "Review rounds"
-# The two forms of a sub-item of the item `Review rounds` (`task-cycle/record_template.md`), each
+# The three forms of a sub-item of the item `Review rounds` (`task-cycle/record_template.md`), each
 # read only at the start of the sub-item's text. The mark of a contradiction
 # is `yes` or `no` and ends
 # at the colon or at the end of the text, so that `no longer` is no mark. Every repetition is
-# bounded, and nothing is tried again.
+# bounded, and nothing is tried again. The form of a spec's round ends at the colon or at the end
+# of the text too, so a mark after its path, `, contradiction`, leaves it in no form.
 ROUND_ENTRY = re.compile(r"findings `([^`\n]{1,200})`(?:, contradiction (yes|no)(?=:|$))?")
 REVIEW_ENTRY = re.compile(r"review `([^`\n]{1,200})`, PASS(?=:|$)")
+SPEC_ENTRY = re.compile(r"spec `([^`\n]{1,200})`(?=:|$)")
 FINDINGS = "findings"
 REVIEW = "review"
+SPEC = "spec"
 ITEM_DISCARDED = "Discarded attempt"
 # The reason of a discarded attempt, read only at the start of the item's text.
 REASON_START = "reason: `"
@@ -83,11 +88,9 @@ def is_report_file(path: str) -> bool:
 
 @dataclass(frozen=True)
 class Round:
-    """A sub-item of the item `Review rounds`: its form (FINDINGS or
-    REVIEW), the report it names and
-    its mark of a contradiction with the settlements, `yes` or `no`, or
-    None where the sub-item gives
-    none."""
+    """A sub-item of the item `Review rounds`: its form (FINDINGS, REVIEW or SPEC), the report it
+    names and its mark of a contradiction with the settlements, `yes` or `no`, or None where the
+    sub-item gives none, as a spec's round does."""
 
     kind: str
     path: str
@@ -146,6 +149,9 @@ def round_of(text: str) -> Round | None:
     entry = REVIEW_ENTRY.match(text)
     if entry and is_report_file(entry.group(1)):
         return Round(REVIEW, entry.group(1), "no")
+    entry = SPEC_ENTRY.match(text)
+    if entry and is_report_file(entry.group(1)):
+        return Round(SPEC, entry.group(1), None)
     return None
 
 
@@ -162,12 +168,15 @@ def read_rounds(lines: list[str], fenced: list[bool]) -> tuple[list[Round] | Non
         entry = round_of(text)
         if entry is None:
             return None, (
-                "a sub-item of the item `Review rounds` names no findings file and is no "
-                "review that passed: it opens with neither the word findings and "
-                "reports/<file>.md between backticks nor the word review, "
-                "reports/<file>.md between backticks and PASS"
+                "a sub-item of the item `Review rounds` names no findings file and is in none "
+                "of its forms: it opens with the word findings and reports/<file>.md between "
+                "backticks, with the word review, reports/<file>.md between backticks and PASS, "
+                "or with the word spec and reports/<file>.md between backticks, nothing after "
+                "them but a colon"
             )
-        if entry.kind == FINDINGS:
+        # A findings file named twice, in either form, keeps the item from being read: a spec's
+        # findings file counts as one of the findings files the rounds name.
+        if entry.kind in (FINDINGS, SPEC):
             if entry.path in findings:
                 return None, "the item `Review rounds` names a findings file twice"
             findings.add(entry.path)
@@ -178,13 +187,14 @@ def read_rounds(lines: list[str], fenced: list[bool]) -> tuple[list[Round] | Non
 def review_rounds(lines: list[str], fenced: list[bool]) -> tuple[list[str] | None, str | None]:
     """The findings files of the fix rounds that the record's item `Review rounds` names, in its
     form: the item reading `none`, or nothing after its colon and one sub-item indented under it for
-    each round, opening with the word `findings` and `reports/<file>.md` between backticks. An
+    each round, opening with the word `findings` or `spec` and `reports/<file>.md` between
+    backticks. The round of a spec's review is a fix round and gives its file (WAY-337, WAY-404). A
     sub-item of a review that passed with no fix is no fix round and gives no file. None with the
     reason where the item is missing, doubled, or not in that form."""
     rounds, reason = read_rounds(lines, fenced)
     if rounds is None:
         return None, reason
-    return [entry.path for entry in rounds if entry.kind == FINDINGS], None
+    return [entry.path for entry in rounds if entry.kind in (FINDINGS, SPEC)], None
 
 
 def item_texts(
@@ -326,7 +336,8 @@ def read_contradiction(lines: list[str], fenced: list[bool]) -> tuple[str | None
     `contradiction yes`, the item *Review rounds* being held once and in its form (`read_rounds`
     gives its sub-items), or any reason of the item, held once by the record, is `open design
     choice`; no where every sub-item gives its mark and the item reads `none` or gives only the
-    reasons `reserved choice` and `size`; unknown otherwise, with the reason."""
+    reasons `reserved choice` and `size`; unknown otherwise, with the reason. A spec's round is
+    left out: it has no mark and says nothing of a contradiction found after the code (WAY-404)."""
     rounds, _ = read_rounds(lines, fenced)
     if rounds and any(entry.contradiction == "yes" for entry in rounds):
         return "yes", None
@@ -345,6 +356,6 @@ def read_contradiction(lines: list[str], fenced: list[bool]) -> tuple[str | None
             "the item `Review rounds` does not give its sub-items, so whether a review "
             "round found a contradiction is not known"
         )
-    if any(entry.contradiction is None for entry in rounds):
+    if any(entry.kind != SPEC and entry.contradiction is None for entry in rounds):
         return None, "the sub-item of a round does not say whether there was a contradiction"
     return "no", None
