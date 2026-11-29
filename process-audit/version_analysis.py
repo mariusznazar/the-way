@@ -7,7 +7,11 @@ the row of each version in its series (`process_versions`, `measure_versions`) a
 cycle that changed the tool that wrote them (`note_changed_tools`), as `process-audit/audit_count.py`
 counts them. The row of a version holds its medians, its answer Q1 as the numbers of its cycles that
 answer yes, no and unknown, its answer Q2 from the sums of its slices and its answer Q3 or its fall
-against the previous version of its series; each series holds besides the image of all its cycles,
+against the previous version of its series; in a series of the cost the row of a version stands for
+each repository that has cycles on it, its Q3 set against the same repository's row of the previous
+version, and in a series of the gate times the measure "Total time of the run" stands once for each
+repository whose runs the version holds, its fall set against the same repository's total of the
+previous version (WAY-339). Each series holds besides the image of all its cycles,
 which `process-audit/series_summary.py` makes (WAY-417), and the comparison before and after each
 fixed issue of the register, between the cycles on the versions that lack its fix and those on the
 versions that hold it, which `Ancestry.holds` decides and never a date (WAY-339). It holds the paths of the scripts whose
@@ -50,6 +54,7 @@ from record_reading import (
 )
 from series_summary import (
     Comparison,
+    by_repository,
     cost_comparison,
     cost_image,
     count_comparison,
@@ -57,6 +62,7 @@ from series_summary import (
     gate_comparison,
     gate_image,
     gate_values,
+    known_costs,
     mechanism_comparison,
     mechanism_image,
     measure_number,
@@ -589,10 +595,12 @@ class Version:
 @dataclass
 class Series:
     """A run of versions between which no change splits a series: why it begins with its first
-    version, its versions, the rows of its table with a row for each version, the rows of the
-    image of all its cycles, which holds no Q3 and no fall, and the rows of its comparisons before
-    and after a fix, a pair for each fixed issue of the register that has cycles on both sides of
-    its fix inside the series (WAY-339, WAY-417)."""
+    version, its versions, the rows of its table with a row for each version (in a series of the
+    cost, for each version and each repository with cycles on it), the rows of the image of all its
+    cycles, which holds no Q3 and no fall, and the rows of its comparisons before and after a fix,
+    a pair for each fixed issue of the register that has cycles on both sides of its fix inside the
+    series (in a series of the cost, for each repository with cycles on both sides)
+    (WAY-339, WAY-417)."""
 
     begins: str
     versions: list[Version]
@@ -854,7 +862,10 @@ def mechanism_rows(block: Series, unknown: list[tuple[str, str, str, str]]) -> N
 def gate_rows(block: Series, unknown: list[tuple[str, str, str, str]]) -> None:
     """The rows of a series of the gate times: for each version and each measure, the median of the
     runs that passed with no other gate and whether it falls, and the runs not compared apart,
-    never compared (WAY-350). A version no run of which gives a time has one row and one line of
+    never compared (WAY-350). The measures are the total of each repository whose runs the version
+    holds, in the order of the keys, and then each directory; the fall of a repository's total is
+    set against the same repository's total of the previous version, `unknown` where that version
+    has none (WAY-339). A version no run of which gives a time has one row and one line of
     reason. The image of the series is the same over all its cycles, with no fall."""
     block.image = gate_image(block.cycles())
     previous: dict[str, Decimal | None] = {}
@@ -1035,33 +1046,50 @@ def count_rows(block: Series, unknown: list[tuple[str, str, str, str]]) -> None:
         )
 
 
+def cost_falls(
+    previous: dict[str, Decimal | None] | None, key: str, median: Decimal | None
+) -> tuple[str, str | None]:
+    """Q3 of the row of a repository on a version, and its reason where it is unknown: `yes` where
+    the median is lower than the median of the same repository on the previous version of the
+    series, `no` where it is not, and `unknown` where the version has no previous one (`previous`
+    is None), where the previous version has no cycle of the repository, or either median is not
+    known (WAY-339)."""
+    if previous is None:
+        return UNKNOWN, "no previous version in the series"
+    if key not in previous:
+        return UNKNOWN, "the previous version has no cycle of the repository"
+    before = previous[key]
+    if median is None or before is None:
+        return UNKNOWN, "a median cost is not known"
+    return ("yes" if median < before else "no"), None
+
+
 def cost_rows(block: Series, unknown: list[tuple[str, str, str, str]]) -> None:
-    """The rows of a series of the cost: for each version the median cost of its cycles with a
-    known cost, and Q3, whether it is lower than the previous version's of the same series; and
-    the image of the series, the median over all its cycles with no Q3."""
+    """The rows of a series of the cost: for each version a row for each repository that has cycles
+    on it, in the order of the keys, with the median cost of the repository's cycles with a known
+    cost and Q3, whether it is lower than the same repository's on the previous version of the
+    series; and the image of the series, the median of each repository over all its cycles with no
+    Q3 (WAY-339)."""
     block.image = cost_image(block.cycles())
-    previous: Version | None = None
-    previous_median: Decimal | None = None
+    previous: dict[str, Decimal | None] | None = None
     for version in block.versions:
-        costs = [cycle.cost for cycle in version.cycles if cycle.cost is not None]
-        median = median_of(costs)
-        if previous is None:
-            answer3, why3 = "unknown", "no previous version in the series"
-        elif median is None or previous_median is None:
-            answer3, why3 = "unknown", "a median cost is not known"
-        else:
-            answer3 = "yes" if median < previous_median else "no"
-            why3 = None
-        if why3:
-            unknown.append((THE_WAY, NONE, f"cost falls, version {version.commit}", why3))
-        block.rows.append(
-            [
-                version.commit,
-                version.day,
-                str(len(version.cycles)),
-                str(len(costs)),
-                money(median),
-                answer3,
-            ]
-        )
-        previous, previous_median = version, median
+        medians: dict[str, Decimal | None] = {}
+        for key, mine in by_repository(version.cycles).items():
+            costs = known_costs(mine)
+            median = medians[key] = median_of(costs)
+            answer3, why3 = cost_falls(previous, key, median)
+            if why3:
+                value = f"cost falls, repository {key}, version {version.commit}"
+                unknown.append((THE_WAY, NONE, value, why3))
+            block.rows.append(
+                [
+                    key,
+                    version.commit,
+                    version.day,
+                    str(len(mine)),
+                    str(len(costs)),
+                    money(median),
+                    answer3,
+                ]
+            )
+        previous = medians

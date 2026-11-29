@@ -1719,24 +1719,39 @@ agent the full proposal or set, its sources and applicable rules without the aut
 author checks each observation and gives one explicit verdict. For a collectively reviewed set the
 critic checks form, fidelity to source and contradictions across entries before presentation.
 
+The recommendations that the audit of the process puts before the human are a completed set for
+collective human review, though the human sees them one at a time: once every matter that will
+carry a recommendation is prepared, one critic reads them all, before the first is shown.
+
 - **Scope:** decisions, invariants, glossary, part-map, environment-facts, elements-common,
-  project-level, product-guidelines
+  project-level, product-guidelines, process-audit
 - **Based on:** none
 - **Relations:** none
 - **Verification:** an agent compares the review with the decision:
   - complies: one fresh critic receives a finished set and its sources, reports evidence for each
     concern, and the author verifies it before presenting corrected proposals and open questions;
+    the audit of the process, once every matter that will carry a recommendation is prepared, sends
+    all its recommendations with the rows they rest on to one fresh critic before it shows the
+    first;
   - violates: one critic is run per row of a set, the author silently changes a human settlement,
     two critics are run on one set, or the merge of a change to the foundation waits for a
-    critique of its diff.
+    critique of its diff; the audit of the process shows its first recommendation before one critic
+    has read them all, or leaves the critique to the human's asking.
 - **Origin:** none
 
 *Rationale:* the author is attached to its own fluent proposal, and an independent reading can
 find a mismatch with its source or another entry before the human spends attention on the set.
-The author's verdict keeps the critic an aid rather than a second decision-maker.
+The author's verdict keeps the critic an aid rather than a second decision-maker. The
+recommendations of the audit of the process reach the human one at a time, and the human settles
+each on the recommendation alone or has to remember the critique in the agent's place; one critic
+who reads them all before the first is shown also sees what one matter shares with another.
 *Rejected:* a fresh critic for every entry accepted with the human — it repeats the human's
 review; letting the critic's remarks edit human settlements without asking — it would disguise a
-new decision as a correction.
+new decision as a correction; for the recommendations of the audit of the process, a critic for
+each recommendation apart, with none of the other matters — it runs one critic per row of a set,
+and a critic not given the rules of the audit on what a recommendation rests on brings into it how
+often a matter returns; for the same recommendations, a critique only where the human asks for it
+in one sentence — the human once asked for it only after a recommended step had joined a task.
 
 ### WAY-150 — How do the-way skills choose which product foundation material to read?
 
@@ -6403,7 +6418,8 @@ it: a test that fails on the base too is no failing check of the slice, save a t
 slice's *Goal* announces and the slice's own *Checks* hold, and a test that passes on the base and
 fails after the slice is a failing check of the slice, save one that the slice's own *Goal*
 announces it leaves failing with the slice that makes it pass; its report gives the base result of
-each such test.
+each such test. An error of the check of the foundation is, like a failing test, no failing check of
+the slice where the check reports it on the slice's base too.
 
 - **Scope:** task-cycle
 - **Based on:**
@@ -6432,7 +6448,9 @@ each such test.
     there too as no failing check of its slice, reports a test that passes there and fails after its change as
     one, save a test its own *Goal* announces it leaves failing, and reports a test that an earlier
     slice's *Goal* announced and its own *Checks* hold, which fails after its change, as a failing
-    check although it failed on the base too, giving the base result of each;
+    check although it failed on the base too, giving the base result of each, and reports an error of
+    the check of the foundation that the check shows on its base too as no failing check of its
+    slice;
   - violates: a small task needs a plan merely because it writes foundation entries or follows a
     spec; the orchestrator writes a plan to decide whether to omit it; an author reviews its own
     work, or its whole-change review omits the coverage checks because there was no plan; an
@@ -6447,7 +6465,9 @@ each such test.
     on its base too for a failing check of its slice, save a test that an earlier slice's *Goal*
     announces and its own *Checks* hold, and is retried for it, or takes a test that passes on its
     base and fails after its change, which no *Goal* of its own slice announces, for no failing
-    check; its report gives no base result of a test it excuses; the dispatch of a slice carries a list of the tests the plan leaves failing.
+    check; its report gives no base result of a test it excuses; the executor of a slice takes an
+    error of the check of the foundation that the check shows on its base too for a failing check
+    of its slice, and is retried for it; the dispatch of a slice carries a list of the tests the plan leaves failing.
 - **Origin:** none
 
 *Rationale:* a plan earns its cost by dividing a change into work an agent can hold and a reviewer
@@ -6475,7 +6495,11 @@ not only in the gate after the last slice, where the cost of the fix has grown w
 on the red test. The price is a run of the failing tests on the base for each slice that meets
 one, and a test that fails on the base and fails again for a new reason of the slice, which the
 measure cannot tell from the first failure, is left to the reviews and the gate. The checks a move of the pin breaks are work of the task that its
-document cannot name in advance, so a judgment without them misjudges the change's size.
+document cannot name in advance, so a judgment without them misjudges the change's size. A slice
+that changes a test quoting a sentence of a decision, or such a sentence, runs the check of the
+foundation, which also shows the errors an earlier slice left; the same measure on the base tells
+them from the slice's own, so that no slice is retried on a stronger class for an error it did not
+make.
 *Rejected:* a plan for every change, including a small plan used only to choose the route — it
 charges for division where none is needed; lighter preparation only for changes leaving the
 foundation unchanged — foundation work is common and does not itself require division; lighter
@@ -6527,6 +6551,14 @@ the cycle's record directory — other agents' handoffs, reports and findings �
 unless its handoff names them, and an answer or choice that binds an agent goes into that agent's
 handoff or the message that resumes it.
 
+Where the section of the plan that a slice's handoff carries names a row of the task's *Settlements
+to record* by its number, the handoff carries under that section, apart from its copied words, a
+block with one line for each such number that gives the words of that row from the task and, where
+the foundation step wrote an entry for the row, the entry's identifier beside them. Before the
+orchestrator sends such a handoff it runs on it a script of the-way that ends with an error where a
+number has no line with the words of its row, prints the lines missing and, with its switch `--fix`,
+writes them into the block itself; the script does not check the identifier.
+
 The orchestrator records the event and relevant choices before dependent dispatch and reads
 authoritative sources and relevant report evidence before deciding a question, settling a finding,
 accepting a foundation meaning or verifying disputed or incomplete evidence, while routine
@@ -6542,8 +6574,11 @@ log, with no method of the cycle keeping a log of its own beside it.
   § "Model tier (best-effort)", the executor prompt template — "Full description: {paste the
   Step's bullets from PLAN.md Implementation Plan}"; read 2026-10-23
 - **Relations:** derives from WAY-125 · derives from WAY-100
-- **Verification:** an agent compares the stage handoff, return, report and orchestrator's ruling
-  with the decision:
+- **Verification:** tests: that the script that checks the block under a slice's section ends with
+  an error where a number that the section names after the word `row` has no line with the words of
+  its row, prints the lines missing, writes them into the block with its switch `--fix` and takes
+  the identifier for no part of the check. For the rest, an agent compares the stage handoff,
+  return, report and orchestrator's ruling with the decision:
   - complies: a short return names its report, commit range and failed or unchecked checks, and
     the record permits resumption from files; a slice's handoff holds its section of the plan
     copied word for word and names the plan's path; an agent's questions stand in its report and
@@ -6582,8 +6617,31 @@ before it gives its own assessment assesses under its influence; a reviewer of a
 a game product read the log to see whether the orchestrator had already ruled on the designer's
 points, and found no ruling there, and no harm to the assessment was found. The handoff says it,
 because the handoff is the one text every stage agent reads in every harness, a stage dispatched
-without its type included, and the sentence then stands in one place.
-*Rejected:* the line of the check result dropped from the skill of the stage that plans — the
+without its type included, and the sentence then stands in one place. A slice's executor does
+not open the task, so a row its section of the plan names by number alone is a reference it cannot
+follow, and it guesses the row or passes it over; the words of the row stand beside the number
+always, since a row may write no entry, and the identifier beside them where the entry stands,
+while the section itself stays as the plan wrote it. A rule of text that had the orchestrator name
+such entries by identifier was once passed over, and what can be checked without an agent is
+checked by a script; one that prints the lines it misses and writes them itself leaves the
+orchestrator to copy by hand only the identifier, which it does not check. The price: a row whose
+entry stands reaches the executor with its words alone where the orchestrator forgets the
+identifier.
+*Rejected:* the number of a row replaced by the identifier of its entry in the section of the plan
+that the handoff carries — the section would no longer be copied word for word, and the reviewer of
+the slice would get a text other than the plan's; the planner writing the words of the row beside
+its number — the planner does not know the identifier, which the foundation step makes, so the
+orchestrator would add it all the same and the rule would stand in two places; the rule in the
+orchestrator's instructions alone, with no script — a rule of text of that kind has already been
+passed over, and a checkable rule left only in prose escapes the gate; a script that looks for the
+identifier or the words of the row anywhere in the handoff, with no block — it ties no identifier
+to its number, so a handoff whose list of readings carries the numbers of other decisions passes; a
+script that also checks that the identifier stands in the foundation — the identifiers of three
+kinds of entries make a larger script that reads the files of a product's foundation, for a case
+that has not occurred; a block with no switch that writes its lines, the orchestrator writing them
+by hand — a line written by hand for a row with no entry is the weak point the script removes, and
+the orchestrator would copy what the script already holds;
+the line of the check result dropped from the skill of the stage that plans — the
 orchestrator learns of a path left unchecked only from the full report, which routine progression
 does not read; the line asked only of a stage that checks the product — whether a stage gives it
 then depends on whether the agent reads its skill or the decision, and a reviewer comparing with
@@ -7894,6 +7952,47 @@ in the 83 task cycles of the process's author (his own record, not open to a rea
 repository), but the first case passes the review
 unseen.
 
+### WAY-419 — How does a reviewer grade a finding that a change leaves a part of a binding sentence held by neither a test nor a pair of examples?
+
+A reviewer grades as Important a finding that a change leaves a part of a binding sentence with
+neither a test nor a pair of examples, where the base of the change or its foundation step gave that
+part one of them, whatever the form of the entry: no later review can see that part broken. In this
+area this decision prevails over WAY-364, so that such a finding is no departure from the form of
+the entry's template, though the template leaves a pair of examples optional.
+
+- **Scope:** task-cycle
+- **Based on:** none
+- **Relations:** narrows WAY-364
+- **Verification:** an agent compares a review finding with the decision:
+  - complies: a reviewer of the return step finds that the step removed the whole pair of examples
+    of a decision while no test holds one part of the sentence that the pair held, and grades the
+    finding Important; a reviewer finds that a change deleted the test that held a part of a
+    sentence and put neither a test nor a pair in its place, and grades it Important too; a pair
+    whose part a test of the change now holds by a line `decision:` is removed and the reviewer
+    reports nothing; a part that neither the base nor the foundation step held by a test or a pair
+    gives no such finding;
+  - violates: a reviewer grades as Minor a finding that a pair was removed with no test in its
+    place, because a pair of examples is optional or because the finding is about the form of the
+    entry; a reviewer grades such a finding Important only where it also cites a sentence a reader
+    would read wrongly.
+- **Origin:** none
+
+*Rationale:* a part of a binding sentence that a test or a pair of examples holds is checked at
+every later change — the test on every commit, the pair in every review that compares a change with
+the decision. Once both are gone, any change can break that part with every test green, and no
+review has anything to compare it with, so the finding is no matter of form, which WAY-364 grades
+Minor, but the loss of the only check of that part; graded Minor, it passes the review and, in the
+reviews after the review of the whole change, goes to the request's list and is not repaired
+(WAY-161, WAY-162). The blocking finding leads to a fix that chooses the test or the pair itself,
+and the pair stays optional where nothing held the part before. The price: a round of fixes for a
+lost pair whose part the reviewer judges held by nothing while a test it did not see holds it.
+*Rejected:* a duty to keep the pair in the return step and in the template of a decision — the
+template would then say both that a pair is optional and that one is kept, and a pair carried for
+now until a test of a later slice holds its sentence would stay for good without the human's
+acceptance, while a blocking finding leads all the same to a fix that chooses a test or a pair
+itself; a check by a script — which part of a sentence a test holds is a judgment of the content
+of the test and the sentence.
+
 ## The request and the human
 
 Where the human meets a cycle's work, what a request's description puts before the human and in what
@@ -7932,7 +8031,8 @@ gap was not closed on the way by that reviewer, or a fresh one, reading what sta
 unfixed findings the product's user or the human working with the process will feel, the decisions
 of the task's own sections, in a blocked request what the cycle needs to go on, the human actions,
 the changed invariant tests, surfaces and *Violated* marks, the additions a change makes to a
-product's logging scope, a listing of the remarks check that the cycle holds wrong (WAY-295), an
+product's logging scope, a listing of the remarks check or of the check of the record's item
+*Review rounds* that the cycle holds wrong (WAY-295), an
 error of the form check that the cycle holds wrong, the pairs that give the cause of a correction
 after the request opened, each descriptive `TODO` in an invariant's *Rests on* or *Derives from* or
 in a decision's *Based on* or *Relations* that stands on the main branch after the change (WAY-71),
@@ -8235,17 +8335,27 @@ changed in that cycle: the orchestrator enters the case in the record's process 
 the script, not as an item of its stage, and names it in the request's section for the human's
 decisions. In that case the repeated run of WAY-294 does not hold the archive back.
 
+A listing of the script that checks the record's item *Review rounds*,
+`task-cycle/record_form_check.py`, which the orchestrator holds to be an error of that script with
+evidence it can name, takes the same way: the record is archived all the same, that script is not
+changed in that cycle, and the orchestrator enters the case in the record's process remarks as a
+case of the script and names it in the request's section for the human's decisions.
+
 - **Scope:** task-cycle
 - **Based on:** none
 - **Relations:** narrows WAY-294
 - **Verification:** an agent compares a cycle and its request with the decision:
   - complies: the script lists a line of a report that is no item, the orchestrator names the
     passage of the report that shows it, the record is archived, the process remarks hold the case
-    as a case of the script, and the request's section for the human's decisions names it;
+    as a case of the script, and the request's section for the human's decisions names it; the
+    script that checks the item *Review rounds* lists a sub-item that is in its form, the
+    orchestrator names what shows it, the record is archived, and the process remarks and the request
+    hold the case as a case of that script;
   - violates: the orchestrator changes the script in the same cycle; it holds the archive back until
     the script stops listing; it appends the listed line as an item of its stage to silence the
     script; it leaves the case out of the request; it holds a listing wrong with no evidence it can
-    name.
+    name; the orchestrator changes the script that checks the item *Review rounds* in the same cycle,
+    or holds the archive back until that script stops listing.
 - **Origin:** none
 
 *Rationale:* a script that does not stop listing leaves the orchestrator either stuck or judging the
@@ -8254,7 +8364,10 @@ named in the record and in the request reaches both readers: the nightly review 
 reads the record, and the human, who reads the request and decides by merging. The script is not
 changed in the cycle that meets the case, so a cycle never loosens the check that judges it. The
 price is that a real item the orchestrator wrongly holds wrong reaches the remarks only as a case of
-the script, and the review does not see it as an item of its stage.
+the script, and the review does not see it as an item of its stage. The check of the record's item
+*Review rounds* stands beside the remarks check before the same commits and leaves the orchestrator
+in the same place where it lists wrongly, so it takes the same way out, and no cycle loosens either
+of the two checks that judge its record.
 *Rejected:* no separate rule — the orchestrator gets stuck because the script does not stop listing,
 or holds the listing wrong itself and quietly returns to reading by a model; the item the script
 points at goes into the remarks as an item of its stage whatever the orchestrator judges — the
@@ -8812,10 +8925,11 @@ that sets an agent working is the one text that holds, at the moment the work st
 work is for; a findings file named there ties a turn to its round with no guess from names, which
 differ from one cycle to the next. A share given where the tie fails is a figure that looks
 measured; unknown says the measure is missing. A review that passed with no fix has no findings
-file and serves no fix round, so it takes a form of its own in the record: the one form of a fix
-round stays exact, and a cycle that sums up such reviews has a place for them that costs its
-record no unknown. The price: the item holds two forms, and a reader of it tells the sub-items of
-the fix rounds from the others by their first word.
+file and serves no fix round, so it takes a form of its own in the record: a fix round stays tied
+to its findings file, and a cycle that sums up such reviews has a place for them that costs its
+record no unknown. The price: the item holds three forms, the third being that of the round of a
+spec's review (WAY-404), and a reader of it tells the sub-items of the fix rounds from those of the
+reviews that passed by their first word.
 *Rejected:* a cost divided by a measure of the size of the task — the human settled that cost is
 measured by the two numbers alone, and the source keeps no reason beside it; a turn put in a fix
 round by the words `fix` and `review` in the names of reports and of stages — records name their
@@ -8841,24 +8955,25 @@ wherever a series of the cost starts and also with a change of the form of a sta
 list of classes or of the instructions of the reviewer. The measures of how a cycle's agents use
 context and the prompt cache and the times of the gate form series of their own: a new series of
 those starts only with a change of the script that counts them or of the script that records them,
-and, for the times of the gate, also with a change of the test runner of the process, whose output
-gives the time of each directory; no change of the instructions of the cycle, the reviewer's and the
-author's included, starts one.
+and, for the times of the gate, also with a change of the test runner of the process; no change of
+the instructions of the cycle, the reviewer's and the author's included, starts one.
 
 The audit compares each measure only within a series of its own kind, and judges a version of the
 process by the cycles that ran on it, never one week against another; and where a cycle's own change
 changes a tool that measures — the script that measures the cost, the script that counts the
 measures of context and cache use, the script that records the gate times or the test runner of the
 process — the audit gives the measures of that tool for that cycle as unknown, with the reason that
-the cycle changed the tool that wrote them (the file of that tool is not read for that cycle, so no
-field of it is missing and no line `Error:` is given for it), and its other measures as they stand
-under the version it ran on. The audit shows each series as an image of all its cycles — what its
+the cycle changed the tool that wrote them, and its other measures as they stand under the version
+it ran on. The audit shows each series as an image of all its cycles — what its
 kind carries, the answer Q3 and the fall standing only where two groups meet (WAY-417) — and,
 inside it, as a comparison before and after a change: the cycles on the versions that hold the
 change against those on the versions that lack it, both groups of that series, the version a cycle
 ran on, never its date, deciding its group; for the times of the gate both take only the runs that
 WAY-350 compares. That comparison is made for each fixed issue of the register of problems with a
 fix commit, and for no other change.
+
+Only the cost and the total time of a run of the gate stand apart for each repository wherever the
+audit shows them, so that no median of either joins two products' cycles.
 
 The measures of how a cycle's agents use the context and the prompt cache of the model — the number
 of model calls, the size of each call's context, the tokens written to the cache and the tokens
@@ -8893,7 +9008,10 @@ takes its figures from the file of the other.
   comparison before and after the fix of the cycles on the versions that hold it against those on
   the versions that lack it, the version a cycle ran on and never its date deciding its side, a
   cycle whose version git cannot place standing on neither side, the times of the gate on both sides
-  taking only the runs that WAY-350 compares, and that an issue that is open or dropped, one whose
+  taking only the runs that WAY-350 compares, that the cost and the total time of a run of the gate
+  stand apart for each repository in the image of a series, in its comparison before and after a fix
+  and in its rows per version, so that no median of either joins two products' cycles, and that an
+  issue that is open or dropped, one whose
   fix is no commit, one whose fix the checkout of the-way lacks, and a change with no fixed issue in
   the register give no comparison. For the rest, an agent compares a change with the decision:
   - complies: the cycles of one version of the process are compared with the cycles of another
@@ -8944,7 +9062,13 @@ columns. The bytes of the decision log and of the index of decisions in each age
 what the rule of reading the foundation (WAY-150) costs each agent and whether a change of that rule
 lowered the cost, so they are counted with the other measures of context use, in every cycle, where
 the cycles on the two sides of such a change can be compared. The price: a second file in each
-cycle's record, and a second reading of the record for the audit.
+cycle's record, and a second reading of the record for the audit. The cycles of two products whose
+costs differ several times over give a median that lies between the two groups and moves with one
+cycle, so that a fix can look dearer while the cycles of each product grew cheaper; the total time
+of a run of the gate joins runs that check other directories in each product. Both stand apart for
+each repository, while the other measures stay common: a series of the count of remarks often holds
+one cycle, and the time of a directory already belongs to one repository by its name. The price:
+each side of a comparison holds fewer cycles, and the size of the tasks still moves the median.
 *Rejected:* the changes that start the series of the cost, with the script that counts the measures
 of context and cache use added to them — the comparisons would almost never occur, since nearly
 every change made to improve the process touches those instructions, and adding the script to that
@@ -8984,7 +9108,11 @@ model; were it wrong, a cycle whose two tables disagree would cost unknown and t
 place for a wrong figure. For the bytes of the decision log and of the index of decisions, a measure
 made once by a separate agent outside the cycle, before a change of the rule of reading and again a
 few cycles after it — the second half needs a task of its own with a reminder, and nothing of it
-stays in the process.
+stays in the process. For the cycles of two products, every series split by repository, the count of
+remarks and the measures of context and cache use included — many series of the count of remarks
+hold one cycle, and a split adds nothing to them; a run of the count of its own for each product,
+each with a file of locations of its own — the problems of the register that come from the other
+product would stand as cycles not read, and two more runs would come each night.
 
 ### WAY-350 — Which runs of the gate does the audit compare between versions of the process?
 
@@ -9036,6 +9164,13 @@ and the audit of the process takes from that mark, with the marker of a discarde
 and never from the text of a reviewer's remarks, whether a contradiction with the settlements came
 out only after the code was written.
 
+The round of the review of a spec — the fix of a spec whose review failed and the review of that
+fix — stands in the item *Review rounds* as a sub-item that opens with the word `spec` and names the
+findings file of that review, with no mark of a contradiction with the settlements. Among the
+rounds, the audit of the process reads for its answer whether a contradiction with the settlements
+came out only after the code was written those held after the code alone, so that the round of a
+spec stays out of that answer.
+
 - **Scope:** process-audit, task-cycle
 - **Based on:** none
 - **Relations:** derives from WAY-135 · derives from WAY-339
@@ -9044,15 +9179,16 @@ out only after the code was written.
   marker of the item *Discarded attempt*: yes where a sub-item of the item
   *Review rounds* carries the
   mark of a contradiction, that item being held once and in its form (no
-  sub-item in neither form, no
+  sub-item in none of its forms, no
   findings file named twice, nothing beside its colon), or the record holds the item *Discarded
   attempt* once and it gives the marker `open design choice`, so that each yes stands over the
   unknown that the other item gives and over that of an unmarked round, while a *Review rounds*
-  that is not read gives no yes, nor does a doubled *Discarded attempt*, no where every sub-item
-  carries the mark of none and the item reads `none` or gives only the markers `reserved choice` and
-  `size`, unknown where a sub-item carries no mark, or an item is missing,
-  doubled or not read, and no
-  yes stands, and from no text of a record.
+  that is not read gives no yes, nor does a doubled *Discarded attempt*, no where every sub-item of
+  a code review's round carries the mark of none and the item reads `none` or gives only the markers
+  `reserved choice` and `size`, unknown where a sub-item of a code review's round carries no mark, or
+  an item is missing, doubled or not read, and no yes stands, and from no text of a record, and that
+  a sub-item that opens with the word `spec` and names a findings file, with no mark, is a fix round
+  whose file is counted and stays out of the answer, and that one that carries a mark is in no form.
 - **Origin:** none
 
 *Rationale:* the reviewer has read the entries of the foundation and the task document to find the
@@ -9064,8 +9200,19 @@ settlement of the task is its business, and a point of *To do* that the executor
 unfinished work that no spec would have caught, which would turn a yes into a measure of something
 other than the spec. The price: the mark is a judgment, and the judgments of reviewers differ from one
 cycle to the next; a round written before the mark gives the audit nothing to read; a change of the
-instructions of the reviewer begins a new series of the count of remarks (WAY-339).
-*Rejected:* the leader of the cycle marking the round when it writes the
+instructions of the reviewer begins a new series of the count of remarks (WAY-339). The round of a
+spec is a fix round of the cost of a cycle (WAY-337), so it stands in the item with the findings
+file that the messages of its fix and of its review name; it holds no mark, since what it finds came
+out before the code, and a mark that read none there would mean "not after the code" while in every
+other round it means "no contradiction".
+*Rejected:* the round of a spec kept out of the item *Review rounds*, the cost of fix rounds counted
+over the rounds of code reviews alone — the audit would not see the cost of fixing a spec and would
+not even say that it does not measure it; the round of a spec written as the round of a code review,
+always with the mark of none — one field with two meanings, "not after the code" in that round and
+"no contradiction" in the others; a form of its own for each round, naming the report of its fix —
+the agent of a fix writes that report and is not given it, so the share of the cost in fix rounds
+stays unknown, and the round of a spec written in it would falsify the answer;
+the leader of the cycle marking the round when it writes the
 sub-item — it judges at second
 hand, with no reading of the foundation like the reviewer's, and a remark that a task's answer is not
 kept makes it reach for the sources, which adds context at the dearest place of the cycle; only an

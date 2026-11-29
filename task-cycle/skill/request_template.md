@@ -45,7 +45,7 @@ it without reading the rest.
 6. Publish the file that passed, with `gh pr create --body-file` or `gh pr edit --body-file`, or the
    host's equivalent. Each later edit of the description — the record's link by its SHA, a
    correction — is checked again by both checks before it is published. The edit that adds the
-   record's link also fills in *Checks* with the runs of the three checks on the copy of the record,
+   record's link also fills in *Checks* with the runs of the four checks on the copy of the record,
    which did not exist when the description was first written. Record the last run of
    each, command and exit code, with the number of runs, in the record's *Request handoff*
    (*Description*). Make each later edit as an edit of the part that changes, not a rewrite of the
@@ -330,8 +330,9 @@ the order of their kinds.
   now says, and that the test that checks it was left as it was. Each test that holds a sentence of
   a decision by a line `decision:`, where the change adds, drops or alters the test or its line, is
   named as a changed invariant test is (WAY-03).
-- **10.** *A listing of the remarks check held wrong*, where the cycle holds an item the check
-  listed to be an error of the script (WAY-295): in plain words what the script listed and why the
+- **10.** *A listing of the remarks check or of the check of the form of the rounds held wrong*,
+  where the cycle holds an item the remarks check listed, or a reason `task-cycle/record_form_check.py`
+  listed, to be an error of the script (WAY-295): in plain words what the script listed and why the
   cycle holds it wrong. The script is not changed in the cycle, and the archive is written; the case
   also stands in the record's process remarks, as `SKILL.md` ("The process remarks check") gives.
 - **11.** *Additions to a product's logging scope*: the author finds them in the diff of the change
@@ -505,13 +506,14 @@ that did not run (step 12 of `SKILL.md`,
 WAY-160), and in a request left blocked for unfinished code, that the result of the run stands on
 the request's page and was not waited for; the user-interface states and the screenshot evidence, a
 screenshot unchecked for no settled way or the failure of a settled one included; the form check's
-last run; the check of private paths' last run on the description and its last run on the copy of the record, each with its
-command and exit code (WAY-309); the image check's last run on the copy of the record, with its
-command and exit code (WAY-316); the remarks check's last run on the original and on the copy,
-and where it listed an item the cycle holds wrong, its command, exit code and listed line
-(WAY-295); each working copy an agent could not remove, with its agent and its path from the
-repository's root; each directory of an earlier task that the script of step 4 of `SKILL.md` left
-standing, with its name, its branch and its reason, and no absolute path.
+last run; the check of private paths' last run on the description and its last run on the copy of
+the record, each with its command and exit code (WAY-309); the image check's last run on the copy of
+the record, with its command and exit code (WAY-316); the remarks check's last run and the last run
+of the check of the form of the rounds, each on the original and on the copy, and where either
+listed an item the cycle holds wrong, its command, exit code and listed line (WAY-295); each working
+copy an agent could not remove, with its agent and its path from the repository's root; each
+directory of an earlier task that the script of step 4 of `SKILL.md` left standing, with its name,
+its branch and its reason, and no absolute path.
 
 **Foundation entries.** Each foundation entry the change writes or changes, by its identifier and
 one English sentence of its meaning, marked `row <n>`, `projected` or `the cycle's`; under an entry
@@ -575,5 +577,5 @@ reads `none` under its heading.
 | A correction (`correction.md`) | the state after the correction, with what started it in the why, named from the sources of the pairs that item 17 gives: "corrected for your remarks" only where a remark started it, "corrected for your answer to an item" where an answer did, "refreshed from the target branch at your request" where only that did, and with two sources each in its words | the items as they stand after the correction, each in its group, its new choices included, and the pairs of the correction as item 17 in *You accept by merging*; a remark is no item, since it binds; what a correction left unfixed or undone, whether it ran on an answer to item 8, 4, 9, 14 or 16, carries only "Make a task of it?" | *Course of the cycle*: each correction with the link to its remarks and its reset base; *Cost* across all sessions |
 | A correction met a reserved choice | `**State: blocked**`, as for a reserved choice | as for a reserved choice | *Foundation entries* as in the request's previous description |
 | A form error held wrong (above) | `**State: draft** — the form check reports an error the cycle holds wrong`; a request blocked for another cause stays `blocked` and gains only the item | in *You accept by merging*, item 15: the reported error in plain words and why the cycle holds it wrong | *Checks*: the form check's command, exit code and reported line |
-| A remarks listing held wrong (`SKILL.md`, "The process remarks check", WAY-295) | unchanged: the state the request has for its other causes | in *You accept by merging*, the listing as item 10 | *Checks*: the remarks check's command, exit code and listed line |
+| A remarks listing, or a listing of the check of the form of the rounds, held wrong (`SKILL.md`, "The process remarks check", WAY-295) | unchanged: the state the request has for its other causes | in *You accept by merging*, the listing as item 10 | *Checks*: the command, exit code and listed line of the remarks check or of `task-cycle/record_form_check.py`, whichever listed |
 | A draft for another reason | `**State: draft** — <reason>` | the reason as an item of the group it belongs to, such as a skipped step (item 4) in *Fix or let through*, written as "What an item carries" gives | as an ordinary request |

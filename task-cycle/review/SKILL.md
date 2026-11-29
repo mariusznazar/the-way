@@ -158,6 +158,9 @@ agrees with the code, is Minor unless it cites a sentence a reader would read wr
 departure; with such a sentence it is graded as any other finding. A finding that the entry's
 content does not agree with the code stays Important, as the paragraph on WAY-263 above gives
 (WAY-364).
+A finding that a change leaves a part of a binding sentence with neither a test nor a pair of
+examples, where the base or the foundation step gave that part one, is Important whatever form
+the entry takes: no later review can see that part broken (WAY-419).
 
 A finding blocks when you grade it Critical or Important and it lies within the task (WAY-161).
 List under **Declined to judge** each behaviour you considered and set aside as outside the task,

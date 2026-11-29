@@ -79,6 +79,11 @@ of this applies.
 - A test whose break is code going against a sentence of a recorded decision holds that sentence,
   and carries the line `decision:` that `elements/decisions/template.md` gives in "Verification"; a
   test that only stands on the sentence — a precondition it asserts, a fixture — holds nothing of it.
+  After you write or change such a line, or a sentence of a decision that a test quotes, run the
+  foundation check (`elements/common/foundation_check.py`, in a product
+  `.the-way/elements/common/foundation_check.py`), as your slice's *Checks* name it where they do;
+  an error it shows on your slice's base too is not your slice's, as `slice.md` gives for a
+  failing test.
 - **Derive expected values without the code under test**: literals and hand-checked examples, the
   input and expected value written out. An expectation the code or its helpers compute passes
   whatever the code does.

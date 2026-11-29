@@ -60,10 +60,16 @@ not authorize running it.
   on the planned route, also the plan review's evidence, and for each blocking finding the slice
   it comes from, with that slice's class, or none — a gap of the plan, or the plan's *Foundation
   entries* with their writer's class>
-- Review rounds: <`none`, or nothing after the colon and, under this line, one sub-item for each fix
-  round of the cycle — a fix of a review's findings and the review of that fix, a slice's round
-  included — in the first form below, and one sub-item for each review that passed with no fix that
-  the cycle lists, in the second>
+- Review rounds: <`none` and nothing else after the colon, with no sub-item; or nothing after the
+  colon and, under this line, one sub-item for each round of the cycle, each in one of the three
+  forms below, and each naming one file of `reports/`. The first form serves every fix round: a fix of a
+  review's findings and the review of that fix, a slice's round included; the fix of a red gate or a
+  red CI, whose errors the cycle writes into a findings file `reports/<…>-findings.md` that the agent
+  of the fix and the reviewer of the fix are given; and a correction after the human's remarks, which
+  opens its sub-item as ``findings `reports/correction-<n>-remarks.md`, contradiction <yes | no>: …``,
+  the file being the human's remarks. The second form serves each review that passed with no fix
+  that the cycle lists. The third serves the round of the review of a spec, a revision and its
+  review. `none` has no sub-item>
   - findings `reports/<file>.md`, contradiction <yes | no>: <the findings file the fix and the
     review of that fix were given, by its path in `reports/`, and whether the round had a
     contradiction, opening the sub-item as written here: `yes` where any blocking finding of the
@@ -81,6 +87,11 @@ not authorize running it.
     written here; then what it
     reviewed and its range. It is no fix round, and the audit reads it as a round with no
     contradiction with the settlements>
+  - spec `reports/spec-findings.md`: <the round of the review of a spec that failed: the reviewer's
+    findings in its words, the designer's revision and the review of that revision. It has no field
+    of contradiction with the settlements, since what it finds came out before the code. The audit
+    counts it among the fix rounds of the cost and leaves it out of the question whether a
+    contradiction came out only after the code was written>
 - Weakest-point checks: <for the author and each executor: the requirement named, the check, what
   it showed and the report that states it>
 
@@ -252,7 +263,7 @@ invariant covers it.
   - <stage name>, <full report path from the repository's root>: <an item of that report's
     **Searches not found or unclear** other than `none`, copied word for word>
   - <the orchestrator>: <a remark of its own about the-way, such as a listing of
-    `task-cycle/remarks_check.py` the cycle holds wrong>
+    `task-cycle/remarks_check.py` or of `task-cycle/record_form_check.py` the cycle holds wrong>
 
 The corrections stand as one line for each correction after the request opened, written by the
 orchestrator when the correction's record is prepared; the file in `reports/` holds the

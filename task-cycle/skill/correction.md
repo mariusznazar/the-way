@@ -42,8 +42,11 @@ bind; record them as new events, and write them word for word, as the human gave
 where they came in conversation or concern only the refreshing of the target branch.
 Keep the recorded route for the affected work: dispatch the
 correction with `make-change` (`task-cycle/change/SKILL.md`), resuming the author where possible, and have it reviewed with
-`review-change`, the remarks in place of a findings file; the review ends as "The end of a code
-review" gives. A new open design choice, a reserved choice or an oversized attempt follows the
+`review-change`, the remarks in place of a findings file; the message that dispatches or resumes the
+agent of the correction, and the one of its review, name the file of the remarks,
+`reports/correction-<n>-remarks.md`, by its path in `reports/`, as the message of a fix names its
+findings file, so that the audit ties their turns to the round (WAY-337); the review ends as "The
+end of a code review" gives. A new open design choice, a reserved choice or an oversized attempt follows the
 recovery "Design and execution choice" gives, with its reset base recorded and its reason written
 under *Discarded attempt* as `task-cycle/record_template.md` gives it, a sub-item beside the earlier
 ones where the cycle already discarded an attempt, the earlier attempt rewritten as a sub-item too, as the

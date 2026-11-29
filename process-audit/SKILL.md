@@ -166,7 +166,13 @@ next. Show each as the rows of the count quoted word for word with the header ro
 then what follows from them and what does not, then the question that the rows shown answer. Before
 the question, name from the rows what they show as broken or out of date and a step can change — a
 repository on an old version of the process, a count that did not succeed, an issue with no task —
-and put each such thing as a question of decision, as "How a skill asks" gives it (WAY-113). The
+and put each such thing as a question of decision, as "How a skill asks" gives it (WAY-113). When
+every matter that will carry a recommendation is prepared, and before you show the first, send them
+all to one fresh critic in the background, as `critique` gives it for a set: each recommended step
+with the rows it rests on, and this skill's rules on what a recommendation rests on — not the task a
+step may join. Check at the source each claim of the critic that would change a recommendation, give
+each recommendation as it stands after that, and say beside it in one sentence what the critique
+changed. A recommendation takes no reason from the critic that this skill forbids it to rest on. The
 recommendation rests on what the rows show as broken, never on how often the issue came back, how
 long it has waited or the level of the cost of an occurrence; the rules of working on those two
 stand as they are. Where the rows show nothing to change, say so in one sentence; the question that
@@ -205,7 +211,9 @@ one of three outcomes: the human weighs it further, decides on a step, or sets i
    A file with one of the two time lines and not the other, or with one of the two columns of the
    cache writes and not the other, is not a form but a missing field: the run ends with exit 1 and
    an `Error:` line that names the field. The share of the cost in fix rounds is `unknown` where the
-   record's *Review rounds* is not in the form `task-cycle/record_template.md` gives, and in forms
+   record's *Review rounds* is not in the form `task-cycle/record_template.md` gives (the round of a
+   spec's review, a sub-item opening with `spec`, is in that form and its findings file counts in the
+   share as any fix round's does, WAY-404), and in forms
    (a) and (c), which have no column *Files named*. A copy with no `mechanism_measures.md` or
    `gate_times.md` is an earlier cycle or one whose measuring script failed, and a copy with no
    `gate_times.md` is also a cycle whose final gate ran in CI, which no script of the cycle timed;
@@ -227,10 +235,13 @@ one of three outcomes: the human weighs it further, decides on a step, or sets i
    where it has one, the comparison before and after a fix, as the matter the human weighs, and
    the rows per version after them (WAY-339, WAY-417):
    - *The image* of a series is what its kind carries over all the cycles of the series, in one
-     row. A series of the cost gives its cycles, those with a known cost and their median cost at
-     constant prices; a series of the count of remarks gives its cycles, Q1, *Plans read*, the
-     slices planned and returned too large and Q2. An image sets no two groups against each other,
-     so it holds no Q3 and no fall.
+     row. A series of the cost gives, in a row for each repository that has cycles in the series,
+     the repository's cycles, those with a known cost and their median cost at constant prices: the
+     audit shows the cost apart for each repository, since the cycles of two products cost so
+     differently that a median over both lies between them and moves with one cycle (WAY-339). A
+     series of the count of remarks gives its cycles, Q1, *Plans read*, the slices planned and
+     returned too large and Q2. An image sets no two groups against each other, so it holds no Q3
+     and no fall.
    - *The comparison before and after a fix* stands under the image, for each issue of *Fixed
      issues* that has a fix commit and has cycles on both sides of its fix inside the series, as a
      pair of rows, the issues in the order of the register: the cycles on the versions that lack
@@ -238,12 +249,18 @@ one of three outcomes: the human weighs it further, decides on a step, or sets i
      *after*). The version a cycle ran on decides its side, never its date, and a cycle whose
      version git cannot place stands on neither side; *Unknown values* gives the reason. Each side
      gives what the image gives, and the answer Q3 of a series of the cost stands beside the side
-     after alone. A series of the count of remarks gives the two sides and no answer of its own. A
-     change of the process with no fixed issue in the register gets no comparison, and the audit
-     holds none for it.
-   - *The rows per version* come last: a series of the cost shows the median cost at constant
-     prices of each version and its answer Q3, set against the previous version of its series; a
-     series of the count of remarks shows Q1 and Q2 of each version.
+     after alone. A series of the cost gives, for each issue, a pair of rows for each repository
+     that has cycles on both sides of the fix inside the series, each side the repository's own
+     cycles and Q3 set against that repository's side before, and no pair for a repository with
+     cycles on one side only. A series of the count of remarks gives the two sides and no answer of
+     its own. A change of the process with no fixed issue in the register gets no comparison, and
+     the audit holds none for it.
+   - *The rows per version* come last: a series of the cost shows, for each version, a row for
+     each repository that has cycles on it, with its median cost at constant prices and its answer
+     Q3, set against the row of the same repository of the previous version of its series, and
+     `unknown`, with its reason in *Unknown values*, where that version has no cycle of the
+     repository or a median is not known; a series of the count of remarks shows Q1 and Q2 of each
+     version. The three tables of a series of the cost start with the column *Repository*.
 
    A number of one kind of series is never set beside a number of the other. The answers are these
    (WAY-417). Q1 of a group of cycles — a version, a whole series, one side of a comparison — is
@@ -261,15 +278,16 @@ one of three outcomes: the human weighs it further, decides on a step, or sets i
    rounds*, held once and in its form, says `contradiction yes` or *Discarded attempt*, held once,
    gives the reason `open design choice` (in any of its sub-items, where it holds one for each
    discarded attempt); each `yes` stands over the `unknown` that the other item gives, but a *Review
-   rounds* that is not read (doubled, with a sub-item in neither form, with a findings file named
-   twice or with text beside its colon) gives no `yes` of its own, nor does a doubled *Discarded
-   attempt*;
-   `no` where every sub-item of *Review rounds* says `contradiction no` or is
+   rounds* that is not read (doubled, with a sub-item in none of its forms, with a findings file
+   named twice or with text beside its colon) gives no `yes` of its own, nor does a doubled
+   *Discarded attempt*;
+   `no` where every sub-item of *Review rounds* says `contradiction no`, is
    a review that passed with
-   no fix, and *Discarded attempt* reads `none` or gives only the reasons `reserved choice` and
-   `size`; `unknown` otherwise: where a sub-item of a round carries no
+   no fix, or is the round of a spec's review, which has no mark and is left out of Q1 (WAY-404),
+   and *Discarded attempt* reads `none` or gives only the reasons `reserved choice` and
+   `size`; `unknown` otherwise: where a sub-item of a code review's round carries no
    mark, where *Review rounds* is
-   missing, doubled or in neither form, or where *Discarded attempt* is missing, doubled or gives no
+   missing, doubled or in none of its forms, or where *Discarded attempt* is missing, doubled or gives no
    reason (a text or a sub-item with no reason at its start, or a text of one attempt that holds a
    second `reason: ` followed by a backtick), which a record written before those marks stood in the
    template does wherever it holds such a sub-item or such a text. Quote
@@ -281,12 +299,23 @@ one of three outcomes: the human weighs it further, decides on a step, or sets i
    times each apart, one series at a time, each with the line that says why it begins where it
    does. Each opens with an image, as above: for each measure the number of cycles that give a
    value and their median, and for the gate times the runs compared and the runs not compared, each
-   with its number and median, for the total and for each directory any run has. Under it stands,
+   with its number and median, for the total of each repository whose runs the series holds, named
+   `Total time of the run (<repository>)`, and for each directory any run has: the audit shows the
+   total apart for each repository, since the runs of two products check other directories and no
+   median joins them (WAY-339). The totals stand first, in the order of the repositories' keys, and
+   the directories after them, each directory keeping its one row. An image of the gate times of a
+   series that holds no run has no row, only the header, and the rows per version, with the reason
+   in *Unknown values*, say that no run gave a time. Under it stands,
    where the series has one, the comparison before and after a fix, a pair of rows for each measure
    with *Falls* beside the side after, `yes` where its median is lower than that of the side
    before; for the mechanism measures it stands where a cycle of either side gives a value of any
-   measure, and for the gate times where runs compared stand on both sides of the total, each side
-   taking only the runs compared for its fall. The image holds no *Falls*. For each
+   measure, and for the gate times where runs compared stand on both sides of the total of at
+   least one repository, each side taking only the runs compared for its fall; the fall of a
+   repository's total is set against the same repository's total of the side before, and is
+   `unknown`, with its reason in *Unknown values*, where that side has no run compared. In the rows
+   per version the fall of a repository's total is set against the same repository's total of the
+   previous version of the series, and is `unknown`, with its reason, where that version has
+   none. The image holds no *Falls*. For each
    series, quote its image, its comparison where it has one and the rows of its table, each with
    the table's header row, in that order; then what follows from them and what does not; then one
    open question for the human that the rows answer, with a recommendation only where the rows

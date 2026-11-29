@@ -245,8 +245,10 @@ sub-item of the round in the record's *Review rounds* says whether the round had
 review of the fix found new included, carries the mark `Contradiction: yes`, `no` where none does
 (WAY-404). The message that dispatches or resumes the agent of a fix, and the
 one of the review of that fix, names the findings file by its path in `reports/`, as
-`reports/<file>.md`, besides the handoff that names it, and no other message does: the audit of
-the process ties a turn to its fix round by that path (WAY-337). No handoff tells an agent to run
+`reports/<file>.md`, besides the handoff that names it, as do the message of a correction after
+the human's remarks and the one of its review, which name the file of the remarks,
+`reports/correction-<n>-remarks.md`, and no other message does: the audit of the process ties a turn
+to its fix round by that path (WAY-337). No handoff tells an agent to run
 the product's gate; its run is yours or CI's (step 10, WAY-160).
 
 In Claude Code, dispatch each stage agent as an agent of one of the pinned the-way's two types:
@@ -704,7 +706,7 @@ included — read `task-cycle/skill/blocked_finding.md` and follow it.
     model the row names is the one the table gives for that agent's stage, never the name asked
     for, and where the two differ the row gives both, as `asked for <model>, worked on <model>`
     (WAY-229); where the file stays missing, the rows keep the model asked for, marked so. Run the
-    process remarks check on
+    process remarks check and the check of the form of the rounds on
     the record as "The process remarks check" gives, before the description is written, so that a
     listing you hold wrong reaches the description. Write and check the description by
     `task-cycle/skill/request_template.md` as step 13 gives, and open the request from it as a draft by the pull or merge request route the
@@ -714,7 +716,7 @@ included — read `task-cycle/skill/blocked_finding.md` and follow it.
     and push, so that the request's changed files show only the change and the target branch never
     holds the record. Never force-push: a rejected push is investigated. Put the link to the
     record, by the SHA of the commit that adds it, never by branch name, into the description, and
-    in the same edit fill in under *Checks* the runs of the three checks on the copy; check it again
+    in the same edit fill in under *Checks* the runs of the four checks on the copy; check it again
     by the template's checks, which include the check of private paths, and edit the request with
     it. Where CI runs on the request, which is open for review or waits only for human actions in
     the cycle, its run on the head you pushed last is the final gate (step 10): wait for it, as the
@@ -818,8 +820,9 @@ merge:
 ## The process remarks check
 
 Before every commit that adds the record, "The record before it is committed" below has this check
-run twice: on the original in `.runs/`, and again on the cleaned copy. Run, from the worktree's root
-(in a product, the path starts with `.the-way/`), the-way's script (WAY-294):
+and the check of the form of the rounds, which follows it, run twice: on the original in `.runs/`,
+and again on the cleaned copy. Run, from the worktree's root (in a product, the path starts with
+`.the-way/`), the-way's script (WAY-294):
 
 ```
 python -B task-cycle/remarks_check.py .runs/task-cycles/<task-slug>
@@ -843,11 +846,31 @@ judges no content. On the original, exit 1 lists each item as `<report path>: <i
 
 Exit 2 is no listing: fix the call, or the file that could not be read.
 
-**A listing you hold wrong.** Where you hold a listed line to be an error of the script, with
-evidence you can name — the line is text of the report that is no item, say — the script is not
-changed in this cycle and the archive is not held back (WAY-295):
+**The check of the form of the rounds.** Run beside it, on the same directories, the-way's script
+that reads the record's item *Review rounds* as the count of the audit reads it (WAY-404, WAY-337):
 
-1. Do not append the listed line as an item of its stage.
+```
+python -B task-cycle/record_form_check.py .runs/task-cycles/<task-slug>
+```
+
+The copy is given in the place of the original, as above. It reads `cycle.md` alone and checks no
+other item. Exit 1 lists each reason as `<path of cycle.md>: <reason>`: the item is missing, reads
+neither `none` nor a sub-item for each round, holds text beside its sub-items, holds a sub-item in
+none of the forms of `task-cycle/record_template.md` or names a findings file twice, or a sub-item
+of the form `findings` carries no mark of a contradiction (a spec round needs none). Correct the
+item in `cycle.md` by the template's form of *Review rounds*, never by writing the round in other
+words than the record's own events give, and run the script again until it exits 0; the copy, which
+step 3 of "The record before it is committed" rewrites from the original, is corrected the same way.
+Record the last run, its command and exit code, with the number of runs, under *Verification*. Exit 2
+is no listing: fix the call, or the record that holds no `cycle.md`.
+
+**A listing you hold wrong.** Where you hold a listed line of the remarks check, or a reason the
+check of the form of the rounds lists, to be an error of the script, with evidence you can name —
+the line is text of the report that is no item, say, or the reason names a sub-item that is in its
+form — the script is not changed in this cycle and the archive is not held back (WAY-295):
+
+1. Do not append the listed line as an item of its stage, and do not rewrite the item *Review
+   rounds* to silence the listing.
 2. Enter the case in the process remarks as a sub-item of your own: the script, the line it listed,
    and why you hold it wrong. It is a matter of the-way's script, not of the product.
 3. Commit the record as usual. In the request's description, the group *You accept by merging* of
@@ -869,7 +892,8 @@ cleaned; each commit adds a fresh copy of it, cleaned again. The steps stand in 
 the worktree's root (in a product, the path starts with `.the-way/`):
 
 1. Run the process remarks check on the original, as "The process remarks check" gives, until it
-   lists nothing. It runs on the original first, because the original holds the words the reports
+   lists nothing, and then the check of the form of the rounds, until it exits 0. The remarks check
+   runs on the original first, because the original holds the words the reports
    gave: each item reaches the remarks once, before any word is changed, and the cleaning below
    meets it in both places.
 2. Remove an earlier copy, by its path written out in full, then copy the whole record directory
@@ -928,13 +952,15 @@ the worktree's root (in a product, the path starts with `.the-way/`):
    original in `.runs/` is never changed, rewrite every mention of it in the copy, by step 3's one
    rewriting, as words that say what the screenshot showed and where it lies, and run the check
    again until it exits 0. Exit 2 is no listing: fix the call.
-6. Run the process remarks check on the cleaned copy. It lists nothing when step 3 was one
-   rewriting. An item it lists has different words in a report and in the remarks of the copy:
-   make the two read the same in the copy, and append no second sub-item for it, since step 1 has
-   the remarks hold it already (WAY-309 gives this run its place beside WAY-294). After any
-   correction of the copy, run the checks of steps 4 and 5 and this check again until all three
-   exit 0.
-7. Record the last run of each of the three checks on the copy, its command and exit code, with the
+6. Run the process remarks check and the check of the form of the rounds on the cleaned copy. The
+   remarks check lists nothing when step 3 was one rewriting. An item it lists has different words
+   in a report and in the remarks of the copy: make the two read the same in the copy, and append
+   no second sub-item for it, since step 1 has the remarks hold it already (WAY-309 gives this run
+   its place beside WAY-294). A reason the check of the form lists has the item *Review rounds* of
+   the copy read otherwise than the original's: make the copy's item read as the original's. After
+   any correction of the copy, run the checks of steps 4 and 5 and these two checks again until all
+   four exit 0.
+7. Record the last run of each of the four checks on the copy, its command and exit code, with the
    number of runs, under *Verification* of the original record; the description names them under
    *Checks*.
 

@@ -89,7 +89,10 @@ ones noted, and its values are read from the last copy, the most complete. For e
   reads `none`. A fix round is the fix of a review's findings and the review of that fix; the
   orchestrator gives both the findings file, by its path in `reports/`, and the item names each
   round by that path: one sub-item for each round under the item, opening with the word `findings`
-  and the path between backticks (`task-cycle/record_template.md`). A
+  and the path between backticks (`task-cycle/record_template.md`). The round of the review of a
+  spec, the fix of a spec whose review failed and the review of that fix, is a fix round too: its
+  sub-item opens with the word `spec` and the path of the spec's findings file between backticks,
+  with no mark of a contradiction, and that file is counted (WAY-404). A
   sub-item of a review that passed
   with no fix opens with the word `review` and holds the path of its report and the result `PASS`:
   it is no fix round, and it is not counted (WAY-337);
@@ -145,13 +148,20 @@ series that ends there.
 
 Each series gives, before its rows per version, an image of all its cycles and, where a fixed issue
 of the register has cycles on both sides of its fix inside the series, a comparison before and after
-that fix (WAY-339, WAY-417). The image of a series of the cost: its cycles, those with a known cost
-and the median cost of those; of a series of the count of remarks: its cycles, Q1, the plans read
-and Q2. An image sets no two groups against each other, so it has no Q3. The comparison gives each
-side, the cycles on the versions that lack the fix and those on the versions that hold it, as the
-image gives it, and Q3 beside the side after for the cost. Then the rows per version: per version
-of a series of the cost, the median cost at constant prices of its cycles with a known cost, and
-the answer Q3; per version of a series of the count of remarks, the answers Q1 and Q2. Q2 and Q3
+that fix (WAY-339, WAY-417). The image of a series of the cost: for each repository that has cycles
+in the series, one row with its cycles, those with a known cost and the median cost of those, the
+repositories in the order of their keys, since no median joins the cycles of two products (WAY-339);
+of a series of the count of remarks: its cycles, Q1, the plans read and Q2. An image sets no two
+groups against each other, so it has no Q3. The comparison gives each side, the cycles on the
+versions that lack the fix and those on the versions that hold it, as the image gives it, and Q3
+beside the side after for the cost; in a series of the cost it gives, for each issue, a pair of rows
+for each repository that has cycles on both sides of the fix inside the series, each side the
+repository's own cycles, and no pair for a repository with cycles on one side only. Then the rows
+per version: per version of a series of the cost, for each repository that has cycles on it, the
+median cost at constant prices of its cycles with a known cost, and the answer Q3 set against the
+same repository's row of the previous version of the series, `unknown`, with its reason in
+*Unknown values*, where that version has no cycle of the repository or a median is not known; per
+version of a series of the count of remarks, the answers Q1 and Q2. Q2 and Q3
 are `yes`, `no` or `unknown`. Q1 of a group of cycles, a version, a series or a side of a
 comparison, is the number of its cycles that answer yes, the number that answer no and the number
 that answer unknown (`yes n · no n · unknown n`), never one word taken from them (WAY-417); a cycle
@@ -170,36 +180,43 @@ of the others and no plain
 line stands at that indent or less; any other lines under the item are the details of one attempt,
 read for a second `reason: ` followed by a backtick alone, whatever word stands there; a line at
 the left margin ends the item). It is no where
-every sub-item of *Review rounds* gives its mark, `contradiction no` or the form
-of a review that passed with no fix, and *Discarded attempt* reads `none` or opens with the marker
+every sub-item of *Review rounds* gives its mark, `contradiction no`, or is the form of a review that
+passed with no fix or the round of a spec, which has no mark and is left out of Q1 (WAY-404), and
+*Discarded attempt* reads `none` or opens with the marker
 `reserved choice` or `size` (each of its sub-items does, where it holds
 several). Each yes stands over
 the unknown that the other item gives, but the mark of a sub-item is read only where *Review rounds*
-is held once and in its form (no sub-item in neither form, no findings file named twice, nothing
+is held once and in its form (no sub-item in none of its forms, no findings file named twice, nothing
 beside its colon), and the marker only where *Discarded attempt* is held once. It is unknown,
 with the one reason `the sub-item of a round does not say whether there was a contradiction` for a
-round of any record, older or newer, where a fix round's sub-item carries no mark; with its own reason where *Discarded attempt* opens with no marker and does
+round of any record, older or newer, where a sub-item of a code review's round carries no mark; with its own reason where *Discarded attempt* opens with no marker and does
 not read `none`, where its lines are no sub-items at one indent alone or text stands beside its
 colon and the whole text, which does not read `none`, holds a second `reason: ` followed by a
 backtick or opens with no marker, where it is missing or doubled, or where *Review rounds* is
-missing, doubled or in neither form. Q2, more than one third of the slices of the plans came
+missing, doubled or in none of its forms. Q2, more than one third of the slices of the plans came
 back too large: from the item
 *Plan* (`none` on the one-author route leaves the cycle out; otherwise the figure written just
 before the word `slices`, as in `8 slices`, and where there is none or more than one, unknown)
 and the sub-items of *Slices returned too large* (`none` is 0); the answer is yes where three times
 the sum of too-large slices is above the sum of planned slices, and unknown where the plan of a
 cycle that has one is not read, since its slices could change the answer. Q3, the cost falls: the
-median against the previous version of the same series, yes where lower, unknown where there is
-none; in the comparison before and after a fix, the median of the side after against that of the
-side before, with the same answers.
+median of a repository against that of the same repository on the previous version of the same
+series, yes where lower, unknown where there is none; in the comparison before and after a fix, the
+median of the repository's side after against that of its side before, with the same answers.
 
 The measure versions (WAY-339, WAY-350): the same versions, in their own series, one kind of
 series for each instrument. As the series above, each opens with an image of all its cycles, which
 has no *Falls*, and has under it, for each fixed issue of the register with cycles on both sides of
 its fix, a comparison before and after it, with *Falls* beside the side after (for the mechanism
 measures, where a cycle of either side gives a value of any measure; for the gate times, where runs
-compared stand on both sides of the total); the rows per version follow. The count reads these
-measures and shows them with a median and a comparison for each version, because the numbers lie in
+compared stand on both sides of the total of at least one repository); the rows per version
+follow. The total time of the run stands once for each repository whose runs the series holds,
+named `Total time of the run (<repository>)`, the totals first, in the order of the repositories'
+keys, and then the directories, each directory keeping its one row: no median joins the runs of two
+products, which check other directories (WAY-339). A total's fall is set against the same
+repository's total, of the side before in a comparison and of the previous version of the series in
+the rows per version, `unknown`, with its reason, where that has no run compared. The count reads
+these measures and shows them with a median and a comparison for each version, because the numbers lie in
 the records of cycles, which the session of the audit does not open, and a comparison of before and
 after made by hand cannot say that a
 change to the process worked. A series of the mechanism measures of `mechanism_measures.md`
@@ -214,9 +231,9 @@ of classes, a change under `task-cycle/change`, `task-cycle/plan`, `task-cycle/r
 series of the cost. The section
 *Measure versions* gives, for each version of a series and each cycle-level measure, the number of
 cycles that give a value, their median (the rule of the median of the cost) and whether it falls
-against the previous version of the series, and for the gate times the total of the run and each
-directory any run of the version has: the median and *Falls* take only the runs that passed (exit
-code 0) during which no other gate run was going, and the runs not compared, those with another
+against the previous version of the series, and for the gate times the total of the run of each
+repository and each directory any run of the version has: the median and *Falls* take only the runs
+that passed (exit code 0) during which no other gate run was going, and the runs not compared, those with another
 gate, with an unknown count, that failed or whose exit code is unknown, are counted and their median
 shown apart, never compared (WAY-350). A version in which no run passed alone, or no cycle gave a
 value, has no comparison; a version in which no cycle gives a value or no run a time has one row,
