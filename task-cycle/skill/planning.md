@@ -36,6 +36,13 @@ moved it, and an entry the foundation step wrote by its identifier and its new r
 of the plan again by its heading where the plan changed, and a range of code or tests again where an
 earlier slice changed its file. Give the current ranges beside the copied section; where they differ
 from the plan's, the current ones hold.
+Where the copied section names a row of the task's *Settlements to record* by its number — in its
+*Goal*, its *Read* or elsewhere — give beside it the row's words, and beside those words the
+identifier of the entry the foundation step wrote for the row, where that entry stands. Before you
+dispatch a handoff of a slice's executor or of a slice's reviewer, run
+`python -B task-cycle/handoff_rows_check.py HANDOFF TASK` on it, with `--fix` where it reports
+missing lines; the script writes the row's words under the copied section, and you add only the
+identifier to each line where the row's entry stands.
 
 The handoff of a slice lists no failing test: its executor measures each test that fails for it on
 its slice's base (`task-cycle/change/slice.md`). Where a report shows a test failing on the base
