@@ -1,0 +1,24 @@
+### Cost, series 1
+
+Begins at this version: the first version of the result.
+
+The image of the series, over all its cycles:
+
+| Repository | Cycles | Cycles with a known cost | Median cost (USD) |
+|---|---|---|---|
+| alpha | 4 | 4 | 3.500000 |
+| beta | 1 | 1 | 0.100000 |
+| product | 3 | 3 | 1.000000 |
+
+By version:
+
+| Repository | Version (commit) | Committed | Cycles | Cycles with a known cost | Median cost (USD) | Q3: cost falls |
+|---|---|---|---|---|---|---|
+| alpha | 5f55c7fffad9a32e3c1c2bfafeb7c174fb459e02 | 2025-10-09 | 2 | 2 | 7.000000 | unknown |
+| product | 5f55c7fffad9a32e3c1c2bfafeb7c174fb459e02 | 2025-10-09 | 1 | 1 | 1.000000 | unknown |
+| alpha | 9f44f61388b8010fa9ffb5a49249c002e7270a18 | 2025-10-10 | 1 | 1 | 3.000000 | yes |
+| product | 9f44f61388b8010fa9ffb5a49249c002e7270a18 | 2025-10-10 | 1 | 1 | 1.500000 | no |
+| alpha | 56ae25272b3abf365fc01a09acfb4b4c2a2a1114 | 2025-10-11 | 1 | 1 | 2.500000 | yes |
+| beta | 56ae25272b3abf365fc01a09acfb4b4c2a2a1114 | 2025-10-11 | 1 | 1 | 0.100000 | unknown |
+| product | 7a8919ec0f183d5937b4419191fc4bfb3f50296e | 2025-10-12 | 1 | 1 | 0.500000 | unknown |
+

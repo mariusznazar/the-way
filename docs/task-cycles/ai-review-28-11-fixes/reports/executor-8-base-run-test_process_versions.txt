@@ -1,0 +1,380 @@
+....FFFF.F.FF.F.F.F.....................................F...F.FF....
+======================================================================
+FAIL: test_a_change_of_an_instrument_starts_only_the_series_of_its_own_measures (test_process_versions.MeasureVersions.test_a_change_of_an_instrument_starts_only_the_series_of_its_own_measures)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "process-audit\test_process_versions.py", line 1240, in test_a_change_of_an_instrument_starts_only_the_series_of_its_own_measures
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        [
+        ^
+    ...<3 lines>...
+        self.gate(1),
+        ^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Lists differ: [ ['5f55c7fffad9a32e3c1c2bfafeb7c174fb459e0[196 chars]wn']] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+['5f55c7fffad9a32e3c1c2bfafeb7c174fb459e02', 'Total time of the run (product)', '1', '100.000', 'unknown', '0', 'unknown']
+
++ []
+- [ ['5f55c7fffad9a32e3c1c2bfafeb7c174fb459e02',
+-   'Total time of the run (product)',
+-   '1',
+-   '100.000',
+-   'unknown',
+-   '0',
+-   'unknown'],
+-  ['8b59934a758bc174905d2144f803033bb2f1a4e8',
+-   'Total time of the run (product)',
+-   '1',
+-   '90.000',
+-   'yes',
+-   '0',
+-   'unknown']]
+
+======================================================================
+FAIL: test_a_change_of_the_test_runner_starts_a_new_series_of_gate_times_only (test_process_versions.MeasureVersions.test_a_change_of_the_test_runner_starts_a_new_series_of_gate_times_only)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "process-audit\test_process_versions.py", line 1323, in test_a_change_of_the_test_runner_starts_a_new_series_of_gate_times_only
+    self.assertEqual([ [v1, TOTAL, "1", "100.000", "unknown", "0", "unknown"]], self.gate(1))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [ ['5f55c7fffad9a32e3c1c2bfafeb7c174fb459e0[77 chars]wn']] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+['5f55c7fffad9a32e3c1c2bfafeb7c174fb459e02', 'Total time of the run (product)', '1', '100.000', 'unknown', '0', 'unknown']
+
++ []
+- [ ['5f55c7fffad9a32e3c1c2bfafeb7c174fb459e02',
+-   'Total time of the run (product)',
+-   '1',
+-   '100.000',
+-   'unknown',
+-   '0',
+-   'unknown']]
+
+======================================================================
+FAIL: test_a_changed_tool_of_a_measure_gives_no_value_to_the_median_of_its_version (test_process_versions.MeasureVersions.test_a_changed_tool_of_a_measure_gives_no_value_to_the_median_of_its_version) [ ['task-cycle/cycle_measures.py']]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "process-audit\test_process_versions.py", line 1284, in test_a_changed_tool_of_a_measure_gives_no_value_to_the_median_of_its_version
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        [ [version, THE_WAY_TOTAL, "1", "100.000", "unknown", "0", "unknown"]]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        self.gate(1, THE_WAY_TOTAL if runs else "—"),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Lists differ: [ ['5367444d67599532fe394d3ebc14e9029f63269[77 chars]wn']] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+['5367444d67599532fe394d3ebc14e9029f632691', 'Total time of the run (the-way)', '1', '100.000', 'unknown', '0', 'unknown']
+
++ []
+- [ ['5367444d67599532fe394d3ebc14e9029f632691',
+-   'Total time of the run (the-way)',
+-   '1',
+-   '100.000',
+-   'unknown',
+-   '0',
+-   'unknown']]
+
+======================================================================
+FAIL: test_a_changed_tool_of_a_measure_gives_no_value_to_the_median_of_its_version (test_process_versions.MeasureVersions.test_a_changed_tool_of_a_measure_gives_no_value_to_the_median_of_its_version) [ []]
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "process-audit\test_process_versions.py", line 1284, in test_a_changed_tool_of_a_measure_gives_no_value_to_the_median_of_its_version
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        [ [version, THE_WAY_TOTAL, "1", "100.000", "unknown", "0", "unknown"]]
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        self.gate(1, THE_WAY_TOTAL if runs else "—"),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Lists differ: [ ['5367444d67599532fe394d3ebc14e9029f63269[77 chars]wn']] != []
+
+First list contains 1 additional elements.
+First extra element 0:
+['5367444d67599532fe394d3ebc14e9029f632691', 'Total time of the run (the-way)', '1', '100.000', 'unknown', '0', 'unknown']
+
++ []
+- [ ['5367444d67599532fe394d3ebc14e9029f632691',
+-   'Total time of the run (the-way)',
+-   '1',
+-   '100.000',
+-   'unknown',
+-   '0',
+-   'unknown']]
+
+======================================================================
+FAIL: test_a_failed_run_enters_no_median_and_is_shown_apart_with_the_runs_with_company (test_process_versions.MeasureVersions.test_a_failed_run_enters_no_median_and_is_shown_apart_with_the_runs_with_company)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "process-audit\test_process_versions.py", line 1751, in test_a_failed_run_enters_no_median_and_is_shown_apart_with_the_runs_with_company
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        [
+        ^
+    ...<5 lines>...
+        self.section("Gate times", 1),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Lists differ: [ ['5f[58 chars]e run (product)', '1', '100.000', 'unknown', '[333 chars]wn']] != [ ['5f[58 chars]e run', '1', '100.000', 'unknown', '2', '152.5[313 chars]wn']]
+
+First differing element 0:
+['5f5[54 chars] the run (product)', '1', '100.000', 'unknown', '2', '152.500']
+['5f5[54 chars] the run', '1', '100.000', 'unknown', '2', '152.500']
+
+Diff is 689 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_a_version_whose_only_run_failed_has_no_median_and_no_comparison (test_process_versions.MeasureVersions.test_a_version_whose_only_run_failed_has_no_median_and_no_comparison)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "process-audit\test_process_versions.py", line 1776, in test_a_version_whose_only_run_failed_has_no_median_and_no_comparison
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        [
+        ^
+    ...<3 lines>...
+        self.gate(1),
+        ^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Lists differ: [ ['5f55c7fffad9a32e3c1c2bfafeb7c174fb459e0[199 chars]00']] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+['5f55c7fffad9a32e3c1c2bfafeb7c174fb459e02', 'Total time of the run (product)', '1', '100.000', 'unknown', '0', 'unknown']
+
++ []
+- [ ['5f55c7fffad9a32e3c1c2bfafeb7c174fb459e02',
+-   'Total time of the run (product)',
+-   '1',
+-   '100.000',
+-   'unknown',
+-   '0',
+-   'unknown'],
+-  ['9f44f61388b8010fa9ffb5a49249c002e7270a18',
+-   'Total time of the run (product)',
+-   '0',
+-   'unknown',
+-   'unknown',
+-   '1',
+-   '4.000']]
+
+======================================================================
+FAIL: test_a_version_with_no_cycle_that_gave_a_value_has_one_row_and_one_line_of_reason (test_process_versions.MeasureVersions.test_a_version_with_no_cycle_that_gave_a_value_has_one_row_and_one_line_of_reason)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "process-audit\test_process_versions.py", line 1678, in test_a_version_with_no_cycle_that_gave_a_value_has_one_row_and_one_line_of_reason
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        [
+        ^
+    ...<3 lines>...
+        self.gate(1),
+        ^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Lists differ: [ ['5f55c7fffad9a32e3c1c2bfafeb7c174fb459e0[200 chars]wn']] != []
+
+First list contains 2 additional elements.
+First extra element 0:
+['5f55c7fffad9a32e3c1c2bfafeb7c174fb459e02', 'Total time of the run (product)', '1', '100.000', 'unknown', '0', 'unknown']
+
++ []
+- [ ['5f55c7fffad9a32e3c1c2bfafeb7c174fb459e02',
+-   'Total time of the run (product)',
+-   '1',
+-   '100.000',
+-   'unknown',
+-   '0',
+-   'unknown'],
+-  ['56ae25272b3abf365fc01a09acfb4b4c2a2a1114',
+-   'Total time of the run (product)',
+-   '1',
+-   '90.000',
+-   'unknown',
+-   '0',
+-   'unknown']]
+
+======================================================================
+FAIL: test_each_repository_has_its_own_total_with_its_own_fall_in_the_rows_and_the_image (test_process_versions.MeasureVersions.test_each_repository_has_its_own_total_with_its_own_fall_in_the_rows_and_the_image)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "process-audit\test_process_versions.py", line 1629, in test_each_repository_has_its_own_total_with_its_own_fall_in_the_rows_and_the_image
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        [
+        ^
+    ...<6 lines>...
+        self.section("Gate times", 1),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Lists differ: [ ['5f[58 chars]e run (product)', '1', '100.000', 'unknown', '[485 chars]wn']] != [ ['5f[58 chars]e run', '1', '100.000', 'unknown', '0', 'unkno[218 chars]wn']]
+
+First differing element 0:
+['5f5[54 chars] the run (product)', '1', '100.000', 'unknown', '0', 'unknown']
+['5f5[54 chars] the run', '1', '100.000', 'unknown', '0', 'unknown']
+
+First list contains 2 additional elements.
+First extra element 3:
+['56ae25272b3abf365fc01a09acfb4b4c2a2a1114', 'Total time of the run (loop2)', '1', '30.000', 'yes', '0', 'unknown']
+
+Diff is 1025 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_the_gate_times_take_only_runs_with_no_other_gate_and_show_the_others_apart (test_process_versions.MeasureVersions.test_the_gate_times_take_only_runs_with_no_other_gate_and_show_the_others_apart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "process-audit\test_process_versions.py", line 1574, in test_the_gate_times_take_only_runs_with_no_other_gate_and_show_the_others_apart
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        [
+        ^
+    ...<11 lines>...
+        self.section("Gate times", 1),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Lists differ: [ ['5f[58 chars]e run (product)', '2', '105.000', 'unknown', '[996 chars].0']] != [ ['5f[58 chars]e run', '2', '105.000', 'unknown', '2', '250.0[956 chars].0']]
+
+First differing element 0:
+['5f5[54 chars] the run (product)', '2', '105.000', 'unknown', '2', '250.000']
+['5f5[54 chars] the run', '2', '105.000', 'unknown', '2', '250.000']
+
+Diff is 1648 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_the_reviewer_the_stage_script_and_the_list_of_classes_split_no_series_of_measures (test_process_versions.MeasureVersions.test_the_reviewer_the_stage_script_and_the_list_of_classes_split_no_series_of_measures)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "process-audit\test_process_versions.py", line 1430, in test_the_reviewer_the_stage_script_and_the_list_of_classes_split_no_series_of_measures
+    self.assertEqual(["unknown", "yes", "yes", "yes"], [row[4] for row in self.gate(1)])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['unknown', 'yes', 'yes', 'yes'] != []
+
+First list contains 4 additional elements.
+First extra element 0:
+'unknown'
+
+- ['unknown', 'yes', 'yes', 'yes']
++ []
+
+======================================================================
+FAIL: test_each_repositorys_total_of_the_gate_is_compared_against_its_own_side (test_process_versions.SeriesComparisons.test_each_repositorys_total_of_the_gate_is_compared_against_its_own_side)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "process-audit\test_process_versions.py", line 2386, in test_each_repositorys_total_of_the_gate_is_compared_against_its_own_side
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        [
+        ^
+    ...<7 lines>...
+        self.comparison("Gate times", 1),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Lists differ: [ ['sl[76 chars]e run (loop2)', '1', '40.000', '0', 'unknown',[645 chars]es']] != [ ['sl[76 chars]e run', '2', '70.000', '0', 'unknown', '—'], [ [357 chars]es']]
+
+First differing element 0:
+['slo[63 chars]l time of the run (loop2)', '1', '40.000', '0', 'unknown', '—']
+['slo[63 chars]l time of the run', '2', '70.000', '0', 'unknown', '—']
+
+First list contains 2 additional elements.
+First extra element 4:
+['slow', '51b8bb1dacdc9d1a2ffd67899e493443f1d670a0', 'before', 'Directory: gate/a', '1', '60.0', '0', 'unknown', '—']
+
+Diff is 1227 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_the_gate_times_compare_the_runs_compared_and_show_the_others_apart (test_process_versions.SeriesComparisons.test_the_gate_times_compare_the_runs_compared_and_show_the_others_apart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "process-audit\test_process_versions.py", line 2342, in test_the_gate_times_compare_the_runs_compared_and_show_the_others_apart
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        [
+        ^
+    ...<7 lines>...
+        self.comparison("Gate times", 1),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Lists differ: [ ['sl[76 chars]e run (product)', '2', '105.000', '0', 'unknow[623 chars]wn']] != [ ['sl[76 chars]e run', '2', '105.000', '0', 'unknown', '—'], [603 chars]wn']]
+
+First differing element 0:
+['slo[66 chars]ime of the run (product)', '2', '105.000', '0', 'unknown', '—']
+['slo[66 chars]ime of the run', '2', '105.000', '0', 'unknown', '—']
+
+Diff is 1099 characters long. Set self.maxDiff to None to see it.
+
+======================================================================
+FAIL: test_a_series_of_one_cycle_has_an_image_of_that_cycle (test_process_versions.SeriesImages.test_a_series_of_one_cycle_has_an_image_of_that_cycle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "process-audit\test_process_versions.py", line 2121, in test_a_series_of_one_cycle_has_an_image_of_that_cycle
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        [
+        ^
+    ...<3 lines>...
+        self.image("Gate times", 1),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Lists differ: [ ['To[14 chars]e run (product)', '1', '110.000', '0', 'unknow[51 chars]wn']] != [ ['To[14 chars]e run', '1', '110.000', '0', 'unknown'], ['Dir[41 chars]wn']]
+
+First differing element 0:
+['Total time of the run (product)', '1', '110.000', '0', 'unknown']
+['Total time of the run', '1', '110.000', '0', 'unknown']
+
+- [ ['Total time of the run (product)', '1', '110.000', '0', 'unknown'],
+?                         ----------
+
++ [ ['Total time of the run', '1', '110.000', '0', 'unknown'],
+   ['Directory: gate/a', '1', '70.0', '0', 'unknown']]
+
+======================================================================
+FAIL: test_a_series_of_two_versions_with_two_cycles_each_has_an_image_of_each_kind (test_process_versions.SeriesImages.test_a_series_of_two_versions_with_two_cycles_each_has_an_image_of_each_kind)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "process-audit\test_process_versions.py", line 1991, in test_a_series_of_two_versions_with_two_cycles_each_has_an_image_of_each_kind
+    self.assertEqual(
+    ~~~~~~~~~~~~~~~~^
+        [
+        ^
+    ...<4 lines>...
+        self.image("Gate times", 1),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+AssertionError: Lists differ: [ ['To[14 chars]e run (product)', '2', '105.000', '3', '200.00[100 chars].0']] != [ ['To[14 chars]e run', '2', '105.000', '3', '200.000'], ['Dir[90 chars].0']]
+
+First differing element 0:
+['Total time of the run (product)', '2', '105.000', '3', '200.000']
+['Total time of the run', '2', '105.000', '3', '200.000']
+
+- [ ['Total time of the run (product)', '2', '105.000', '3', '200.000'],
+?                         ----------
+
++ [ ['Total time of the run', '2', '105.000', '3', '200.000'],
+   ['Directory: gate/a', '2', '65.0', '1', '120.0'],
+   ['Directory: gate/b', '0', 'unknown', '1', '1.0']]
+
+----------------------------------------------------------------------
+Ran 67 tests in 160.438s
+
+FAILED (failures=14)
