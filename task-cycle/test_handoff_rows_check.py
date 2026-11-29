@@ -143,6 +143,76 @@ class CommandTest(unittest.TestCase):
         self.assertEqual((code, err), (0, ""))
         self.assertEqual((self.root / "handoff.md").read_bytes(), expected.encode("utf-8"))
 
+    def test_fix_writes_the_missing_line_right_after_the_last_list_line_of_the_block(self) -> None:
+        # The description of the script: the missing lines go at the end of the block. Text that
+        # follows the block's list, with a blank line before it or none, stays after the new line.
+        goal = "- **Goal:** the check of row 2 and row 3.\n"
+        text_after = "Current ranges: `a.py:1-9` stand now.\n"
+        for separator in ("", "\n"):
+            with self.subTest(separator=repr(separator)):
+                block = "\n" + MARKER + "\n- row 2 — Second settlement, plain. — D-419\n"
+                text = handoff(goal, block + separator + text_after)
+                expected = handoff(goal, block + ROW_THREE + "\n" + separator + text_after)
+                code, _, err = self.check(text, "--fix")
+                self.assertEqual((code, err), (0, ""))
+                self.assertEqual((self.root / "handoff.md").read_bytes(), expected.encode("utf-8"))
+
+    def test_a_list_line_that_stands_after_text_under_the_block_is_no_line_of_the_block(
+        self,
+    ) -> None:
+        block = (
+            "\n" + MARKER + "\n- row 2 — Second settlement, plain.\n"
+            "Current ranges: `a.py:1-9` stand now.\n" + ROW_THREE + "\n"
+        )
+        code, out, err = self.check(handoff("- **Goal:** the check of rows 2 and 3.\n", block))
+        self.assertEqual((code, err), (1, ""))
+        self.assertEqual(out, ROW_THREE + "\n")
+
+    def test_the_rows_named_by_the_second_section_of_a_handoff_are_read_too(self) -> None:
+        text = (
+            "# Handoff\n\n### Slice 4 — the check\n\n- **Goal:** row 1.\n"
+            "\n" + MARKER + "\n" + ROW_ONE + "\n"
+            "\n### Slice 5 — the next\n\n- **Goal:** rows 2 and 3.\n" + PASSAGE
+        )
+        code, out, err = self.check(text)
+        self.assertEqual((code, err), (1, ""))
+        self.assertEqual(
+            out,
+            'Under "### Slice 5 — the next":\n' + MARKER + "\n" + ROW_TWO + "\n" + ROW_THREE + "\n",
+        )
+
+    def test_each_section_of_a_handoff_has_its_rows_checked_against_its_own_block(self) -> None:
+        text = (
+            "# Handoff\n\n### Slice 4 — the check\n\n- **Goal:** row 1.\n"
+            "\n### Slice 5 — the next\n\n- **Goal:** row 1 and row 2.\n"
+            "\n" + MARKER + "\n" + ROW_ONE + "\n" + PASSAGE
+        )
+        code, out, err = self.check(text)
+        self.assertEqual((code, err), (1, ""))
+        self.assertEqual(
+            out,
+            'Under "### Slice 4 — the check":\n' + MARKER + "\n" + ROW_ONE + "\n"
+            'Under "### Slice 5 — the next":\n' + ROW_TWO + "\n",
+        )
+
+    def test_fix_writes_the_lines_into_the_block_of_each_section_that_lacks_them(self) -> None:
+        before = (
+            "# Handoff\n\n### Slice 4 — the check\n\n- **Goal:** row 1.\n"
+            "\n### Slice 5 — the next\n\n- **Goal:** rows 2 and 3.\n"
+            "\n" + MARKER + "\n" + ROW_TWO + "\n" + PASSAGE
+        )
+        after = (
+            "# Handoff\n\n### Slice 4 — the check\n\n- **Goal:** row 1.\n"
+            "\n" + MARKER + "\n" + ROW_ONE + "\n"
+            "\n### Slice 5 — the next\n\n- **Goal:** rows 2 and 3.\n"
+            "\n" + MARKER + "\n" + ROW_TWO + "\n" + ROW_THREE + "\n" + PASSAGE
+        )
+        code, _, err = self.check(before, "--fix")
+        self.assertEqual((code, err), (0, ""))
+        self.assertEqual((self.root / "handoff.md").read_bytes(), after.encode("utf-8"))
+        again = self.run_command(str(self.root / "handoff.md"), str(self.task))
+        self.assertEqual(again, (0, "", ""))
+
     def test_fix_keeps_the_line_ends_of_a_handoff_written_with_windows_line_ends(self) -> None:
         text = handoff("- **Goal:** the check of row 2.\n").replace("\n", "\r\n")
         expected = handoff(

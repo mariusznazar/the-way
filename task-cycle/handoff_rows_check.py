@@ -5,11 +5,13 @@ Usage, from the root of the repository:
 
     python -B task-cycle/handoff_rows_check.py HANDOFF TASK [--fix]
 
-HANDOFF is the handoff of a slice's executor or of a slice's reviewer. Its copied section runs from
-the first line that opens with `### Slice ` to the line before the first of these: the block's
-marker line, the next heading of level 1 to 3, the end of the file. TASK is the frozen task; its
-table under the heading `## Settlements to record` gives each row by the number of its cell `#`
-and the text of its cell *Settlement*, the columns found by their names.
+HANDOFF is the handoff of a slice's executor or of a slice's reviewer. A copied section runs from a
+line that opens with `### Slice ` to the line before the first of these: the block's marker line,
+the next heading of level 1 to 3, the end of the file. A handoff that carries the sections of
+several slices, as the handoff of a reviewer of a group of slices does, holds one such section for
+each line that opens with `### Slice `, and each is read with the block under it. TASK is the
+frozen task; its table under the heading `## Settlements to record` gives each row by the number of
+its cell `#` and the text of its cell *Settlement*, the columns found by their names.
 
 A row number is every number in the copied section that stands after the word `row` or `rows`, in
 any case of its letters: the first number after the word and each further number joined to it by
@@ -20,17 +22,20 @@ with that number.
 The block stands right under the copied section: the marker line
 `Rows of the task's *Settlements to record* that the section above names:` and under it one list
 item for each number, `- row <n> — <the text of that row's cell Settlement>`, with ` — <identifier>`
-after the words where the entry stands. A line counts for row <n> where its text after
-`- row <n> — ` begins with the cell's words, every run of whitespace taken as one space; what
-follows them is not checked, so the script never checks an identifier.
+after the words where the entry stands. The block ends at the first line under the marker that is
+neither a list item nor blank, so text written under it is no part of it. A line counts for
+row <n> where its text after `- row <n> — ` begins with the cell's words, every run of whitespace
+taken as one space; what follows them is not checked, so the script never checks an identifier.
 
 Exit code: 0 where every number has its line, and after --fix once the lines are written; 1 where
-one or more lack it, printing on stdout the marker line where the handoff lacks it and each missing
-line, ready to paste; 2 with `Error: <message>` on stderr for a call that is wrong, a file that
-cannot be read as UTF-8, a handoff with no copied section, and a task without the heading, the
-table or one of its two columns, the message naming the file and the field. With --fix the script
-writes the marker line where the handoff lacks it and the missing lines at the end of the block, in
-the order of their numbers, and changes nothing else of the file; without --fix it writes nothing.
+one or more lack it, printing on stdout the marker line where the section lacks it and each missing
+line, ready to paste, each section that lacks lines under a line `Under "<its opening line>":`
+where the handoff holds more than one; 2 with `Error: <message>` on stderr for a call that is
+wrong, a file that cannot be read as UTF-8, a handoff with no copied section, and a task without
+the heading, the table or one of its two columns, the message naming the file and the field. With
+--fix the script writes, in each section, the marker line where it lacks it and the missing lines
+after the last list item of the block, in the order of their numbers, and changes nothing else of
+the file; without --fix it writes nothing.
 Its output is UTF-8.
 
 Standard library only.
@@ -122,22 +127,27 @@ def settlements(task: str, name: str) -> dict[int, str]:
     return table
 
 
-def copied_section(lines: list[str], name: str) -> tuple[int, int]:
-    """The index of the copied section's first line and of the line that ends it."""
+def section_end(lines: list[str], start: int) -> int:
+    """The index of the line that ends the copied section opened at `start`."""
+    for index in range(start + 1, len(lines)):
+        if lines[index].strip() == MARKER or HEADING.match(lines[index]):
+            return index
+    return len(lines)
+
+
+def copied_sections(lines: list[str], name: str) -> list[tuple[int, int]]:
+    """The index of each copied section's first line and of the line that ends it."""
     openings = [index for index, line in enumerate(lines) if line.startswith(SLICE_OPENING)]
     if not openings:
         raise CheckError(f"{name} holds no copied section: no line opens with `{SLICE_OPENING}`")
-    start = openings[0]
-    for index in range(start + 1, len(lines)):
-        if lines[index].strip() == MARKER or HEADING.match(lines[index]):
-            return start, index
-    return start, len(lines)
+    return [(start, section_end(lines, start)) for start in openings]
 
 
 def block_end(lines: list[str], first: int) -> int:
-    """The index of the next heading of level 1 to 3 from `first`, or the end of the file."""
+    """The index of the first line from `first` that is neither a list item nor blank, or the end of
+    the file."""
     for index in range(first, len(lines)):
-        if HEADING.match(lines[index]):
+        if lines[index].strip() and not lines[index].startswith("- "):
             return index
     return len(lines)
 
@@ -188,6 +198,29 @@ def with_missing(
     return lines[:at] + new + lines[at:]
 
 
+def section_lacks(
+    lines: list[str], start: int, end: int, table: dict[int, str]
+) -> tuple[int | None, list[str]]:
+    """The index of the marker line under a copied section, none where it lacks it, and the lines
+    that the section's block lacks."""
+    marker = end if end < len(lines) and lines[end].strip() == MARKER else None
+    named = named_rows("\n".join(lines[start:end]), table)
+    block = [] if marker is None else lines[marker + 1 : block_end(lines, marker + 1)]
+    return marker, missing_lines(named, table, block)
+
+
+def printed(lines: list[str], lacking: list[tuple[int, int | None, list[str]]]) -> str:
+    """What the run prints for the sections that lack lines: each section's marker line where it
+    lacks it and its missing lines, a line naming the section above them where there are several."""
+    several = len([line for line in lines if line.startswith(SLICE_OPENING)]) > 1
+    out: list[str] = []
+    for start, marker, added in lacking:
+        if several:
+            out.append(f'Under "{lines[start].strip()}":')
+        out += ([MARKER] if marker is None else []) + added
+    return "\n".join(out) + "\n"
+
+
 def main(argv: list[str] | None = None) -> int:
     arguments = sys.argv[1:] if argv is None else argv
     for stream in (sys.stdout, sys.stderr):
@@ -200,23 +233,23 @@ def main(argv: list[str] | None = None) -> int:
         bom = "﻿" if raw.startswith("﻿") else ""
         eol = "\r" if "\r\n" in raw else ""
         lines = raw[len(bom) :].split("\n")
-        start, end = copied_section(lines, str(handoff_path))
-        marker = end if end < len(lines) and lines[end].strip() == MARKER else None
-        named = named_rows("\n".join(lines[start:end]), table)
-        block = [] if marker is None else lines[marker + 1 : block_end(lines, marker + 1)]
-        added = missing_lines(named, table, block)
-        if added and fix:
-            text = bom + "\n".join(with_missing(lines, start, end, marker, added, eol))
-            handoff_path.write_bytes(text.encode("utf-8"))
-            print(f"wrote {len(added)} missing line(s) to {handoff_path}")
+        sections = copied_sections(lines, str(handoff_path))
+        found = [(start, end, *section_lacks(lines, start, end, table)) for start, end in sections]
+        lacking = [(start, end, marker, added) for start, end, marker, added in found if added]
+        if lacking and fix:
+            for start, end, marker, added in reversed(lacking):
+                lines = with_missing(lines, start, end, marker, added, eol)
+            handoff_path.write_bytes((bom + "\n".join(lines)).encode("utf-8"))
+            total = sum(len(added) for _, _, _, added in lacking)
+            print(f"wrote {total} missing line(s) to {handoff_path}")
             return 0
     except (CheckError, OSError) as error:
         print(f"Error: {error}", file=sys.stderr)
         return 2
-    if not added:
+    if not lacking:
         return 0
-    marker_lines = [] if marker is not None else [MARKER]
-    sys.stdout.write("\n".join(marker_lines + added) + "\n")
+    shown = [(start, marker, added) for start, _, marker, added in lacking]
+    sys.stdout.write(printed(lines, shown))
     return 1
 
 
