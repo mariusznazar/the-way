@@ -494,6 +494,16 @@ class DecisionIndexTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("Listed in full: 2.", read_text(self.out))
 
+    def test_output_in_a_directory_that_does_not_exist_is_written_and_exits_0(self):
+        # Exit code 0 when the script has written the file, as the description at the head of
+        # decision_index.py gives; the script makes the missing directories of PATH first.
+        self.write_log(TWO_SECTIONS)
+        out = os.path.join(self.tmp.name, "missing", "sub", "index.md")
+        result = self.run_index(["--section", "Saving", "--output", out, self.root])
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(os.path.isfile(out), "no file written")
+        self.assertIn("A game is saved to one file.", read_text(out))
+
     def test_missing_log_is_an_error_naming_the_file(self):
         result = self.index("--part", "core")
         self.assert_error(result, "foundations/decisions.md")

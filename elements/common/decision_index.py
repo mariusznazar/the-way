@@ -8,7 +8,8 @@ Usage, from the root of a product or from anywhere; the script runs from the-way
 
 ROOT is a directory of the product, the working directory by default. The script reads
 `foundations/decisions.md` under it, with or without a byte-order mark and with CRLF or LF line
-endings, and writes the file named by --output in UTF-8. It reads nothing else and needs no git.
+endings, and writes the file named by --output in UTF-8, first creating the missing directories of
+that file's path. It reads nothing else and needs no git.
 
 The selection is given by switches, and the decisions it takes are listed in the order of the log:
 
@@ -52,6 +53,7 @@ import collections
 import os
 import re
 import sys
+from pathlib import Path
 
 from foundation_check import binding, blocks, fields, items, located
 
@@ -356,6 +358,7 @@ def main(argv=None):
         args = parser().parse_args(argv)
         text = run(args)
         try:
+            Path(args.output).parent.mkdir(parents=True, exist_ok=True)
             with open(args.output, "w", encoding="utf-8", newline="\n") as handle:
                 handle.write(text)
         except OSError as error:
