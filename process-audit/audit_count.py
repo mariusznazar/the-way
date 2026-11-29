@@ -148,13 +148,20 @@ series that ends there.
 
 Each series gives, before its rows per version, an image of all its cycles and, where a fixed issue
 of the register has cycles on both sides of its fix inside the series, a comparison before and after
-that fix (WAY-339, WAY-417). The image of a series of the cost: its cycles, those with a known cost
-and the median cost of those; of a series of the count of remarks: its cycles, Q1, the plans read
-and Q2. An image sets no two groups against each other, so it has no Q3. The comparison gives each
-side, the cycles on the versions that lack the fix and those on the versions that hold it, as the
-image gives it, and Q3 beside the side after for the cost. Then the rows per version: per version
-of a series of the cost, the median cost at constant prices of its cycles with a known cost, and
-the answer Q3; per version of a series of the count of remarks, the answers Q1 and Q2. Q2 and Q3
+that fix (WAY-339, WAY-417). The image of a series of the cost: for each repository that has cycles
+in the series, one row with its cycles, those with a known cost and the median cost of those, the
+repositories in the order of their keys, since no median joins the cycles of two products (WAY-339);
+of a series of the count of remarks: its cycles, Q1, the plans read and Q2. An image sets no two
+groups against each other, so it has no Q3. The comparison gives each side, the cycles on the
+versions that lack the fix and those on the versions that hold it, as the image gives it, and Q3
+beside the side after for the cost; in a series of the cost it gives, for each issue, a pair of rows
+for each repository that has cycles on both sides of the fix inside the series, each side the
+repository's own cycles, and no pair for a repository with cycles on one side only. Then the rows
+per version: per version of a series of the cost, for each repository that has cycles on it, the
+median cost at constant prices of its cycles with a known cost, and the answer Q3 set against the
+same repository's row of the previous version of the series, `unknown`, with its reason in
+*Unknown values*, where that version has no cycle of the repository or a median is not known; per
+version of a series of the count of remarks, the answers Q1 and Q2. Q2 and Q3
 are `yes`, `no` or `unknown`. Q1 of a group of cycles, a version, a series or a side of a
 comparison, is the number of its cycles that answer yes, the number that answer no and the number
 that answer unknown (`yes n · no n · unknown n`), never one word taken from them (WAY-417); a cycle
@@ -193,9 +200,9 @@ before the word `slices`, as in `8 slices`, and where there is none or more than
 and the sub-items of *Slices returned too large* (`none` is 0); the answer is yes where three times
 the sum of too-large slices is above the sum of planned slices, and unknown where the plan of a
 cycle that has one is not read, since its slices could change the answer. Q3, the cost falls: the
-median against the previous version of the same series, yes where lower, unknown where there is
-none; in the comparison before and after a fix, the median of the side after against that of the
-side before, with the same answers.
+median of a repository against that of the same repository on the previous version of the same
+series, yes where lower, unknown where there is none; in the comparison before and after a fix, the
+median of the repository's side after against that of its side before, with the same answers.
 
 The measure versions (WAY-339, WAY-350): the same versions, in their own series, one kind of
 series for each instrument. As the series above, each opens with an image of all its cycles, which

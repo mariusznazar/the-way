@@ -229,10 +229,13 @@ one of three outcomes: the human weighs it further, decides on a step, or sets i
    where it has one, the comparison before and after a fix, as the matter the human weighs, and
    the rows per version after them (WAY-339, WAY-417):
    - *The image* of a series is what its kind carries over all the cycles of the series, in one
-     row. A series of the cost gives its cycles, those with a known cost and their median cost at
-     constant prices; a series of the count of remarks gives its cycles, Q1, *Plans read*, the
-     slices planned and returned too large and Q2. An image sets no two groups against each other,
-     so it holds no Q3 and no fall.
+     row. A series of the cost gives, in a row for each repository that has cycles in the series,
+     the repository's cycles, those with a known cost and their median cost at constant prices: the
+     audit shows the cost apart for each repository, since the cycles of two products cost so
+     differently that a median over both lies between them and moves with one cycle (WAY-339). A
+     series of the count of remarks gives its cycles, Q1, *Plans read*, the slices planned and
+     returned too large and Q2. An image sets no two groups against each other, so it holds no Q3
+     and no fall.
    - *The comparison before and after a fix* stands under the image, for each issue of *Fixed
      issues* that has a fix commit and has cycles on both sides of its fix inside the series, as a
      pair of rows, the issues in the order of the register: the cycles on the versions that lack
@@ -240,12 +243,18 @@ one of three outcomes: the human weighs it further, decides on a step, or sets i
      *after*). The version a cycle ran on decides its side, never its date, and a cycle whose
      version git cannot place stands on neither side; *Unknown values* gives the reason. Each side
      gives what the image gives, and the answer Q3 of a series of the cost stands beside the side
-     after alone. A series of the count of remarks gives the two sides and no answer of its own. A
-     change of the process with no fixed issue in the register gets no comparison, and the audit
-     holds none for it.
-   - *The rows per version* come last: a series of the cost shows the median cost at constant
-     prices of each version and its answer Q3, set against the previous version of its series; a
-     series of the count of remarks shows Q1 and Q2 of each version.
+     after alone. A series of the cost gives, for each issue, a pair of rows for each repository
+     that has cycles on both sides of the fix inside the series, each side the repository's own
+     cycles and Q3 set against that repository's side before, and no pair for a repository with
+     cycles on one side only. A series of the count of remarks gives the two sides and no answer of
+     its own. A change of the process with no fixed issue in the register gets no comparison, and
+     the audit holds none for it.
+   - *The rows per version* come last: a series of the cost shows, for each version, a row for
+     each repository that has cycles on it, with its median cost at constant prices and its answer
+     Q3, set against the row of the same repository of the previous version of its series, and
+     `unknown`, with its reason in *Unknown values*, where that version has no cycle of the
+     repository or a median is not known; a series of the count of remarks shows Q1 and Q2 of each
+     version. The three tables of a series of the cost start with the column *Repository*.
 
    A number of one kind of series is never set beside a number of the other. The answers are these
    (WAY-417). Q1 of a group of cycles — a version, a whole series, one side of a comparison — is

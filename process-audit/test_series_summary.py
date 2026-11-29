@@ -42,6 +42,11 @@ def cycle(**fields) -> Cycle:
     return Cycle("product", "a-task", "0" * 40, "2026-11-11", **fields)
 
 
+def of(repository, **fields) -> Cycle:
+    """A cycle of the repository with the key `repository`, with the fields a test gives."""
+    return Cycle(repository, "a-task", "0" * 40, "2026-11-11", **fields)
+
+
 def planned(slices, large) -> Cycle:
     """A cycle whose plan is read: `slices` planned, `large` returned too large."""
     return cycle(planned=slices, too_large=large)
@@ -61,6 +66,8 @@ class Median(unittest.TestCase):
 
 
 class CostImage(unittest.TestCase):
+    # The expected rows of this class gained the first cell, the repository, with the requirement
+    # that the cost of a series stands apart for each repository (the task's To do 6, WAY-339).
     def test_the_image_gives_the_cycles_those_with_a_known_cost_and_their_median(self):
         # Four cycles of two versions, two each; the cost of one is unknown. The known costs 4, 1
         # and 2 sort to 1, 2, 4: the median is 2.
@@ -70,22 +77,51 @@ class CostImage(unittest.TestCase):
             cycle(cost=None),
             cycle(cost=Decimal(2)),
         ]
-        self.assertEqual([["4", "3", "2.000000"]], cost_image(cycles))
+        self.assertEqual([["product", "4", "3", "2.000000"]], cost_image(cycles))
 
     def test_the_median_of_an_even_number_of_known_costs_is_the_mean_of_the_middle_two(self):
         # 1 and 2 dollars: the mean of the two is 1.5.
         cycles = [cycle(cost=Decimal(2)), cycle(cost=Decimal(1))]
-        self.assertEqual([["2", "2", "1.500000"]], cost_image(cycles))
+        self.assertEqual([["product", "2", "2", "1.500000"]], cost_image(cycles))
 
     def test_a_series_with_no_known_cost_has_no_median(self):
-        self.assertEqual([["2", "0", "unknown"]], cost_image([cycle(), cycle()]))
+        self.assertEqual([["product", "2", "0", "unknown"]], cost_image([cycle(), cycle()]))
 
     def test_a_series_of_one_cycle_gives_its_cost(self):
-        self.assertEqual([["1", "1", "0.250000"]], cost_image([cycle(cost=Decimal("0.25"))]))
+        self.assertEqual(
+            [["product", "1", "1", "0.250000"]], cost_image([cycle(cost=Decimal("0.25"))])
+        )
 
     def test_the_image_holds_no_question_q3_and_no_fall(self):
         [row] = cost_image([cycle(cost=Decimal(2)), cycle(cost=Decimal(1))])
-        self.assertEqual(3, len(row))
+        self.assertEqual(4, len(row))
+
+    def test_each_repository_has_its_own_row_and_its_own_median(self):
+        # decision: WAY-339 "Only the cost and the total time of a run of the gate stand apart"
+        # loop2: 100, 60 and 80 dollars, median 80. the-way: 10, 20 and one unknown, median 15.
+        # The two groups together, 60, 10, 20, 80 and 100, would give 60, which neither group has.
+        cycles = [
+            of("the-way", cost=Decimal(10)),
+            of("loop2", cost=Decimal(100)),
+            of("the-way", cost=Decimal(20)),
+            of("loop2", cost=Decimal(60)),
+            of("the-way", cost=None),
+            of("loop2", cost=Decimal(80)),
+        ]
+        self.assertEqual(
+            [["loop2", "3", "3", "80.000000"], ["the-way", "3", "2", "15.000000"]],
+            cost_image(cycles),
+        )
+
+    def test_the_repositories_stand_in_the_order_of_their_keys_not_of_their_cycles(self):
+        cycles = [of("b", cost=Decimal(1)), of("c", cost=Decimal(2)), of("a", cost=Decimal(3))]
+        self.assertEqual(["a", "b", "c"], [row[0] for row in cost_image(cycles)])
+
+    def test_a_repository_with_no_known_cost_has_a_row_with_no_median(self):
+        cycles = [of("a", cost=None), of("b", cost=Decimal(2))]
+        self.assertEqual(
+            [["a", "1", "0", "unknown"], ["b", "1", "1", "2.000000"]], cost_image(cycles)
+        )
 
 
 class Q1Numbers(unittest.TestCase):
@@ -298,6 +334,9 @@ FIX = "a" * 40
 
 
 class CostComparison(unittest.TestCase):
+    # The expected rows of this class gained the repository as the first cell, and the value of an
+    # unknown answer names the repository, with the requirement that the cost of a series stands
+    # apart for each repository (the task's To do 6, WAY-339).
     def test_each_side_is_an_image_of_its_cycles_and_q3_stands_beside_the_side_after(self):
         # Before the fix, costs 4 and 2: 2 cycles, 2 known, median 3. After it, costs 1 and
         # unknown: 2 cycles, 1 known, median 1. The median after, 1, is lower than 3: Q3 is yes.
@@ -306,8 +345,8 @@ class CostComparison(unittest.TestCase):
         result = cost_comparison("slow", FIX, before, after)
         self.assertEqual(
             [
-                ["slow", FIX, "before", "2", "2", "3.000000", "—"],
-                ["slow", FIX, "after", "2", "1", "1.000000", "yes"],
+                ["product", "slow", FIX, "before", "2", "2", "3.000000", "—"],
+                ["product", "slow", FIX, "after", "2", "1", "1.000000", "yes"],
             ],
             result.rows,
         )
@@ -318,15 +357,19 @@ class CostComparison(unittest.TestCase):
         for after, median in ((Decimal(2), "2.000000"), (Decimal(3), "3.000000")):
             with self.subTest(after=after):
                 result = cost_comparison("slow", FIX, [cycle(cost=Decimal(2))], [cycle(cost=after)])
-                self.assertEqual(["slow", FIX, "after", "1", "1", median, "no"], result.rows[1])
+                self.assertEqual(
+                    ["product", "slow", FIX, "after", "1", "1", median, "no"], result.rows[1]
+                )
 
     def test_a_side_with_no_known_cost_gives_unknown_with_its_reason(self):
         result = cost_comparison("slow", FIX, [cycle(cost=Decimal(2))], [cycle(), cycle()])
-        self.assertEqual(["slow", FIX, "after", "2", "0", "unknown", "unknown"], result.rows[1])
+        self.assertEqual(
+            ["product", "slow", FIX, "after", "2", "0", "unknown", "unknown"], result.rows[1]
+        )
         self.assertEqual(
             [
                 (
-                    "cost falls after the fix of issue `slow`",
+                    "cost falls after the fix of issue `slow`, repository product",
                     "the median of the cost after the fix is not known",
                 )
             ],
@@ -344,6 +387,59 @@ class CostComparison(unittest.TestCase):
         self.assertEqual([], cost_comparison("slow", FIX, [cycle(cost=Decimal(1))], []).rows)
         self.assertEqual([], cost_comparison("slow", FIX, [], [cycle(cost=Decimal(1))]).rows)
         self.assertEqual([], cost_comparison("slow", FIX, [], []).unknown)
+
+    def test_each_repository_with_cycles_on_both_sides_has_a_pair_set_against_its_own_side(self):
+        # decision: WAY-339 "Only the cost and the total time of a run of the gate stand apart"
+        # loop2: before 100 and 60 (median 80), after 90 and 50 (median 70): yes. the-way: before
+        # 10 and 20 (median 15), after 30 and 40 (median 35): no. Together, before 100, 60, 10 and
+        # 20 (median 40) and after 90, 50, 30 and 40 (median 45) would give one `no` for both.
+        before = [
+            of("the-way", cost=Decimal(10)),
+            of("loop2", cost=Decimal(100)),
+            of("the-way", cost=Decimal(20)),
+            of("loop2", cost=Decimal(60)),
+        ]
+        after = [
+            of("the-way", cost=Decimal(30)),
+            of("loop2", cost=Decimal(90)),
+            of("the-way", cost=Decimal(40)),
+            of("loop2", cost=Decimal(50)),
+        ]
+        result = cost_comparison("slow", FIX, before, after)
+        self.assertEqual(
+            [
+                ["loop2", "slow", FIX, "before", "2", "2", "80.000000", "—"],
+                ["loop2", "slow", FIX, "after", "2", "2", "70.000000", "yes"],
+                ["the-way", "slow", FIX, "before", "2", "2", "15.000000", "—"],
+                ["the-way", "slow", FIX, "after", "2", "2", "35.000000", "no"],
+            ],
+            result.rows,
+        )
+        self.assertEqual([], result.unknown)
+
+    def test_a_repository_with_cycles_on_one_side_only_has_no_pair(self):
+        # decision: WAY-339 "Only the cost and the total time of a run of the gate stand apart"
+        # loop2 has cycles on both sides; the-way only before the fix, and new-product only after.
+        before = [of("loop2", cost=Decimal(4)), of("the-way", cost=Decimal(9))]
+        after = [of("loop2", cost=Decimal(2)), of("new-product", cost=Decimal(1))]
+        result = cost_comparison("slow", FIX, before, after)
+        self.assertEqual(["loop2", "loop2"], [row[0] for row in result.rows])
+        self.assertEqual([], result.unknown)
+
+    def test_the_unknown_answer_of_a_repository_names_it(self):
+        # alpha is known on both sides; beta has no known cost after the fix.
+        before = [of("alpha", cost=Decimal(4)), of("beta", cost=Decimal(3))]
+        after = [of("alpha", cost=Decimal(2)), of("beta", cost=None)]
+        result = cost_comparison("slow", FIX, before, after)
+        self.assertEqual(
+            [
+                (
+                    "cost falls after the fix of issue `slow`, repository beta",
+                    "the median of the cost after the fix is not known",
+                )
+            ],
+            result.unknown,
+        )
 
 
 class CountComparison(unittest.TestCase):

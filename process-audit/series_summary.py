@@ -7,17 +7,21 @@ runs of the gate (`gate_values`), Q1 as the numbers of the cycles that answer ea
 and Q2 as the sums of the slices of the plans (`plan_sums`). The image of a series is made of those
 figures over all the cycles of the series, as the cells of its table: `cost_image`, `count_image`,
 `mechanism_image` and `gate_image`, each taking the list of cycles of one series of its kind. An
-image sets no two groups against each other, so it carries no answer Q3 and no fall. The cycles it
-reads are those of `record_reading.py`; it reads no file and runs no command. It is imported, never
-run, and runs nothing when imported. Standard library only.
+image sets no two groups against each other, so it carries no answer Q3 and no fall. The image of a
+series of the cost has a row for each repository that has cycles in the series, the repositories in
+the order of their keys (`by_repository`), since no median joins the cycles of two products
+(WAY-339). The cycles it reads are those of `record_reading.py`; it reads no file and runs no
+command. It is imported, never run, and runs nothing when imported. Standard library only.
 
 The comparison before and after a fix is made of the same figures for two groups of cycles, those
 on the versions that lack a fix and those on the versions that hold it, both of one series
 (WAY-339, WAY-417): `cost_comparison`, `count_comparison`, `mechanism_comparison` and
 `gate_comparison`, each taking the issue, its fix and the two lists of cycles, and giving the rows
 of a pair for each issue or each measure, with the answer Q3 or the fall where the kind has one,
-and the unknown answers with their reasons. Which cycles stand on which side is no business of
-this module: `version_analysis.py` decides it from the history of git.
+and the unknown answers with their reasons; the comparison of the cost gives the pair for each
+repository with cycles on both sides, and none for one with cycles on one side only. Which cycles
+stand on which side is no business of this module: `version_analysis.py` decides it from the
+history of git.
 """
 
 from __future__ import annotations
@@ -141,11 +145,29 @@ def plan_sums(cycles: list[Cycle]) -> PlanSums:
 # The image of a series: one table for each kind of series, as its rows of cells
 
 
+def by_repository(cycles: list[Cycle]) -> dict[str, list[Cycle]]:
+    """The cycles grouped by the key of their repository, the keys in their order, as the section
+    *Repositories* lists them. The series of the cost stand apart for each repository (WAY-339)."""
+    found: dict[str, list[Cycle]] = {}
+    for cycle in cycles:
+        found.setdefault(cycle.repository, []).append(cycle)
+    return dict(sorted(found.items()))
+
+
+def known_costs(cycles: list[Cycle]) -> list[Decimal]:
+    """The costs of the cycles that have one."""
+    return [cycle.cost for cycle in cycles if cycle.cost is not None]
+
+
 def cost_image(cycles: list[Cycle]) -> list[list[str]]:
-    """The image of a series of the cost: its cycles, those with a known cost, and the median cost
-    of those. One row."""
-    costs = [cycle.cost for cycle in cycles if cycle.cost is not None]
-    return [[str(len(cycles)), str(len(costs)), money(median_of(costs))]]
+    """The image of a series of the cost: for each repository that has cycles in it, its key, its
+    cycles, those with a known cost, and the median cost of those, the rows in the order of the
+    keys. The cost of two repositories is never joined into one median (WAY-339)."""
+    rows = []
+    for key, mine in by_repository(cycles).items():
+        costs = known_costs(mine)
+        rows.append([key, str(len(mine)), str(len(costs)), money(median_of(costs))])
+    return rows
 
 
 def count_image(cycles: list[Cycle]) -> list[list[str]]:
@@ -244,19 +266,23 @@ def side_rows(
 
 
 def cost_comparison(name: str, fix: str, before: list[Cycle], after: list[Cycle]) -> Comparison:
-    """The comparison of the cost for a fix: the pair of rows of the issue, where cycles stand on
-    both sides, each side as the image of a series of the cost gives it and Q3 beside the side
-    after, `yes` where its median cost is lower."""
-    if not before or not after:
-        return Comparison()
-    medians = [
-        median_of([cycle.cost for cycle in cycles if cycle.cost is not None])
-        for cycles in (before, after)
-    ]
-    answer, why = falls_between(medians[0], medians[1], "the cost")
-    unknown = [(f"cost falls after the fix of issue `{name}`", why)] if why else []
-    rows = side_rows(name, fix, [], [cost_image(before)[0], cost_image(after)[0]], answer)
-    return Comparison(rows, unknown)
+    """The comparison of the cost for a fix: for each repository with cycles on both sides, in the
+    order of the keys, the pair of rows of the issue that starts with the repository, each side as
+    the image of a series of the cost gives it for that repository and Q3 beside the side after,
+    `yes` where the median cost of the repository's cycles is lower than that of its cycles before
+    the fix. A repository with cycles on one side only has no pair (WAY-339)."""
+    sides = [by_repository(before), by_repository(after)]
+    result = Comparison()
+    for key in sorted(sides[0].keys() & sides[1].keys()):
+        cycles = [side[key] for side in sides]
+        medians = [median_of(known_costs(each)) for each in cycles]
+        answer, why = falls_between(medians[0], medians[1], "the cost")
+        if why:
+            value = f"cost falls after the fix of issue `{name}`, repository {key}"
+            result.unknown.append((value, why))
+        cells = [cost_image(each)[0][1:] for each in cycles]
+        result.rows += [[key, *row] for row in side_rows(name, fix, [], cells, answer)]
+    return result
 
 
 def count_comparison(name: str, fix: str, before: list[Cycle], after: list[Cycle]) -> Comparison:
