@@ -245,8 +245,10 @@ sub-item of the round in the record's *Review rounds* says whether the round had
 review of the fix found new included, carries the mark `Contradiction: yes`, `no` where none does
 (WAY-404). The message that dispatches or resumes the agent of a fix, and the
 one of the review of that fix, names the findings file by its path in `reports/`, as
-`reports/<file>.md`, besides the handoff that names it, and no other message does: the audit of
-the process ties a turn to its fix round by that path (WAY-337). No handoff tells an agent to run
+`reports/<file>.md`, besides the handoff that names it, as do the message of a correction after
+the human's remarks and the one of its review, which name the file of the remarks,
+`reports/correction-<n>-remarks.md`, and no other message does: the audit of the process ties a turn
+to its fix round by that path (WAY-337). No handoff tells an agent to run
 the product's gate; its run is yours or CI's (step 10, WAY-160).
 
 In Claude Code, dispatch each stage agent as an agent of one of the pinned the-way's two types:
