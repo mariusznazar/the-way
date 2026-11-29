@@ -303,7 +303,9 @@ one of three outcomes: the human weighs it further, decides on a step, or sets i
    `Total time of the run (<repository>)`, and for each directory any run has: the audit shows the
    total apart for each repository, since the runs of two products check other directories and no
    median joins them (WAY-339). The totals stand first, in the order of the repositories' keys, and
-   the directories after them, each directory keeping its one row. Under it stands,
+   the directories after them, each directory keeping its one row. An image of the gate times of a
+   series that holds no run has no row, only the header, and the rows per version, with the reason
+   in *Unknown values*, say that no run gave a time. Under it stands,
    where the series has one, the comparison before and after a fix, a pair of rows for each measure
    with *Falls* beside the side after, `yes` where its median is lower than that of the side
    before; for the mechanism measures it stands where a cycle of either side gives a value of any

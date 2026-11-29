@@ -717,6 +717,26 @@ class GateComparison(unittest.TestCase):
         )
         self.assertEqual([], result.unknown)
 
+    def test_the_totals_of_the_comparison_stand_in_the_order_of_their_keys_not_of_their_labels(
+        self,
+    ):
+        # Break caught: the totals of the comparison sorted by their label. Of the keys `a` and
+        # `a b`, `a` comes first; the labels end `(a)` and `(a b)`, where a space sorts before the
+        # bracket.
+        before = [
+            of("a b", gate_timed=[run(0, "1.000")]),
+            of("a", gate_timed=[run(0, "2.000")]),
+        ]
+        after = [
+            of("a b", gate_timed=[run(0, "3.000")]),
+            of("a", gate_timed=[run(0, "4.000")]),
+        ]
+        rows = gate_comparison("slow", FIX, before, after).rows
+        self.assertEqual(
+            ["Total time of the run (a)"] * 2 + ["Total time of the run (a b)"] * 2,
+            [row[3] for row in rows],
+        )
+
     def test_a_repository_whose_runs_stand_on_one_side_only_has_its_total_with_an_unknown_fall(
         self,
     ):
