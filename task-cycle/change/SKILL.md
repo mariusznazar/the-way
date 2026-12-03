@@ -37,19 +37,20 @@ Read what your dispatch names; the orchestrator has selected it for your work (W
 - Every file you change, whole, before you change it — of a file of the foundation, the entries you
   change and the section a new entry goes into, by the ranges your dispatch names.
 
-Where your change alters what a file states — a count, a name, a list, a path — search the whole
-repository for the other places that state it, so that none is left saying the old thing (WAY-420).
-A place counts where it states it as what holds today, an example of a rule of today included,
-such as one in a decision's *Verification*; the records of earlier cycles, the *Rationale* and
-*Rejected* of decisions and quotations of the old text stay as they are. Report the search as
-section 6 gives, and change the places it finds as far as what you make allows:
+Where the change, slice, fix or correction you make alters what a file states — a count, a name, a
+list, a path — search the whole repository for the other places that state it, so that none is left
+saying the old thing (WAY-420). A place counts where it states it as what holds today, an example
+of a rule of today included, such as one in a decision's *Verification*; the records of earlier
+cycles, the *Rationale* and *Rejected* of decisions and quotations of the old text stay as they
+are. Report the search as section 6 gives, and change the places it finds as far as what you make
+allows:
 
 - the whole change as the one author: every such place;
 - a slice: the places in the files of your *Change*; name each other one in your report with its
   file and place, and change it only where the orchestrator sends you back to it;
 - the fix of a review's findings, or a correction: every place that states what your fix or
-  correction itself altered, and nothing else — another defect the search shows you name in your
-  report.
+  correction itself altered, and no other the search shows — another defect it shows you name in
+  your report without correcting it.
 
 Where you need something the dispatch does not name — a decision, an invariant, a passage of the
 task, the guidelines of a part it did not cover — reach for it selectively: search for its

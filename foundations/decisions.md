@@ -7592,20 +7592,22 @@ so, the orchestrator sets, by the measure of that decision.
   decision:
   - complies: the one author of a change that adds a fourth check to a list of three changes the
     count in the two other files that state it, one of them an example in the *Verification* of a
-    decision, and leaves as they are the record of an earlier cycle and the *Rejected* of a decision
-    that name three; a fix that renames a script changes every place that names it, in files that
-    no finding names too, and only names in its report a wrong sentence on another matter that its
-    search met; the executor of a slice changes the places in the files of its *Change* and names a
-    place outside them; the orchestrator sends the same executor back to change a place whose file
-    no slice's *Change* holds, adds a place whose file the *Change* of a later slice holds to the
+    decision, and leaves as they are the record of an earlier cycle, a quotation of the old text and
+    the *Rejected* of a decision that name three; a fix that renames a script changes every place
+    that names it, in files that no finding names too, and only names in its report a wrong sentence
+    on another matter that its search met; the executor of a slice changes the places in the files
+    of its *Change* and names a place outside them; the orchestrator sends the same executor back to change a place whose file
+    no slice's *Change* holds, and that executor names the file in its report as changed outside its
+    *Change*; the orchestrator adds a place whose file the *Change* of a later slice holds to the
     *Goal* of that slice, and, for a place whose file only the *Change* of a slice already made
     holds, adds a slice at the end of the plan and sets its class;
   - violates: an author changes a count only where the task points and leaves its other statements;
     a fix leaves the old name in a file it did not otherwise touch and lists it for the human; a fix
     corrects another defect that its search met; the executor of a slice changes a file outside its
-    *Change* before the orchestrator sends it back to it; the orchestrator hands a place that an
-    executor named to the fix after a review; an agent rewrites the record of an earlier cycle or
-    the *Rejected* of an earlier decision to the new count.
+    *Change* before the orchestrator sends it back to it; the orchestrator dispatches the next
+    slice with a named place not yet settled, or hands such a place to the fix after a review; an
+    agent rewrites the record of an earlier cycle or the *Rejected* of an earlier decision to the
+    new count.
 - **Origin:** none
 
 *Rationale:* a place left stating the old count or name says in one file what another denies, and

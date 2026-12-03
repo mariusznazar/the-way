@@ -207,7 +207,7 @@ Write the plan in this form; the script reads the slice headings and the fields 
   *Goal* of the leaving slice names the slice that takes the walk over and the requirements of the
   task it leaves to it, as passages of the task. The section of the slice that takes it over says
   that its walk covers those requirements too, and its *Read* names those passages. Its executor
-  draws the cases from them (WAY-407); the plan writes no ready case.
+  draws the cases from them (WAY-407); the plan writes no ready case of that walk.
 - Where a slice adds to a function or a file that stands over the threshold of the rule of size in
   the product's coding guidelines (WAY-365), the plan begins with a slice that moves a part of that
   function or file out without a change of behaviour, and the slice that adds depends on it. Read
