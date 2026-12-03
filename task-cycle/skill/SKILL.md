@@ -293,9 +293,10 @@ unclear, or `none` — stand in the report (WAY-148, WAY-260). A run that a repo
 stopped as unfinished 30 minutes after it started (WAY-255) goes into the record's Events with its
 command, and the check it stood for is entered as one that did not run, which the request names and
 never reads as passed (WAY-160). In every report read
-its checks, reaches, unread material, searches and working copies; read the rest of it where the
-status is other than `done`. A reach shows where your selection fell short: add what it found to the
-handoffs that follow. Where a report says that something its handoff names stayed unread or was read
+its checks, reaches, unread material, searches and working copies, and in the report of a fix or a
+correction its **Defects left uncorrected**; read the rest of it where the status is other than
+`done`. A reach shows where your selection fell short: add what it found to the handoffs that
+follow. Where a report says that something its handoff names stayed unread or was read
 in part, decide before you act on its status: resume the agent to read it, carry the gap into the
 handoff of the next agent able to judge it, or record an autonomous choice saying why it bears on
 nothing the agent judged. Going on at the status alone would let an unread decision pass through a
@@ -483,7 +484,9 @@ cannot choose a model, dispatch as it allows and record that the class was not a
    - **Plan.** Where the plan lists *Foundation entries*, write slice 1's base first, then dispatch
      a fresh agent with `make-change` for those entries, recorded in the row `Foundation entries`
      of *Slices*; slice 1's range starts at that base, so whichever review judges slice 1 covers
-     the entries. Then make the slices one after another, in the plan's order. For each slice:
+     the entries. Before you dispatch slice 1, settle each place its report names outside the
+     files of its entries as `task-cycle/skill/planning.md` gives (WAY-420). Then make the slices
+     one after another, in the plan's order. For each slice:
      1. write its base, from `git rev-parse HEAD`, in its row of *Slices* before you dispatch it;
      2. dispatch a fresh executor with `make-change`, on the class of model the slice's *Model*
         sets (WAY-229) — `cheaper` than yours, `same` as yours or the `strongest` available, on
@@ -499,14 +502,18 @@ cannot choose a model, dispatch as it allows and record that the class was not a
         (each path pattern there covers every changed file it matches)
         and, for slice 1, the plan's *Foundation entries*, and each check of the report with its
         command and exit code, and for each failing test it names the result on the slice's base,
-        its **Unread material**, its **Searches not found or unclear** and its own-work check.
+        its **Unread material**, its **Searches not found or unclear**, its **Other places that
+        state what changed** and its own-work check.
         Uncommitted work returns to the executor to commit, and a check without
         its command or exit code, a failing test named without its result on the base, or a report
         missing one of these sections, returns the report for
         repair (WAY-148, WAY-164, WAY-260); any other mismatch goes as
         information to the review that judges the slice and does not return it; a test that its
-        report shows failing on the base too, and that no *Goal* names, is handled as
-        `task-cycle/skill/planning.md` gives.
+        report shows failing on the base too, and that no *Goal* names, and a place outside the
+        slice's *Change* that its report names as stating what the slice altered, are handled as
+        `task-cycle/skill/planning.md` gives, and a file outside *Change* that a report names as
+        changed there because you sent its agent back to it, the agent of the plan's *Foundation
+        entries* in the range of slice 1 included, is no mismatch with *Change*.
         The mechanical check fails where the range holds no commit, or where a repair the
         executor was sent back for is left undone;
      4. an executor that returns `blocked` for a fact or permission no source supplies, reports a
@@ -557,9 +564,10 @@ cannot choose a model, dispatch as it allows and record that the class was not a
    `review-change`, on the range from the task's base to the head, with the frozen task, any spec
    and plan, each slice's range and whether it had a review of its
    own, the report of each executor whose slice had none with any mismatch its mechanical check
-   passed on, the report of the agent that wrote the plan's *Foundation entries* where slice 1 had
-   no review of its own, and the Minor and out-of-scope findings of the slice reviews (WAY-164);
-   where
+   passed on, the report of each executor whose slice took a walk over, also where that slice had
+   a review of its own (WAY-406), the report of the agent that wrote the plan's *Foundation
+   entries* where slice 1 had no review of its own, and the Minor and out-of-scope findings of the
+   slice reviews (WAY-164); where
    the task moved the pin, it is told of that commit and given the checks the move carried. It
    selects its own foundation and guidelines, judges every slice that had no review of its own, and
    names for each blocking finding the slice it comes from, or that it comes from none (WAY-136).
@@ -670,6 +678,11 @@ findings, the new finding marked with its grade and as found by the review of th
 the reviewer's words and its place in the code; step 13 judges it like any unfixed finding
 (WAY-289). Where the fix passes its review, the Minor findings it fixed are no longer unfixed, and
 those it left, or that its review found, go to the list.
+
+Each defect that the report of a fix or of a correction names under **Defects left uncorrected**
+goes into the list of findings outside the task's scope in the request's lower part, with the
+report's words and its place, once where the list holds it already, and step 13 judges it like any
+unfixed finding (WAY-420, WAY-289).
 
 When a blocking finding remains after the review of its fix — in any of these reviews, a slice's
 included — read `task-cycle/skill/blocked_finding.md` and follow it.

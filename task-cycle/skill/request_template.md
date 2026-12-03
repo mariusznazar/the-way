@@ -252,7 +252,8 @@ the order of their kinds.
   carries" gives as its fifth part.
 - **8.** *Unfixed findings the user or the human will feel, and errors the walk found outside the
   task's scope* (WAY-289, WAY-408): read each Minor finding that no fix made and each finding outside the task's scope, of the review of the whole change and of
-  every later review, and each Minor finding and new serious finding of a reverted fix, and judge
+  every later review, each defect a fix or a correction left uncorrected and named (WAY-420), and
+  each Minor finding and new serious finding of a reverted fix, and judge
   from the whole record — the reports of the walk through the running product and the screenshots
   included — whether the product's user or the human working with the process will feel it. Restate
   each such finding in plain words, with the question whether to fix it in this request, make a task
@@ -536,7 +537,9 @@ grade and as found by the review of the reverted fix, with the reviewer's words 
 the code (WAY-162).
 
 **Findings outside the task's scope.** The findings the reviewers marked outside the task's scope,
-each the same way, for the human to choose which become new tasks and to create them (WAY-161), and
+each the same way, for the human to choose which become new tasks and to create them (WAY-161),
+each defect that a fix or a correction named under **Defects left uncorrected** of its report,
+with the report's words and its place, once where the list holds it already (WAY-420), and
 each error outside the task's scope that the walk through the running product of an author or of the
 executor of a slice reported, with its words and where it showed (WAY-408);
 beside them, each check whose file belongs to a part outside the task's parts that failed in a cycle

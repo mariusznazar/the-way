@@ -8,6 +8,11 @@ not repeat it (WAY-406). The walk finds what the tests of the change leave out. 
 replace the tests, the own-work check of `SKILL.md` or the screenshot of `ui_check.md`, which stand
 beside it.
 
+As the executor of a slice whose *Goal* leaves the walk of some requirements of the task to a later
+slice, name those requirements in your report as left to that slice, and walk the rest. The
+requirements that an earlier slice left to your slice belong to your walk: you draw cases from them
+as from the requirements of your own slice (WAY-406).
+
 Judge first whether the change alters such behaviour, and say so in your report either way. A change
 that only rebuilds code, with no change of what a user sees, has no walk: the report says that and
 gives the one sentence why.
@@ -105,4 +110,4 @@ request puts it before the human.
 
 The report holds, as `SKILL.md` section 6 gives it, the plan with the verdict of each case, where
 you checked, what fell wrong and what you corrected with which test, what you did not check and why,
-and the errors outside the task's scope.
+the requirements you left to a later slice, and the errors outside the task's scope.

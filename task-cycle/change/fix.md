@@ -11,7 +11,9 @@ choice.
   other Minor findings (WAY-161).
 - Make the fix of a Minor finding as small as the finding asks. A fix that grows beyond its
   findings is the likeliest to draw a new serious finding, and a new Critical or Important finding
-  in a fix made for Minor findings alone gives the whole fix up.
+  in a fix made for Minor findings alone gives the whole fix up. Changing the other places that
+  state what your fix itself altered, as section 1 of `SKILL.md` gives, is no such growth: a place
+  left saying the old thing is an effect of the same change (WAY-420).
 
 ## A finding of a reserved choice
 

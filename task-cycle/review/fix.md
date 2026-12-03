@@ -22,7 +22,10 @@ the fix itself broke, code that passes a test without meeting the requirement am
 Minor finding that remains, or that you find new in the fix diff, blocks nothing; in a fix whose
 file holds Minor findings alone, only a new Critical or Important finding fails the review
 (WAY-162).
-An issue outside the fix diff is a Minor or out-of-scope note; it does not reopen the review.
+An issue outside the fix diff is a Minor or out-of-scope note; it does not reopen the review. A
+place that still states what the fix itself altered, and that the fix left unchanged, is no such
+issue, also outside the diff: the fix was to change it (WAY-420), so it is a finding in the fix,
+graded as any other, and a new Critical or Important one counts as one that remains.
 
 For a correction made for the human's remarks, the remarks take the findings file's place: say for
 each whether the correction makes it, then review the correction's diff as section 2 gives.

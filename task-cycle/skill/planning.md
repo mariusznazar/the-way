@@ -12,9 +12,12 @@ where it returns an open design choice instead, continue at step 6 with its repo
 returns `reserved`, read `task-cycle/skill/reserved_return.md` and follow it. Review the
 plan for coverage of every item of the task, every row of *Settlements to record*, every
 projected entry the task carries and every check the move of the pin carried, fidelity to the
-task's sources, no code, checks that can actually run, a test that a slice's *Goal* announces it
-leaves failing standing in the *Checks* of the slice that makes it pass (WAY-136), and a size
-report in which every slice fits, by ranges of a file or not.
+task's sources, no code, checks that can actually run, every slice's *Goal* readable without the
+rest of the plan, a test that a slice's *Goal* announces it leaves failing standing in the *Checks*
+of the slice that makes it pass (WAY-136), the requirements whose walk through the running product
+a slice's *Goal* leaves to a later slice standing in the section and the *Read* of that later slice,
+the leaving slice changing something the running product does not show before the later one is made
+(WAY-406), and a size report in which every slice fits, by ranges of a file or not.
 Check each slice's *Read* against your own reading of step 2 and add to it in `plan.md` what the
 slice needs and misses — a decision of a part it touches, an invariant it reaches (WAY-62), a
 guideline file — then run the size script on the plan again; a slice it now reports too large
@@ -50,3 +53,18 @@ The handoff of a slice lists no failing test: its executor measures each test th
 its slice's base (`task-cycle/change/slice.md`). Where a report shows a test failing on the base
 too, and no *Goal* names it, give it an owner by editing the plan before the next slice is
 dispatched.
+
+A report of a slice's executor, or of the agent of the plan's *Foundation entries*, for which the
+files it writes the entries in take the place of a *Change*, may name places outside its *Change*
+that still state what it altered. As you take its work in, before you dispatch the next slice,
+settle each such place by the plan, which that agent does not see (WAY-420):
+
+- no slice's *Change* holds its file: send the same agent back to change the place, commit it and
+  name the file in its report as changed outside its *Change*;
+- the *Change* of a later slice holds its file: add the place, with what the agent altered, to the
+  *Goal* of that later slice;
+- only the *Change* of an earlier slice, already made, holds its file: add a slice at the end of the
+  plan that changes it, written as `task-cycle/plan/SKILL.md` gives a slice, its *Model* set by
+  you.
+
+No such place goes to the fix after a review, which reads its findings file and may never get it.
