@@ -7596,11 +7596,11 @@ so, the orchestrator sets, by the measure of that decision.
     the *Rejected* of a decision that name three; a fix that renames a script changes every place
     that names it, in files that no finding names too, and only names in its report a wrong sentence
     on another matter that its search met; the executor of a slice changes the places in the files
-    of its *Change* and names a place outside them; the orchestrator sends the same executor back to change a place whose file
-    no slice's *Change* holds, and that executor names the file in its report as changed outside its
-    *Change*; the orchestrator adds a place whose file the *Change* of a later slice holds to the
-    *Goal* of that slice, and, for a place whose file only the *Change* of a slice already made
-    holds, adds a slice at the end of the plan and sets its class;
+    of its *Change* and names a place outside them; the orchestrator sends the same executor back
+    to change a place whose file no slice's *Change* holds, and that executor names the file in its
+    report as changed outside its *Change*; the orchestrator adds a place whose file the *Change*
+    of a later slice holds to the *Goal* of that slice, and, for a place whose file only the
+    *Change* of a slice already made holds, adds a slice at the end of the plan and sets its class;
   - violates: an author changes a count only where the task points and leaves its other statements;
     a fix leaves the old name in a file it did not otherwise touch and lists it for the human; a fix
     corrects another defect that its search met; the executor of a slice changes a file outside its
