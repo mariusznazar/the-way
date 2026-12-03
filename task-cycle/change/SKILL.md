@@ -37,6 +37,20 @@ Read what your dispatch names; the orchestrator has selected it for your work (W
 - Every file you change, whole, before you change it — of a file of the foundation, the entries you
   change and the section a new entry goes into, by the ranges your dispatch names.
 
+Where your change alters what a file states — a count, a name, a list, a path — search the whole
+repository for the other places that state it, so that none is left saying the old thing (WAY-420).
+A place counts where it states it as what holds today, an example of a rule of today included,
+such as one in a decision's *Verification*; the records of earlier cycles, the *Rationale* and
+*Rejected* of decisions and quotations of the old text stay as they are. Report the search as
+section 6 gives, and change the places it finds as far as what you make allows:
+
+- the whole change as the one author: every such place;
+- a slice: the places in the files of your *Change*; name each other one in your report with its
+  file and place, and change it only where the orchestrator sends you back to it;
+- the fix of a review's findings, or a correction: every place that states what your fix or
+  correction itself altered, and nothing else — another defect the search shows you name in your
+  report.
+
 Where you need something the dispatch does not name — a decision, an invariant, a passage of the
 task, the guidelines of a part it did not cover — reach for it selectively: search for its
 identifier or a word and read the passage found, a foundation entry whole, never a whole file of
@@ -115,9 +129,9 @@ of this applies.
   catch it, run it and report what it showed (WAY-164).
 - Before you finish a change that alters what a screen shows, read `ui_check.md`.
 - Before you finish a change that alters behaviour a user sees in the running product — a screen,
-  an answer of an API, a command in a terminal, data the product shows — read `walkthrough.md`. The
-  one author and the executor of a slice read it; the fix of a review's findings reads nothing of
-  it (WAY-406).
+  an answer of an API, a command in a terminal, data the product shows —, or a slice whose section
+  leaves a walk to a later slice or takes one over, read `walkthrough.md`. The one author and the
+  executor of a slice read it; the fix of a review's findings reads nothing of it (WAY-406).
 - A working copy you make to check something — a worktree, a clone, a script, a prepared input —
   stands in your directory for working copies that the dispatch names, and goes before you return,
   as the dispatch's paragraph on working copies gives.
@@ -185,11 +199,18 @@ Write the full report to the dispatch's report path:
   the running product, the walk of `walkthrough.md` (the fix and a correction report no walk): the
   plan of cases with the verdict of each, where each was checked (the system,
   the browser, the address), what fell wrong, what you corrected and with which test, what you did
-  not check and why, and each error outside the task's scope; or, where the change alters no such
-  behaviour, that it alters none, with one sentence why;
+  not check and why, the requirements you left to a later slice, and each error outside the task's
+  scope; or, where the change alters no such behaviour, that it alters none, with one sentence why;
 - each reach beyond the dispatch (section 1): what, where and why;
 - each working copy you made: where it stood and that you removed it, or the remainder with its
   full path and the reason it stayed;
+- **Other places that state what changed:** the search of section 1 — what you searched for,
+  what you found, what you changed and what you only named, each with its file and place, a place
+  outside your slice's *Change* named as such, and one you changed there because the orchestrator
+  sent you back to it named as changed outside your *Change* — or `none` where your change altered
+  nothing a file states. A search that succeeded, one that found no other place included, stands
+  here and not under **Searches not found or unclear:**, whose items go word for word into the
+  process remarks of the cycle;
 - **Unread material:** each file, foundation entry or passage your dispatch names that you did not
   read whole or read in part, with what you read of it, or `none`;
 - **Searches not found or unclear:** each thing you looked for and did not find, or that was

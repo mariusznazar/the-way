@@ -499,14 +499,17 @@ cannot choose a model, dispatch as it allows and record that the class was not a
         (each path pattern there covers every changed file it matches)
         and, for slice 1, the plan's *Foundation entries*, and each check of the report with its
         command and exit code, and for each failing test it names the result on the slice's base,
-        its **Unread material**, its **Searches not found or unclear** and its own-work check.
+        its **Unread material**, its **Searches not found or unclear**, its **Other places that
+        state what changed** and its own-work check.
         Uncommitted work returns to the executor to commit, and a check without
         its command or exit code, a failing test named without its result on the base, or a report
         missing one of these sections, returns the report for
         repair (WAY-148, WAY-164, WAY-260); any other mismatch goes as
         information to the review that judges the slice and does not return it; a test that its
-        report shows failing on the base too, and that no *Goal* names, is handled as
-        `task-cycle/skill/planning.md` gives.
+        report shows failing on the base too, and that no *Goal* names, and a place outside the
+        slice's *Change* that its report names as stating what the slice altered, are handled as
+        `task-cycle/skill/planning.md` gives, and a file outside *Change* that the report names as
+        changed there because you sent the executor back to it is no mismatch with *Change*.
         The mechanical check fails where the range holds no commit, or where a repair the
         executor was sent back for is left undone;
      4. an executor that returns `blocked` for a fact or permission no source supplies, reports a

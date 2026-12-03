@@ -124,6 +124,11 @@ Write the plan in this form; the script reads the slice headings and the fields 
   (WAY-148); write it so that the agent can make the slice from that section and its *Read* alone.
   If the selected planning route yields only one useful
   slice, keep it as one; never add a slice for its own sake or divide inseparable work.
+- A slice's *Goal* is understood by an executor who reads only its section: where it rests on a
+  choice under *Choices*, it gives beside the reference the value or the ready wording of that
+  choice, copied word for word, and where it rests on what another slice does, it states in its
+  own words beside the reference what that slice brings. A paraphrase of a choice would be a second
+  account of the same value, which drifts from it.
 - *Change* names every file the slice changes or creates. When a deterministic command writes
   multiple files as one unit, list one path pattern per output directory in *Change*, each counted
   as one file; for skill entry points, the patterns are `.claude/skills/the-way-*/SKILL.md` and
@@ -196,6 +201,13 @@ Write the plan in this form; the script reads the slice headings and the fields 
   failing test is its slice's fault (`task-cycle/change/slice.md`), so the handoff lists no failing
   test; a test that fails on the base and that no *Goal* names goes into the slice's report, and the
   orchestrator gives it an owner by editing the plan before the next slice is dispatched.
+- A slice that changes what a user sees in the running product leaves the walk of that change to a
+  later slice only where the running product does not show the change before that later slice is
+  made; a slice whose change the product already shows walks through it itself (WAY-406). The
+  *Goal* of the leaving slice names the slice that takes the walk over and the requirements of the
+  task it leaves to it, as passages of the task. The section of the slice that takes it over says
+  that its walk covers those requirements too, and its *Read* names those passages. Its executor
+  draws the cases from them (WAY-407); the plan writes no ready case.
 - Where a slice adds to a function or a file that stands over the threshold of the rule of size in
   the product's coding guidelines (WAY-365), the plan begins with a slice that moves a part of that
   function or file out without a change of behaviour, and the slice that adds depends on it. Read
