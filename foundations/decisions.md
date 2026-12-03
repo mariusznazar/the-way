@@ -7312,7 +7312,8 @@ A slice of a plan leaves the walk of requirements of the task to a later slice o
 running product does not show its change before that later slice is made; its *Goal* then names the
 slice that takes the walk over and the requirements it leaves to it, and the executor of that slice
 draws the cases from them and walks through them with the cases of its own slice. A slice whose
-change the running product already shows walks through it itself.
+change the running product already shows walks through it itself. The review of the whole change
+checks that each slice that took a walk over walked through the requirements left to it.
 
 Where the audit of the process shows an error that the author or the executor let through at the
 walk, the walk moves to a stage of its own with a new agent; the fix of a review's findings does not
@@ -7326,7 +7327,7 @@ the description with the walk as one item, not two.
 
 - **Scope:** task-cycle
 - **Based on:** none
-- **Relations:** derives from WAY-164 · derives from WAY-100
+- **Relations:** derives from WAY-164 · derives from WAY-100 · derives from WAY-136
 - **Verification:** an agent compares the author's or executor's report, the plan, the review and
   the request with the decision:
   - complies: the author of a change that alters what an API answers walks through the running
@@ -7338,16 +7339,22 @@ the description with the walk as one item, not two.
     its slice; the executor of a slice that adds data which only the screen of a later slice shows
     leaves the walk of the requirements about that data to that slice, which its *Goal* names with
     them, and reports them as left to it; the executor of that later slice draws cases from those
-    requirements and walks through them with the cases of its own slice; and the executor of a
-    slice that only moves code reports that its slice alters no behaviour a user sees;
+    requirements and walks through them with the cases of its own slice; the review of the whole
+    change reads the report of that executor, also where its slice had a review of its own, and
+    finds a requirement left to it that no case walks and no reason leaves unchecked; and the
+    executor of a slice that only moves code reports that its slice alters no behaviour a user
+    sees;
   - violates: the author of a change that alters what a command prints reports only that its tests
     pass; the executor of a slice whose change the running product already shows leaves its walk to
     the executor of a later slice; a slice leaves a walk to a later slice while its *Goal* does not
-    name that slice and the requirements left; the executor of the slice that takes a walk over
-    walks through its own slice alone; a plan writes into the *Goal* or the *Checks* of a slice the
-    ready cases of a walk left to a later slice; the fix of a review's findings walks through the
-    product again; a cycle stops because the foundation settles no way to the running product; the
-    description shows the screenshot left unchecked and the walk not performed as two items.
+    name that slice and the requirements left; a slice that adds data leaves its walk to a slice
+    after the one whose screen first shows that data; the executor of the slice that takes a walk
+    over walks through its own slice alone; the review of the whole change passes a change in which
+    a requirement left to a later slice was walked by no one and given no reason; a plan writes
+    into the *Goal* or the *Checks* of a slice the ready cases of a walk left to a later slice; the
+    fix of a review's findings walks through the product again; a cycle stops because the
+    foundation settles no way to the running product; the description shows the screenshot left
+    unchecked and the walk not performed as two items.
 - **Origin:** none
 
 *Rationale:* a user sees behaviour in the running product that the tests do not always cover, and an
@@ -7362,7 +7369,9 @@ later slice, named in the plan: the executor that takes them over reads those pa
 and not the whole of it, and draws the cases from them (WAY-407) with what has been built by then.
 The leaving stops where the product already shows the change, since otherwise the cases gather on a
 late slice whose agent did not write the code, while the walk is to catch what the tests of that
-code leave out. Where no way to the running product is settled, an agent can still draw up the
+code leave out. A walk taken over is checked on the finished change, since the review of the plan
+sees only that the plan names the requirements, and one that the taking executor drops shows
+nowhere as unchecked. Where no way to the running product is settled, an agent can still draw up the
 cases, so the description carries a list and the steps for a check by hand, and stopping the cycle
 would punish the product for a gap the human sees in the request. The fix does not repeat the walk
 because it answers findings of the review that has read the walk. The return of the walk to a stage
@@ -7564,50 +7573,68 @@ workaround.
 ### WAY-420 — Where does an agent of a task cycle whose change alters what a file states look for the other places that state it, and which of them does it change?
 
 An agent that alters what a file states — a count, a name, a list, a path — as the one author of a
-change, the executor of a slice, or the agent of a fix of a review's findings or of a correction,
-searches the whole repository for the other places that state it as what holds today, an example of
-a rule of today among them, and leaves as they are the records of earlier cycles, the *Rationale*
-and *Rejected* of decisions and quotations of the old text. The one author changes every place the
-search finds.
+change, the executor of a slice, the agent of a plan's *Foundation entries* or of a planned
+change's return step, or the agent of a fix of a review's findings or of a correction, searches the
+whole repository for the other places that state it as what holds today, an example of a rule of
+today among them, and leaves as they are the records of earlier cycles, the *Rationale* and
+*Rejected* of decisions and quotations of the old text. In a product the search leaves out the
+pinned the-way, which the product does not change. The one author, and the agent of a planned
+change's return step, change every place the search finds.
 
 A fix of a review's findings and a correction change every place that states what they altered
-themselves, and name in their reports any other defect the search shows without correcting it.
-Changing those places is no growth of a fix beyond its findings.
+themselves, and leave uncorrected any other defect they meet, which they name in their reports and
+the orchestrator carries into the request's findings outside the task's scope. Changing those
+places is no growth of a fix beyond its findings. A place of that kind that a fix leaves unchanged
+is for the review of the fix a finding in the fix, graded as any other and so able to block, also
+where it lies outside the fix's diff.
 
 The executor of a slice changes the places in the files of its slice's *Change* and names each
-other place in its report, and the orchestrator settles each of those by the plan as it takes the
-slice in, before it dispatches the next one. Where no slice's *Change* holds the file of the place,
-it sends the same executor back to change it, and the executor names the file in its report as
-changed outside its *Change*; where the *Change* of a later slice holds the file, it adds the place
-to the *Goal* of that slice; where only the *Change* of an earlier slice already made holds it, it
-adds a slice at the end of the plan.
+other place in its report, and so does the agent of a plan's *Foundation entries*, for which the
+files it writes the entries in take the place of a *Change*. The orchestrator settles each place so
+named by the plan as it takes that agent's work in, before it dispatches the next slice. Where no
+slice's *Change* holds the file of the place, it sends the same agent back to change it, and the
+agent names the file in its report as changed outside its *Change*; where the *Change* of a later
+slice holds the file, it adds the place to the *Goal* of that slice; where only the *Change* of an
+earlier slice already made holds it, it adds a slice at the end of the plan.
 
 In this area this decision prevails over WAY-229: the orchestrator sets the class of a slice it
 adds at the end of the plan, by the measure of that decision.
 
 - **Scope:** task-cycle
 - **Based on:** none
-- **Relations:** derives from WAY-136 · derives from WAY-148 · narrows WAY-229
-- **Verification:** an agent compares the agent's report, the plan, the diff and the cycle with the
-  decision:
+- **Relations:** derives from WAY-136 · derives from WAY-148 · derives from WAY-161 ·
+  derives from WAY-162 · narrows WAY-229
+- **Verification:** an agent compares the agent's report, the plan, the diff, the review, the
+  request and the cycle with the decision:
   - complies: the one author of a change that adds a fourth check to a list of three changes the
     count in the two other files that state it, one of them an example in the *Verification* of a
-    decision, and leaves as they are the record of an earlier cycle, a quotation of the old text and
-    the *Rejected* of a decision that name three; a fix that renames a script changes every place
-    that names it, in files that no finding names too, and only names in its report a wrong sentence
-    on another matter that its search met; the executor of a slice changes the places in the files
-    of its *Change* and names a place outside them; the orchestrator sends the same executor back
-    to change a place whose file no slice's *Change* holds, and that executor names the file in its
-    report as changed outside its *Change*; the orchestrator adds a place whose file the *Change*
-    of a later slice holds to the *Goal* of that slice, and, for a place whose file only the
-    *Change* of a slice already made holds, adds a slice at the end of the plan and sets its class;
+    decision, and leaves as they are the record of an earlier cycle, a quotation of the old text
+    and the *Rejected* of a decision that name three; a fix that renames a script changes every
+    place that names it, in files that no finding names too, and only names in its report a wrong
+    sentence on another matter that it met, which the orchestrator lists among the request's
+    findings outside the task's scope; the review of that fix finds a file outside the fix's diff
+    that still names the old script and grades it as a finding in the fix; the executor of a slice
+    changes the places in the files of its *Change* and names a place outside them; the agent of a
+    plan's *Foundation entries* names a place in a file it writes no entry in, which a slice is to
+    change, and the orchestrator adds it to that slice's *Goal*; the orchestrator sends the same
+    executor back to change a place whose file no slice's *Change* holds, and that executor names
+    the file in its report as changed outside its *Change*; the orchestrator adds a place whose
+    file the *Change* of a later slice holds to the *Goal* of that slice, and, for a place whose
+    file only the *Change* of a slice already made holds, adds a slice at the end of the plan and
+    sets its class; the agent of a planned change's return step changes every place its search
+    finds; an agent in a product searches the product's files and leaves out the pinned the-way;
   - violates: an author changes a count only where the task points and leaves its other statements;
-    a fix leaves the old name in a file it did not otherwise touch and lists it for the human; a fix
-    corrects another defect that its search met; the executor of a slice changes a file outside its
-    *Change* before the orchestrator sends it back to it; the orchestrator dispatches the next
-    slice with a named place not yet settled, or hands such a place to the fix after a review; an
-    agent rewrites the record of an earlier cycle or the *Rejected* of an earlier decision to the
-    new count.
+    a fix leaves the old name in a file it did not otherwise touch and lists it for the human; a
+    fix corrects another defect that it met; the orchestrator writes the request with no word of a
+    defect that a correction named; the review of a fix notes a place outside the fix's diff that
+    still states the old name as an issue outside that diff, which cannot block; the executor of a
+    slice changes a file outside its *Change* before the orchestrator sends it back to it; the
+    agent of a plan's *Foundation entries* changes a file it writes no entry in before the
+    orchestrator sends it back to it; the agent of a planned change's return step only names a
+    place it found; the orchestrator dispatches the next slice with a named place not yet settled,
+    or hands such a place to the fix after a review; an agent in a product changes a line of the
+    pinned the-way that states the old name; an agent rewrites the record of an earlier cycle or
+    the *Rejected* of an earlier decision to the new count.
 - **Origin:** none
 
 *Rationale:* a place left stating the old count or name says in one file what another denies, and
@@ -7625,7 +7652,14 @@ states the old value is an effect of the same change, while another defect is a 
 and a fix that grows beyond its findings is the likeliest to draw a new serious finding. Records of
 earlier cycles, rationales, rejected ways and quotations say what was so or why, and rewriting them
 would rewrite history. The price: a search of the whole repository at every change that alters such
-a statement, and a slice added at the end for a place in a file of a slice already made.
+a statement, and a slice added at the end for a place in a file of a slice already made. The agent
+of a plan's *Foundation entries* works before the slices, so it changes its own files as an
+executor does, or it would make their work; the return step of a planned change comes after them
+all, with the whole change before it, as the one author's does. The pinned the-way is a copy the
+product does not change, so a search there shows nothing the agent may repair. A defect that a fix
+only names would otherwise end in a report that nobody puts before the human, and a place that a
+fix left stale is the fix's own omission, which graded as an issue outside its diff could never
+block.
 *Rejected:* a fix and a correction changing only the files they touch anyway and naming the rest,
 the orchestrator putting it before the human in the request — what a fix altered stays stated the
 old way in another file until the human decides, and the human gets an item with one obvious answer;

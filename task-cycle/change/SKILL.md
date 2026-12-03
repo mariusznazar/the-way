@@ -37,20 +37,21 @@ Read what your dispatch names; the orchestrator has selected it for your work (W
 - Every file you change, whole, before you change it — of a file of the foundation, the entries you
   change and the section a new entry goes into, by the ranges your dispatch names.
 
-Where the change, slice, fix or correction you make alters what a file states — a count, a name, a
-list, a path — search the whole repository for the other places that state it, so that none is left
-saying the old thing (WAY-420). A place counts where it states it as what holds today, an example
-of a rule of today included, such as one in a decision's *Verification*; the records of earlier
-cycles, the *Rationale* and *Rejected* of decisions and quotations of the old text stay as they
-are. Report the search as section 6 gives, and change the places it finds as far as what you make
-allows:
+Where your change alters what a file states — a count, a name, a list, a path — search the whole
+repository for the other places that state it, so that none is left saying the old thing (WAY-420).
+In a product the search leaves out the pinned the-way, `.the-way`, which the product does not
+change. A place counts where it states it as what holds today, an example of a rule of today
+included, such as one in a decision's *Verification*; the records of earlier cycles, the
+*Rationale* and *Rejected* of decisions and quotations of the old text stay as they are. Report the
+search as section 6 gives, and change the places it finds as far as what you make allows:
 
-- the whole change as the one author: every such place;
-- a slice: the places in the files of your *Change*; name each other one in your report with its
-  file and place, and change it only where the orchestrator sends you back to it;
+- the whole change as the one author, or the return step of a planned change: every such place;
+- a slice, or a plan's *Foundation entries*: the places in the files of your *Change*, which for
+  the entries are the files you write them in; name each other one in your report with its file
+  and place, and change it only where the orchestrator sends you back to it;
 - the fix of a review's findings, or a correction: every place that states what your fix or
-  correction itself altered, and no other the search shows — another defect it shows you name in
-  your report without correcting it.
+  correction itself altered, and no other the search shows. Another defect you meet, in the search
+  or beside it, you do not correct; you name it as section 6 gives.
 
 Where you need something the dispatch does not name — a decision, an invariant, a passage of the
 task, the guidelines of a part it did not cover — reach for it selectively: search for its
@@ -207,11 +208,15 @@ Write the full report to the dispatch's report path:
   full path and the reason it stayed;
 - **Other places that state what changed:** the search of section 1 — what you searched for,
   what you found, what you changed and what you only named, each with its file and place, a place
-  outside your slice's *Change* named as such, and one you changed there because the orchestrator
-  sent you back to it named as changed outside your *Change* — or `none` where your change altered
-  nothing a file states. A search that succeeded, one that found no other place included, stands
-  here and not under **Searches not found or unclear:**, whose items go word for word into the
-  process remarks of the cycle;
+  outside your *Change* named as such, and one you changed there because the orchestrator sent you
+  back to it named as changed outside your *Change* — or `none` where your change altered nothing
+  a file states. A search that succeeded, one that found no other place included, stands here and
+  not under **Searches not found or unclear:**, whose items go word for word into the process
+  remarks of the cycle;
+- as the fix of a review's findings or a correction, **Defects left uncorrected:** each defect
+  beside your findings or remarks that you met and did not correct, with its file and place and
+  what is wrong, or `none`; the orchestrator carries each into the request's findings outside the
+  task's scope (WAY-420);
 - **Unread material:** each file, foundation entry or passage your dispatch names that you did not
   read whole or read in part, with what you read of it, or `none`;
 - **Searches not found or unclear:** each thing you looked for and did not find, or that was

@@ -7,9 +7,10 @@ What the review of the whole change reads and what it checks besides section 2.
 - For the review of the whole change: the frozen task document whole, the spec where the cycle
   wrote one and, on the planned route, the plan, each slice's range and whether it had a review of
   its own, the reports of the executors of the slices that had none with any mismatch the
-  orchestrator's mechanical check passed on, the report of the agent that wrote the plan's
-  *Foundation entries* where slice 1 had no review of its own, and the Minor and out-of-scope
-  findings of the slice reviews the dispatch lists.
+  orchestrator's mechanical check passed on, the reports of the executors of the slices that took
+  a walk over, also where they had a review of their own, the report of the agent that wrote the
+  plan's *Foundation entries* where slice 1 had no review of its own, and the Minor and
+  out-of-scope findings of the slice reviews the dispatch lists.
 
 ## Review of the whole change
 
@@ -31,6 +32,11 @@ script changes in nothing, with the command `installation/README.md` gives for i
 of the script starting with `.the-way/`); a warning in that run is a finding of this review without
 a comparison with the base: Important, within the task's scope, since the product keeps that check
 at no warning.
+
+For each slice whose section takes a walk over from an earlier slice, check in its executor's
+report that it walked through the requirements left to it, each with a case and its verdict or the
+reason it stayed unchecked (WAY-406); a requirement left to it with neither is a finding, since the
+review of the plan saw only that the plan names it.
 
 ## The structure of the code the change leaves
 

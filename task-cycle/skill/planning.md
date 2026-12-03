@@ -54,13 +54,14 @@ its slice's base (`task-cycle/change/slice.md`). Where a report shows a test fai
 too, and no *Goal* names it, give it an owner by editing the plan before the next slice is
 dispatched.
 
-A report of a slice's executor may name places outside its slice's *Change* that still state what
-the slice altered. As you take the slice in, before you dispatch the next one, settle each such
-place by the plan, which the executor does not see (WAY-420):
+A report of a slice's executor, or of the agent of the plan's *Foundation entries*, for which the
+files it writes the entries in take the place of a *Change*, may name places outside its *Change*
+that still state what it altered. As you take its work in, before you dispatch the next slice,
+settle each such place by the plan, which that agent does not see (WAY-420):
 
-- no slice's *Change* holds its file: send the same executor back to change the place, commit it
-  and name the file in its report as changed outside its *Change*;
-- the *Change* of a later slice holds its file: add the place, with what the slice altered, to the
+- no slice's *Change* holds its file: send the same agent back to change the place, commit it and
+  name the file in its report as changed outside its *Change*;
+- the *Change* of a later slice holds its file: add the place, with what the agent altered, to the
   *Goal* of that later slice;
 - only the *Change* of an earlier slice, already made, holds its file: add a slice at the end of the
   plan that changes it, written as `task-cycle/plan/SKILL.md` gives a slice, its *Model* set by
