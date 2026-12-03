@@ -7309,7 +7309,7 @@ report. The walk follows the method that the author's skill names, which takes i
 rules of the walk from the practices this decision's rationale names.
 
 A slice of a plan leaves the walk of requirements of the task to a later slice only where the
-running product does not show its change before a later slice is made; its *Goal* then names the
+running product does not show its change before that later slice is made; its *Goal* then names the
 slice that takes the walk over and the requirements it leaves to it, and the executor of that slice
 draws the cases from them and walks through them with the cases of its own slice. A slice whose
 change the running product already shows walks through it itself.
@@ -7327,8 +7327,8 @@ the description with the walk as one item, not two.
 - **Scope:** task-cycle
 - **Based on:** none
 - **Relations:** derives from WAY-164 · derives from WAY-100
-- **Verification:** an agent compares the author's or executor's report, the review and the request
-  with the decision:
+- **Verification:** an agent compares the author's or executor's report, the plan, the review and
+  the request with the decision:
   - complies: the author of a change that alters what an API answers walks through the running
     product by the way its foundation settles, with cases drawn from the requirements of the task
     and a last case for what it notices on the way, and reports the verdict of each case; where the
@@ -7582,8 +7582,8 @@ changed outside its *Change*; where the *Change* of a later slice holds the file
 to the *Goal* of that slice; where only the *Change* of an earlier slice already made holds it, it
 adds a slice at the end of the plan.
 
-In this area this decision prevails over WAY-229: the class of a slice that the orchestrator adds
-so, the orchestrator sets, by the measure of that decision.
+In this area this decision prevails over WAY-229: the orchestrator sets the class of a slice it
+adds at the end of the plan, by the measure of that decision.
 
 - **Scope:** task-cycle
 - **Based on:** none

@@ -130,7 +130,7 @@ of this applies.
   catch it, run it and report what it showed (WAY-164).
 - Before you finish a change that alters what a screen shows, read `ui_check.md`.
 - Before you finish a change that alters behaviour a user sees in the running product — a screen,
-  an answer of an API, a command in a terminal, data the product shows —, or a slice whose section
+  an answer of an API, a command in a terminal, data the product shows — or a slice whose section
   leaves a walk to a later slice or takes one over, read `walkthrough.md`. The one author and the
   executor of a slice read it; the fix of a review's findings reads nothing of it (WAY-406).
 - A working copy you make to check something — a worktree, a clone, a script, a prepared input —
