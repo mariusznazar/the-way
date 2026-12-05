@@ -12,13 +12,13 @@ and corrects in the same change whatever no longer matches (WAY-11). That includ
 states as what holds today what the change altered — a comment, the name of a test case, a
 guideline — in whatever file it stands, while the records of earlier cycles, the *Rationale* and
 *Rejected* of decisions, quotations of the old text and, in a product, the pinned the-way stay as
-they are (WAY-420). It writes, as the foundation step writes, each source outside the product that the change rests on and the foundation does not
-hold, as an environment fact; a word the change uses in a meaning for which WAY-95 gives it an
-entry, by following `elements/glossary/skill/SKILL.md`; a row of *Settlements to record* or a
-projected entry the code makes true that the foundation step missed; and a choice that binds after
-the merge (WAY-36). A row and a choice go to the place the questions of the decisions template give
-it (WAY-11, WAY-134), where the log is one such place; where the place is another, no entry is
-written.
+they are (WAY-420). It writes, as the foundation step writes, each source outside the product that
+the change rests on and the foundation does not hold, as an environment fact; a word the change uses
+in a meaning for which WAY-95 gives it an entry, by following `elements/glossary/skill/SKILL.md`; a
+row of *Settlements to record* or a projected entry the code makes true that the foundation step
+missed; and a choice that binds after the merge (WAY-36). A row and a choice go to the place the
+questions of the decisions template give it (WAY-11, WAY-134), where the log is one such place;
+where the place is another, no entry is written.
 Where a decision the change writes carries a pair of examples and a test holds part of its sentence,
 it removes that part from the pair, names that test by the clause `tests:` of the decision's
 *Verification*, and leaves a pair only for a part no test holds. Where the task or its spec

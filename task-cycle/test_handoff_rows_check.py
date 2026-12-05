@@ -1,9 +1,11 @@
-"""Tests of task-cycle/handoff_rows_check.py on a handoff and a frozen task written for the tests.
+"""Tests of task-cycle/handoff_rows_check.py on a handoff, a frozen task and a plan written for the
+tests.
 
 Each test runs the command as the orchestrator does, as a process started in a temporary directory
-that holds a handoff and a task. The expected lines are written out here, from the description at
-the head of the script, never taken from the script. The handoff's copied section runs under
-`### Slice `; the task's table stands under `## Settlements to record`.
+that holds a handoff, a task and a plan. The expected lines are written out here, from the
+description at the head of the script, never taken from the script. The handoff's copied section
+runs under `### Slice `; the task's table stands under `## Settlements to record` and the plan's
+table under `## Foundation entries`, in the form `task-cycle/plan/SKILL.md` gives.
 """
 
 from __future__ import annotations
@@ -39,6 +41,74 @@ Candidates: 3 shown, 3 accepted — 2026-11-29
 
 - row 9 is named here, outside the table.
 """
+PLAN = """\
+# Plan
+
+## Foundation entries
+
+| Entry | Kind | From | What depends on it |
+|---|---|---|---|
+| 1. A new decision | decision | Settlements row 3 | Slice 4 |
+
+## Slices
+
+- **Goal:** none.
+"""
+# A task of eighteen rows and a plan of nine entries, for the references to the tables of a plan. The
+# forms of the cells `From` of entries 1, 3 and 4 are those of three plans of cycles of a product,
+# which the task of this change quotes.
+LONG_TASK = """\
+# Task
+
+## Settlements to record
+
+| # | Settlement |
+|---|---|
+| 1 | Settlement one. |
+| 2 | Settlement two. |
+| 3 | Settlement three. |
+| 4 | Settlement four. |
+| 5 | Settlement five. |
+| 6 | Settlement six. |
+| 7 | Settlement seven. |
+| 8 | Settlement eight. |
+| 9 | Settlement nine. |
+| 10 | Settlement ten. |
+| 11 | Settlement eleven. |
+| 12 | Settlement twelve. |
+| 13 | Settlement thirteen. |
+| 14 | Settlement fourteen. |
+| 15 | Settlement fifteen. |
+| 16 | Settlement sixteen. |
+| 17 | Settlement seventeen. |
+| 18 | Settlement eighteen. |
+"""
+LONG_PLAN = """\
+# Plan
+
+## Foundation entries
+
+Every entry below is written before the first slice:
+- by the agent of the entries.
+
+| Entry | Kind | From | What depends on it |
+|---|---|---|---|
+| 1. D-58 | decision (changed) | Settlements row 2; Choice C11 | Slice 22 |
+| 2. A new decision | decision | projected entry of the definition; To do 9 | Slice 1 |
+| D-380 (change) | decision | *Settlements to record*, rows 17 and 18 | Slice 7 |
+| 4. D-337 | decision | To do 6 (what row 5 makes of D-337's sentence on the health cell) | Slice 1 |
+| 5. D-44 | decision | Choices, row 3; Settlements row 4 | Slice 5 |
+| 6. D-401, the kinds `food \\| fuel` | decision | Settlements row 8 | Slice 2 |
+| 7. D-280 | decision | Settlements row 10 | Slice 13 |
+| 8. D-285 | decision | Settlements row 11 | Slice 13 |
+| 9. D-310 | decision | Settlements row 6 | Slice 15 |
+
+## Slices
+
+| Entry | Kind | From |
+|---|---|---|
+| A table of another section | none | Settlements row 12 |
+"""
 
 
 def handoff(section: str, block: str = "") -> str:
@@ -52,6 +122,7 @@ class CommandTest(unittest.TestCase):
         self.addCleanup(directory.cleanup)
         self.root = Path(directory.name)
         self.task = self.write("task.md", TASK)
+        self.plan = self.write("plan.md", PLAN)
 
     def write(self, name: str, text: str) -> Path:
         path = self.root / name
@@ -69,7 +140,13 @@ class CommandTest(unittest.TestCase):
 
     def check(self, text: str, *extra: str) -> tuple[int, str, str]:
         handoff = self.write("handoff.md", text)
-        return self.run_command(str(handoff), str(self.task), *extra)
+        return self.run_command(str(handoff), str(self.task), str(self.plan), *extra)
+
+    def check_long(self, section: str) -> tuple[int, str, str]:
+        """The run on a handoff of that section with the task and the plan of many rows."""
+        self.write("task.md", LONG_TASK)
+        self.write("plan.md", LONG_PLAN)
+        return self.check(handoff(section))
 
     def test_a_section_naming_a_row_with_no_block_exits_one_and_prints_the_marker_and_line(
         self,
@@ -133,7 +210,7 @@ class CommandTest(unittest.TestCase):
         code, _, err = self.check(text, "--fix")
         self.assertEqual((code, err), (0, ""))
         self.assertEqual((self.root / "handoff.md").read_bytes(), expected.encode("utf-8"))
-        again = self.run_command(str(self.root / "handoff.md"), str(self.task))
+        again = self.run_command(str(self.root / "handoff.md"), str(self.task), str(self.plan))
         self.assertEqual(again, (0, "", ""))
 
     def test_fix_appends_the_missing_line_to_a_block_that_holds_part_of_them(self) -> None:
@@ -192,7 +269,7 @@ class CommandTest(unittest.TestCase):
         code, _, err = self.check(handoff(goal, block), "--fix")
         self.assertEqual((code, err), (0, ""))
         self.assertEqual((self.root / "handoff.md").read_bytes(), expected.encode("utf-8"))
-        again = self.run_command(str(self.root / "handoff.md"), str(self.task))
+        again = self.run_command(str(self.root / "handoff.md"), str(self.task), str(self.plan))
         self.assertEqual(again, (0, "", ""))
 
     def test_an_indented_list_line_after_text_under_the_block_is_no_line_of_the_block(self) -> None:
@@ -250,7 +327,7 @@ class CommandTest(unittest.TestCase):
         code, _, err = self.check(before, "--fix")
         self.assertEqual((code, err), (0, ""))
         self.assertEqual((self.root / "handoff.md").read_bytes(), after.encode("utf-8"))
-        again = self.run_command(str(self.root / "handoff.md"), str(self.task))
+        again = self.run_command(str(self.root / "handoff.md"), str(self.task), str(self.plan))
         self.assertEqual(again, (0, "", ""))
 
     def test_fix_keeps_the_line_ends_of_a_handoff_written_with_windows_line_ends(self) -> None:
@@ -309,18 +386,157 @@ class CommandTest(unittest.TestCase):
     def test_a_file_that_is_not_utf8_exits_two_and_names_the_file(self) -> None:
         handoff_file = self.root / "handoff.md"
         handoff_file.write_bytes("# Handoff\n### Slice 4 — x\n- zażółć\n".encode("cp1250"))
-        code, out, err = self.run_command(str(handoff_file), str(self.task))
+        code, out, err = self.run_command(str(handoff_file), str(self.task), str(self.plan))
         self.assertEqual((code, out), (2, ""))
         self.assertTrue(err.startswith("Error: ") and "handoff.md" in err, err)
 
+    def test_a_number_after_the_name_of_the_table_of_choices_names_no_row(self) -> None:
+        # decision: WAY-148 "Such a number is also each one that the cell"
+        code, out, err = self.check_long("- **Goal:** the check (Choices, row 7).\n")
+        self.assertEqual((code, out, err), (0, "", ""))
+
+    def test_a_number_after_the_name_of_the_coverage_table_names_no_row(self) -> None:
+        # decision: WAY-148 "Such a number is also each one that the cell"
+        code, out, err = self.check_long("- **Goal:** the check, Coverage row 7.\n")
+        self.assertEqual((code, out, err), (0, "", ""))
+
+    def test_a_table_name_in_italics_and_broken_over_lines_is_still_read(self) -> None:
+        # decision: WAY-148 "Such a number is also each one that the cell"
+        section = "- **Goal:** as the plan's *Choices*,\n  rows 5 and 7 give it.\n"
+        code, out, err = self.check_long(section)
+        self.assertEqual((code, out, err), (0, "", ""))
+
+    def test_rows_that_follow_no_table_name_are_still_named_beside_one(self) -> None:
+        code, out, err = self.check_long("- **Goal:** the check (Choices, row 9; rows 1, 2).\n")
+        self.assertEqual((code, err), (1, ""))
+        self.assertEqual(out, MARKER + "\n- row 1 — Settlement one.\n- row 2 — Settlement two.\n")
+
+    def test_an_entry_of_the_plan_names_the_row_of_its_cell_from_and_not_its_own(self) -> None:
+        # decision: WAY-148 "Such a number is also each one that the cell"
+        code, out, err = self.check_long("- **Read:** Foundation entries, row 9.\n")
+        self.assertEqual((code, err), (1, ""))
+        self.assertEqual(out, MARKER + "\n- row 6 — Settlement six.\n")
+
+    def test_an_entry_whose_cell_from_names_no_row_names_none(self) -> None:
+        # decision: WAY-148 "Such a number is also each one that the cell"
+        code, out, err = self.check_long("- **Read:** Foundation entries row 2.\n")
+        self.assertEqual((code, out, err), (0, "", ""))
+
+    def test_a_cell_from_naming_a_row_before_a_choice_gives_that_row(self) -> None:
+        # decision: WAY-148 "Such a number is also each one that the cell"
+        code, out, err = self.check_long("- **Read:** Foundation entries, row 1.\n")
+        self.assertEqual((code, err), (1, ""))
+        self.assertEqual(out, MARKER + "\n- row 2 — Settlement two.\n")
+
+    def test_a_cell_from_naming_the_table_of_the_task_and_two_rows_gives_both(self) -> None:
+        # decision: WAY-148 "Such a number is also each one that the cell"
+        code, out, err = self.check_long("- **Read:** Foundation entries, row 3.\n")
+        self.assertEqual((code, err), (1, ""))
+        self.assertEqual(
+            out, MARKER + "\n- row 17 — Settlement seventeen.\n- row 18 — Settlement eighteen.\n"
+        )
+
+    def test_a_cell_from_naming_a_row_inside_a_remark_gives_that_row(self) -> None:
+        # decision: WAY-148 "Such a number is also each one that the cell"
+        code, out, err = self.check_long("- **Read:** Foundation entries, row 4.\n")
+        self.assertEqual((code, err), (1, ""))
+        self.assertEqual(out, MARKER + "\n- row 5 — Settlement five.\n")
+
+    def test_a_number_after_a_table_name_in_a_cell_from_names_no_row(self) -> None:
+        # decision: WAY-148 "Such a number is also each one that the cell"
+        code, out, err = self.check_long("- **Read:** Foundation entries, row 5.\n")
+        self.assertEqual((code, err), (1, ""))
+        self.assertEqual(out, MARKER + "\n- row 4 — Settlement four.\n")
+
+    def test_a_range_of_entries_under_a_broken_name_gives_the_rows_of_each(self) -> None:
+        # decision: WAY-148 "Such a number is also each one that the cell"
+        section = "- **Depends on:** the plan's *Foundation\n  entries* rows 3–4.\n"
+        code, out, err = self.check_long(section)
+        self.assertEqual((code, err), (1, ""))
+        self.assertEqual(
+            out,
+            MARKER + "\n- row 5 — Settlement five.\n- row 17 — Settlement seventeen.\n"
+            "- row 18 — Settlement eighteen.\n",
+        )
+
+    def test_a_cell_that_holds_an_escaped_pipe_does_not_move_the_cell_from(self) -> None:
+        code, out, err = self.check_long("- **Read:** Foundation entries, row 6.\n")
+        self.assertEqual((code, err), (1, ""))
+        self.assertEqual(out, MARKER + "\n- row 8 — Settlement eight.\n")
+
+    def test_an_entry_the_plan_lacks_gives_no_row_and_a_warning_with_the_plan_and_number(
+        self,
+    ) -> None:
+        self.write("task.md", LONG_TASK)
+        self.write("plan.md", LONG_PLAN)
+        self.write("handoff.md", handoff("- **Read:** Foundation entries, row 40.\n"))
+        code, out, err = self.run_command("handoff.md", "task.md", "plan.md")
+        self.assertEqual((code, err), (0, ""))
+        self.assertEqual(len(out.splitlines()), 1, out)
+        self.assertTrue(out.startswith("Warning: "), out)
+        self.assertIn("plan.md", out)
+        self.assertIn("40", out)
+
+    def test_row_zero_of_the_plan_is_a_row_the_plan_lacks(self) -> None:
+        code, out, err = self.check_long("- **Read:** Foundation entries, row 0.\n")
+        self.assertEqual((code, err), (0, ""))
+        self.assertTrue(out.startswith("Warning: ") and "row 0" in out, out)
+
+    def test_a_warning_stands_above_the_missing_lines_and_leaves_the_exit_code(self) -> None:
+        self.write("task.md", LONG_TASK)
+        self.write("plan.md", LONG_PLAN)
+        self.write("handoff.md", handoff("- **Read:** Foundation entries, rows 9 and 40.\n"))
+        code, out, err = self.run_command("handoff.md", "task.md", "plan.md")
+        self.assertEqual((code, err), (1, ""))
+        warning, rest = out.split("\n", 1)
+        self.assertTrue(warning.startswith("Warning: ") and "40" in warning, out)
+        self.assertEqual(rest, MARKER + "\n- row 6 — Settlement six.\n")
+
+    def test_fix_writes_the_missing_lines_and_still_gives_the_warning(self) -> None:
+        self.write("task.md", LONG_TASK)
+        self.write("plan.md", LONG_PLAN)
+        section = "- **Read:** Foundation entries, rows 9 and 40.\n"
+        self.write("handoff.md", handoff(section))
+        code, out, err = self.run_command("handoff.md", "task.md", "plan.md", "--fix")
+        self.assertEqual((code, err), (0, ""))
+        self.assertTrue(out.startswith("Warning: ") and "40" in out.split("\n")[0], out)
+        expected = handoff(section, "\n" + MARKER + "\n- row 6 — Settlement six.\n")
+        self.assertEqual((self.root / "handoff.md").read_bytes(), expected.encode("utf-8"))
+
+    def test_a_plan_without_the_heading_exits_two_and_names_the_heading(self) -> None:
+        self.plan.write_bytes("# Plan\n\n| Entry | From |\n|---|---|\n| x | y |\n".encode())
+        code, out, err = self.check(handoff("- **Goal:** the check.\n"))
+        self.assertEqual((code, out), (2, ""))
+        self.assertTrue(err.startswith("Error: ") and "plan.md" in err, err)
+        self.assertIn("## Foundation entries", err)
+
+    def test_a_plan_heading_without_a_table_exits_two_and_names_the_table(self) -> None:
+        self.plan.write_bytes(
+            "## Foundation entries\n\nnone\n\n## Slices\n\n| From |\n|---|\n".encode()
+        )
+        code, out, err = self.check(handoff("- **Goal:** the check.\n"))
+        self.assertEqual((code, out), (2, ""))
+        self.assertTrue(err.startswith("Error: ") and "plan.md" in err, err)
+        self.assertIn("table", err)
+
+    def test_a_plan_table_without_the_column_from_exits_two_and_names_the_column(self) -> None:
+        self.plan.write_bytes(
+            "## Foundation entries\n\n| Entry | Source |\n|---|---|\n| x | y |\n".encode()
+        )
+        code, out, err = self.check(handoff("- **Goal:** the check.\n"))
+        self.assertEqual((code, out), (2, ""))
+        self.assertTrue(err.startswith("Error: ") and "plan.md" in err, err)
+        self.assertIn("`From`", err)
+
     def test_a_wrong_call_exits_two(self) -> None:
         handoff_file = str(self.write("handoff.md", handoff("- **Goal:** x.\n")))
-        task_file = str(self.task)
+        task_file, plan_file = str(self.task), str(self.plan)
         for arguments in (
             (),
             (handoff_file,),
-            (handoff_file, task_file, "--help"),
-            (handoff_file, task_file, "--fix", "--fix"),
+            (handoff_file, task_file),
+            (handoff_file, task_file, plan_file, "--help"),
+            (handoff_file, task_file, plan_file, "--fix", "--fix"),
         ):
             code, out, err = self.run_command(*arguments)
             self.assertEqual((code, out), (2, ""), arguments)
