@@ -206,7 +206,8 @@ findings, 3)", never a file name or an identifier. The groups:
   through. What "do it in this request" runs for each kind of item stands under that kind below
   and in `correction.md`. Where the thing cannot be done in this request, and for whatever a
   correction left unfixed or undone, the item carries only the question "Make a task of it?"; the
-  human who makes no task lets it through by merging (WAY-289).
+  human who makes no task lets it through by merging (WAY-289). A long check that no open task
+  speeds up stands here too, with that question alone (item 18, WAY-421).
 - **`### You accept by merging`.** What the cycle did within its authority. The merge is the
   human's agreement, and no item waits for a separate answer. Where the group holds an item, it
   opens with one sentence saying that merging accepts these items and that the human says which
@@ -249,7 +250,11 @@ the order of their kinds.
   stages a blocked request did not run because it stopped are kind 1's, not these. The answer "do it
   in this request" runs the step or the check that was left out. Where the check an author reports
   as not done is one the human can do by hand, the item carries the steps for it that "What an item
-  carries" gives as its fifth part.
+  carries" gives as its fifth part. A check command that an agent stopped unfinished after 30
+  minutes (WAY-255) is one of these unrun checks. Where such a command, or a check of CI that had
+  started and gave no result, is long (`SKILL.md`, "Long checks"), its item carries what
+  `task-cycle/skill/long_checks.md` gives for a check that did not run, and no second item stands for
+  it (WAY-421).
 - **8.** *Unfixed findings the user or the human will feel, and errors the walk found outside the
   task's scope* (WAY-289, WAY-408): read each Minor finding that no fix made and each finding outside the task's scope, of the review of the whole change and of
   every later review, each defect a fix or a correction left uncorrected and named (WAY-420), and
@@ -291,6 +296,11 @@ the order of their kinds.
   decision or source written in this request; "make a task of it" leaves the gap standing; letting it
   through accepts it on the main branch. A request therefore carries one such item for as long as an
   old gap stands.
+- **18.** *A long check that no open task speeds up* (WAY-421; `SKILL.md`, "Long checks"): one item
+  for each such check, as `task-cycle/skill/long_checks.md` gives: which check it is, how long its
+  longest run in the cycle lasted, how many other gate runs went beside it, and the proposal of a
+  task that speeds it up, which says which check is long and whether it can run in parallel. The
+  question is "Make a task of it?" alone, which the human who makes none lets through by merging.
 
 *You accept by merging*
 
@@ -365,6 +375,10 @@ the order of their kinds.
   remark, and the cycle judged that the task required what the remark asked to change; it also
   refreshed the branch from the target branch at your request, which the cycle judged nothing
   about."
+- **19.** *A long check that an open task speeds up* (WAY-421; `SKILL.md`, "Long checks"): one line
+  for each such check, as `task-cycle/skill/long_checks.md` gives, which names the check, how long
+  its longest run in the cycle lasted, how many other gate runs went beside it and the open task. The
+  line is the whole item.
 
 **What an item carries.**
 
@@ -395,7 +409,7 @@ the order of their kinds.
 - An item of *Needed from you* that asks for an action outside the repository (kind 3) says what to
   do, why the request needs it and what happens without it.
 - An item of *You accept by merging* says what the cycle chose or wrote and why, in plain words,
-  and where it had another way, in one sentence why it did not take it.
+  and where it had another way, in one sentence why it did not take it; item 19 is its one line.
 
 A bad item and a good one. The bad item leaves the human to ask what happened, who will feel it,
 what each answer costs and what the writer would do:
@@ -501,11 +515,11 @@ passed and its rerun's result (WAY-160, WAY-261); where the cycle ran no gate on
 of failing tests it took from the earlier cycle's final gate with the commit and the file it was
 taken from, or, where that gate ran in CI, the request it was taken from, and the result of the run of the failing tests on the base where step 4 of
 `task-cycle/skill/SKILL.md` gave that run; what each own-work check showed (WAY-164); where CI runs
-on the request, its run on the last head, with the link to the run and each check by name and its
-conclusion and, for a red run, the tests that failed, a run that did not report named as a check
-that did not run (step 12 of `SKILL.md`,
-WAY-160), and in a request left blocked for unfinished code, that the result of the run stands on
-the request's page and was not waited for; the user-interface states and the screenshot evidence, a
+on the request, its run on the last head, with the link to the run and each check by name, its
+conclusion and its time from its start to its end and, for a red run, the tests that failed, a run
+that did not report named as a check that did not run (step 12 of `SKILL.md`, WAY-160), and in a
+request left blocked for unfinished code, that the result of the run stands on the request's page
+and was not waited for; the user-interface states and the screenshot evidence, a
 screenshot unchecked for no settled way or the failure of a settled one included; the form check's
 last run; the check of private paths' last run on the description and its last run on the copy of
 the record, each with its command and exit code (WAY-309); the image check's last run on the copy of
@@ -514,7 +528,8 @@ of the check of the form of the rounds, each on the original and on the copy, an
 listed an item the cycle holds wrong, its command, exit code and listed line (WAY-295); each working
 copy an agent could not remove, with its agent and its path from the repository's root; each
 directory of an earlier task that the script of step 4 of `SKILL.md` left standing, with its name,
-its branch and its reason, and no absolute path.
+its branch and its reason, and no absolute path; each long run of a check (`SKILL.md`, "Long
+checks"), as `task-cycle/skill/long_checks.md` gives its evidence.
 
 **Foundation entries.** Each foundation entry the change writes or changes, by its identifier and
 one English sentence of its meaning, marked `row <n>`, `projected` or `the cycle's`; under an entry

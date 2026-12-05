@@ -68,12 +68,14 @@ as the template gives, and edit the request's description from it.
 Where CI runs on the request and the correction leaves its code finished, its run on the head you
 pushed last is the final gate: wait for it, as step 12 of `implement-task` gives, once the record's
 pair of commits is pushed, for at most 30 minutes from the push, and where it gives no result in
-that time run the gate on your own system and say so in *Checks*, as that step gives. Write its
-result into *Checks* in a further edit of the description, which the template's checks, the check of
-private paths included, pass before it is published (WAY-309), and into *Verification* of the
-original record. A red result is a failed gate, handled as step 10 gives: a fix and its review, the
-record's pair of commits again and the wait again on the new head, save a check outside the task's
-scope that passes when run again, which WAY-261 governs (WAY-160). A request the correction leaves
+that time run the gate on your own system and say so in *Checks*, as that step gives. Read the time
+of each of its checks as that step gives, and write its result into *Checks*, with what a long check
+adds ("Long checks" of `implement-task`), in a further edit of the description, which the template's
+checks, the check of private paths included, pass before it is published (WAY-309), and into
+*Verification* of the original record. A red result is a failed gate, handled as step 10 gives: a
+fix and its review, the record's pair of commits again and the wait again on the new head, save a
+check outside the task's scope that passes when run again, which WAY-261 governs (WAY-160). A
+request the correction leaves
 blocked for a reserved choice, a remaining blocking finding or a question about a test is not
 waited for: its description
 says that the result of the run stands on the request's page and was not waited for.

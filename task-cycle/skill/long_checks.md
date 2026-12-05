@@ -53,8 +53,8 @@ changes no line of the backlog (WAY-140).
   a note (WAY-308).
 - **A check that did not run** — where *For you to decide* already holds the check as one that did
   not run (item 4), it stands there once and takes no item 18 or 19. That is a command an agent
-  stopped unfinished after 30 minutes which no later run of the cycle finished, and a check of CI
-  that had started and gave no result in the time the cycle waits. Item 4 then says "stopped after
+  stopped unfinished after 30 minutes, or a check of CI that had started and gave no result in the
+  time the cycle waits, where no later run of the cycle finished it. Item 4 then says "stopped after
   30 minutes", or how long the check had run, gives the other gate runs as above, and carries the
   proposal as the task of its answer to make one, with whether the check can run in parallel, or, in
   place of the proposal, the one line that points to the open task. Among the ways of a stopped
