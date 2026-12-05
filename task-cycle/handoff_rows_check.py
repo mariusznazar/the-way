@@ -14,6 +14,8 @@ frozen task; its table under the heading `## Settlements to record` gives each r
 its cell `#` and the text of its cell *Settlement*, the columns found by their names. PLAN is the
 plan of the cycle's record; of its table under the heading `## Foundation entries` the script reads
 the column `From`, found by its name, and row <n> of that table is its <n>-th row under its header.
+In either table a pipe written with a backslash before it, `\\|`, is text of its cell, read as
+`|`, and divides no cells.
 
 A row number is every number in the copied section that stands after the word `row` or `rows`, in
 any case of its letters, save as the next paragraph gives: the first number after the word and each
@@ -84,6 +86,8 @@ ROW_NAMES = re.compile(
 NUMBER = re.compile(NUMBER_TEXT)
 CELL_NUMBER = re.compile(r"\d+")
 BLOCK_LINE = re.compile(r"- row (\d+) — (.*)")
+OUTER_PIPES = re.compile(r"^\|+|(?<!\\)\|+$")
+CELL_DIVIDER = re.compile(r"(?<!\\)\|")
 
 
 class CheckError(Exception):
@@ -113,8 +117,10 @@ def arguments_of(arguments: list[str]) -> tuple[Path, Path, Path, bool]:
 
 
 def cells(row: str) -> list[str]:
-    """The cells of a line of a Markdown table, stripped."""
-    return [cell.strip() for cell in row.strip().strip("|").split("|")]
+    """The cells of a line of a Markdown table, stripped, a pipe with a backslash before it read as
+    a pipe of its cell's text."""
+    parts = CELL_DIVIDER.split(OUTER_PIPES.sub("", row.strip()))
+    return [part.replace("\\|", "|").strip() for part in parts]
 
 
 def table_rows(lines: list[str], heading: int) -> list[str]:
@@ -158,8 +164,8 @@ def settlements(task: str, name: str) -> dict[int, str]:
 
 def entry_sources(plan: str, name: str) -> list[str]:
     """The cell `From` of each row under the header of the table under the plan's heading, in the
-    order of the rows. An escaped pipe is text of its cell, so it is taken out before the cells."""
-    rows = table_under(plan.replace("\\|", " "), name, PLAN_HEADING, (SOURCE_COLUMN,))
+    order of the rows."""
+    rows = table_under(plan, name, PLAN_HEADING, (SOURCE_COLUMN,))
     source_at = cells(rows[0]).index(SOURCE_COLUMN)
     below = rows[1:]
     if below and DELIMITER_ROW.fullmatch(below[0]):

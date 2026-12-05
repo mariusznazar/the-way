@@ -41,6 +41,16 @@ Candidates: 3 shown, 3 accepted — 2026-11-29
 
 - row 9 is named here, outside the table.
 """
+# A task whose settlement holds pipes, each written in its cell with a backslash before it, as a
+# table of Markdown takes a pipe that is text of a cell.
+PIPE_TASK = """\
+## Settlements to record
+
+| # | Settlement | Goes to |
+|---|---|---|
+| 1 | Keep `a \\| b` apart, \\| too. | decision (new) |
+"""
+PIPE_LINE = "- row 1 — Keep `a | b` apart, | too."
 PLAN = """\
 # Plan
 
@@ -527,6 +537,33 @@ class CommandTest(unittest.TestCase):
         self.assertEqual((code, out), (2, ""))
         self.assertTrue(err.startswith("Error: ") and "plan.md" in err, err)
         self.assertIn("`From`", err)
+
+    def test_a_block_line_cut_at_a_pipe_of_the_cell_does_not_count_for_its_row(self) -> None:
+        # decision: WAY-148 "Before the orchestrator sends such a handoff it runs on it"
+        self.task.write_bytes(PIPE_TASK.encode("utf-8"))
+        block = "\n" + MARKER + "\n- row 1 — Keep `a \\\n"
+        code, out, err = self.check(handoff("- **Goal:** the check of row 1.\n", block))
+        self.assertEqual((code, err), (1, ""))
+        self.assertEqual(out, PIPE_LINE + "\n")
+
+    def test_fix_writes_the_whole_words_of_a_cell_that_holds_pipes(self) -> None:
+        # decision: WAY-148 "Before the orchestrator sends such a handoff it runs on it"
+        self.task.write_bytes(PIPE_TASK.encode("utf-8"))
+        goal = "- **Goal:** the check of row 1.\n"
+        code, _, err = self.check(handoff(goal), "--fix")
+        self.assertEqual((code, err), (0, ""))
+        expected = handoff(goal, "\n" + MARKER + "\n" + PIPE_LINE + "\n")
+        self.assertEqual((self.root / "handoff.md").read_bytes(), expected.encode("utf-8"))
+        again = self.run_command(str(self.root / "handoff.md"), str(self.task), str(self.plan))
+        self.assertEqual(again, (0, "", ""))
+
+    def test_a_pipe_that_ends_a_line_with_no_closing_bar_stays_in_the_words(self) -> None:
+        self.task.write_bytes(
+            "## Settlements to record\n\n| # | Settlement\n|---|---\n| 1 | Ends in \\|\n".encode()
+        )
+        code, out, err = self.check(handoff("- **Goal:** the check of row 1.\n"))
+        self.assertEqual((code, err), (1, ""))
+        self.assertEqual(out, MARKER + "\n- row 1 — Ends in |\n")
 
     def test_a_wrong_call_exits_two(self) -> None:
         handoff_file = str(self.write("handoff.md", handoff("- **Goal:** x.\n")))
