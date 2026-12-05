@@ -82,7 +82,7 @@ request. The tests that need POSIX — links, loops of links, a FIFO — run on 
 need Windows — junctions, network paths — run on Windows, so each system checks what the other
 cannot. The run of CI on the head of a request whose code is finished is the final gate of the task
 cycle (WAY-160), so a change that goes through a task cycle needs no full run of its own before the
-request; where CI does not answer within 30 minutes of a push, the cycle runs the command itself. CI
+request; where CI gives no result within 30 minutes of a push, the cycle runs the command itself. CI
 runs no other checking command.
 
 The author of the change, or the agent that leads the work, asks an agent that did not make the
@@ -121,8 +121,9 @@ final gate of the change, and put its result into the description under *Checks*
 failure of the gate, which the change fixes before the request goes to Mariusz, save a check outside
 the task's scope that passes when run again, which the description names with the task that fixes
 it (WAY-261). Where the run gives no result within 30 minutes of the push, run the command on the
-change yourself and say in the description that CI did not answer and that the gate ran on your
-own system. A request left blocked for unfinished code is not waited for
+change yourself and say in the description that the gate ran on your own system and that CI did not
+answer, or, where a check that started has not ended, that CI gave no result in 30 minutes and how
+long each such check had run. A request left blocked for unfinished code is not waited for
 (`task-cycle/skill/SKILL.md`, step 12, WAY-160).
 
 Where the description puts an item of *Fix or let through* before Mariusz and he answers to fix it

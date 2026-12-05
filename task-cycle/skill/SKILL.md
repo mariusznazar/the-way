@@ -292,7 +292,8 @@ part, or `none` — and **Searches not found or unclear** — each thing looked 
 unclear, or `none` — stand in the report (WAY-148, WAY-260). A run that a report says its agent
 stopped as unfinished 30 minutes after it started (WAY-255) goes into the record's Events with its
 command, and the check it stood for is entered as one that did not run, which the request names and
-never reads as passed (WAY-160). In every report read
+never reads as passed (WAY-160). A check whose report gives a time of more than 15 minutes goes into
+the record's *Verification* with its command and that time ("Long checks"). In every report read
 its checks, reaches, unread material, searches and working copies, and in the report of a fix or a
 correction its **Defects left uncorrected**; read the rest of it where the status is other than
 `done`. A reach shows where your selection fell short: add what it found to the handoffs that
@@ -687,6 +688,19 @@ unfixed finding (WAY-420, WAY-289).
 When a blocking finding remains after the review of its fix — in any of these reviews, a slice's
 included — read `task-cycle/skill/blocked_finding.md` and follow it.
 
+## Long checks
+
+A run of a check is long where it lasted more than 15 minutes, one slowed by other gate runs beside
+it included, or where an agent stopped it unfinished 30 minutes after it started (WAY-255): 15
+minutes is half of that limit, so the human learns of a check well before its result is lost. The
+runs you read are each run of the gate on your own system, in `gate_times.md` of the record; each
+check of CI on a head you waited for, from its start to its end (step 12); and each check command
+whose time an agent's report gives, or that you ran yourself beside the gate, noting its start and
+end and, where it took longer than 15 minutes, writing its time into its row of *Verification* once
+it ends. Before you write or edit a description while a run of the cycle is long, read
+`task-cycle/skill/long_checks.md` and follow it, so that the request puts each long check before the
+human with a way to shorten it (WAY-421); where no run is long, the description says nothing of it.
+
 ## Request and handoff
 
 12. A request that a remaining blocking finding blocks follows "The end of a code review" instead.
@@ -734,10 +748,17 @@ included — read `task-cycle/skill/blocked_finding.md` and follow it.
     it. Where CI runs on the request, which is open for review or waits only for human actions in
     the cycle, its run on the head you pushed last is the final gate (step 10): wait for it, as the
     host's tool gives it (on GitHub, `gh pr checks <request> --watch`), for at most 30 minutes from
-    the push of that head, and write its result — the link to the run, each check by name and its
-    conclusion, and for a red run the tests that failed, read from its log — into *Checks* of the
-    description, in an edit that the template's checks, the check of private paths included, pass
-    before it is published (WAY-309), and into *Verification* of the original record (WAY-160).
+    the push of that head. Read each check of that run as the host gives it (on GitHub, `gh api
+    "repos/{owner}/{repo}/commits/<head>/check-runs?filter=all&per_page=100" --jq '.check_runs[] |
+    [.name, .status, .conclusion, .started_at, .completed_at] | @tsv'`): its time runs from its
+    start to its end, and the time in a queue is none of it, so read its start only where its status
+    says it has started (`in_progress` or `completed`); a check still running when you stop waiting
+    counts from its start to that moment, and one that has not started, or that the host gives no
+    start of, has no time. Write the result of the run — the link to it, each check by name, its
+    conclusion and its time, and for a red run the tests that failed, read from its log — into
+    *Checks* of the description, with what a long check adds ("Long checks"), in an edit that the
+    template's checks, the check of private paths included, pass before it is published (WAY-309),
+    and into *Verification* of the original record (WAY-160).
     The committed copy of the record holds the row that step 10 wrote, which says that the final
     gate ran in CI and where its result stands, and the result's row only for the runs before its
     own head: the run on the head that removes the copy comes after it, and no pair of commits is
@@ -748,11 +769,14 @@ included — read `task-cycle/skill/blocked_finding.md` and follow it.
     check outside the task's scope that passes when run again, which step 10 leaves to WAY-261: the
     cycle goes on, and the description names that check and the task that fixes it, or proposes that
     task. A run that gives no result within the 30 minutes — no check starts, a check stands in a
-    queue, or the host does not answer — is a check that did not run, named under *Checks* and never
-    read as passed: run the gate on your own system as step 10 gives its local run, on the tree of
-    the head you pushed last, record its command and exit code, and write into *Checks* that CI did
-    not answer and the gate ran on your own system. The cycle never stops for the host, and a red
-    local run is handled as a red CI result is. Mark the
+    queue, a check that started has not ended, or the host does not answer — is a check that did not
+    run, named under *Checks* and never read as passed: run the gate on your own system as step 10
+    gives its local run, on the tree of the head you pushed last, record its command and exit code,
+    and write into *Checks* that the gate ran on your own system and that CI did not answer; where a
+    check that started has not ended, CI did answer, so write in place of the latter that CI gave no
+    result in 30 minutes and how long each such check had run, in the same words wherever the
+    description speaks of that run, its item of *For you to decide* among them (WAY-160). The cycle
+    never stops for the host, and a red local run is handled as a red CI result is. Mark the
     request ready for review unless the description's first line reads `blocked` or `draft`; a
     request waiting for human actions in the cycle stays a draft marked `blocked`. Do not merge.
     Keep the worktree for corrections; it stands until the task's branch is merged, and the script
@@ -777,6 +801,8 @@ included — read `task-cycle/skill/blocked_finding.md` and follow it.
     (WAY-300). Where the last line reads `reminder: no`, the
     description says nothing about a review of the foundation. Record the output under
     *Verification*.
+    Where a run of the cycle so far is long ("Long checks"), read `task-cycle/skill/long_checks.md`
+    and follow it as you write the description.
     Write the request's description into `.runs/task-cycles/<task-slug>/request.md` by
     `task-cycle/skill/request_template.md` of the pinned the-way, which holds its sections, where each
     takes its content from and the variants of a blocked, reserved or corrected request; check its

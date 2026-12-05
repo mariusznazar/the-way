@@ -2987,9 +2987,12 @@ correction's included, treats a red result as a failed gate, handled as the cycl
 fix and its review and the wait for the run on the new head, save a check outside the task's scope
 that passes when run again, which WAY-261 governs — and puts the result into the request's
 description. Where the run gives no result within 30 minutes of the push — it does not start, it
-stands in a queue or the host does not answer — the orchestrator runs the gate itself on the tree of
-that head, and the description says that CI did not answer and that the gate ran on the cycle's own
-system; a request the cycle leaves blocked for unfinished code is out of that wait, its description
+stands in a queue, a check that started has not ended or the host does not answer — the orchestrator
+runs the gate itself on the tree of that head, and the description says that CI did not answer and
+that the gate ran on the cycle's own system; where a check that started has not ended, the
+description says, wherever it speaks of that run, that CI gave no result in those 30 minutes and how
+long each such check had run, in place of saying that CI did not answer; a request the cycle leaves
+blocked for unfinished code is out of that wait, its description
 saying that the result of the CI run stands on the request's page and was not waited for. Where CI
 is the final gate, the cycle's record says so before it is copied, and names the request whose
 description gives the result, so that the next cycle takes the list of failing tests from there.
@@ -3003,9 +3006,12 @@ description gives the result, so that the next cycle takes the list of failing t
     commit it pushed last, finds it red, has the failure fixed and the fix reviewed (a check outside
     the task's scope that passes when run again goes as WAY-261 gives), waits for the run on the
     fixed commit and writes that result into the description; after the human's remarks it
-    waits again for the run on the corrected head; the run gives no result 30 minutes after the push,
-    the orchestrator runs the gate on the tree of that head and the description says that CI did not
-    answer and that the gate ran on the cycle's own system; with no CI on the request it runs the
+    waits again for the run on the corrected head; no check of the run has started 30 minutes after
+    the push, the orchestrator runs the gate on the tree of that head and the description says that
+    CI did not answer and that the gate ran on the cycle's own system; a check that started 12
+    minutes after the push still runs at the 30th, and every place of the description that speaks of
+    the run says that CI gave no result in 30 minutes and that the check had run 18 minutes; with no
+    CI on the request it runs the
     gate once on the tree the return step and its review leave, and again where the merge with the
     target branch changed it, and the request gives the command and its exit code; a request blocked
     for a remaining blocking finding says in its description that the result of the CI run was not
@@ -3020,7 +3026,9 @@ description gives the result, so that the next cycle takes the list of failing t
     correction pushes a corrected head and the description keeps the result of the earlier head;
     the orchestrator runs the full gate on the cycle's own system as well, where CI gives a result
     within 30 minutes; the cycle waits beyond 30 minutes for a run that gives no result, or stops
-    for it, or the description keeps silent that CI did not answer.
+    for it, or the description keeps silent that CI gave no result; the description says that CI did
+    not answer of a check that started and still ran, or gives that run as unanswered in one place
+    and as running in another.
 - **Origin:** none
 
 *Rationale:* the finished change needs verification across the work that made it, which no
@@ -3038,7 +3046,10 @@ repeats. Every push to a request with finished code starts a new run, so the wai
 a correction's too; a request blocked for unfinished code gets no wait, since its code will change
 and a run on it settles nothing the human decides, and its page still shows the run. The cycle
 never stops for the host of the repository: a limit on the wait and the gate on the cycle's own
-system keep the work going where the host fails. The price is that a failure of the gate comes after
+system keep the work going where the host fails. A check that started and has not ended is told
+apart, since CI did answer and the check runs: a description that calls it unanswered says what is
+not so just where the human needs to know how long the check runs, and two accounts of one run leave
+the human to guess which holds. The price is that a failure of the gate comes after
 the return step, that the human receives the request later, by the time CI takes, and that a product
 whose CI runs on fewer systems than the product works on leaves the others unchecked at the end of
 the cycle.
@@ -8668,6 +8679,81 @@ disk, in the ignored directory of the cycle — the description cannot link to a
 never cleared, the matter returning when it grows — the evidence is looked at once, when the request
 is accepted; the lack of a place stopping the cycle — the stop comes after the change is made, which
 the author's check of a user-interface change refused for the way to the product.
+
+### WAY-421 — What does a task cycle do about a check before the merge that runs long?
+
+Where a run of the gate, a check of CI that has started or a check command of the cycle lasts longer
+than 15 minutes, one slowed by other runs beside it included, or is stopped unfinished after 30
+minutes, the description of the request shows it to the human with a proposal of a task that speeds
+it up, which says which check is long and whether it can run in parallel, or with one line that
+points to an open task of the backlog that already speeds it up. The cycle watches this itself, and
+the testing guidelines of a product hold no rule of it.
+
+The proposal stands in the section for the human's decisions as an item of *Fix or let through*, and
+the line that points to an open task stands in *How to merge* and asks nothing, save where the
+section for the human's decisions already puts the check before the human as one that did not run,
+whose item then carries the proposal or the line.
+
+A line of the backlog, open as the rules of the task place say, counts as a task that already speeds
+a check up where what it sets out to do is shorten the time of that check, judged from its name and,
+where the name leaves it open, from the description it links, with no fixed mark asked of its name.
+Where the cycle cannot tell, the request proposes the task and names the line as one that may already
+cover the check.
+
+- **Scope:** task-cycle, product-guidelines
+- **Based on:** github-check-run-times
+- **Relations:** derives from WAY-107 · derives from WAY-160 · derives from WAY-255 · derives from
+  WAY-287
+- **Verification:** an agent compares a change, the cycle and its request with the decision:
+  - complies: a request whose CI run holds a check that ran 22 minutes after it started proposes,
+    under *Fix or let through*, a task that names the check and says whether it can run in parallel;
+    a run of the gate of 19 minutes beside two other runs of it is shown all the same, with the two
+    runs given; a check that waited 25 minutes in a queue and then ran 5 raises nothing; a
+    measurement an agent stopped after 30 minutes stands once, as a check that did not run, with the
+    proposal; where an open task of the backlog already shortens the check, one line in *How to
+    merge* points to it, asks nothing and no task is proposed; where the backlog cannot be read, the
+    request proposes the task and says that the backlog was not checked; a line that sets out to run
+    a measurement on several cores, written in the human's own words, is taken for the open task
+    that speeds that measurement up; where the cycle cannot tell whether a line covers a check, the
+    request proposes the task and names the line;
+  - violates: a request says nothing of a check of 20 minutes because other runs slowed it; the time
+    a check spent in a queue counts toward its 15 minutes; the request proposes a new task while an
+    open one speeds the check up; the line that points to an open task stands under *Fix or let
+    through* with a question; a stopped command stands both as a check that did not run and as an
+    item of its own; the template of the testing guidelines gets a field for how long a check may
+    last before a merge; a line counts as the open task only where its name holds a fixed phrase;
+    the request points to a task that makes the check longer in place of proposing one.
+- **Origin:** none
+
+*Rationale:* every request waits for the checks before its merge, and a check that grows long does
+so with nothing that shows it, so a product learns of it late, often only when a change is to
+lengthen it or when it is cut off and counts as a check that did not run. Watching at every cycle
+finds it in every product and asks no product to fill in a rule, where a rule written once is often
+written before anything has grown long. The alarm comes at half the time after which a command of an
+agent is stopped, so that the human learns of the check well before its result is lost. A run slowed
+by other runs counts, since that is the time the human waits, and the single line where a task
+already stands holds the repetition down. That line asks nothing, so it stands with how to merge,
+and the section for the human's decisions can still say that nothing waits for a yes. The time in a
+queue or while the host of CI fails is no property of the check, so only the time after a check
+starts counts. The proposal says whether the check can run in parallel, since that is where a
+shorter wait is first looked for. A task is known from what its line sets out to do, so that one a
+human wrote in their own words counts, and doubt goes to a proposal, since a second proposal costs
+the human a glance while a wrong pointer silences the alarm. The price: a check that is long only on
+a loaded machine is shown at request after request until a task stands for it, and whether an open
+task speeds a check up rests on the judgment of the agent that reads the backlog.
+*Rejected:* changing nothing — it costs nothing now, but each product finds the problem on its own,
+and a check longer than 30 minutes drops out as unchecked, so the problem goes on growing unseen; a
+rule in the template of the testing guidelines about the gate alone, how long a full run may last
+and what runs in parallel, with the review of the guidelines asking for it — one more rule in every
+product, and it does not reach a check outside the gate, such as a measurement a decision asks for
+before a merge; a rule in that template about every long check required before a merge, with a
+ceiling under 30 minutes and the way to run it in parallel — each product fills in the rule also
+where it has no long check, a tool that is no test lands in the testing guidelines, and the rule is
+written once, often before anything grows long; counting only a run with no other run beside it, as
+the audit compares the runs of the gate (WAY-350) — fewer alarms, but it misses the case in which
+the human waits longest; no alarm for a check of CI that has no result, which then stands only as
+one that did not run — it misses the very check that runs long; a stopped command shown twice, as a
+check that did not run and as an alarm — the human gets the same question twice.
 
 ## Private paths and notes
 

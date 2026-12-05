@@ -111,7 +111,7 @@ only where no group has an item does the section read `none` alone, with no grou
 
 ## How to merge
 
-<the merge that keeps the commits, and why; the reminder of a review of the foundation, in the form the backlog asks for, where the count asks for it>
+<the merge that keeps the commits, and why; a line for each long check that an open task speeds up; the reminder of a review of the foundation, in the form the backlog asks for, where the count asks for it>
 
 <details>
 <summary><"In your language", in the task document's language></summary>
@@ -206,7 +206,8 @@ findings, 3)", never a file name or an identifier. The groups:
   through. What "do it in this request" runs for each kind of item stands under that kind below
   and in `correction.md`. Where the thing cannot be done in this request, and for whatever a
   correction left unfixed or undone, the item carries only the question "Make a task of it?"; the
-  human who makes no task lets it through by merging (WAY-289).
+  human who makes no task lets it through by merging (WAY-289). A long check that no open task
+  speeds up stands here too, with that question alone (item 18, WAY-421).
 - **`### You accept by merging`.** What the cycle did within its authority. The merge is the
   human's agreement, and no item waits for a separate answer. Where the group holds an item, it
   opens with one sentence saying that merging accepts these items and that the human says which
@@ -249,7 +250,14 @@ the order of their kinds.
   stages a blocked request did not run because it stopped are kind 1's, not these. The answer "do it
   in this request" runs the step or the check that was left out. Where the check an author reports
   as not done is one the human can do by hand, the item carries the steps for it that "What an item
-  carries" gives as its fifth part.
+  carries" gives as its fifth part. A check command that an agent stopped unfinished after 30
+  minutes (WAY-255) is one of these unrun checks. An item for a check of CI that had started and
+  gave no result says, in the words *Checks* uses, that CI gave no result in 30 minutes and how long
+  the check had run, whether or not that is long, and never that CI did not answer (WAY-160). Where
+  such a command, or a check of CI that had
+  started and gave no result, is long (`SKILL.md`, "Long checks"), its item carries what
+  `task-cycle/skill/long_checks.md` gives for a check that did not run, and no item 18 and no line
+  of *How to merge* stands for it (WAY-421).
 - **8.** *Unfixed findings the user or the human will feel, and errors the walk found outside the
   task's scope* (WAY-289, WAY-408): read each Minor finding that no fix made and each finding outside the task's scope, of the review of the whole change and of
   every later review, each defect a fix or a correction left uncorrected and named (WAY-420), and
@@ -291,6 +299,11 @@ the order of their kinds.
   decision or source written in this request; "make a task of it" leaves the gap standing; letting it
   through accepts it on the main branch. A request therefore carries one such item for as long as an
   old gap stands.
+- **18.** *A long check that no open task speeds up* (WAY-421; `SKILL.md`, "Long checks"): one item
+  for each such check, as `task-cycle/skill/long_checks.md` gives: which check it is, how long its
+  longest run in the cycle lasted, how many other gate runs went beside it, and the proposal of a
+  task that speeds it up, which says which check is long and whether it can run in parallel. The
+  question is "Make a task of it?" alone, which the human who makes none lets through by merging.
 
 *You accept by merging*
 
@@ -468,6 +481,11 @@ branches and reasons stand in *Checks*.
 where the product's rules squash or rebase, that limitation named. For a blocked request, what to do
 instead of merging.
 
+Where an open task of the backlog speeds up a long check (`SKILL.md`, "Long checks"), *How to merge*
+carries one line for that check, as `task-cycle/skill/long_checks.md` gives, before the reminder of a
+review where one stands (WAY-421). The line is no item of *For you to decide*, as it asks for no yes
+to the merge, and it repeats in the block like the rest of *How to merge*.
+
 Where the count of `SKILL.md` step 13 reads `reminder: yes`, *How to merge* ends with the reminder
 (WAY-300), in plain words, in the form that the cycle's reading of the backlog asks for. Both forms
 say that the foundation has waited for a review through the number of merges the script gives since
@@ -491,21 +509,23 @@ written about a review of the foundation.
 **Technical changes.** What changed and why, by commit or by group of files; the fix for Minor
 findings among them, and where the cycle reverted it, its commits and the revert commit (WAY-162).
 
-**Checks.** The gate's command and exit code — where the final gate is the CI run on the last
-head, that run, said to be the final gate, and no command of the cycle's own — and, where the gate
-ran on the cycle's own system because CI gave no result within 30 minutes of the push, one
-sentence that CI did not answer and the gate ran on the cycle's own system, with that run's command
-and exit code; each check that failed or did not run by name, and
+**Checks.** The gate's command and exit code — where the final gate is the CI run on the last head,
+that run, said to be the final gate, and no command of the cycle's own — and, where the gate ran on
+the cycle's own system because CI gave no result within 30 minutes of the push, one sentence that CI
+did not answer and the gate ran on the cycle's own system (where a check that started had not ended,
+the sentence says, in place of CI not answering, that CI gave no result in 30 minutes and how long
+each such check had run), with that run's command and exit code; each check that failed or did not
+run by name, and
 for a check that failed and passed when run again the number of cycle runs in which it failed and
 passed and its rerun's result (WAY-160, WAY-261); where the cycle ran no gate on the base, the list
 of failing tests it took from the earlier cycle's final gate with the commit and the file it was
 taken from, or, where that gate ran in CI, the request it was taken from, and the result of the run of the failing tests on the base where step 4 of
 `task-cycle/skill/SKILL.md` gave that run; what each own-work check showed (WAY-164); where CI runs
-on the request, its run on the last head, with the link to the run and each check by name and its
-conclusion and, for a red run, the tests that failed, a run that did not report named as a check
-that did not run (step 12 of `SKILL.md`,
-WAY-160), and in a request left blocked for unfinished code, that the result of the run stands on
-the request's page and was not waited for; the user-interface states and the screenshot evidence, a
+on the request, its run on the last head, with the link to the run and each check by name, its
+conclusion and its time from its start to its end and, for a red run, the tests that failed, a run
+that did not report named as a check that did not run (step 12 of `SKILL.md`, WAY-160), and in a
+request left blocked for unfinished code, that the result of the run stands on the request's page
+and was not waited for; the user-interface states and the screenshot evidence, a
 screenshot unchecked for no settled way or the failure of a settled one included; the form check's
 last run; the check of private paths' last run on the description and its last run on the copy of
 the record, each with its command and exit code (WAY-309); the image check's last run on the copy of
@@ -514,7 +534,8 @@ of the check of the form of the rounds, each on the original and on the copy, an
 listed an item the cycle holds wrong, its command, exit code and listed line (WAY-295); each working
 copy an agent could not remove, with its agent and its path from the repository's root; each
 directory of an earlier task that the script of step 4 of `SKILL.md` left standing, with its name,
-its branch and its reason, and no absolute path.
+its branch and its reason, and no absolute path; each long run of a check (`SKILL.md`, "Long
+checks"), as `task-cycle/skill/long_checks.md` gives its evidence.
 
 **Foundation entries.** Each foundation entry the change writes or changes, by its identifier and
 one English sentence of its meaning, marked `row <n>`, `projected` or `the cycle's`; under an entry

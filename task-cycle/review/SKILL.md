@@ -115,7 +115,9 @@ scope are yours.
   about four minutes, reading its output between them, and you end your turn only after it has
   ended and you have read its result (WAY-255). A run that has not ended 30 minutes after it
   started you stop and report as unfinished, with its command and the last lines of its output, in
-  place of waiting on; the check it stood for is unverified, and says why (WAY-255, WAY-160).
+  place of waiting on; the check it stood for is unverified, and says why (WAY-255, WAY-160). Note
+  the time when you start a command that may run long, so that the time your report gives for it is
+  read and not guessed.
 - Do the whole review yourself. Never dispatch a subagent.
 
 ## 3. Grade
@@ -195,6 +197,10 @@ Write the full report to the dispatch's report path. Its first line is `PASS <he
 - **Declined to judge**;
 - each check you ran, as its command and exit code or, for a manual check, its method and what it
   showed; each check you could not run, with the reason;
+- for each check command that ran longer than 15 minutes, or that you stopped unfinished after 30
+  (section 2), the command, its time and what you saw of whether it can run in parallel, such as a
+  switch of its own or the number of cores it used, or that you saw nothing of it: the request puts
+  a long check before the human with a proposal to shorten it (WAY-421);
 - each reach beyond the dispatch (section 1): what, where and why.
 - each working copy you made: where it stood and that you removed it, or the remainder with its
   full path.
