@@ -558,6 +558,7 @@ class CommandTest(unittest.TestCase):
         self.assertEqual(again, (0, "", ""))
 
     def test_a_pipe_that_ends_a_line_with_no_closing_bar_stays_in_the_words(self) -> None:
+        # decision: WAY-148 "Before the orchestrator sends such a handoff it runs on it"
         self.task.write_bytes(
             "## Settlements to record\n\n| # | Settlement\n|---|---\n| 1 | Ends in \\|\n".encode()
         )
