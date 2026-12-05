@@ -199,12 +199,13 @@ tells this cycle from one whose measuring script failed; the result itself is a 
 original, written at step 12 once the run ends: the link to the run in place of the command, its
 conclusion as the result with the name and the time of each of its checks, from its start to its
 end, and, for a red run, the tests that failed. A check of CI that ran on an earlier head the cycle
-waited for stands the same way, with that head. These times, those of `gate_times.md` and those the
-reports give are what "Long checks" of `task-cycle/skill/SKILL.md` reads. The committed copy holds
-the row of step 10 and the result's row only for the runs before its own head, since the run on the
-head that removes the copy comes after it. Where the run gave no result in 30 minutes, the
-original's row says that CI did not answer and the gate ran locally, with its command and exit code
-and the failures it names; that run's time reaches the original's `gate_times.md` and no copy.
+waited for stands the same way, with that head. These times, those of `gate_times.md`, those the
+reports give and those of the orchestrator's own check commands are what "Long checks" of
+`task-cycle/skill/SKILL.md` reads. The committed copy holds the row of step 10 and the result's row
+only for the runs before its own head, since the run on the head that removes the copy comes after
+it. Where the run gave no result in 30 minutes, the original's row says that CI did not answer and
+the gate ran locally, with its command and exit code and the failures it names; that run's time
+reaches the original's `gate_times.md` and no copy.
 Name every check that failed or did not run, with the reason; an unrun check is unchecked,
 never passed. Each failing run of a check remains in the record with its command and result, even
 if the check passes when run again. A check that fails in a cycle run and passes when run again

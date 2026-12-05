@@ -695,10 +695,10 @@ it included, or where an agent stopped it unfinished 30 minutes after it started
 minutes is half of that limit, so the human learns of a check well before its result is lost. The
 runs you read are each run of the gate on your own system, in `gate_times.md` of the record; each
 check of CI on a head you waited for, from its start to its end (step 12); and each check command
-whose time an agent's report gives. Before you write or edit a description while a run of the cycle
-is long, read `task-cycle/skill/long_checks.md` and follow it, so that the request puts each long
-check before the human with a way to shorten it (WAY-421); where no run is long, the description
-says nothing of it.
+whose time an agent's report gives, or that you ran yourself beside the gate, noting its start and
+end. Before you write or edit a description while a run of the cycle is long, read
+`task-cycle/skill/long_checks.md` and follow it, so that the request puts each long check before the
+human with a way to shorten it (WAY-421); where no run is long, the description says nothing of it.
 
 ## Request and handoff
 

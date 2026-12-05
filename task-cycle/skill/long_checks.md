@@ -9,20 +9,21 @@ one that writes the result of CI.
 
 Group the long runs by check. The product's gate is one check: its runs on your own system and the
 runs of each check of CI that runs the gate's declared command, as the product's CI configuration
-shows, whatever tree or head they ran on, so that one slow suite asks the human once. Any other check
-of CI, one whose command you cannot tell among them, is one by its name on the host, whatever head it
-ran on; a check command of agents is one by its words, whichever agent ran it and from whichever
-directory. Each check with a long run gets one item, or the one line where an open task speeds it up,
-with its longest run in the cycle, whatever session of the cycle held it, a stopped run counting as
-longer than one that finished; where more than one of your own system and the checks of CI had a long
-run of the gate, it gives the longest run of each, the longest first. It gives:
+shows, whatever tree or head they ran on, so that one slow suite asks the human once. Any other
+check of CI, one whose command you cannot tell among them, is one by its name on the host, whatever
+head it ran on; a check command, an agent's or your own, is one by its words, whoever ran it and
+from whichever directory. Each check with a long run gets one item, or the one line where an open
+task speeds it up, with its longest run in the cycle, whatever session of the cycle held it, a
+stopped run counting as longer than one that finished; where more than one of your own system and
+the checks of CI had a long run of the gate, it gives the longest run of each, the longest first. It
+gives:
 
 - which check it is, in plain words, since the top part names no file;
 - how long that run lasted, such as "23 minutes", "stopped after 30 minutes" or "had run 18 minutes
   with no result when the cycle stopped waiting";
 - how many other gate runs went beside it: for a run of the gate on your own system, the column
   *Other gate runs at the same time* of its row in `gate_times.md`, `unknown` said as not known; for
-  any other run, that they were not counted.
+  any other run, that they were not counted, since only the script that runs the gate counts them.
 
 *Checks* in the lower part holds the evidence: each long run with its command or name, its time, the
 commit it ran on and, from `gate_times.md`, the other gate runs.
@@ -34,10 +35,10 @@ all the long checks. A line that is open, as the rules of the task place say (WA
 check up where what it sets out to do is shorten the time of that check, such as by running it in
 parallel or making it faster; judge it from the line's name and, where the name leaves it open, from
 the description the line links. A task that changes what the check covers, or lengthens it, is none.
-The line needs no fixed mark in its name, so that a task a human wrote in their own words counts.
-Where you cannot tell, propose the task and name the line as one that may already cover it: a second
-proposal costs the human a glance, while a wrong pointer silences the alarm. The cycle adds and
-changes no line of the backlog (WAY-140).
+The line needs no fixed mark in its name, so that a task a human wrote in their own words counts
+(WAY-421). Where you cannot tell, propose the task and name the line as one that may already cover
+it: a second proposal costs the human a glance, while a wrong pointer silences the alarm. The cycle
+adds and changes no line of the backlog (WAY-140).
 
 ## What the description says
 

@@ -8683,9 +8683,16 @@ the line that points to an open task stands in *How to merge* and asks nothing, 
 section for the human's decisions already puts the check before the human as one that did not run,
 whose item then carries the proposal or the line.
 
+A line of the backlog, open as the rules of the task place say, counts as a task that already speeds
+a check up where what it sets out to do is shorten the time of that check, judged from its name and,
+where the name leaves it open, from the description it links, with no fixed mark asked of its name.
+Where the cycle cannot tell, the request proposes the task and names the line as one that may already
+cover the check.
+
 - **Scope:** task-cycle, product-guidelines
-- **Based on:** none
-- **Relations:** derives from WAY-160 · derives from WAY-255 · derives from WAY-287
+- **Based on:** github-check-run-times
+- **Relations:** derives from WAY-107 · derives from WAY-160 · derives from WAY-255 · derives from
+  WAY-287
 - **Verification:** an agent compares a change, the cycle and its request with the decision:
   - complies: a request whose CI run holds a check that ran 22 minutes after it started proposes,
     under *Fix or let through*, a task that names the check and says whether it can run in parallel;
@@ -8694,13 +8701,17 @@ whose item then carries the proposal or the line.
     measurement an agent stopped after 30 minutes stands once, as a check that did not run, with the
     proposal; where an open task of the backlog already shortens the check, one line in *How to
     merge* points to it, asks nothing and no task is proposed; where the backlog cannot be read, the
-    request proposes the task and says that the backlog was not checked;
+    request proposes the task and says that the backlog was not checked; a line that sets out to run
+    a measurement on several cores, written in the human's own words, is taken for the open task
+    that speeds that measurement up; where the cycle cannot tell whether a line covers a check, the
+    request proposes the task and names the line;
   - violates: a request says nothing of a check of 20 minutes because other runs slowed it; the time
     a check spent in a queue counts toward its 15 minutes; the request proposes a new task while an
     open one speeds the check up; the line that points to an open task stands under *Fix or let
     through* with a question; a stopped command stands both as a check that did not run and as an
     item of its own; the template of the testing guidelines gets a field for how long a check may
-    last before a merge.
+    last before a merge; a line counts as the open task only where its name holds a fixed phrase;
+    the request points to a task that makes the check longer in place of proposing one.
 - **Origin:** none
 
 *Rationale:* every request waits for the checks before its merge, and a check that grows long does
@@ -8714,9 +8725,11 @@ already stands holds the repetition down. That line asks nothing, so it stands w
 and the section for the human's decisions can still say that nothing waits for a yes. The time in a
 queue or while the host of CI fails is no property of the check, so only the time after a check
 starts counts. The proposal says whether the check can run in parallel, since that is where a
-shorter wait is first looked for. The price: a check that is long only on a loaded machine is shown
-at request after request until a task stands for it, and whether an open task speeds a check up
-rests on the judgment of the agent that reads the backlog.
+shorter wait is first looked for. A task is known from what its line sets out to do, so that one a
+human wrote in their own words counts, and doubt goes to a proposal, since a second proposal costs
+the human a glance while a wrong pointer silences the alarm. The price: a check that is long only on
+a loaded machine is shown at request after request until a task stands for it, and whether an open
+task speeds a check up rests on the judgment of the agent that reads the backlog.
 *Rejected:* changing nothing — it costs nothing now, but each product finds the problem on its own,
 and a check longer than 30 minutes drops out as unchecked, so the problem goes on growing unseen; a
 rule in the template of the testing guidelines about the gate alone, how long a full run may last
