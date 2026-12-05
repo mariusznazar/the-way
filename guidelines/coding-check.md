@@ -13,8 +13,10 @@ or one file it names, and reports the places that break a rule.
 | File | Status | Decision |
 |---|---|---|
 | `task-cycle/tracked_private_paths_check.py` | `exemplar` | WAY-386 |
+| `task-cycle/handoff_rows_check.py` | `copy` | — |
 | `task-cycle/image_files_check.py` | `copy` | — |
 | `task-cycle/private_paths_check.py` | `copy` | — |
+| `task-cycle/record_form_check.py` | `copy` | — |
 | `task-cycle/remarks_check.py` | `copy` | — |
 | `task-cycle/request_check.py` | `do not copy` | — |
 | `project-level/readiness_check.py` | `copy` | — |
