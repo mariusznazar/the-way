@@ -1,0 +1,8 @@
+'| 1 | last cell ends in \\||': old=['1', 'last cell ends in \\'] new=['1', 'last cell ends in |']
+'| 1 | a \\\\| b |': old=['1', 'a \\\\', 'b'] new=['1', 'a \\| b']
+'| 1 | two \\|\\| together |': old=['1', 'two \\', '\\', 'together'] new=['1', 'two || together']
+'|| 1 | empty first |': old=['1', 'empty first'] new=['1', 'empty first']
+'| 1 | trailing \\|   ': old=['1', 'trailing \\'] new=['1', 'trailing |']
+katalog-przedmiotow: 22 rows, escaped pipes in plan: 0, From differs at: []
+pierwsze-narzedzie: 19 rows, escaped pipes in plan: 0, From differs at: []
+samouczek: 9 rows, escaped pipes in plan: 0, From differs at: []
