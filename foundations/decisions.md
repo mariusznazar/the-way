@@ -6567,9 +6567,11 @@ to record* by its number, the handoff carries under that section, apart from its
 block with one line for each such number that gives the words of that row from the task and, where
 the foundation step wrote an entry for the row, the entry's identifier beside them. Such a number is
 also each one that the cell *From* of a row of the plan's *Foundation entries* gives where the
-section names that row, while a number that follows the name of a table of the plan is itself no
-number of a row of *Settlements to record*. Before the orchestrator sends such a handoff it runs on
-it a script of the-way that ends with an error where a number has no line with the words of its row,
+section names that row, while a number that names a row of a table of the plan is itself no number
+of a row of *Settlements to record*; a number names a row of a table of the plan only where its word
+`row` or `rows` stands right after the table's name, written with its capitals, plain or marked with
+`*`, with or without a comma between. Before the orchestrator sends such a handoff it runs on it a
+script of the-way that ends with an error where a number has no line with the words of its row,
 prints the lines missing and, with its switch `--fix`, writes them into the block itself; the script
 does not check the identifier.
 
@@ -6591,11 +6593,11 @@ log, with no method of the cycle keeping a log of its own beside it.
 - **Verification:** tests: that the script that checks the block under a slice's section ends with
   an error where a number of a row of *Settlements to record* that the section names after the word
   `row` has no line with the words of its row, prints the lines missing, writes them into the block
-  with its switch `--fix` and takes the identifier for no part of the check; that a number following
-  the name of a table of the plan is by itself no such number, and that a number which the cell
-  *From* of a row of *Foundation entries* gives is one where the section names that row. For the
-  rest, an agent compares the stage handoff, return, report and orchestrator's ruling with the
-  decision:
+  with its switch `--fix` and takes the identifier for no part of the check; that a number whose word
+  `row` or `rows` stands right after the name of a table of the plan, with or without a comma
+  between, is by itself no such number, and that where the section so names a row of *Foundation
+  entries*, a number which the cell *From* of that row gives is one. For the rest, an agent compares
+  the stage handoff, return, report and orchestrator's ruling with the decision:
   - complies: a short return names its report, commit range and failed or unchecked checks, and
     the record permits resumption from files; a slice's handoff holds its section of the plan
     copied word for word and names the plan's path; an agent's questions stand in its report and

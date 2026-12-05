@@ -22,9 +22,9 @@ further number joined to it by `,`, `and`, `or` or `·`, or a range `<first>-<la
 counts only where the task's table holds a row with that number.
 
 A number after `row` or `rows` that follows the name of another table of the plan, `Foundation
-entries`, `Coverage` or `Choices`, written with these capitals, in italics or not and broken over
-lines or not, with or without a comma between, names a row of that table, and so does each number
-joined to it as above. After `Coverage` or `Choices` it does not count. After `Foundation entries`
+entries`, `Coverage` or `Choices`, written with these capitals, plain or marked with `*`, and broken
+over lines or not, with or without a comma between, names a row of that table, and so does each
+number joined to it as above. After `Coverage` or `Choices` it does not count. After `Foundation entries`
 it counts as the rows of *Settlements to record* that the cell `From` of that row of the plan's
 table names, read by the rule of the paragraph above, a number there that follows the name of a
 table of the plan counting as none, and as no row where the cell names none. A row that the plan's
