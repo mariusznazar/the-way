@@ -768,11 +768,11 @@ says nothing of it.
     check outside the task's scope that passes when run again, which step 10 leaves to WAY-261: the
     cycle goes on, and the description names that check and the task that fixes it, or proposes that
     task. A run that gives no result within the 30 minutes — no check starts, a check stands in a
-    queue, or the host does not answer — is a check that did not run, named under *Checks* and never
-    read as passed: run the gate on your own system as step 10 gives its local run, on the tree of
-    the head you pushed last, record its command and exit code, and write into *Checks* that CI did
-    not answer and the gate ran on your own system. The cycle never stops for the host, and a red
-    local run is handled as a red CI result is. Mark the
+    queue, a check that started has not ended, or the host does not answer — is a check that did not
+    run, named under *Checks* and never read as passed: run the gate on your own system as step 10
+    gives its local run, on the tree of the head you pushed last, record its command and exit code,
+    and write into *Checks* that CI did not answer and the gate ran on your own system. The cycle
+    never stops for the host, and a red local run is handled as a red CI result is. Mark the
     request ready for review unless the description's first line reads `blocked` or `draft`; a
     request waiting for human actions in the cycle stays a draft marked `blocked`. Do not merge.
     Keep the worktree for corrections; it stands until the task's branch is merged, and the script

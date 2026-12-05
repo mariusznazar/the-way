@@ -8679,25 +8679,27 @@ points to an open task of the backlog that already speeds it up. The cycle watch
 the testing guidelines of a product hold no rule of it.
 
 The proposal stands in the section for the human's decisions as an item of *Fix or let through*, and
-the line that points to an open task as an item of *You accept by merging*, save where that section
-already puts the check before the human as one that did not run, whose item then carries the
-proposal or the line.
+the line that points to an open task stands in *How to merge* and asks nothing, save where the
+section for the human's decisions already puts the check before the human as one that did not run,
+whose item then carries the proposal or the line.
 
 - **Scope:** task-cycle, product-guidelines
 - **Based on:** none
 - **Relations:** derives from WAY-160 · derives from WAY-255 · derives from WAY-287
 - **Verification:** an agent compares a change, the cycle and its request with the decision:
-  - complies: a request whose CI run holds a check that ran 22 minutes after it started proposes a
-    task that names the check and says whether it can run in parallel; a run of the gate of 19
-    minutes beside two other runs of it is shown all the same, with the two runs given; a check that
-    waited 25 minutes in a queue and then ran 5 raises nothing; a measurement an agent stopped after
-    30 minutes stands once, as a check that did not run, with the proposal; where an open task of
-    the backlog already shortens the check, one line points to it and no task is proposed; where the
-    backlog cannot be read, the request proposes the task and says that the backlog was not checked;
+  - complies: a request whose CI run holds a check that ran 22 minutes after it started proposes,
+    under *Fix or let through*, a task that names the check and says whether it can run in parallel;
+    a run of the gate of 19 minutes beside two other runs of it is shown all the same, with the two
+    runs given; a check that waited 25 minutes in a queue and then ran 5 raises nothing; a
+    measurement an agent stopped after 30 minutes stands once, as a check that did not run, with the
+    proposal; where an open task of the backlog already shortens the check, one line in *How to
+    merge* points to it, asks nothing and no task is proposed; where the backlog cannot be read, the
+    request proposes the task and says that the backlog was not checked;
   - violates: a request says nothing of a check of 20 minutes because other runs slowed it; the time
     a check spent in a queue counts toward its 15 minutes; the request proposes a new task while an
-    open one speeds the check up; a stopped command stands both as a check that did not run and as
-    an item of its own; the template of the testing guidelines gets a field for how long a check may
+    open one speeds the check up; the line that points to an open task stands under *Fix or let
+    through* with a question; a stopped command stands both as a check that did not run and as an
+    item of its own; the template of the testing guidelines gets a field for how long a check may
     last before a merge.
 - **Origin:** none
 
@@ -8708,12 +8710,13 @@ finds it in every product and asks no product to fill in a rule, where a rule wr
 written before anything has grown long. The alarm comes at half the time after which a command of an
 agent is stopped, so that the human learns of the check well before its result is lost. A run slowed
 by other runs counts, since that is the time the human waits, and the single line where a task
-already stands holds the repetition down. The time in a queue or while the host of CI fails is no
-property of the check, so only the time after a check starts counts. The proposal says whether the
-check can run in parallel, since that is where a shorter wait is first looked for. The price: a
-check that is long only on a loaded machine is shown at request after request until a task stands
-for it, and whether an open task speeds a check up rests on the judgment of the agent that reads the
-backlog.
+already stands holds the repetition down. That line asks nothing, so it stands with how to merge,
+and the section for the human's decisions can still say that nothing waits for a yes. The time in a
+queue or while the host of CI fails is no property of the check, so only the time after a check
+starts counts. The proposal says whether the check can run in parallel, since that is where a
+shorter wait is first looked for. The price: a check that is long only on a loaded machine is shown
+at request after request until a task stands for it, and whether an open task speeds a check up
+rests on the judgment of the agent that reads the backlog.
 *Rejected:* changing nothing — it costs nothing now, but each product finds the problem on its own,
 and a check longer than 30 minutes drops out as unchecked, so the problem goes on growing unseen; a
 rule in the template of the testing guidelines about the gate alone, how long a full run may last

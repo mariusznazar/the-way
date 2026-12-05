@@ -111,7 +111,7 @@ only where no group has an item does the section read `none` alone, with no grou
 
 ## How to merge
 
-<the merge that keeps the commits, and why; the reminder of a review of the foundation, in the form the backlog asks for, where the count asks for it>
+<the merge that keeps the commits, and why; a line for each long check that an open task speeds up; the reminder of a review of the foundation, in the form the backlog asks for, where the count asks for it>
 
 <details>
 <summary><"In your language", in the task document's language></summary>
@@ -253,8 +253,8 @@ the order of their kinds.
   carries" gives as its fifth part. A check command that an agent stopped unfinished after 30
   minutes (WAY-255) is one of these unrun checks. Where such a command, or a check of CI that had
   started and gave no result, is long (`SKILL.md`, "Long checks"), its item carries what
-  `task-cycle/skill/long_checks.md` gives for a check that did not run, and no second item stands for
-  it (WAY-421).
+  `task-cycle/skill/long_checks.md` gives for a check that did not run, and no item 18 and no line
+  of *How to merge* stands for it (WAY-421).
 - **8.** *Unfixed findings the user or the human will feel, and errors the walk found outside the
   task's scope* (WAY-289, WAY-408): read each Minor finding that no fix made and each finding outside the task's scope, of the review of the whole change and of
   every later review, each defect a fix or a correction left uncorrected and named (WAY-420), and
@@ -375,10 +375,6 @@ the order of their kinds.
   remark, and the cycle judged that the task required what the remark asked to change; it also
   refreshed the branch from the target branch at your request, which the cycle judged nothing
   about."
-- **19.** *A long check that an open task speeds up* (WAY-421; `SKILL.md`, "Long checks"): one line
-  for each such check, as `task-cycle/skill/long_checks.md` gives, which names the check, how long
-  its longest run in the cycle lasted, how many other gate runs went beside it and the open task. The
-  line is the whole item.
 
 **What an item carries.**
 
@@ -409,7 +405,7 @@ the order of their kinds.
 - An item of *Needed from you* that asks for an action outside the repository (kind 3) says what to
   do, why the request needs it and what happens without it.
 - An item of *You accept by merging* says what the cycle chose or wrote and why, in plain words,
-  and where it had another way, in one sentence why it did not take it; item 19 is its one line.
+  and where it had another way, in one sentence why it did not take it.
 
 A bad item and a good one. The bad item leaves the human to ask what happened, who will feel it,
 what each answer costs and what the writer would do:
@@ -481,6 +477,11 @@ branches and reasons stand in *Checks*.
 **How to merge.** A merge that keeps the commits, since the link to the record survives only then;
 where the product's rules squash or rebase, that limitation named. For a blocked request, what to do
 instead of merging.
+
+Where an open task of the backlog speeds up a long check (`SKILL.md`, "Long checks"), *How to merge*
+carries one line for that check, as `task-cycle/skill/long_checks.md` gives, before the reminder of a
+review where one stands (WAY-421). The line is no item of *For you to decide*, as it asks for no yes
+to the merge, and it repeats in the block like the rest of *How to merge*.
 
 Where the count of `SKILL.md` step 13 reads `reminder: yes`, *How to merge* ends with the reminder
 (WAY-300), in plain words, in the form that the cycle's reading of the backlog asks for. Both forms
