@@ -19,8 +19,9 @@ the checks of CI had a long run of the gate, it gives the longest run of each, t
 gives:
 
 - which check it is, in plain words, since the top part names no file;
-- how long that run lasted, such as "23 minutes", "stopped after 30 minutes" or "had run 18 minutes
-  with no result when the cycle stopped waiting";
+- how long that run lasted, such as "23 minutes", "stopped after 30 minutes" or, for a check of CI
+  still running when the cycle stopped waiting, "CI gave no result in 30 minutes; the check had run
+  18 minutes";
 - how many other gate runs went beside it: for a run of the gate on your own system, the column
   *Other gate runs at the same time* of its row in `gate_times.md`, `unknown` said as not known; for
   any other run, that they were not counted, since only the script that runs the gate counts them.
@@ -61,8 +62,9 @@ adds and changes no line of the backlog (WAY-140).
   a command an agent stopped unfinished after 30 minutes, or a check of CI that had started and gave
   no result in the time the cycle waits, where no later run of that command or of that check of CI
   finished; where it is a check of CI that runs the gate's command, item 4 holds the gate's other
-  long runs as well. Item 4 then says "stopped after 30 minutes", or how long the check had run,
-  gives the other gate runs as above, and carries the proposal as the task of its answer to make
+  long runs as well. Item 4 then says "stopped after 30 minutes", or, for a check of CI, that CI
+  gave no result in 30 minutes and how long the check had run, in the words *Checks* uses, gives the
+  other gate runs as above, and carries the proposal as the task of its answer to make
   one, with whether the check can run in parallel, or, in place of the proposal, the one line that
   points to the open task. Among the ways of a stopped command it says that an agent that runs it
   again stops it after 30 minutes again unless it ends sooner.

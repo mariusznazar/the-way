@@ -696,7 +696,8 @@ minutes is half of that limit, so the human learns of a check well before its re
 runs you read are each run of the gate on your own system, in `gate_times.md` of the record; each
 check of CI on a head you waited for, from its start to its end (step 12); and each check command
 whose time an agent's report gives, or that you ran yourself beside the gate, noting its start and
-end. Before you write or edit a description while a run of the cycle is long, read
+end and, where it took longer than 15 minutes, writing its time into its row of *Verification* once
+it ends. Before you write or edit a description while a run of the cycle is long, read
 `task-cycle/skill/long_checks.md` and follow it, so that the request puts each long check before the
 human with a way to shorten it (WAY-421); where no run is long, the description says nothing of it.
 
@@ -771,7 +772,10 @@ human with a way to shorten it (WAY-421); where no run is long, the description 
     queue, a check that started has not ended, or the host does not answer — is a check that did not
     run, named under *Checks* and never read as passed: run the gate on your own system as step 10
     gives its local run, on the tree of the head you pushed last, record its command and exit code,
-    and write into *Checks* that CI did not answer and the gate ran on your own system. The cycle
+    and write into *Checks* that the gate ran on your own system and that CI did not answer; where a
+    check that started has not ended, CI did answer, so write in place of the latter that CI gave no
+    result in 30 minutes and how long each such check had run, in the same words wherever the
+    description speaks of that run, its item of *For you to decide* among them (WAY-160). The cycle
     never stops for the host, and a red local run is handled as a red CI result is. Mark the
     request ready for review unless the description's first line reads `blocked` or `draft`; a
     request waiting for human actions in the cycle stays a draft marked `blocked`. Do not merge.

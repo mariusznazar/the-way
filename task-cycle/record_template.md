@@ -184,7 +184,10 @@ base follows it where step 4 gives that run, with its result. Where the task mov
 the gate on the commit that moved it apart as well, naming each check that fails there and is not
 among those failing on the base: that is work the task carries. An executed
 check is its command and exit code, with its result in one line; a check that its report gives as
-longer than 15 minutes, or as stopped after 30, stands with that time. A report missing the command
+longer than 15 minutes, or as stopped after 30, stands with that time, and so does a check command
+the orchestrator runs and times itself that takes longer than 15 minutes: the orchestrator writes
+its time into the row of that command once it ends, so that a later session writing the description
+finds it. A report missing the command
 or the exit code returns to its agent for repair, and a claim that tests passed does not replace
 them. A manual check records its method, actor, observed result and evidence, with `not applicable`
 for the command and exit code. Focused checks are not rerun merely to advance the cycle. The final
@@ -203,8 +206,10 @@ waited for stands the same way, with that head. These times, those of `gate_time
 reports give and those of the orchestrator's own check commands are what "Long checks" of
 `task-cycle/skill/SKILL.md` reads. The committed copy holds the row of step 10 and the result's row
 only for the runs before its own head, since the run on the head that removes the copy comes after
-it. Where the run gave no result in 30 minutes, the original's row says that CI did not answer and
-the gate ran locally, with its command and exit code and the failures it names; that run's time
+it. Where the run gave no result in 30 minutes, the original's row says that CI did not answer, or,
+where a check that started had not ended, that CI gave no result in 30 minutes and how long each
+such check had run, and that the gate ran locally, with its command and exit code and the failures
+it names; that run's time
 reaches the original's `gate_times.md` and no copy.
 Name every check that failed or did not run, with the reason; an unrun check is unchecked,
 never passed. Each failing run of a check remains in the record with its command and result, even

@@ -251,7 +251,10 @@ the order of their kinds.
   in this request" runs the step or the check that was left out. Where the check an author reports
   as not done is one the human can do by hand, the item carries the steps for it that "What an item
   carries" gives as its fifth part. A check command that an agent stopped unfinished after 30
-  minutes (WAY-255) is one of these unrun checks. Where such a command, or a check of CI that had
+  minutes (WAY-255) is one of these unrun checks. An item for a check of CI that had started and
+  gave no result says, in the words *Checks* uses, that CI gave no result in 30 minutes and how long
+  the check had run, whether or not that is long, and never that CI did not answer (WAY-160). Where
+  such a command, or a check of CI that had
   started and gave no result, is long (`SKILL.md`, "Long checks"), its item carries what
   `task-cycle/skill/long_checks.md` gives for a check that did not run, and no item 18 and no line
   of *How to merge* stands for it (WAY-421).
@@ -506,11 +509,13 @@ written about a review of the foundation.
 **Technical changes.** What changed and why, by commit or by group of files; the fix for Minor
 findings among them, and where the cycle reverted it, its commits and the revert commit (WAY-162).
 
-**Checks.** The gate's command and exit code — where the final gate is the CI run on the last
-head, that run, said to be the final gate, and no command of the cycle's own — and, where the gate
-ran on the cycle's own system because CI gave no result within 30 minutes of the push, one
-sentence that CI did not answer and the gate ran on the cycle's own system, with that run's command
-and exit code; each check that failed or did not run by name, and
+**Checks.** The gate's command and exit code — where the final gate is the CI run on the last head,
+that run, said to be the final gate, and no command of the cycle's own — and, where the gate ran on
+the cycle's own system because CI gave no result within 30 minutes of the push, one sentence that CI
+did not answer and the gate ran on the cycle's own system (where a check that started had not ended,
+the sentence says, in place of CI not answering, that CI gave no result in 30 minutes and how long
+each such check had run), with that run's command and exit code; each check that failed or did not
+run by name, and
 for a check that failed and passed when run again the number of cycle runs in which it failed and
 passed and its rerun's result (WAY-160, WAY-261); where the cycle ran no gate on the base, the list
 of failing tests it took from the earlier cycle's final gate with the commit and the file it was

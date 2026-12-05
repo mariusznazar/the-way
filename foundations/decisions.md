@@ -2987,9 +2987,11 @@ correction's included, treats a red result as a failed gate, handled as the cycl
 fix and its review and the wait for the run on the new head, save a check outside the task's scope
 that passes when run again, which WAY-261 governs — and puts the result into the request's
 description. Where the run gives no result within 30 minutes of the push — it does not start, it
-stands in a queue or the host does not answer — the orchestrator runs the gate itself on the tree of
-that head, and the description says that CI did not answer and that the gate ran on the cycle's own
-system; a request the cycle leaves blocked for unfinished code is out of that wait, its description
+stands in a queue, a check that started has not ended or the host does not answer — the orchestrator
+runs the gate itself on the tree of that head, and the description says that the gate ran on the
+cycle's own system and, wherever it speaks of that run, that CI did not answer or, where a check
+that started has not ended, that CI gave no result in those 30 minutes and how long each such check
+had run; a request the cycle leaves blocked for unfinished code is out of that wait, its description
 saying that the result of the CI run stands on the request's page and was not waited for. Where CI
 is the final gate, the cycle's record says so before it is copied, and names the request whose
 description gives the result, so that the next cycle takes the list of failing tests from there.
@@ -3003,9 +3005,12 @@ description gives the result, so that the next cycle takes the list of failing t
     commit it pushed last, finds it red, has the failure fixed and the fix reviewed (a check outside
     the task's scope that passes when run again goes as WAY-261 gives), waits for the run on the
     fixed commit and writes that result into the description; after the human's remarks it
-    waits again for the run on the corrected head; the run gives no result 30 minutes after the push,
-    the orchestrator runs the gate on the tree of that head and the description says that CI did not
-    answer and that the gate ran on the cycle's own system; with no CI on the request it runs the
+    waits again for the run on the corrected head; no check of the run has started 30 minutes after
+    the push, the orchestrator runs the gate on the tree of that head and the description says that
+    CI did not answer and that the gate ran on the cycle's own system; a check that started 12
+    minutes after the push still runs at the 30th, and every place of the description that speaks of
+    the run says that CI gave no result in 30 minutes and that the check had run 18 minutes; with no
+    CI on the request it runs the
     gate once on the tree the return step and its review leave, and again where the merge with the
     target branch changed it, and the request gives the command and its exit code; a request blocked
     for a remaining blocking finding says in its description that the result of the CI run was not
@@ -3020,7 +3025,9 @@ description gives the result, so that the next cycle takes the list of failing t
     correction pushes a corrected head and the description keeps the result of the earlier head;
     the orchestrator runs the full gate on the cycle's own system as well, where CI gives a result
     within 30 minutes; the cycle waits beyond 30 minutes for a run that gives no result, or stops
-    for it, or the description keeps silent that CI did not answer.
+    for it, or the description keeps silent that CI gave no result; the description says that CI did
+    not answer of a check that started and still ran, or gives that run as unanswered in one place
+    and as running in another.
 - **Origin:** none
 
 *Rationale:* the finished change needs verification across the work that made it, which no
@@ -3038,7 +3045,10 @@ repeats. Every push to a request with finished code starts a new run, so the wai
 a correction's too; a request blocked for unfinished code gets no wait, since its code will change
 and a run on it settles nothing the human decides, and its page still shows the run. The cycle
 never stops for the host of the repository: a limit on the wait and the gate on the cycle's own
-system keep the work going where the host fails. The price is that a failure of the gate comes after
+system keep the work going where the host fails. A check that started and has not ended is told
+apart, since CI did answer and the check runs: a description that calls it unanswered says what is
+not so just where the human needs to know how long the check runs, and two accounts of one run leave
+the human to guess which holds. The price is that a failure of the gate comes after
 the return step, that the human receives the request later, by the time CI takes, and that a product
 whose CI runs on fewer systems than the product works on leaves the others unchecked at the end of
 the cycle.

@@ -342,7 +342,7 @@ Ruff ends with an error where the version it runs does not meet the requirement 
 
 On GitHub, a check run holds its current status, such as `queued`, `in_progress` or `completed`, the time it began in `started_at` and the time it completed in `completed_at`.
 
-- **Source:** https://docs.github.com/en/rest/checks/runs (archived: https://web.archive.org/web/20261204103343/https://docs.github.com/en/rest/checks/runs, 2026-12-04) § Create a check run — "The current status of the check run. Only GitHub Actions can set a status of waiting, pending, or requested." · § Create a check run — "Can be one of: queued, in_progress, completed, waiting, requested, pending" · § Create a check run — "The time that the check run began. This is a timestamp in ISO 8601 format: YYYY-MM-DDTHH:MM:SSZ." · § Create a check run — "The time the check completed. This is a timestamp in ISO 8601 format: YYYY-MM-DDTHH:MM:SSZ."; read 2026-12-05
+- **Source:** https://docs.github.com/en/rest/checks/runs (archived: https://web.archive.org/web/20261204103343/https://docs.github.com/en/rest/checks/runs, 2026-12-04) § Create a check run — "status string The current status of the check run. Only GitHub Actions can set a status of waiting, pending, or requested. Default: queued Can be one of: queued, in_progress, completed, waiting, requested, pending" · § Create a check run — "started_at string The time that the check run began. This is a timestamp in ISO 8601 format: YYYY-MM-DDTHH:MM:SSZ." · § Create a check run — "completed_at string The time the check completed. This is a timestamp in ISO 8601 format: YYYY-MM-DDTHH:MM:SSZ."; read 2026-12-05
 
 ## Withdrawn identifiers
 
