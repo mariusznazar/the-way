@@ -8669,6 +8669,65 @@ never cleared, the matter returning when it grows — the evidence is looked at 
 is accepted; the lack of a place stopping the cycle — the stop comes after the change is made, which
 the author's check of a user-interface change refused for the way to the product.
 
+### WAY-421 — What does a task cycle do about a check before the merge that runs long?
+
+Where a run of the gate, a check of CI that has started or a check command of the cycle lasts longer
+than 15 minutes, one slowed by other runs beside it included, or is stopped unfinished after 30
+minutes, the description of the request shows it to the human with a proposal of a task that speeds
+it up, which says which check is long and whether it can run in parallel, or with one line that
+points to an open task of the backlog that already speeds it up. The cycle watches this itself, and
+the testing guidelines of a product hold no rule of it.
+
+The proposal stands in the section for the human's decisions as an item of *Fix or let through*, and
+the line that points to an open task as an item of *You accept by merging*, save where that section
+already puts the check before the human as one that did not run, whose item then carries the
+proposal or the line.
+
+- **Scope:** task-cycle, product-guidelines
+- **Based on:** none
+- **Relations:** derives from WAY-160 · derives from WAY-255 · derives from WAY-287
+- **Verification:** an agent compares a change, the cycle and its request with the decision:
+  - complies: a request whose CI run holds a check that ran 22 minutes after it started proposes a
+    task that names the check and says whether it can run in parallel; a run of the gate of 19
+    minutes beside two other runs of it is shown all the same, with the two runs given; a check that
+    waited 25 minutes in a queue and then ran 5 raises nothing; a measurement an agent stopped after
+    30 minutes stands once, as a check that did not run, with the proposal; where an open task of
+    the backlog already shortens the check, one line points to it and no task is proposed; where the
+    backlog cannot be read, the request proposes the task and says that the backlog was not checked;
+  - violates: a request says nothing of a check of 20 minutes because other runs slowed it; the time
+    a check spent in a queue counts toward its 15 minutes; the request proposes a new task while an
+    open one speeds the check up; a stopped command stands both as a check that did not run and as
+    an item of its own; the template of the testing guidelines gets a field for how long a check may
+    last before a merge.
+- **Origin:** none
+
+*Rationale:* every request waits for the checks before its merge, and a check that grows long does
+so with nothing that shows it, so a product learns of it late, often only when a change is to
+lengthen it or when it is cut off and counts as a check that did not run. Watching at every cycle
+finds it in every product and asks no product to fill in a rule, where a rule written once is often
+written before anything has grown long. The alarm comes at half the time after which a command of an
+agent is stopped, so that the human learns of the check well before its result is lost. A run slowed
+by other runs counts, since that is the time the human waits, and the single line where a task
+already stands holds the repetition down. The time in a queue or while the host of CI fails is no
+property of the check, so only the time after a check starts counts. The proposal says whether the
+check can run in parallel, since that is where a shorter wait is first looked for. The price: a
+check that is long only on a loaded machine is shown at request after request until a task stands
+for it, and whether an open task speeds a check up rests on the judgment of the agent that reads the
+backlog.
+*Rejected:* changing nothing — it costs nothing now, but each product finds the problem on its own,
+and a check longer than 30 minutes drops out as unchecked, so the problem goes on growing unseen; a
+rule in the template of the testing guidelines about the gate alone, how long a full run may last
+and what runs in parallel, with the review of the guidelines asking for it — one more rule in every
+product, and it does not reach a check outside the gate, such as a measurement a decision asks for
+before a merge; a rule in that template about every long check required before a merge, with a
+ceiling under 30 minutes and the way to run it in parallel — each product fills in the rule also
+where it has no long check, a tool that is no test lands in the testing guidelines, and the rule is
+written once, often before anything grows long; counting only a run with no other run beside it, as
+the audit compares the runs of the gate (WAY-350) — fewer alarms, but it misses the case in which
+the human waits longest; no alarm for a check of CI that has no result, which then stands only as
+one that did not run — it misses the very check that runs long; a stopped command shown twice, as a
+check that did not run and as an alarm — the human gets the same question twice.
+
 ## Private paths and notes
 
 Where a user keeps the places outside every repository that the-way's files name, and how a cycle
