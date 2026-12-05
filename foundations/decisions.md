@@ -2988,10 +2988,11 @@ fix and its review and the wait for the run on the new head, save a check outsid
 that passes when run again, which WAY-261 governs — and puts the result into the request's
 description. Where the run gives no result within 30 minutes of the push — it does not start, it
 stands in a queue, a check that started has not ended or the host does not answer — the orchestrator
-runs the gate itself on the tree of that head, and the description says that the gate ran on the
-cycle's own system and, wherever it speaks of that run, that CI did not answer or, where a check
-that started has not ended, that CI gave no result in those 30 minutes and how long each such check
-had run; a request the cycle leaves blocked for unfinished code is out of that wait, its description
+runs the gate itself on the tree of that head, and the description says that CI did not answer and
+that the gate ran on the cycle's own system; where a check that started has not ended, the
+description says, wherever it speaks of that run, that CI gave no result in those 30 minutes and how
+long each such check had run, in place of saying that CI did not answer; a request the cycle leaves
+blocked for unfinished code is out of that wait, its description
 saying that the result of the CI run stands on the request's page and was not waited for. Where CI
 is the final gate, the cycle's record says so before it is copied, and names the request whose
 description gives the result, so that the next cycle takes the list of failing tests from there.
