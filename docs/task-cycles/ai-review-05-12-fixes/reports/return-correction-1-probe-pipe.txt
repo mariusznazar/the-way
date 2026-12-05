@@ -1,4 +1,0 @@
-base cut.md: exit 0 []
-base bare.md: exit 1 ['row', '1', '\\u2014', 'keep', 'a', '\\']
-head cut.md: exit 1 ['\\u2014', 'keep', 'a', '|', 'b', 'apart']
-head bare.md: exit 1 ['\\u2014', 'keep', 'a', '|', 'b', 'apart']
