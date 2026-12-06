@@ -67,6 +67,7 @@ NAMES = (
     "ruff.toml",  # the configuration of the linter, data in TOML
     "requirements-quality.in",  # the packages the linter is installed from, one name to a line
     "requirements-quality.txt",  # the same with the sums of their files, for `pip`
+    "LICENSE",  # the terms of use of the-way, plain text
 )
 
 

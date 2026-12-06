@@ -25,7 +25,7 @@ Where {merge-onto} exists, every commit of the first-parent history of {merge-on
 
 ## repository-file-location
 
-Where {merge-onto} exists, every file git tracks lies in `foundations/` or in a directory that the part map gives to a part of the process as its files (WAY-09), belongs to the `repository` or the `agent-instructions` part of the part map, or is the `README.md` at the root.
+Where {merge-onto} exists, every file git tracks lies in `foundations/` or in a directory that the part map gives to a part of the process as its files (WAY-09), belongs to the `repository` or the `agent-instructions` part of the part map, or is the `README.md` or the `LICENSE` at the root.
 
 - **Method:** review
 - **Rests on:** none
