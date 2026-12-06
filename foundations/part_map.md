@@ -284,6 +284,7 @@ sentence and its exit codes.
 | File | Why |
 |---|---|
 | README.md | it binds nothing, so no part answers for it (WAY-09) |
+| LICENSE | it gives the terms of use and binds nothing in the process, so no part answers for it (WAY-09) |
 
 ## Withdrawn identifiers
 

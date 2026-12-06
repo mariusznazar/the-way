@@ -246,3 +246,8 @@ The tests of the standing checks find that environment in the main checkout of t
 through the common directory of git (`git rev-parse --git-common-dir`), not in the directory they run
 in. So one installation serves every working directory, a worktree included, and a working directory
 that has no `.runs/` still finds it.
+
+## Licence
+
+the-way is released under the MIT License; its text is in
+[LICENSE](LICENSE). Author: Mariusz Nazar.

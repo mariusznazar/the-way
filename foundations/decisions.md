@@ -17,11 +17,12 @@ with its files, the files that configure the whole repository, which its part ma
 `.claude/skills/` and `.agents/skills/`, the copies of the cycle's agent type definitions under
 `.claude/agents/`, the CI configuration under `.github/workflows/` and the directory `guidelines/`
 with the guidelines of the-way's own code and tests, which the map gives to `agent-instructions`
-(WAY-44, WAY-167), and a `README.md` that describes the repository. A directory reaches
-the main branch only once it holds what its part requires: an element its template and rules,
-examples or a pointer to entries of the-way that serve as its examples, and a skill that writes its
-entries; any other directory what the sentence of its part in the part map names. The entries in
-`foundations/` are checked by `elements/common/foundation_check.py`.
+(WAY-44, WAY-167), a `README.md` that describes the repository and a `LICENSE` that gives the
+terms on which others may use the-way. A directory reaches the main branch only once it holds what
+its part requires: an element its template and rules, examples or a pointer to entries of the-way
+that serve as its examples, and a skill that writes its entries; any other directory what the
+sentence of its part in the part map names. The entries in `foundations/` are checked by
+`elements/common/foundation_check.py`.
 
 - **Scope:** decisions, invariants, glossary, part-map, environment-facts, elements-common,
   relation-model, gate, installation, agent-instructions, instruction-files, repository,
