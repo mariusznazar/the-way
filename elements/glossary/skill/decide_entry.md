@@ -9,8 +9,10 @@
   (WAY-34).
 - List the word's uses before judging it: search the English text of every file git tracks for each
   form of the word, with line breaks read as spaces so that a multi-word term split across lines is
-  found (`git ls-files -z -- ':!.the-way' | xargs -0 rg -U -i -w`, with `\s+` between its words,
-  which leaves out a pinned the-way, `.the-way`, in a product). Read every use; the uses, never a
+  found (from the repository's root, in a POSIX shell such as Git Bash,
+  `git ls-files -z -- ':!.the-way' | xargs -0 rg -U -i -w`, with `\s+` between its words, which
+  leaves out a pinned the-way, `.the-way`, in a product; read the printed matches, not the exit code,
+  since `xargs` returns 123 when one batch of files has no match). Read every use; the uses, never a
   sense of the word, settle what follows.
 - Put the word through the template's "Which words take an entry". A word that takes none: show
   the human why, with the uses, and stop once they agree.

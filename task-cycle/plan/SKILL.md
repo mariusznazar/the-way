@@ -184,10 +184,11 @@ Write the plan in this form; the script reads the slice headings and the fields 
   judged by the review of the whole change (WAY-136).
 - *Checks* are commands that can actually run in the product, named with their arguments. A check
   that proves a sentence of prose gone or present searches its words with any whitespace between
-  them, line breaks included — `git ls-files -z -- ':!.the-way' | xargs -0 rg -U` with `\s+` between
-  the words, over the files git lists, which leaves out a pinned the-way, `.the-way`, in a product —
-  since the text wraps where its line ends, and a search line by line passes over a sentence broken
-  elsewhere. A slice that changes behaviour names the test it starts from. They are the
+  them, line breaks included — from the repository's root, in a POSIX shell such as Git Bash,
+  `git ls-files -z -- ':!.the-way' | xargs -0 rg -U` with `\s+` between the words, over the files git
+  lists, which leaves out a pinned the-way, `.the-way`, in a product; the check reads the printed
+  matches, not the exit code, since `xargs` returns 123 when one batch of files has no match. The
+  text wraps where its line ends, and a search line by line passes over a sentence broken elsewhere. A slice that changes behaviour names the test it starts from. They are the
   slice's focused checks — its tests, those of the code it reaches and those of the invariants the
   slice's change may make false, which the planner chooses among the invariants the slice reaches
   (WAY-62) and not all of them — never the product's gate, which the orchestrator runs once on the
