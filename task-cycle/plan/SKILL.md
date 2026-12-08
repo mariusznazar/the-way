@@ -155,8 +155,14 @@ Write the plan in this form; the script reads the slice headings and the fields 
     rationale and rejected options included, since a search hit or paragraph cannot stand for it,
     followed by its identifier outside the backticks, such as `foundations/decisions.md:120-148`
     (WAY-12). The identifier is the entry's address and the range only its size at the plan's base;
-    an entry the plan's *Foundation entries* writes is named by its row there, without backticks,
-    since it does not exist yet and a new entry gets its identifier only when written. An entry the
+    an entry the plan's *Foundation entries* writes is named by its row there, without backticks, as
+    Foundation entries, row <n>, with the table's name before the number, since it does not exist yet
+    and a new entry gets its identifier only when written. Wherever the slice's section names such a
+    row — in *Goal*, *Read*, *Depends on* and every other field, since the handoff's script reads the
+    whole copied section — it is named so; two rows as Foundation entries, rows <n> and <m>, or as a
+    range after the table's name; and the word `row` or `rows` never without that table's name right
+    before it, as in "row 8 and row 9". A quotation that *Goal* brings to an entry's new words takes
+    the entry's sentence, since the row's words only summarise it. An entry the
     slice changes, and the section of the log a new entry of the slice goes into, is named in
     *Read* by its range as well, so that its size is measured;
   - the guideline files of the parts it touches, each whole, as `product-guidelines/reading.md`
@@ -178,9 +184,10 @@ Write the plan in this form; the script reads the slice headings and the fields 
   judged by the review of the whole change (WAY-136).
 - *Checks* are commands that can actually run in the product, named with their arguments. A check
   that proves a sentence of prose gone or present searches its words with any whitespace between
-  them, line breaks included — `rg -U` with `\s+` between the words, over the files `git ls-files`
-  lists — since the text wraps where its line ends, and a search line by line passes over a sentence
-  broken elsewhere. A slice that changes behaviour names the test it starts from. They are the
+  them, line breaks included — `git ls-files -z -- ':!.the-way' | xargs -0 rg -U` with `\s+` between
+  the words, over the files git lists, which leaves out a pinned the-way, `.the-way`, in a product —
+  since the text wraps where its line ends, and a search line by line passes over a sentence broken
+  elsewhere. A slice that changes behaviour names the test it starts from. They are the
   slice's focused checks — its tests, those of the code it reaches and those of the invariants the
   slice's change may make false, which the planner chooses among the invariants the slice reaches
   (WAY-62) and not all of them — never the product's gate, which the orchestrator runs once on the
