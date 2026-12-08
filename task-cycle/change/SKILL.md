@@ -39,6 +39,12 @@ Read what your dispatch names; the orchestrator has selected it for your work (W
 
 Where your change alters what a file states — a count, a name, a list, a path — search the whole
 repository for the other places that state it, so that none is left saying the old thing (WAY-420).
+Search a phrase of prose with any whitespace between its words, line breaks included: from the
+repository's root, in a POSIX shell such as Git Bash, `git ls-files -z -- ':!.the-way' | xargs -0 rg -U`
+with `\s+` between the words, over the files git lists; read the printed matches, not the exit code,
+since `xargs` returns 123 when one batch of files has no match. Not `git grep`, which reads one line
+at a time, since the text wraps where its line ends and a phrase broken across two lines is otherwise
+passed over.
 In a product the search leaves out the pinned the-way, `.the-way`, which the product does not
 change. A place counts where it states it as what holds today, an example of a rule of today
 included, such as one in a decision's *Verification*; the records of earlier cycles, the
