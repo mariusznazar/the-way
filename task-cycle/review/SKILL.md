@@ -41,8 +41,8 @@ worktree the session works in; in a product, it is the product's pinned `.the-wa
 - The author's report. It is a set of claims to verify, not evidence: a rationale in it — kept
   simple on purpose, left for later — never lowers a finding's grade. So are the author's search for
   the other places that state what changed and a list of such places in the task, the spec or the
-  plan: repeat the search before you rely on it, as section 1 of `task-cycle/change/SKILL.md` gives
-  it — by the old value alone where a name, a count, a list or a path changed, by the distinctive
+  plan: repeat the search, as section 1 of `task-cycle/change/SKILL.md` gives it, before you rely on
+  it: by the old value alone where a count, a name, a list or a path changed, by the distinctive
   words of the rule where a rule or a principle changed.
 - For the review of a fix, or of a correction made for the human's remarks on the request, read
   `fix.md` and follow it: what you read and what bounds the review.
