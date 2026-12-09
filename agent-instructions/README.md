@@ -44,8 +44,9 @@ precedence written where what Mariusz accepted does not give the outcome, and a 
 would change the meaning of an approved decision beyond what the task or the plan's position settles
 (WAY-114), go to Mariusz before the change goes on. Where what Mariusz accepted does give the
 outcome, the change records the precedence in the decision that prevails, and its request names it
-with the passages of what he accepted that give the outcome (WAY-25). There is no second search
-before the merge.
+with the passages of what he accepted that give the outcome (WAY-25). The author makes no second
+search before the merge; a reviewer's repeat of a search for other places checks the author's claim
+and is no such search.
 
 When the change is made, take the return step: compare the foundation entries the change edits,
 those the task or the plan's position names and those the search found, and the part map, with the

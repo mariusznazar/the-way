@@ -1509,7 +1509,9 @@ When a change writes a foundation entry or changes its binding part, its author,
 settled, searches the whole foundation once for the entries the change touches — those that name
 the entry or that it names, and those no written link joins to it — and before the change is
 accepted each finding becomes a link, a change to one of the entries in the same change, or a
-question to a human. The search is not repeated before the merge and leaves no record.
+question to a human. The author does not repeat the search before the merge, and it leaves no
+record; a reviewer who repeats a search for other places that state what the change altered checks
+the author's claim and makes no second search of the foundation.
 
 - **Scope:** decisions, invariants, glossary, part-map, environment-facts, task-cycle,
   agent-instructions
