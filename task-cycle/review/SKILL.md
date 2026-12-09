@@ -39,7 +39,11 @@ worktree the session works in; in a product, it is the product's pinned `.the-wa
   got and judges the slice against the passages of the task the dispatch gives, not the plan
   alone.
 - The author's report. It is a set of claims to verify, not evidence: a rationale in it — kept
-  simple on purpose, left for later — never lowers a finding's grade.
+  simple on purpose, left for later — never lowers a finding's grade. So are the author's search for
+  the other places that state what changed and a list of such places in the task, the spec or the
+  plan: repeat the search before you rely on it, as section 1 of `task-cycle/change/SKILL.md` gives
+  it — by the old value alone where a name, a count, a list or a path changed, by the distinctive
+  words of the rule where a rule or a principle changed.
 - For the review of a fix, or of a correction made for the human's remarks on the request, read
   `fix.md` and follow it: what you read and what bounds the review.
 - The diff of the range, computed yourself: `git diff <base>..<head>` and `git log <base>..<head>`.
