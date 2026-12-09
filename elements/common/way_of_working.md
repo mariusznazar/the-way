@@ -165,8 +165,9 @@ nowhere else says so. The search also asks:
 
 Each finding becomes a link the element's template gives, a change to one of the entries, or a
 question in step 4, before the entry is accepted (WAY-33). The skill names what else the search
-looks for in its element. The search is not repeated before the merge and leaves no record
-(WAY-33).
+looks for in its element. The author does not repeat the search before the merge, and it leaves no
+record; a reviewer who repeats a search for other places that state what the change altered checks
+the author's claim and makes no second search of the foundation (WAY-33).
 
 ## 3. Draft
 

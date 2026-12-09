@@ -44,7 +44,11 @@ repository's root, in a POSIX shell such as Git Bash, `git ls-files -z -- ':!.th
 with `\s+` between the words, over the files git lists; read the printed matches, not the exit code,
 since `xargs` returns 123 when one batch of files has no match. Not `git grep`, which reads one line
 at a time, since the text wraps where its line ends and a phrase broken across two lines is otherwise
-passed over.
+passed over. Where what changed is a rule or a principle and not a count, a name, a list or a path,
+other places state it in other words: search by each of its distinctive words alone — the words that
+carry the rule, not those every entry uses — in each language the repository writes, and read the
+hits, rather than by the phrases you guess it takes. A list of such places that the task, the spec
+or the plan gives is where the search starts, not its result.
 In a product the search leaves out the pinned the-way, `.the-way`, which the product does not
 change. A place counts where it states it as what holds today, an example of a rule of today
 included, such as one in a decision's *Verification*; the records of earlier cycles, the
