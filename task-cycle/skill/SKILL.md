@@ -439,7 +439,9 @@ before, that attempt rewritten as a sub-item too, as the template gives it (WAY-
 
 A slice that proves too large for its executor returns the same way. Record its last commit and
 files, reset the branch to the slice's base and have the planner split that slice; the slices
-already made stay. Record it under *Slices returned too large*.
+already made stay. Record it under *Slices returned too large*, as `task-cycle/record_template.md`
+gives it, a sub-item of its own where a slice of the cycle was returned too large before, that slice
+rewritten as a sub-item too, as the template gives it.
 
 ## Execute, verify and review
 

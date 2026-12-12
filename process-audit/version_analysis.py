@@ -778,7 +778,9 @@ class MeasureVersions:
     unknown: list[tuple[str, str, str, str]] = field(default_factory=list)
 
 
-NO_MEASURE = "—"  # the measure cell of the one row of a version that gives no value
+# The measure cell of the one row that stands where there is no value: for a repository on a version
+# in a series of the mechanism measures, for a version in a series of the gate times.
+NO_MEASURE = "—"
 
 
 def falls_answer(

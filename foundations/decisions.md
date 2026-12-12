@@ -9217,8 +9217,8 @@ ran on, never its date, deciding its group; for the times of the gate both take 
 WAY-350 compares. That comparison is made for each fixed issue of the register of problems with a
 fix commit, and for no other change.
 
-Only the cost, the total time of a gate run and the measures of context and cache use stand apart
-for each repository wherever shown, so no median of them joins two products' cycles.
+Only the cost, the total time of a gate run and the context and cache measures stand apart for each
+repository wherever shown, so no median or fall of them joins two products' cycles.
 
 The measures of how a cycle's agents use the context and the prompt cache of the model — the number
 of model calls, the size of each call's context, the tokens written to the cache and the tokens
