@@ -50,8 +50,13 @@ not authorize running it.
   no other line at that indent, each written as above and opening with its own `reason: ` and
   reason; every line of the item stands indented under this line, since a line at the left margin
   ends the item, and the text of one attempt holds no other `reason: ` followed by a backtick>
-- Slices returned too large: <for each, the slice, its agent's report, its last commit and files,
-  reset commit, earlier completed/reviewed slices retained, and slices it was split into | none>
+- Slices returned too large: <`none`, or, for one slice returned too large, after the colon the
+  slice, its agent's report, its last commit and files, reset commit, earlier completed/reviewed
+  slices retained, and slices it was split into, any further line of it indented under this line.
+  Where more than one slice was returned too large, nothing after the colon and, under this line,
+  one sub-item for each slice, all at one indent with no other line at that indent, each written as
+  above; every line of the item stands indented under this line, since a line at the left margin
+  ends the item>
 - Agent waiting: <native completion notification or blocking tool; live-contract limit and any
   smaller active-instruction limit; actual timeout/interruption if waiting had to resume>
 - Whole-change review: <reviewer other than the author, by `review-change`; range by base and head

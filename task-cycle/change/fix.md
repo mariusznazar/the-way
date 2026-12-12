@@ -1,7 +1,7 @@
 # Fixing a review's findings
 
-What the fix of a review's findings reads and reports, and what it does with a finding of a reserved
-choice.
+What the fix of a review's findings reads and reports, what it does with a handoff that asks it for a
+walk through the running product, and what it does with a finding of a reserved choice.
 
 ## Read
 
@@ -14,6 +14,8 @@ choice.
   in a fix made for Minor findings alone gives the whole fix up. Changing the other places that
   state what your fix itself altered, as section 1 of `SKILL.md` gives, is no such growth: a place
   left saying the old thing is an effect of the same change (WAY-420).
+- A handoff that asks for a walk through the running product does not make the fix walk it: the fix
+  of a review's findings does not repeat the walk (WAY-406).
 
 ## A finding of a reserved choice
 
