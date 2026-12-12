@@ -2754,12 +2754,49 @@ class GateRunsMeasures(MeasuresCase):
         self.assert_missing(done, GATE, "table of the runs")
         self.assertEqual([], self.rows("Gate runs"))
 
-    def test_an_empty_gate_file_is_a_missing_field_and_not_an_empty_list_of_runs(self):
-        # decision: WAY-416 "The command that counts the audit, in a file of a cycle's record"
-        # An empty file holds no table: the absence of the table is named, never read as no run.
-        done, _ = self.count({GATE: ""})
-        self.assert_missing(done, GATE, "table of the runs")
+    # The requirement changed (the task's To do 1, its answers A1 and 1): a gate stopped before it
+    # wrote a row leaves a file of no byte in the record, which was a missing field with exit code
+    # 1 at every count, and is now read as a copy without the file, with a reason of its own.
+    def test_a_gate_file_of_no_byte_is_read_as_a_copy_without_it_and_says_it_is_empty(self):
+        # decision: WAY-416 "The command that counts the audit reads a `gate_times.md` of zero bytes"
+        done, added = self.count({GATE: ""})
+        self.assertEqual(0, done.returncode, done.stderr)
+        self.assertNotIn("Error:", done.stderr.decode("utf-8"))
         self.assertEqual([], self.rows("Gate runs"))
+        self.assertEqual(
+            [
+                [
+                    "product",
+                    added,
+                    "Gate runs",
+                    "`gate_times.md` of the copy is empty: a run stopped before it wrote a row",
+                ]
+            ],
+            self.unknown_rows(),
+        )
+
+    def test_a_gate_file_that_holds_a_byte_and_no_table_is_still_a_missing_field(self):
+        # decision: WAY-416 "A `gate_times.md` that holds any byte, white space alone included"
+        # Only the file of no byte is empty (the task's answer 1): white space, and the mark of the
+        # encoding alone, which is read as no text, are both a file without its table.
+        for label, content in (
+            ("white space", b" \n\t\r\n"),
+            ("one line end", b"\n"),
+            ("the byte order mark alone", b"\xef\xbb\xbf"),
+        ):
+            with self.subTest(label):
+                self.fresh()
+                done, _ = self.count({GATE: content})
+                self.assert_missing(done, GATE, "table of the runs")
+                self.assertEqual([], self.rows("Gate runs"))
+
+    def test_an_empty_gate_file_of_a_cycle_that_changed_the_gate_says_the_tool_changed(self):
+        # The file of a changed tool is not read for the cycle (WAY-339), an empty one included:
+        # the reason that the cycle changed the tool stands, not the one of the empty file.
+        self.own_run({GATE_SCRIPT: "version two\n"}, {**self.own_files(), GATE: ""})
+        reason = self.reasons_of(self.rows("Unknown values"), "Gate runs")
+        self.assertIn(CHANGED_WHY, reason)
+        self.assertNotIn("is empty", reason)
 
     def test_a_table_with_no_run_gives_no_rows_and_no_error(self):
         done, _ = self.count({GATE: gate_file()})

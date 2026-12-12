@@ -2,18 +2,20 @@
 
 The figures that depend on the cycles of a group alone, as `process-audit/version_analysis.py` and
 the image of a series both need them (WAY-339, WAY-350, WAY-417): the median (`median_of`,
-`median_text`, `money`), the number of a mechanism measure (`measure_number`), the times of the runs
-of the gate (`gate_groups`, `gate_values`), Q1 as the numbers of the cycles that answer each way
-(`q1_text`) and Q2 as the sums of the slices of the plans (`plan_sums`). The image of a series is
+`median_text`, `money`), the values of a mechanism measure over a group (`measure_values`, each the
+number `measure_number` gives), the times of the runs of the gate (`gate_groups`, `gate_values`),
+Q1 as the numbers of the cycles that answer each way (`q1_text`) and Q2 as the sums of the slices
+of the plans (`plan_sums`). The image of a series is
 made of those figures over all the cycles of the series, as the cells of its table: `cost_image`,
 `count_image`, `mechanism_image` and `gate_image`, each taking the list of cycles of one series of
 its kind. An image sets no two groups against each other, so it carries no answer Q3 and no fall.
-The image of a series of the cost has a row for each repository that has cycles in the series, the
-repositories in the order of their keys (`by_repository`), since no median joins the cycles of two
-products (WAY-339); the image of a series of the gate times has the measure "Total time of the run"
-once for each repository whose runs the series holds, named with its key (`total_measure`), before
-the directories, for the same reason. The cycles it reads are those of `record_reading.py`; it reads
-no file and runs no command. It is imported, never run, and runs nothing when imported. Standard
+The image of a series of the cost has a row for each repository that has cycles in the series, and
+that of the mechanism measures a row for each such repository and each measure, the repositories in
+the order of their keys (`by_repository`), since no median joins the cycles of two products
+(WAY-339); the image of a series of the gate times has the measure "Total time of the run" once for
+each repository whose runs the series holds, named with its key (`total_measure`), before the
+directories, for the same reason. The cycles it reads are those of `record_reading.py`; it reads no
+file and runs no command. It is imported, never run, and runs nothing when imported. Standard
 library only.
 
 The comparison before and after a fix is made of the same figures for two groups of cycles, those on
@@ -21,10 +23,11 @@ the versions that lack a fix and those on the versions that hold it, both of one
 WAY-417): `cost_comparison`, `count_comparison`, `mechanism_comparison` and `gate_comparison`, each
 taking the issue, its fix and the two lists of cycles, and giving the rows of a pair for each issue
 or each measure, with the answer Q3 or the fall where the kind has one, and the unknown answers with
-their reasons; the comparison of the cost gives the pair for each repository with cycles on both
-sides, and none for one with cycles on one side only; the comparison of the gate times gives the
-total of each repository that has a run on either side, its fall set against the same repository's
-total of the side before. Which cycles stand on which side is no business of this module:
+their reasons; the comparisons of the cost and of the mechanism measures give the pairs for each
+repository with cycles on both sides, set against that repository's own side before, and none for
+one with cycles on one side only; the comparison of the gate times gives the total of each
+repository that has a run on either side, its fall set against the same repository's total of the
+side before. Which cycles stand on which side is no business of this module:
 `version_analysis.py` decides it from the history of git.
 """
 
@@ -174,7 +177,8 @@ def plan_sums(cycles: list[Cycle]) -> PlanSums:
 
 def by_repository(cycles: list[Cycle]) -> dict[str, list[Cycle]]:
     """The cycles grouped by the key of their repository, the keys in their order, as the section
-    *Repositories* lists them. The series of the cost stand apart for each repository (WAY-339)."""
+    *Repositories* lists them. The cost and the mechanism measures stand apart for each repository
+    (WAY-339)."""
     found: dict[str, list[Cycle]] = {}
     for cycle in cycles:
         found.setdefault(cycle.repository, []).append(cycle)
@@ -215,18 +219,16 @@ def count_image(cycles: list[Cycle]) -> list[list[str]]:
 
 
 def mechanism_image(cycles: list[Cycle]) -> list[list[str]]:
-    """The image of a series of the mechanism measures: for each measure the number of cycles that
-    give a value and the median of those values."""
+    """The image of a series of the mechanism measures: for each repository that has cycles in it,
+    in the order of the keys, and each measure, the key, the number of the repository's cycles that
+    give a value and the median of those values. The measures of two repositories are never joined
+    into one median (WAY-339)."""
     rows = []
-    for label in MEASURE_LABELS:
-        values = measure_values(cycles, label)
-        rows.append(
-            [
-                label,
-                str(len(values)),
-                median_text(median_of(values), "%" if label == SHARE_LABEL else ""),
-            ]
-        )
+    for key, mine in by_repository(cycles).items():
+        for label in MEASURE_LABELS:
+            values = measure_values(mine, label)
+            median = median_text(median_of(values), "%" if label == SHARE_LABEL else "")
+            rows.append([key, label, str(len(values)), median])
     return rows
 
 
@@ -327,27 +329,32 @@ def count_comparison(name: str, fix: str, before: list[Cycle], after: list[Cycle
 def mechanism_comparison(
     name: str, fix: str, before: list[Cycle], after: list[Cycle]
 ) -> Comparison:
-    """The comparison of the mechanism measures for a fix: for each measure the pair of rows of the
-    issue, where cycles stand on both sides and any of them gives a value of a measure, each side as
-    the image of a series of those measures gives it, and the fall beside the side after: `yes`
-    where its median is lower. Where no cycle of either side gives any value there is no median to
-    set against another, and no row stands for the issue."""
-    if not before or not after:
-        return Comparison()
-    if not any(measure_values(before + after, label) for label in MEASURE_LABELS):
-        return Comparison()
+    """The comparison of the mechanism measures for a fix: for each repository with cycles on both
+    sides, in the order of the keys, and each measure, the pair of rows of the issue that starts
+    with the repository, each side as the image of a series of those measures gives it for that
+    repository and the fall beside the side after: `yes` where the median of the repository's cycles
+    is lower than that of its cycles before the fix. A repository with cycles on one side only has
+    no pair, and nor has one none of whose cycles of either side gives any value, which has no
+    median to set against another (WAY-339)."""
+    sides = [by_repository(before), by_repository(after)]
     result = Comparison()
-    for label in MEASURE_LABELS:
-        suffix = "%" if label == SHARE_LABEL else ""
-        values = [measure_values(cycles, label) for cycles in (before, after)]
-        medians = [median_of(each) for each in values]
-        answer, why = falls_between(medians[0], medians[1], "this measure")
-        if why:
-            result.unknown.append((f"Measure falls after the fix of issue `{name}`: {label}", why))
-        cells = [
-            [str(len(each)), median_text(median, suffix)] for each, median in zip(values, medians)
-        ]
-        result.rows += side_rows(name, fix, [label], cells, answer)
+    for key in sorted(sides[0].keys() & sides[1].keys()):
+        cycles = [side[key] for side in sides]
+        if not any(measure_values(cycles[0] + cycles[1], label) for label in MEASURE_LABELS):
+            continue
+        for label in MEASURE_LABELS:
+            suffix = "%" if label == SHARE_LABEL else ""
+            values = [measure_values(each, label) for each in cycles]
+            medians = [median_of(each) for each in values]
+            answer, why = falls_between(medians[0], medians[1], "this measure")
+            if why:
+                value = f"Measure falls after the fix of issue `{name}`, repository {key}: {label}"
+                result.unknown.append((value, why))
+            cells = [
+                [str(len(each)), median_text(median, suffix)]
+                for each, median in zip(values, medians)
+            ]
+            result.rows += [[key, *row] for row in side_rows(name, fix, [label], cells, answer)]
     return result
 
 

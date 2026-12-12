@@ -139,7 +139,10 @@ waiting count to. Its exit code says:
   gives one `Error:` line that names the repository, the cycle's folder, the file of the copy
   (`stages.md`, `mechanism_measures.md` or `gate_times.md`) and the field it lacks; *Unknown values*
   names the same file and field beside the values it leaves unknown. Put it before the human at
-  step 3 as the first matter;
+  step 3 as the first matter. A `gate_times.md` of zero bytes, as a run of the gate stopped before
+  it wrote a row leaves it, lacks no field: it gives no `Error:` line and does not make the exit
+  code `1`, and *Unknown values* says beside the runs of its gate that the file is empty; one that
+  holds any byte, white space alone included, and no table is a missing field;
 - `2`: an `Error:` line on stderr and nothing written; the line names the file, key or
   argument that is missing or wrong, never a path. A register that lacks a heading, a table or a
   column the count needs, such as a register kept in an earlier form of the template, ends here with
@@ -217,9 +220,10 @@ one of three outcomes: the human weighs it further, decides on a step, or sets i
    (a) and (c), which have no column *Files named*. A copy with no `mechanism_measures.md` or
    `gate_times.md` is an earlier cycle or one whose measuring script failed, and a copy with no
    `gate_times.md` is also a cycle whose final gate ran in CI, which no script of the cycle timed;
-   the record's *Verification* says which. That is the state of those records, and no defect of the
-   count. The gate times compare only the runs on the cycle's own system, which a cycle with its
-   final gate in CI has fewer of or none.
+   the record's *Verification* says which. A `gate_times.md` of zero bytes is read as a copy with
+   none, with the reason that the file is empty: a run of the gate stopped before it wrote a row.
+   That is the state of those records, and no defect of the count. The gate times compare only the
+   runs on the cycle's own system, which a cycle with its final gate in CI has fewer of or none.
 2. **What came back after a fix.** Each issue of *Fixed issues*: its problems in the cycles whose
    *Process pin* holds the fix, apart from those in the cycles whose pin lacks it, and the columns for
    a pin that is unknown or a cycle that is not read. Beside each, quote its row of *Cost of an
@@ -234,14 +238,14 @@ one of three outcomes: the human weighs it further, decides on a step, or sets i
    with the line that says why it begins where it does. Show first the image of the series and,
    where it has one, the comparison before and after a fix, as the matter the human weighs, and
    the rows per version after them (WAY-339, WAY-417):
-   - *The image* of a series is what its kind carries over all the cycles of the series, in one
-     row. A series of the cost gives, in a row for each repository that has cycles in the series,
-     the repository's cycles, those with a known cost and their median cost at constant prices: the
+   - *The image* of a series is what its kind carries over all the cycles of the series. A series
+     of the cost gives, in a row for each repository that has cycles in the series, the
+     repository's cycles, those with a known cost and their median cost at constant prices: the
      audit shows the cost apart for each repository, since the cycles of two products cost so
      differently that a median over both lies between them and moves with one cycle (WAY-339). A
-     series of the count of remarks gives its cycles, Q1, *Plans read*, the slices planned and
-     returned too large and Q2. An image sets no two groups against each other, so it holds no Q3
-     and no fall.
+     series of the count of remarks gives, in one row, its cycles, Q1, *Plans read*, the slices
+     planned and returned too large and Q2. An image sets no two groups against each other, so it
+     holds no Q3 and no fall.
    - *The comparison before and after a fix* stands under the image, for each issue of *Fixed
      issues* that has a fix commit and has cycles on both sides of its fix inside the series, as a
      pair of rows, the issues in the order of the register: the cycles on the versions that lack
@@ -297,9 +301,12 @@ one of three outcomes: the human weighs it further, decides on a step, or sets i
    version*, with the reasons *Unknown values* gives.
    The series of *Measure versions* follow in the same matter, the mechanism measures and the gate
    times each apart, one series at a time, each with the line that says why it begins where it
-   does. Each opens with an image, as above: for each measure the number of cycles that give a
-   value and their median, and for the gate times the runs compared and the runs not compared, each
-   with its number and median, for the total of each repository whose runs the series holds, named
+   does. Each opens with an image, as above: for the mechanism measures, in rows for each
+   repository that has cycles in the series, the number of the repository's cycles that give a
+   value of each measure and their median, since the audit shows these measures apart for each
+   repository as it shows the cost (WAY-339); and for the gate times the runs compared and the runs
+   not compared, each with its number and median, for the total of each repository whose runs the
+   series holds, named
    `Total time of the run (<repository>)`, and for each directory any run has: the audit shows the
    total apart for each repository, since the runs of two products check other directories and no
    median joins them (WAY-339). The totals stand first, in the order of the repositories' keys, and
@@ -308,24 +315,30 @@ one of three outcomes: the human weighs it further, decides on a step, or sets i
    in *Unknown values*, say that no run gave a time. Under it stands,
    where the series has one, the comparison before and after a fix, a pair of rows for each measure
    with *Falls* beside the side after, `yes` where its median is lower than that of the side
-   before; for the mechanism measures it stands where a cycle of either side gives a value of any
-   measure, and for the gate times where runs compared stand on both sides of the total of at
-   least one repository, each side taking only the runs compared for its fall; the fall of a
-   repository's total is set against the same repository's total of the side before, and is
-   `unknown`, with its reason in *Unknown values*, where that side has no run compared. In the rows
-   per version the fall of a repository's total is set against the same repository's total of the
-   previous version of the series, and is `unknown`, with its reason, where that version has
-   none. The image holds no *Falls*. For each
+   before; for the mechanism measures a repository has its pairs, each side its own cycles, where
+   it has cycles on both sides of the fix and a cycle of either side gives a value of any measure,
+   and none where it has cycles on one side only; for the gate times the comparison stands where
+   runs compared stand on both sides of the total of at least one repository, each side taking
+   only the runs compared for its fall; the fall of a repository's total is set against the same
+   repository's total of the side before, and is `unknown`, with its reason in *Unknown values*,
+   where that side has no run compared. In the rows per version the mechanism measures stand for
+   each repository that has cycles on the version, a repository's fall set against its own row of
+   the previous version of the series, and `unknown`, with its reason, where that version has no
+   cycle of the repository or no value of the measure; the fall of a repository's total of the gate
+   is set against the same repository's total of the previous version of the series, and is
+   `unknown`, with its reason, where that version has none. The image holds no *Falls*. The three
+   tables of a series of the mechanism measures start with the column *Repository*. For each
    series, quote its image, its comparison where it has one and the rows of its table, each with
    the table's header row, in that order; then what follows from them and what does not; then one
    open question for the human that the rows answer, with a recommendation only where the rows
    show something broken that a step can change, as above. The gate times of runs not compared
    (those with another gate beside them or an unknown count, those that failed and those whose exit
    code is unknown) are shown apart as the count shows them, in the image and in the rows alike,
-   and are never compared (WAY-350). A version in which no cycle gives a value or no run a time
-   has one row with `—` for the measure; name such versions together, with the reason
-   *Unknown values* gives, and quote no row of them one by one. A measure is material and never a
-   priority, as the rules of working say of the other numbers.
+   and are never compared (WAY-350). A repository none of whose cycles on a version gives a value
+   of the mechanism measures, and a version no run of which gives a time, has one row with `—` for
+   the measure; name such rows together, with the reason *Unknown values* gives, and quote none of
+   them one by one. A measure is material and never a priority, as the rules of working say of the
+   other numbers.
 
 **A class the list lacks.** Where a row refused for its class, or the human's own reading of a
 problem, shows a problem that no class of the register's *Classes* fits, the list widens; the

@@ -101,7 +101,7 @@ class CostImage(unittest.TestCase):
         self.assertEqual(4, len(row))
 
     def test_each_repository_has_its_own_row_and_its_own_median(self):
-        # decision: WAY-339 "Only the cost and the total time of a run of the gate stand apart"
+        # decision: WAY-339 "Only the cost, the total time of a gate run"
         # loop2: 100, 60 and 80 dollars, median 80. the-way: 10, 20 and one unknown, median 15.
         # The two groups together, 60, 10, 20, 80 and 100, would give 60, which neither group has.
         cycles = [
@@ -223,9 +223,11 @@ class CountImage(unittest.TestCase):
 
 
 class MechanismImage(unittest.TestCase):
+    # The expected rows of this class gained the first cell, the repository, with the requirement
+    # that the mechanism measures stand apart for each repository (the task's To do 6, WAY-339).
     def rows(self, cycles) -> dict[str, list[str]]:
-        """The image as its rows by the measure each is of."""
-        return {row[0]: row for row in mechanism_image(cycles)}
+        """The image of cycles of one repository as its rows by the measure each is of."""
+        return {row[1]: row for row in mechanism_image(cycles)}
 
     def test_each_measure_gives_the_cycles_with_a_value_and_their_median(self):
         # Calls in all: 10, 4 and 7 in three of four cycles, whose median is 7; the fourth gives
@@ -237,20 +239,49 @@ class MechanismImage(unittest.TestCase):
             cycle(measures={}),
         ]
         rows = self.rows(cycles)
-        self.assertEqual([CALLS, "3", "7"], rows[CALLS])
-        self.assertEqual([SHARE, "2", "12.75%"], rows[SHARE])
+        self.assertEqual(["product", CALLS, "3", "7"], rows[CALLS])
+        self.assertEqual(["product", SHARE, "2", "12.75%"], rows[SHARE])
 
     def test_a_measure_no_cycle_gives_has_a_row_with_no_median(self):
         rows = self.rows([cycle(measures={CALLS: "10"})])
-        self.assertEqual(["Calls of subagents", "0", "unknown"], rows["Calls of subagents"])
+        self.assertEqual(
+            ["product", "Calls of subagents", "0", "unknown"], rows["Calls of subagents"]
+        )
 
-    def test_every_measure_has_one_row_and_none_a_fall(self):
+    def test_every_measure_of_a_repository_has_one_row_and_none_a_fall(self):
         rows = mechanism_image([cycle(measures={CALLS: "10"})])
         self.assertEqual(15, len(rows))
-        self.assertEqual({3}, {len(row) for row in rows})
+        self.assertEqual({4}, {len(row) for row in rows})
 
     def test_a_series_of_one_cycle_gives_its_values(self):
-        self.assertEqual([CALLS, "1", "10"], self.rows([cycle(measures={CALLS: "10"})])[CALLS])
+        self.assertEqual(
+            ["product", CALLS, "1", "10"], self.rows([cycle(measures={CALLS: "10"})])[CALLS]
+        )
+
+    def test_each_repository_has_its_own_rows_and_its_own_medians(self):
+        # decision: WAY-339 "Only the cost, the total time of a gate run"
+        # loop2: 100 and 60 calls, median 80. the-way: 10 and 20, median 15. The four together
+        # would give 40, which neither repository has. A repository whose cycles give no value has
+        # its rows all the same, each with no median.
+        cycles = [
+            of("the-way", measures={CALLS: "10"}),
+            of("loop2", measures={CALLS: "100"}),
+            of("the-way", measures={CALLS: "20"}),
+            of("loop2", measures={CALLS: "60"}),
+            of("bare"),
+        ]
+        rows = mechanism_image(cycles)
+        self.assertEqual(
+            ["bare"] * 15 + ["loop2"] * 15 + ["the-way"] * 15, [row[0] for row in rows]
+        )
+        self.assertEqual(
+            [
+                ["bare", CALLS, "0", "unknown"],
+                ["loop2", CALLS, "2", "80"],
+                ["the-way", CALLS, "2", "15"],
+            ],
+            [row for row in rows if row[1] == CALLS],
+        )
 
 
 def run(others, total, *directories, code=0) -> GateRun:
@@ -353,7 +384,7 @@ class GateImage(unittest.TestCase):
         ]
 
     def test_each_repository_has_its_own_total_with_its_own_number_and_median(self):
-        # decision: WAY-339 "Only the cost and the total time of a run of the gate stand apart"
+        # decision: WAY-339 "Only the cost, the total time of a gate run"
         # The totals stand first, in the order of the keys of the repositories, then the directory,
         # which keeps its one row: gate/a, compared 30.0 (the-way) and 10.0 (loop2), median 20.0.
         self.assertEqual(
@@ -366,7 +397,7 @@ class GateImage(unittest.TestCase):
         )
 
     def test_the_values_of_two_repositories_stand_apart_by_the_measure_of_each_total(self):
-        # decision: WAY-339 "Only the cost and the total time of a run of the gate stand apart"
+        # decision: WAY-339 "Only the cost, the total time of a gate run"
         values = gate_values(self.two_repositories())
         self.assertEqual([LOOP2_TOTAL, THE_WAY_TOTAL, self.A], list(values))
         self.assertEqual(
@@ -460,7 +491,7 @@ class CostComparison(unittest.TestCase):
         self.assertEqual([], cost_comparison("slow", FIX, [], []).unknown)
 
     def test_each_repository_with_cycles_on_both_sides_has_a_pair_set_against_its_own_side(self):
-        # decision: WAY-339 "Only the cost and the total time of a run of the gate stand apart"
+        # decision: WAY-339 "Only the cost, the total time of a gate run"
         # loop2: before 100 and 60 (median 80), after 90 and 50 (median 70): yes. the-way: before
         # 10 and 20 (median 15), after 30 and 40 (median 35): no. Together, before 100, 60, 10 and
         # 20 (median 40) and after 90, 50, 30 and 40 (median 45) would give one `no` for both.
@@ -489,7 +520,7 @@ class CostComparison(unittest.TestCase):
         self.assertEqual([], result.unknown)
 
     def test_a_repository_with_cycles_on_one_side_only_has_no_pair(self):
-        # decision: WAY-339 "Only the cost and the total time of a run of the gate stand apart"
+        # decision: WAY-339 "Only the cost, the total time of a gate run"
         # loop2 has cycles on both sides; the-way only before the fix, and new-product only after.
         before = [of("loop2", cost=Decimal(4)), of("the-way", cost=Decimal(9))]
         after = [of("loop2", cost=Decimal(2)), of("new-product", cost=Decimal(1))]
@@ -543,9 +574,12 @@ class CountComparison(unittest.TestCase):
 
 
 class MechanismComparison(unittest.TestCase):
+    # The expected rows of this class gained the repository as the first cell, and the value of an
+    # unknown answer names the repository, with the requirement that the mechanism measures stand
+    # apart for each repository (the task's To do 6, WAY-339).
     def rows(self, result) -> dict[tuple[str, str], list[str]]:
-        """The rows by (measure, side)."""
-        return {(row[3], row[2]): row for row in result.rows}
+        """The rows of the cycles of one repository by (measure, side)."""
+        return {(row[4], row[3]): row for row in result.rows}
 
     def comparison(self):
         """Before the fix, two cycles: the calls 10 and 4 (median 7) and the share 12.5% and
@@ -558,32 +592,41 @@ class MechanismComparison(unittest.TestCase):
         after = [cycle(measures={CALLS: "3"}), cycle(measures={})]
         return mechanism_comparison("slow", FIX, before, after)
 
-    def test_each_measure_has_a_pair_of_rows_and_a_fall_beside_the_side_after(self):
+    def test_each_measure_of_a_repository_has_a_pair_and_a_fall_beside_the_side_after(self):
         rows = self.rows(self.comparison())
-        self.assertEqual(["slow", FIX, "before", CALLS, "2", "7", "—"], rows[(CALLS, "before")])
-        self.assertEqual(["slow", FIX, "after", CALLS, "1", "3", "yes"], rows[(CALLS, "after")])
+        self.assertEqual(
+            ["product", "slow", FIX, "before", CALLS, "2", "7", "—"], rows[(CALLS, "before")]
+        )
+        self.assertEqual(
+            ["product", "slow", FIX, "after", CALLS, "1", "3", "yes"], rows[(CALLS, "after")]
+        )
         self.assertEqual(30, len(rows))
 
     def test_the_share_is_given_as_a_percent_and_unknown_where_a_side_gives_none(self):
         rows = self.rows(self.comparison())
         self.assertEqual(
-            ["slow", FIX, "before", SHARE, "2", "12.75%", "—"], rows[(SHARE, "before")]
+            ["product", "slow", FIX, "before", SHARE, "2", "12.75%", "—"], rows[(SHARE, "before")]
         )
         self.assertEqual(
-            ["slow", FIX, "after", SHARE, "0", "unknown", "unknown"], rows[(SHARE, "after")]
+            ["product", "slow", FIX, "after", SHARE, "0", "unknown", "unknown"],
+            rows[(SHARE, "after")],
         )
 
     def test_the_unknown_falls_have_their_reasons(self):
         unknown = dict(self.comparison().unknown)
         self.assertEqual(
             "the median of this measure after the fix is not known",
-            unknown[f"Measure falls after the fix of issue `slow`: {SHARE}"],
+            unknown[f"Measure falls after the fix of issue `slow`, repository product: {SHARE}"],
         )
         self.assertEqual(
             "no median of this measure is known on either side of the fix",
-            unknown["Measure falls after the fix of issue `slow`: Calls of subagents"],
+            unknown[
+                "Measure falls after the fix of issue `slow`, repository product: Calls of subagents"
+            ],
         )
-        self.assertNotIn(f"Measure falls after the fix of issue `slow`: {CALLS}", unknown)
+        self.assertNotIn(
+            f"Measure falls after the fix of issue `slow`, repository product: {CALLS}", unknown
+        )
 
     def test_an_equal_median_does_not_fall(self):
         # Before 10 and 4, median 7; after 7: not lower.
@@ -608,7 +651,36 @@ class MechanismComparison(unittest.TestCase):
         rows = self.rows(result)
         self.assertEqual(30, len(rows))
         self.assertEqual(
-            ["slow", FIX, "after", CALLS, "0", "unknown", "unknown"], rows[(CALLS, "after")]
+            ["product", "slow", FIX, "after", CALLS, "0", "unknown", "unknown"],
+            rows[(CALLS, "after")],
+        )
+
+    def test_each_repository_has_its_own_pairs_set_against_its_own_side(self):
+        # decision: WAY-339 "Only the cost, the total time of a gate run"
+        # loop2: 100 calls before and 90 after: yes. the-way: 10 before and 30 after: no. Together
+        # the medians are 55 before and 60 after, one `no` for both. new has cycles after the fix
+        # only, and silent cycles on both sides with no value: neither has a row.
+        before = [
+            of("the-way", measures={CALLS: "10"}),
+            of("loop2", measures={CALLS: "100"}),
+            of("silent"),
+        ]
+        after = [
+            of("the-way", measures={CALLS: "30"}),
+            of("loop2", measures={CALLS: "90"}),
+            of("new", measures={CALLS: "1"}),
+            of("silent"),
+        ]
+        result = mechanism_comparison("slow", FIX, before, after)
+        self.assertEqual(["loop2"] * 30 + ["the-way"] * 30, [row[0] for row in result.rows])
+        self.assertEqual(
+            [
+                ["loop2", "slow", FIX, "before", CALLS, "1", "100", "—"],
+                ["loop2", "slow", FIX, "after", CALLS, "1", "90", "yes"],
+                ["the-way", "slow", FIX, "before", CALLS, "1", "10", "—"],
+                ["the-way", "slow", FIX, "after", CALLS, "1", "30", "no"],
+            ],
+            [row for row in result.rows if row[4] == CALLS],
         )
 
 
@@ -686,7 +758,7 @@ class GateComparison(unittest.TestCase):
         )
 
     def test_each_repositorys_total_has_its_own_pair_set_against_its_own_side(self):
-        # decision: WAY-339 "Only the cost and the total time of a run of the gate stand apart"
+        # decision: WAY-339 "Only the cost, the total time of a gate run"
         # loop2: before 100.000 and 140.000 (median 120.000), after 90.000 and 70.000 (80.000):
         # yes. the-way: before 20.000 and 30.000 (25.000), after 40.000 and 50.000 (45.000): no.
         # Together, before 20, 30, 100 and 140 (65.000) and after 40, 50, 70 and 90 (60.000) would
@@ -740,7 +812,7 @@ class GateComparison(unittest.TestCase):
     def test_a_repository_whose_runs_stand_on_one_side_only_has_its_total_with_an_unknown_fall(
         self,
     ):
-        # decision: WAY-339 "Only the cost and the total time of a run of the gate stand apart"
+        # decision: WAY-339 "Only the cost, the total time of a gate run"
         # loop2 has runs compared on both sides, so the comparison stands. the-way has runs before
         # the fix only, new-product after it only: each total is shown, its fall unknown, with the
         # reason that the other side has no median.
@@ -780,7 +852,7 @@ class GateComparison(unittest.TestCase):
         )
 
     def test_runs_compared_of_different_repositories_on_the_two_sides_give_no_comparison(self):
-        # decision: WAY-339 "Only the cost and the total time of a run of the gate stand apart"
+        # decision: WAY-339 "Only the cost, the total time of a gate run"
         # Runs compared stand on both sides of the total of no repository: loop2 before the fix,
         # the-way after it. Taken together, both sides would have a total, and a comparison would
         # set the-way's time against loop2's.

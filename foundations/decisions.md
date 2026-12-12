@@ -9217,8 +9217,8 @@ ran on, never its date, deciding its group; for the times of the gate both take 
 WAY-350 compares. That comparison is made for each fixed issue of the register of problems with a
 fix commit, and for no other change.
 
-Only the cost and the total time of a run of the gate stand apart for each repository wherever the
-audit shows them, so that no median of either joins two products' cycles.
+Only the cost, the total time of a gate run and the context and cache measures stand apart for each
+repository wherever shown, so no median or fall of them joins two products' cycles.
 
 The measures of how a cycle's agents use the context and the prompt cache of the model — the number
 of model calls, the size of each call's context, the tokens written to the cache and the tokens
@@ -9253,10 +9253,11 @@ takes its figures from the file of the other.
   comparison before and after the fix of the cycles on the versions that hold it against those on
   the versions that lack it, the version a cycle ran on and never its date deciding its side, a
   cycle whose version git cannot place standing on neither side, the times of the gate on both sides
-  taking only the runs that WAY-350 compares, that the cost and the total time of a run of the gate
-  stand apart for each repository in the image of a series, in its comparison before and after a fix
-  and in its rows per version, so that no median of either joins two products' cycles, and that an
-  issue that is open or dropped, one whose
+  taking only the runs that WAY-350 compares, that the cost, the total time of a run of the gate
+  and the measures of context and cache use stand apart for each repository in the image of a
+  series, in its comparison before and after a fix and in its rows per version, a fall and the
+  answer Q3 being set against the same repository, so that no median of any of them joins two
+  products' cycles, and that an issue that is open or dropped, one whose
   fix is no commit, one whose fix the checkout of the-way lacks, and a change with no fixed issue in
   the register give no comparison. For the rest, an agent compares a change with the decision:
   - complies: the cycles of one version of the process are compared with the cycles of another
@@ -9310,10 +9311,14 @@ the cycles on the two sides of such a change can be compared. The price: a secon
 cycle's record, and a second reading of the record for the audit. The cycles of two products whose
 costs differ several times over give a median that lies between the two groups and moves with one
 cycle, so that a fix can look dearer while the cycles of each product grew cheaper; the total time
-of a run of the gate joins runs that check other directories in each product. Both stand apart for
-each repository, while the other measures stay common: a series of the count of remarks often holds
-one cycle, and the time of a directory already belongs to one repository by its name. The price:
-each side of a comparison holds fewer cycles, and the size of the tasks still moves the median.
+of a run of the gate joins runs that check other directories in each product; and the calls of a
+cycle, the context of each call and the share of the context in large calls differ between the
+products too, so that their joint median lies between them and moves with every cycle. All three
+stand apart for each repository, while the count of remarks and the time of each directory stay
+common: a series of the count of remarks often holds one cycle, and the time of a directory already
+belongs to one repository by its name. The price: each side of a comparison holds fewer cycles, a
+product with few cycles in a series gives more rows per version with no known value and falls that
+rest on one or two cycles, and the size of the tasks still moves the median.
 *Rejected:* the changes that start the series of the cost, with the script that counts the measures
 of context and cache use added to them — the comparisons would almost never occur, since nearly
 every change made to improve the process touches those instructions, and adding the script to that
@@ -9354,10 +9359,11 @@ place for a wrong figure. For the bytes of the decision log and of the index of 
 made once by a separate agent outside the cycle, before a change of the rule of reading and again a
 few cycles after it — the second half needs a task of its own with a reminder, and nothing of it
 stays in the process. For the cycles of two products, every series split by repository, the count of
-remarks and the measures of context and cache use included — many series of the count of remarks
-hold one cycle, and a split adds nothing to them; a run of the count of its own for each product,
-each with a file of locations of its own — the problems of the register that come from the other
-product would stand as cycles not read, and two more runs would come each night.
+remarks included — many series of the count of remarks hold one cycle, and a split adds nothing to
+them; the measures of context and cache use left common to the products — their joint median lies
+between the two and moves with every cycle; a run of the count of its own for each product, each
+with a file of locations of its own — the problems of the register that come from the other product
+would stand as cycles not read, and two more runs would come each night.
 
 ### WAY-350 — Which runs of the gate does the audit compare between versions of the process?
 
@@ -9550,6 +9556,13 @@ gives the values that need it as unknown, with a reason that names the line or t
 `Error:` and no change of the exit code. Where the locations file has no key `repository` under
 `the-way`, no field is missing and that command takes the checkout in which its script lies.
 
+The command that counts the audit reads a `gate_times.md` of zero bytes, as a run of the gate
+stopped before it wrote a row leaves it, as it reads a copy of a record with no such file: the
+values of the runs of the gate are unknown, with a reason that says the file is empty, no field is
+missing, and the command gives no line `Error:` and no change of the exit code. A `gate_times.md`
+that holds any byte, white space alone included, is no empty file, and one with no table in it has a
+missing field.
+
 - **Scope:** process-audit, task-cycle
 - **Based on:** none
 - **Relations:** narrows WAY-344
@@ -9566,8 +9579,11 @@ gives the values that need it as unknown, with a reason that names the line or t
   and gives the values that need it as unknown with a reason that names the line or the item; that a
   table of weights or of the costs of an occurrence which lacks a level gives the result, unknown
   values and the line `Error:` that names the level; that a locations file with no key `repository`
-  under `the-way` gives the checkout in which the script lies and no line `Error:`; and that the
-  file of a tool the cycle's own change changed is not read.
+  under `the-way` gives the checkout in which the script lies and no line `Error:`; that it reads a
+  file of the gate times of zero bytes with no line `Error:` and no change of the exit code, and
+  gives the values of its runs as unknown with a reason that says the file is empty, while it reads
+  one that holds white space or a byte order mark alone as a missing field; and that the file of a
+  tool the cycle's own change changed is not read.
 - **Origin:** none
 
 *Rationale:* the cases of the command that counts the audit grow with each change to that command,
@@ -9597,7 +9613,13 @@ it and no field lost. The exception is written for that key alone, since a rule 
 read any field that has a default as optional would let the next author call any field optional. A
 stage report with neither column of the cache writes was written before the columns existed, and its
 cost is the approximation it has always been, so the count reads it as that; a report with one of
-the two columns has lost the other, which is the case the rule is for.
+the two columns has lost the other, which is the case the rule is for. A run of the gate stopped
+before it writes a row can leave a file of the gate times of zero bytes in the record, which no
+later change can mend in the history; read as a missing field, it would end every count in exit code
+1 for as long as its cycle is counted and drown the errors that name a real loss. A file of white
+space alone is no such trace and comes of an edit by hand or of damage, where a loud error is better
+than an unknown that nobody looks into. The price: a file of the gate times emptied by damage reads
+as one a stopped run left and gives unknown with no error.
 *Rejected:* exit code 2 with no result for the count of the audit — the count runs at night with no
 human present, so the session of the audit has no result, the numbers of the register of problems
 included, until someone mends the script; the exception for the stage report alone, the file of
@@ -9612,7 +9634,13 @@ optional; the cases of the command that counts the audit kept in WAY-344 and div
 only — the entry goes on collecting the cases of that command, and two of its paragraphs would stand
 at the limit, so the next change that adds a case rebuilds the entry all the same; a decision for
 each case of the command that counts the audit — the cost of the division would be several times as
-large, and the cases do not change independently enough of one another to justify it.
+large, and the cases do not change independently enough of one another to justify it; for an empty
+file of the gate times, the script of the gate making the file only after the tests ran as well —
+each change of that script begins a new series of the gate times (WAY-339), and a removal of the
+file at the end of the run does not happen where the run is stopped; the empty file left a missing
+field — the count ends every week in the same exit code 1, which drowns the real errors of reading;
+and a file of white space alone read as empty too — no script writes one, so it would come only of
+an edit by hand or of damage and would give a silent unknown in place of an error.
 
 ### WAY-417 — How are the answers Q1 to Q3 of the audit of the process given for a group of many cycles?
 

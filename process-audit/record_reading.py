@@ -122,6 +122,9 @@ ABSENCE_CAUSES = {
     MEASURES_FILE: "an earlier cycle, or a script that failed",
     GATE_FILE: "an earlier cycle, a final gate that ran in CI, or a script that failed",
 }
+# Why a `gate_times.md` of zero bytes gives no runs: a run of the gate stopped before it wrote a
+# row leaves such a file in the record (WAY-416).
+EMPTY_GATE_REASON = f"`{GATE_FILE}` of the copy is empty: a run stopped before it wrote a row"
 MEASURE_LABELS = (
     "Calls in all",
     "Calls of the orchestrator",
@@ -217,8 +220,8 @@ class Cycle:
     # The fields of the two files that the copy lacks, as (file, field), for the `Error:` line.
     missing_in: list[tuple[str, str]] = field(default_factory=list)
     # The files of the copy that held a text to read (`stages.md`, `mechanism_measures.md`,
-    # `gate_times.md`): a copy that holds no such file is of an earlier form and is not put in
-    # doubt by a change of the tool that would write it.
+    # `gate_times.md`), an empty text included: a copy that holds no such file is of an earlier
+    # form and is not put in doubt by a change of the tool that would write it.
     held: set[str] = field(default_factory=set)
 
 
@@ -571,14 +574,18 @@ def read_plan(lines: list[str], fenced: list[bool]) -> tuple[bool, int | None, s
 
 
 def read_too_large(lines: list[str], fenced: list[bool]) -> tuple[int | None, str | None]:
-    """The item *Slices returned too large*: 0 where it reads `none`, the number of its sub-items
-    where it lists them, or None with the reason."""
+    """The item *Slices returned too large*: 0 where it reads `none`; 1 where other text stands
+    beside its colon, the lines under it being the details of that one slice; with nothing beside
+    the colon, the number of its sub-items where it lists them; or None with the reason."""
     items = item_texts(lines, fenced, ITEM_TOO_LARGE)
     if len(items) != 1:
         return None, item_count_reason(ITEM_TOO_LARGE, items)
     rest, below = items[0]
-    if reads_none_first(rest) and not any(text.strip() for text, _ in below):
-        return 0, None
+    if reads_none_first(rest):
+        if not any(text.strip() for text, _ in below):
+            return 0, None
+    elif rest.strip():
+        return 1, None
     markers = [
         remarks_check.indent_of(text)
         for text, inside in below
@@ -784,14 +791,20 @@ def read_optional(
 ) -> tuple[str | None, str | None]:
     """The text of a file of the copy that an earlier form lacks, or None with the reason: the
     copy may be of an earlier cycle or of one whose script failed, and for `gate_times.md` of one
-    whose final gate ran in CI."""
+    whose final gate ran in CI. A `gate_times.md` of zero bytes is given as the text "" together
+    with a reason: the copy holds the file, so a change of its tool is still told, and there is
+    nothing in it to read."""
     path = prefix + name.encode("ascii")
     if path not in entries:
         return None, (
             f"the copy holds no `{name}`: {ABSENCE_CAUSES[name]} "
             "(the record's *Verification* says which)"
         )
-    return read_file(git, entries, path)
+    text, reason = read_file(git, entries, path)
+    # The size git gives, not the text: a file of the byte order mark alone decodes to no text too.
+    if name == GATE_FILE and text is not None and entries[path][3] == "0":
+        return text, EMPTY_GATE_REASON
+    return text, reason
 
 
 def guarded_optional(
@@ -1034,11 +1047,12 @@ def add_gate_run(
 
 
 def read_gate(cycle: Cycle, text: str | None, reason: str | None) -> None:
-    """Read the runs of `gate_times.md` from its table. A table lacking one of its six
-    columns, or lacking the table, is a missing field, and the runs are not read; a row of the wrong
-    number of cells is a run of its own with unknown values; the runs and the directories beyond the
-    limits are not read, and the reason is given."""
-    if text is None:
+    """Read the runs of `gate_times.md` from its table. A `reason` says why there is nothing to
+    read: the copy holds no such file, it cannot be read, or it is empty, and no field is missing
+    then. A table lacking one of its six columns, or lacking the table, is a missing field, and the
+    runs are not read; a row of the wrong number of cells is a run of its own with unknown values;
+    the runs and the directories beyond the limits are not read, and the reason is given."""
+    if reason is not None:
         cycle.unknown.append(("Gate runs", reason))
         return
     lines = remarks_check.split_lines(text)
