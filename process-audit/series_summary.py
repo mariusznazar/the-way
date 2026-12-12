@@ -2,9 +2,10 @@
 
 The figures that depend on the cycles of a group alone, as `process-audit/version_analysis.py` and
 the image of a series both need them (WAY-339, WAY-350, WAY-417): the median (`median_of`,
-`median_text`, `money`), the number of a mechanism measure (`measure_number`), the times of the runs
-of the gate (`gate_groups`, `gate_values`), Q1 as the numbers of the cycles that answer each way
-(`q1_text`) and Q2 as the sums of the slices of the plans (`plan_sums`). The image of a series is
+`median_text`, `money`), the values of a mechanism measure over a group (`measure_values`, each the
+number `measure_number` gives), the times of the runs of the gate (`gate_groups`, `gate_values`),
+Q1 as the numbers of the cycles that answer each way (`q1_text`) and Q2 as the sums of the slices
+of the plans (`plan_sums`). The image of a series is
 made of those figures over all the cycles of the series, as the cells of its table: `cost_image`,
 `count_image`, `mechanism_image` and `gate_image`, each taking the list of cycles of one series of
 its kind. An image sets no two groups against each other, so it carries no answer Q3 and no fall.

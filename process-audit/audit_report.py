@@ -256,7 +256,8 @@ def versions_lines(versions: Versions) -> list[str]:
 
 def measure_versions_lines(measured: MeasureVersions) -> list[str]:
     """The section *Measure versions*: a table per series of each instrument, the median of each
-    measure of each version and whether it falls against the previous version of its series."""
+    measure of each version and whether it falls against the previous version of its series, the
+    mechanism measures and the total of the gate apart for each repository (WAY-339)."""
     lines = [
         "## Measure versions",
         "",

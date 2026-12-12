@@ -1148,7 +1148,8 @@ THE_WAY_TOTAL = "Total time of the run (the-way)"
 
 class MeasureVersions(VersionsCase):
     """The series of the mechanism measures and of the gate times, each by the change of its own
-    instrument alone, and the median of each measure of each version (WAY-339, WAY-350).
+    instrument alone, and the median of each measure of each version, the mechanism measures and the
+    total of the gate apart for each repository (WAY-339, WAY-350).
     The helpers are those of ProcessVersions."""
 
     # The expected rows of this class that hold the total time of the gate name its measure with
@@ -1719,7 +1720,7 @@ class MeasureVersions(VersionsCase):
             self.reasons_of(unknown, f"Measure falls, repository new: {calls}, version {v3}"),
         )
 
-    def test_a_version_with_no_cycle_that_gave_a_value_has_one_row_and_one_line_of_reason(self):
+    def test_no_value_of_a_repository_or_version_gives_one_row_and_one_line_of_reason(self):
         # v2's cycle has neither file: one row in each table, `—` for the measure and no median, and
         # one line in *Unknown values* for each instrument instead of one for each measure. v3 has
         # values, keeps its rows as they are, and is not compared with v2.

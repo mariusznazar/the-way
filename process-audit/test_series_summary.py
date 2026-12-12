@@ -248,7 +248,7 @@ class MechanismImage(unittest.TestCase):
             ["product", "Calls of subagents", "0", "unknown"], rows["Calls of subagents"]
         )
 
-    def test_every_measure_has_one_row_and_none_a_fall(self):
+    def test_every_measure_of_a_repository_has_one_row_and_none_a_fall(self):
         rows = mechanism_image([cycle(measures={CALLS: "10"})])
         self.assertEqual(15, len(rows))
         self.assertEqual({4}, {len(row) for row in rows})
@@ -592,7 +592,7 @@ class MechanismComparison(unittest.TestCase):
         after = [cycle(measures={CALLS: "3"}), cycle(measures={})]
         return mechanism_comparison("slow", FIX, before, after)
 
-    def test_each_measure_has_a_pair_of_rows_and_a_fall_beside_the_side_after(self):
+    def test_each_measure_of_a_repository_has_a_pair_and_a_fall_beside_the_side_after(self):
         rows = self.rows(self.comparison())
         self.assertEqual(
             ["product", "slow", FIX, "before", CALLS, "2", "7", "—"], rows[(CALLS, "before")]
