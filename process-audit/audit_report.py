@@ -54,7 +54,8 @@ COST_HEADER = [
 ]
 # The image of a series, the table that stands first under its heading: what its kind carries over
 # all the cycles of the series, and no Q3 and no fall (WAY-417). The tables of a series of the cost
-# start with the repository, for each of which the cost stands apart (WAY-339).
+# and of the mechanism measures start with the repository, for each of which the cost and those
+# measures stand apart (WAY-339).
 COST_IMAGE_HEADER = ["Repository", "Cycles", "Cycles with a known cost", "Median cost (USD)"]
 COUNT_IMAGE_HEADER = [
     "Cycles",
@@ -64,7 +65,7 @@ COUNT_IMAGE_HEADER = [
     "Slices returned too large",
     "Q2: more than a third of slices too large",
 ]
-MECHANISM_IMAGE_HEADER = ["Measure", "Cycles with a value", "Median"]
+MECHANISM_IMAGE_HEADER = ["Repository", "Measure", "Cycles with a value", "Median"]
 GATE_IMAGE_HEADER = [
     "Measure",
     "Runs compared",
@@ -84,7 +85,8 @@ COUNT_HEADER = [
 # The comparison before and after a fix, the table that stands under the image of a series where it
 # has one: a pair of rows for each fixed issue of the register or, for the measures, for each
 # measure of it, the side before first. The kind's own columns follow the issue, its fix and the
-# side; Q3 and the fall stand beside the side after and nowhere else (WAY-339, WAY-417).
+# side, save the repository, which stands first where the kind's image starts with it; Q3 and the
+# fall stand beside the side after and nowhere else (WAY-339, WAY-417).
 COMPARISON_LEAD = ["Issue", "Fix", "Side"]
 COST_COMPARISON_HEADER = [
     COST_IMAGE_HEADER[0],
@@ -93,10 +95,22 @@ COST_COMPARISON_HEADER = [
     "Q3: cost falls",
 ]
 COUNT_COMPARISON_HEADER = [*COMPARISON_LEAD, *COUNT_IMAGE_HEADER]
-MECHANISM_COMPARISON_HEADER = [*COMPARISON_LEAD, *MECHANISM_IMAGE_HEADER, "Falls"]
+MECHANISM_COMPARISON_HEADER = [
+    MECHANISM_IMAGE_HEADER[0],
+    *COMPARISON_LEAD,
+    *MECHANISM_IMAGE_HEADER[1:],
+    "Falls",
+]
 GATE_COMPARISON_HEADER = [*COMPARISON_LEAD, *GATE_IMAGE_HEADER, "Falls"]
 
-MECHANISM_HEADER = ["Version (commit)", "Measure", "Cycles with a value", "Median", "Falls"]
+MECHANISM_HEADER = [
+    "Repository",
+    "Version (commit)",
+    "Measure",
+    "Cycles with a value",
+    "Median",
+    "Falls",
+]
 GATE_HEADER = [
     "Version (commit)",
     "Measure",
@@ -276,14 +290,19 @@ def measure_versions_lines(measured: MeasureVersions) -> list[str]:
         "has cycles on both sides of its fix, the same comparison as in *Process versions*: the "
         "side before and the side after, a pair of rows for each measure, with *Falls* beside the "
         "side after, `yes` where its median is lower than that of the side before. For the "
-        "mechanism measures the comparison stands where a cycle of either side gives a value of "
-        "any measure. For the gate times it stands where runs compared (see below) stand on both "
+        "mechanism measures a repository has its pairs where it has cycles on both sides of the "
+        "fix and a cycle of either side gives a value of any measure, each side its own cycles. "
+        "For the gate times it stands where runs compared (see below) stand on both "
         "sides of the total of at least one repository, and each side takes only the runs compared "
         "for its fall.",
         "",
-        "*Mechanism measures*: the median is of the values of the version's cycles that give one, "
-        "and *Cycles with a value* counts them; in the image they are the cycles of the whole "
-        "series.",
+        "*Mechanism measures*: they stand apart for each repository, in rows that start with it, "
+        "since the numbers of two products differ so that a median over both lies between them "
+        "and moves with every cycle (WAY-339). The median is of the values of the repository's "
+        "cycles on the version that give one, and *Cycles with a value* counts them; in the image "
+        "they are its cycles of the whole series. *Falls* sets a repository's row against the "
+        "same repository's row of the previous version, `unknown` where that version has no "
+        "cycle of the repository.",
         "",
         "*Gate times*: the runs are taken together over all the cycles of the version, except that "
         "the total time of the run stands apart for each repository whose runs the group holds, "
@@ -300,7 +319,8 @@ def measure_versions_lines(measured: MeasureVersions) -> list[str]:
         "and their median shown apart in the last two columns and are never compared, so a "
         "version in which no run passed alone has no comparison. Each count is of the runs that "
         "give the time of its row, and a directory's median takes the runs that give its time. A "
-        "version in which no cycle gives a value, or no run a time, has one row, with `—` for the "
+        "repository none of whose cycles on a version gives a value of the mechanism measures, "
+        "and a version no run of which gives a time, has one row, with `—` for the "
         "measure, and a value in *Unknown values*. The image of a series takes the runs of all its "
         "cycles, compared and not compared apart in the same way, for the total of each repository "
         "and for each directory that any of them has.",

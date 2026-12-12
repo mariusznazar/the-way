@@ -7,11 +7,12 @@ the row of each version in its series (`process_versions`, `measure_versions`) a
 cycle that changed the tool that wrote them (`note_changed_tools`), as `process-audit/audit_count.py`
 counts them. The row of a version holds its medians, its answer Q1 as the numbers of its cycles that
 answer yes, no and unknown, its answer Q2 from the sums of its slices and its answer Q3 or its fall
-against the previous version of its series; in a series of the cost the row of a version stands for
-each repository that has cycles on it, its Q3 set against the same repository's row of the previous
-version, and in a series of the gate times the measure "Total time of the run" stands once for each
-repository whose runs the version holds, its fall set against the same repository's total of the
-previous version (WAY-339). Each series holds besides the image of all its cycles,
+against the previous version of its series; in a series of the cost and in one of the mechanism
+measures the rows of a version stand for each repository that has cycles on it, its Q3 or its fall
+set against the same repository's row of the previous version, and in a series of the gate times the
+measure "Total time of the run" stands once for each repository whose runs the version holds, its
+fall set against the same repository's total of the previous version (WAY-339). Each series holds
+besides the image of all its cycles,
 which `process-audit/series_summary.py` makes (WAY-417), and the comparison before and after each
 fixed issue of the register, between the cycles on the versions that lack its fix and those on the
 versions that hold it, which `Ancestry.holds` decides and never a date (WAY-339). It holds the paths of the scripts whose
@@ -65,7 +66,7 @@ from series_summary import (
     known_costs,
     mechanism_comparison,
     mechanism_image,
-    measure_number,
+    measure_values,
     median_of,
     median_text,
     money,
@@ -596,10 +597,11 @@ class Version:
 class Series:
     """A run of versions between which no change splits a series: why it begins with its first
     version, its versions, the rows of its table with a row for each version (in a series of the
-    cost, for each version and each repository with cycles on it), the rows of the image of all its
-    cycles, which holds no Q3 and no fall, and the rows of its comparisons before and after a fix,
-    a pair for each fixed issue of the register that has cycles on both sides of its fix inside the
-    series (in a series of the cost, for each repository with cycles on both sides)
+    cost, for each version and each repository with cycles on it, and in one of the mechanism
+    measures for each of those and each measure), the rows of the image of all its cycles, which
+    holds no Q3 and no fall, and the rows of its comparisons before and after a fix, a pair for each
+    fixed issue of the register that has cycles on both sides of its fix inside the series (in a
+    series of the cost and of the mechanism measures, for each repository with cycles on both sides)
     (WAY-339, WAY-417)."""
 
     begins: str
@@ -789,12 +791,16 @@ def falls_answer(
     what: str,
     unknown: list[tuple[str, str, str, str]],
     name: str,
+    absent: str | None = None,
 ) -> str:
     """`yes` where the median is lower than the previous version's of the same measure in the same
     series, `no` where it is not, and `unknown`, with its reason kept in `unknown`, where the
-    version is the first of its series or either median is not known."""
+    version is the first of its series, the previous version has nothing to set it against
+    (`absent` says why) or either median is not known."""
     if first:
         why = "no previous version in the series"
+    elif absent is not None:
+        why = absent
     elif median is None:
         why = f"no {subject} of the version{rest} gives {what}, so its median is not known"
     elif previous is None:
@@ -806,57 +812,75 @@ def falls_answer(
 
 
 def mechanism_rows(block: Series, unknown: list[tuple[str, str, str, str]]) -> None:
-    """The rows of a series of the mechanism measures: for each version and each cycle-level
-    measure, the median of the cycles that give a value and whether it falls; and the image of the
-    series, the same over all its cycles with no fall."""
+    """The rows of a series of the mechanism measures: for each version the rows of each repository
+    that has cycles on it, in the order of the keys, since no median joins the cycles of two
+    products (WAY-339); and the image of the series, the same over all its cycles with no fall."""
     block.image = mechanism_image(block.cycles())
-    previous: dict[str, Decimal | None] = {}
+    previous: dict[str, dict[str, Decimal | None]] = {}
     for index, version in enumerate(block.versions):
-        medians: dict[str, Decimal | None] = {}
-        if not any(label in cycle.measures for cycle in version.cycles for label in MEASURE_LABELS):
-            # A version no cycle of which gives a value has one row and one line of reason.
-            block.rows.append([version.commit, NO_MEASURE, "0", UNKNOWN, UNKNOWN])
-            unknown.append(
-                (
-                    THE_WAY,
-                    NONE,
-                    f"Mechanism measures of version {version.commit}",
-                    "no cycle of this version gives a value: its copies hold no "
-                    f"`{MEASURES_FILE}` (an earlier cycle, or a script that failed; the "
-                    "record's *Verification* says which) or give none",
-                )
+        previous = {
+            key: repository_measure_rows(
+                block, version, index == 0, key, mine, previous.get(key), unknown
             )
-            previous = {}
-            continue
-        for label in MEASURE_LABELS:
-            values = [
-                measure_number(label, cycle.measures[label])
-                for cycle in version.cycles
-                if label in cycle.measures
+            for key, mine in by_repository(version.cycles).items()
+        }
+
+
+def repository_measure_rows(
+    block: Series,
+    version: Version,
+    first: bool,
+    key: str,
+    cycles: list[Cycle],
+    previous: dict[str, Decimal | None] | None,
+    unknown: list[tuple[str, str, str, str]],
+) -> dict[str, Decimal | None]:
+    """Add to the series the rows of one repository on a version, for each cycle-level measure the
+    median of the repository's cycles that give a value and whether it falls, and return those
+    medians by measure. `previous` holds the medians of the same repository on the previous version
+    of the series, None where that version has no cycle of it. A repository none of whose cycles
+    gives a value has one row and one line of reason."""
+    if not any(label in cycle.measures for cycle in cycles for label in MEASURE_LABELS):
+        block.rows.append([key, version.commit, NO_MEASURE, "0", UNKNOWN, UNKNOWN])
+        unknown.append(
+            (
+                THE_WAY,
+                NONE,
+                f"Mechanism measures of repository {key}, version {version.commit}",
+                "no cycle of the repository on this version gives a value: its copies hold no "
+                f"`{MEASURES_FILE}` (an earlier cycle, or a script that failed; the "
+                "record's *Verification* says which) or give none",
+            )
+        )
+        return {}
+    absent = None if previous is not None else "the previous version has no cycle of the repository"
+    medians: dict[str, Decimal | None] = {}
+    for label in MEASURE_LABELS:
+        values = measure_values(cycles, label)
+        median = medians[label] = median_of(values)
+        falls = falls_answer(
+            version,
+            first,
+            median,
+            (previous or {}).get(label),
+            "cycle",
+            "",
+            "a value",
+            unknown,
+            f"Measure falls, repository {key}: {label}",
+            absent,
+        )
+        block.rows.append(
+            [
+                key,
+                version.commit,
+                label,
+                str(len(values)),
+                median_text(median, "%" if label == SHARE_LABEL else ""),
+                falls,
             ]
-            median = median_of(values)
-            medians[label] = median
-            falls = falls_answer(
-                version,
-                index == 0,
-                median,
-                previous.get(label),
-                "cycle",
-                "",
-                "a value",
-                unknown,
-                f"Measure falls: {label}",
-            )
-            block.rows.append(
-                [
-                    version.commit,
-                    label,
-                    str(len(values)),
-                    median_text(median, "%" if label == SHARE_LABEL else ""),
-                    falls,
-                ]
-            )
-        previous = medians
+        )
+    return medians
 
 
 def gate_rows(block: Series, unknown: list[tuple[str, str, str, str]]) -> None:
