@@ -16,8 +16,10 @@ For the first styleguide, with or without screens, and at every refresh or exten
   technology well, and a refresh needs none, since correcting accepted rules within their scope
   needs no new comparison.
 - Add the product's own meanings: from its definition, plan, specs and mockups, describe each
-  screen the product announces — what the user sees, the components it is built from, and its
-  states with the messages the user reads. A mockup shows what a screen holds; the meaning of a
-  colour on it is settled with the human, never read off it (WAY-174).
+  screen the product announces and the code does not yet hold whole — what the user sees, the
+  components it is built from, and its states with the messages the user reads. A screen the code
+  holds whole gets no description: its section takes the form `template.md` beside this skill gives
+  a finished screen (WAY-422). A mockup shows what a screen holds; the meaning of a colour on it is
+  settled with the human, never read off it (WAY-174).
 - The starting set covers the roles, states and focus the announced screens need, so it is wider
   than the first task that uses it.

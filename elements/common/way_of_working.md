@@ -195,7 +195,9 @@ the author's claim and makes no second search of the foundation (WAY-33).
    approved task document or plan carries (WAY-30). The human accepts the meaning at the readiness
    approval for a projected entry, with the task document for an entry
    written whole from an accepted
-   row of its *Settlements to record*, and at the merge for any other entry (WAY-114).
+   row of its *Settlements to record*, and at the merge for any other entry (WAY-114), a decision
+   included that such a row is written as because the decision its column names cannot hold it
+   within the limits (WAY-05).
 3. Write the entry in its place in the file and run `elements/common/foundation_check.py` with
    `python -B` from the product's repository root, passing the switch `--skip-test-citations`: an
    invariant written here may read `test` while a later slice of the same change writes its test,

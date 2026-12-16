@@ -322,15 +322,18 @@ the order of their kinds.
   sentence of its meaning, repeated in the block in the task document's language (WAY-114) — those
   the foundation step's and return step's reports mark `the cycle's`: entries written from the spec
   or by the return step, corrections the search of the whole foundation made, the part of a
-  projected entry the code makes true, and a precedence between two decisions the cycle recorded,
-  which gives beside its sentence the passages of what the human accepted that give the outcome,
+  projected entry the code makes true, a decision split off because a sentence did not fit within
+  the limits of a decision, one a kept row is written as included (WAY-05), and a precedence between
+  two decisions the cycle recorded, which gives beside its sentence the passages of what the human
+  accepted that give the outcome,
   quoted from the report of the step that wrote it (WAY-25). An entry marked `the cycle's` because
   of a pair of examples that its writer added — a *complies* and a *violates* the row or the
   projected entry does not give, which agents will compare later changes with — says so in its
   sentence here, and the pair stands word for word under the entry in *Foundation entries*, as
   that item gives it; a pair kept only until a test of the same change holds the sentence, and a
   link in *Relations*, make no such mark. Entries written whole from rows of
-  *Settlements to record*, and projected entries written whole as approved, are not here; they stand
+  *Settlements to record*, save one written as a decision so split off, and projected entries written
+  whole as approved, are not here; they stand
   under *Foundation entries*. Also here: a guidelines rule with no decision that the cycle found
   itself, named as a rule whose *Decision* reads `none`, with one plain sentence of what it asks for;
   the human accepts it at the merge (WAY-172).
