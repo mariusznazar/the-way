@@ -12,7 +12,6 @@ LENGTH = 8
 
 
 def fingerprint(binding_part: str) -> str:
-    """Return the fingerprint of a binding part, as WAY-02 defines it."""
     normalized = re.sub(r"[ \r\n]+", " ", binding_part).strip(" ")
     return hashlib.sha256(normalized.encode("utf-8")).hexdigest()[:LENGTH]
 

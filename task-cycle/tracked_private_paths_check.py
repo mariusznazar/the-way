@@ -6,16 +6,15 @@ Usage, from a directory of the repository to check, which in a product is its ro
 
 In a product, the path starts with `.the-way/`. INVARIANT is the identifier of an invariant in
 `foundations/invariants.md` of the repository, whose sentence says: no file git tracks, other than
-the files it names, contains an absolute path or a note link. Every text between backticks in that
-sentence is the path of a file the check skips, as git writes it, with `/`; the files are those
-that write example paths in order to find or to test them.
+the files it names, contains an absolute path or a note link. The check skips each file the sentence
+names between backticks, as git writes its path: these write example paths in order to find or to
+test them.
 
-The script reads each other file git tracks that the working tree still has and lists, as
-`private_paths_check.py` does and in its format, every absolute path in it, and every note link in
-a Markdown file, a file whose name ends in `.md`, `.markdown`, `.mdx` or `.mdc` in any letter case:
-in code, `[[a, b]]` is a list inside a list and `[[ -f x ]]` a test of the shell. The rules for what
-a path and a link are stand in `private_paths_check.py` (WAY-309). A file that is binary is not read
-and is counted on the last line, as there.
+Each other tracked file that the working tree still has is read for absolute paths, and each Markdown
+file (`.md`, `.markdown`, `.mdx`, `.mdc`, in any case) for note links too: in code, `[[a, b]]` is a
+nested list and `[[ -f x ]]` a test of the shell. What a path and a link are, and the format of the
+hits, are those of `private_paths_check.py` (WAY-309), as is a binary file, which is not read and is
+counted on the last line.
 
 Exit code: 0 when nothing is listed; 1 with the hits listed; 2 with `Error: <message>` on stderr
 when the argument is missing, the directory lies in no git repository, the invariants file or the
@@ -60,13 +59,12 @@ def repository_root() -> Path:
 
 
 def tracked_files(root: Path) -> list[str]:
-    """The files git tracks below `root`, as paths with `/`, sorted."""
     listed = git(root, "ls-files", "-z").decode("utf-8")
     return sorted(name for name in listed.split("\0") if name)
 
 
 def sentence_of(root: Path, invariant: str) -> str:
-    """The sentence of an invariant: the first paragraph under its heading, as one line."""
+    """The first paragraph under the invariant's heading, as one line."""
     path = root / INVARIANTS_FILE
     try:
         lines = path.read_text(encoding="utf-8").splitlines()
@@ -92,7 +90,6 @@ def sentence_of(root: Path, invariant: str) -> str:
 
 
 def skipped_files(root: Path, invariant: str, tracked: list[str]) -> list[str]:
-    """The files the sentence of the invariant names, each of which git must track."""
     names = re.findall(r"`([^`]+)`", sentence_of(root, invariant))
     untracked = [name for name in names if name not in tracked]
     if untracked:
@@ -104,7 +101,6 @@ def skipped_files(root: Path, invariant: str, tracked: list[str]) -> list[str]:
 
 
 def check_tracked(root: Path, skipped: list[str], tracked: list[str]) -> private_paths_check.Result:
-    """The hits in the tracked files not skipped that the working tree still has."""
     result = private_paths_check.Result()
     for name in tracked:
         path = root / name

@@ -1,57 +1,56 @@
 """Runs the product's gate for the task cycle, relays its output, and appends the times of the run to
-the cycle's record (WAY-350). The script reads the times from the run, so that none is copied
-wrongly, and the audit reads a file whose form the script holds.
+the cycle's record (WAY-350), so that no time is copied by hand and the audit reads a file of one
+form.
 
 Usage, from the root of the repository:
 
     python -B task-cycle/gate_times.py --output PATH [--registry DIR] -- COMMAND [ARG ...]
 
-COMMAND is the gate the product declares, run with no shell in the current directory, its error output
-joined to its output. Its first word is resolved first by `shutil.which`, which on Windows finds a
-`.cmd` or `.bat` file by its bare name, so that `npm` of a declaration runs `npm.cmd` (Windows starts
-such a file through its command interpreter); the word stays as it is where `which` finds nothing.
-Everything it prints goes to stdout unchanged and as it comes; the script keeps only the lines it
-reads for the times. The exit code is the command's own.
+COMMAND is the gate the product declares, run with no shell in the current directory, its error
+output joined to its output. Its first word is resolved by `shutil.which`, so that on Windows `npm`
+runs `npm.cmd`; it stays as written where `which` finds nothing. The output goes to stdout unchanged
+and as it comes.
 
 The times: the total wall time of the run, in seconds to three decimals; and for each block that
 `gate/run_tests.py` opens with a line `== <directory>`, the time of the first line `Ran <n> tests in
-<s>s` before the next block, kept as printed, or `unknown` where there is none. Text before the first
-block belongs to no directory. A failing test of the gate may print, in its failure message, the
-output of a nested run of the runner, whose lines `== <directory>` are no blocks of this run. The
-last line `<n> tests in <m> directories; …` of the output is the run's own, each earlier one closes
-the output of a nested run; where there is an earlier one and more than `<m>` lines `== ` stand at
-the start of a line, the surplus lines are the nested run's, taken from those directly before an
+<s>s` before the next block, as printed, or `unknown`. Text before the first block belongs to no
+directory.
+
+A failing test may print the output of a nested run of the runner, whose lines `== <directory>` are
+no blocks of this run. The last line `<n> tests in <m> directories; …` is the run's own, and each
+earlier one closes a nested run's output. With an earlier one and more than `<m>` lines `== ` at the
+start of a line, the surplus lines are the nested runs': they are taken from those directly before an
 earlier summary line, last to first, each such line taking at most its own `<m>`, or `<m>` less one
 where a line that holds `== ` after text stands before exactly `<m>` less one of the lines `== `
-that follow it up to the summary line: the nested run's first directory stands after text there. A
-block that holds an earlier summary line takes the first `Ran` line after the last of them. A run
-with no earlier summary line is read as above. The numbers of a `Ran` line and of a summary line are
-ASCII digits, at most nine before a point and nine after it; a line with more or other digits is no
-such line. A run lists at most 50 directories, the number the audit reads, and a directory cell is
-cut at 200 characters, ending in `…` where cut; the directories after the fiftieth are not listed,
-and a last row of the run says how many (`… <n> more directories not listed`, with `—` for its
-seconds), so that the record stays small and no cut is read as a time. The memory the script keeps
-stays bounded whatever the output holds: it keeps the first 100 lines `== ` and the last 100 summary
-lines that stand after one, and, in the whole output, the last 100 different places of lines that
+that follow it up to the summary line, since the nested run's first directory then stands after
+text. A block that holds an earlier summary line takes the first `Ran` line after the last of them.
+
+The numbers of a `Ran` line and of a summary line are ASCII digits, at most nine before a point and
+nine after it; a line with others is no such line. At most 50 directories are listed, the number the
+audit reads; a last row says how many more there are (`… <n> more directories not listed`, with `—`
+for the seconds), so that no cut is read as a time. A directory cell is cut at 200 characters, ending
+in `…`. Memory stays bounded whatever the output holds: the script keeps the first 100 lines `== `,
+the last 100 summary lines that stand after one, and the last 100 different places of lines that
 hold `== ` after text, each place once.
 
-The runs at the same time: each run makes an empty file in the registry (default `~/.the-way/gate_runs`)
-named `<start ms>_running_<token>.run` and renames it on its end to `<start ms>_<end ms>_<token>.run`.
-The other runs counted are those whose interval met this run's: an ended one that started before this
-run ended and ended after it started; a running one that started before this run ended and no more
-than six hours before it. Ended runs over a day old and running runs over six hours old are deleted at
-the start of a run. A file whose time cannot be (an end or a start more than a minute after the
-present, or an end before its start) is deleted at the start of a run as well and counted for nothing,
-so that one damaged or hand-made file cannot count as another run for ever. A name of another form is
-left alone and counted for nothing. Where the registry cannot be made or listed, a `Warning:` goes to stderr and the count is `unknown`.
+The runs at the same time: each run makes an empty file in the registry (default
+`~/.the-way/gate_runs`) named `<start ms>_running_<token>.run` and renames it on its end to
+`<start ms>_<end ms>_<token>.run`. The other runs counted are those whose interval met this run's: an
+ended one that started before this run ended and ended after it started, and a running one that
+started before this run ended and no more than six hours before it. A run starts by deleting ended
+files over a day old, running files over six hours old, and files whose time cannot be (an end or a
+start more than a minute after the present, or an end before its start), so that one damaged or
+hand-made file cannot count as another run for ever. A name of another form is left alone and counted
+for nothing. Where the registry cannot be made or listed, a `Warning:` goes to stderr and the count
+is `unknown`.
 
-The record is Markdown in UTF-8 with LF line ends, appended to PATH. Where PATH is missing or empty, its
-heading and table header are written first.
+The record is Markdown in UTF-8 with LF line ends, appended to PATH, with its heading and table
+header written first where PATH is missing or empty.
 
-Exit code: the command's own; a command killed by a signal gives 128 plus the signal number. Exit code
-2 with a first line `Error: gate_times.py: ...` on stderr for the script's own failures: no command, no
---output, a PATH that cannot be appended to (all found before the command starts), a command that cannot
-be started, or a record that cannot be written.
+Exit code: the command's own; a command killed by a signal gives 128 plus the signal number. Exit
+code 2 with a first line `Error: gate_times.py: ...` on stderr for the script's own failures: no
+command, no --output, a PATH that cannot be appended to (all found before the command starts), a
+command that cannot be started, or a record that cannot be written.
 
 Standard library only.
 """
@@ -74,20 +73,17 @@ from pathlib import Path
 HOUR_MS = 3600 * 1000
 DAY_MS = 24 * HOUR_MS
 RUNNING_LIMIT_MS = 6 * HOUR_MS
-CLOCK_SLACK_MS = 60 * 1000  # a time this far after the present is still a clock's difference
+CLOCK_SLACK_MS = 60 * 1000  # clocks differ; a time this far ahead is not yet impossible
 CHUNK = 65536
-LINE_LIMIT = (
-    1 << 20
-)  # a line is read for the times up to this many bytes, so that memory stays bounded
+LINE_LIMIT = 1 << 20  # longer lines are cut before they are read for times, to bound memory
 MAX_DIRECTORIES = 50  # the audit lists no more directories of a run
 DIRECTORY_CAP = 200  # the audit keeps no more characters of a directory
-PIECES_KEPT = 2 * MAX_DIRECTORIES  # the lines `== ` kept, so that nested ones can be left out of 50
-SUMMARIES_KEPT = 100  # the summary lines kept for the lines `== ` before them
+PIECES_KEPT = 2 * MAX_DIRECTORIES  # room to drop nested runs' lines and still list the maximum
+SUMMARIES_KEPT = 100
 UNKNOWN = "unknown"
 NONE = "—"
 BLOCK = "== "
 RAN = re.compile(r"Ran [0-9]{1,9} tests? in ([0-9]{1,9}(?:\.[0-9]{1,9})?)s")
-# The last line of the runner: the tests and directories it counts, and whether every one passed.
 SUMMARY = re.compile(
     r"[0-9]{1,9} tests in ([0-9]{1,9}) directories; (?:every directory passed|failed: .*)"
 )
@@ -115,8 +111,7 @@ class Parser(argparse.ArgumentParser):
 
 
 def parse(argv: list[str]) -> tuple[Path, Path | None, list[str]]:
-    """The output, the registry given (or None for the default) and the command, checked before the
-    command is started."""
+    """A registry of None stands for the default one."""
     if "--" in argv:
         split = argv.index("--")
         options, command = argv[:split], argv[split + 1 :]
@@ -148,60 +143,52 @@ def now_ms() -> int:
 
 
 def stamp(ms: int) -> str:
-    """A time in milliseconds since the epoch as `YYYY-MM-DD HH:MM:SS.mmm` in UTC."""
     moment = datetime.fromtimestamp(ms // 1000, tz=timezone.utc)
     return f"{moment:%Y-%m-%d %H:%M:%S}.{ms % 1000:03d}"
 
 
 def cell(text: str) -> str:
-    """Text from a gate's output on one line, with each bar and control character replaced, so that
-    it cannot break the table."""
+    """Text from a gate's output, made unable to break the table."""
     cleaned = "".join(" " if unicodedata.category(char).startswith("C") else char for char in text)
     return " ".join(cleaned.split()).replace("|", "/")
 
 
 def cut(text: str) -> str:
-    """The text as it is, or cut to DIRECTORY_CAP characters ending in `…`."""
     return text if len(text) <= DIRECTORY_CAP else text[: DIRECTORY_CAP - 1] + "…"
 
 
 class Piece:
-    """The text of one line `== <directory>` at the start of a line, up to the next such line: the
-    directory as the record shows it, and what the text gives of its time."""
+    """What one line `== <directory>` opens, up to the next such line."""
 
     def __init__(self, directory: str) -> None:
         self.directory = directory
-        self.own: str | None = None  # the first `Ran` line of the text, as printed
-        self.holds = False  # the text holds a summary line that is not the last of the run
-        self.after: str | None = None  # the first `Ran` line after the last such summary line
+        self.own: str | None = None  # the first `Ran` line
+        self.holds = False  # holds a summary line that is not the run's last
+        self.after: str | None = None  # the first `Ran` line after that summary line
 
 
 class Times:
     """The blocks of the gate's output and the time each block gives, read line by line.
 
-    A line `== <directory>` at the start of a line may be the nested run's, a run of the runner that
-    a failing test printed in its failure message; whether it is, the last summary line of the output
-    tells, so the lines are kept as pieces and the blocks are settled by `result` at the end. Of the
-    pieces only the first PIECES_KEPT are kept, and of the summary lines only the last SUMMARIES_KEPT
-    that stand after a piece, so that memory stays bounded whatever the output holds."""
+    Whether a line `== <directory>` is a nested run's, only the last summary line of the output
+    tells, so the lines are kept as pieces and `result` settles the blocks at the end. The bounds on
+    the pieces and summary lines kept hold the memory down whatever the output holds."""
 
     def __init__(self) -> None:
         self.pieces: list[Piece] = []
-        self.count = 0  # the lines `== ` at the start of a line, kept or not
-        self.current: Piece | None = None  # the piece the lines now read belong to, if kept
-        self.segment = 0  # the number of those lines before the latest summary line
-        # The summary lines read, each as (index of the first piece line after the one before it,
-        # number of piece lines since, its number of directories, whether a line that holds `== `
-        # after text stands before exactly one piece line fewer than that number). The latest is
-        # the run's own until another comes.
+        self.count = 0  # counts also the pieces not kept
+        self.current: Piece | None = None  # None where the piece is not kept
+        self.segment = 0  # `count` at the latest summary line
+        # Each summary line as (index of the first piece after the previous one, pieces since,
+        # its number of directories, whether a mark stands one piece short of that number). The
+        # latest is the run's own until another comes.
         self.latest: tuple[int, int, int, bool] | None = None
         self.earlier: deque[tuple[int, int, int, bool]] = deque(maxlen=SUMMARIES_KEPT)
-        # The number of piece lines when each of the last lines that holds `== ` after text was
-        # read, each number once.
+        # A mark is `count` at a line that holds `== ` after text, each value once.
         self.marks: deque[int] = deque(maxlen=SUMMARIES_KEPT)
         self.pending: Piece | None = None  # the piece that holds the latest summary line
-        self.pending_after: str | None = None  # the first `Ran` line after it, in that piece
-        self.waiting = False  # whether that line is still to come
+        self.pending_after: str | None = None  # the first `Ran` line after it
+        self.waiting = False  # whether `pending_after` is still to come
 
     def line(self, raw: bytes) -> None:
         text = raw.rstrip(b"\r").decode("utf-8", errors="replace")
@@ -233,7 +220,7 @@ class Times:
             self.current = None
 
     def summarise(self, directories: int) -> None:
-        """A summary line: the one before it, if any, is no longer the last, so its piece holds it."""
+        """The summary line before this one is no longer the last, so its piece holds it."""
         if self.pending is not None:
             self.pending.holds = True
             self.pending.after = self.pending_after
@@ -247,12 +234,7 @@ class Times:
         self.waiting = True
 
     def nested(self) -> list[tuple[int, int]]:
-        """The ranges of the lines that are the nested runs': where an earlier summary line stands,
-        the lines `== ` beyond the directories of the last summary line are taken from those
-        directly before an earlier summary line, last to first, each such line taking no more than
-        its own number of directories, less one where a line that holds `== ` after text stands
-        before exactly that many lines fewer than the directories: that line is then the nested
-        run's first directory, which stands after text and is no line of the kind."""
+        """The ranges of pieces that are nested runs', by the rule of the module docstring."""
         if self.latest is None:
             return []
         surplus = self.count - self.latest[2]
@@ -266,8 +248,7 @@ class Times:
         return ranges
 
     def result(self) -> tuple[list[list[str | None]], int]:
-        """The listed blocks, each as [directory, seconds as printed or None], and the number of
-        blocks not listed."""
+        """The blocks as [directory, seconds or None], and the number not listed."""
         ranges = self.nested()
         groups: list[list[Piece]] = []
         for index, piece in enumerate(self.pieces):
@@ -282,9 +263,7 @@ class Times:
 
 
 def seconds(group: list[Piece]) -> str | None:
-    """The time of a block made of the pieces of the group: where it holds a summary line that is
-    not the run's last, the first `Ran` line after the last such line, and none from the nested
-    run's; otherwise the first `Ran` line of its text."""
+    """A summary line of a nested run in the block hides the `Ran` lines before it."""
     held = [index for index, piece in enumerate(group) if piece.holds]
     if held:
         last = group[held[-1]]
@@ -297,8 +276,7 @@ def seconds(group: list[Piece]) -> str | None:
 
 
 def relay(stream, sink, on_line) -> None:
-    """Copies the stream to the sink as its bytes come, and hands each complete line to `on_line`
-    without its line end. An unfinished line is kept only up to LINE_LIMIT bytes."""
+    """An unfinished line is kept only up to LINE_LIMIT bytes, so that memory stays bounded."""
     fd = stream.fileno()
     pending = b""
     while True:
@@ -318,7 +296,7 @@ def relay(stream, sink, on_line) -> None:
 
 
 def parse_name(name: str) -> tuple[int, int | None, str] | None:
-    """The start, the end (None while running) and the token of a file; None for another form."""
+    """The start, the end (None while running) and the token; None for another form."""
     running = RUNNING.fullmatch(name)
     if running:
         return int(running.group(1)), None, running.group(2)
@@ -329,16 +307,13 @@ def parse_name(name: str) -> tuple[int, int | None, str] | None:
 
 
 def malformed(start: int, end: int | None, now: int) -> bool:
-    """Whether a file has a time that cannot be: a start or an end more than a minute after
-    `now`, or an end before its start."""
     if start > now + CLOCK_SLACK_MS:
         return True
     return end is not None and (end > now + CLOCK_SLACK_MS or end < start)
 
 
 def prepare(folder: Path, now: int) -> bool:
-    """Makes the registry and deletes the files that are too old to count; False where it cannot be
-    made or listed."""
+    """False where the registry cannot be made or listed."""
     try:
         folder.mkdir(parents=True, exist_ok=True)
         for name in os.listdir(folder):
@@ -359,8 +334,6 @@ def prepare(folder: Path, now: int) -> bool:
 
 
 def count_others(folder: Path, token: str, start: int, end: int) -> str:
-    """The number of other runs whose interval met this run's, or unknown where the registry cannot
-    be listed."""
     try:
         names = os.listdir(folder)
     except OSError as error:
@@ -384,8 +357,6 @@ def count_others(folder: Path, token: str, start: int, end: int) -> str:
 
 
 def record(path: Path, lines: list[str]) -> None:
-    """Appends the rows to the record, first its heading and table header where it is missing or
-    empty."""
     fresh = path.stat().st_size == 0
     text = "".join(line + "\n" for line in lines)
     if fresh:
@@ -406,9 +377,7 @@ def rows(started: str, code: int, total: str, others: str, times: Times) -> list
 
 
 def resolve(command: list[str]) -> list[str]:
-    """The command with its first word replaced by the path `shutil.which` finds for it, so that
-    on Windows, which starts no `.cmd` or `.bat` file by its bare name, `npm` runs `npm.cmd`; the
-    command as it is where `which` finds nothing, so that the failure to start stays the system's."""
+    """Windows starts no `.cmd` or `.bat` file by its bare name; `which` gives its path."""
     found = shutil.which(command[0])
     return [found, *command[1:]] if found else command
 

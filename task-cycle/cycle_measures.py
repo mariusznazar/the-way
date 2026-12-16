@@ -1,6 +1,5 @@
 """The measures of how the agents of one run of the task cycle use the context and the prompt cache
-of the model, counted from the session transcripts that Claude Code keeps and the rollouts that
-Codex keeps.
+of the model, counted from the session transcripts of Claude Code and the rollouts of Codex.
 
 Usage:
 
@@ -9,87 +8,71 @@ Usage:
 
 SESSION names one session of the cycle's orchestrator: the path of its transcript or rollout, or its
 id, found as `<claude home>/projects/*/<id>.jsonl` or `<codex home>/sessions/**/rollout-*-<id>.jsonl`.
-The homes default to the environment variables CODEX_HOME and CLAUDE_CONFIG_DIR, and otherwise to
-`~/.codex` and `~/.claude`. Name every session of the run, in any order; sessions of both tools may be
-named together. Without SESSION, the session is taken from CLAUDE_CODE_SESSION_ID or CODEX_SESSION_ID,
-the one of the two that is set; where both or neither is set, SESSION has to be named.
+The homes default to CODEX_HOME and CLAUDE_CONFIG_DIR, and otherwise to `~/.codex` and `~/.claude`.
+Name every session of the run, in any order, of both tools together. Without SESSION, the session is
+taken from CLAUDE_CODE_SESSION_ID or CODEX_SESSION_ID where exactly one of them is set.
 
 The subagents of a Claude Code session are `<transcript without .jsonl>/subagents/agent-<id>.jsonl`,
 each described by `agent-<id>.meta.json` beside it. The subagents of a Codex session are the rollouts
 under `<codex home>/sessions` whose session_meta names the orchestrator's id, or the id of a subagent
-already found, as its parent_thread_id. Each one is an agent of its own. A rollout last modified
-before the orchestrator's first call is not read; every other rollout under the home has its first
-line read, and one that cannot be read ends the run. A second rollout with an id already found is
-left out, and a `Warning:` line on stderr names it.
+already found, as its parent_thread_id. A rollout last modified before the orchestrator's first call
+is not read; every other rollout under the home has its first line read, and one that cannot be read
+ends the run. A second rollout with an id already found is left out, with a `Warning:` on stderr.
 
-A call of a Claude Code agent is one model response. Claude Code writes a response over several lines
-that share its id; each id counts once, from the line with the most output tokens. A response whose
-model is `<synthetic>` is no call.
+A call of a Claude Code agent is one model response, written over several lines that share its id;
+each id counts once, from the line with the most output tokens. A response of model `<synthetic>` is
+no call. A call of a Codex agent is one token usage record of the agent's own thread, its context the
+input tokens, which hold the part read from the cache. Codex's record has no cache write by lifetime
+and its write field is a constant 0, so the cache figures of a Codex agent are unknown, never zero.
 
-A call of a Codex agent is one token usage record of the agent's own thread. Its context is its
-input tokens, which already hold the part read from the cache. Codex's record has no cache write by
-lifetime and its write field is a constant 0, which measures nothing, so the cache figures of a
-Codex agent are unknown, never zero.
+The last four columns of the table of agents give the bytes of the product's decision log and of the
+index of decisions (written by `elements/common/decision_index.py`) that entered an agent's context,
+and how many times each did. A read is a tool call paired with its result:
 
-The decision log and its index in an agent's context. For each agent the table of agents gives, in
-its last four columns, how many bytes of the product's decision log and of the index of decisions
-(written by `elements/common/decision_index.py`) entered its context, and how many times each
-entered it. A read is a tool call paired with its result:
+- Claude Code: a `tool_use` block of an assistant line, paired by its `id` with the `tool_result`
+  block of a later user line that names it in `tool_use_id`. Lines of another type, such as a replay
+  of a request, are not read. A repeated `tool_use` id is the same call; a second result for it, a
+  result no `tool_use` of the agent names and a result before its call are not counted, with no
+  error.
+- Codex: a `response_item` whose payload is a `function_call` (`arguments`, a JSON text) or a
+  `custom_tool_call` (`input`, a text), paired by `call_id` with a later `function_call_output` or
+  `custom_tool_call_output`, the same rules holding.
 
-- Claude Code: a block `tool_use` of an assistant line, paired by its `id` with the block
-  `tool_result` of a later user line that names it in `tool_use_id`. Lines of another type, such as
-  a replay of a request, are not read. Each `tool_use` id counts once: a repeated id is the same
-  call, and a second result for it, a result whose id no `tool_use` of the agent names and a result
-  that stands before its call are not counted and are no error.
-- Codex: a record `response_item` whose payload is a `function_call` (its `arguments`, a JSON text)
-  or a `custom_tool_call` (its `input`, a text), paired by `call_id` with the payload
-  `function_call_output` or `custom_tool_call_output` of a later record, the same rules holding. The
-  form was read from rollouts under the Codex home.
+It is a read of the log where a text value of the call's input, at any depth, names a path that ends
+with `foundations/decisions.md`, each run of backslashes and slashes taken as one slash (a path in
+the source text of a Codex custom tool call has its backslashes doubled). The path is whole: no
+character of a name, `.` or `-` stands before it, and neither a character of a name or `-`, nor a `.`
+and a character of a name, follows it. It is a read of the index where the result holds a line that
+begins with `# decision_index.py:`, the start of both of its title lines, after a line number that a
+Read tool may put. The bytes are the UTF-8 bytes of the result's text as the transcript holds it: a
+text, or the `text` blocks of a list joined with nothing between them (Codex: blocks of type
+`input_text`); a lone surrogate counts as its three bytes.
 
-It is a read of the log where a text value of the call's input, at any depth (a file path, a search
-path, a shell command), names a path that ends with `foundations/decisions.md`, each run of
-backslashes and slashes taken as one slash (a path in the source text of a Codex custom tool call
-has its backslashes doubled). The path is whole: no character of a name, `.` or `-` stands before
-it, and neither a character of a name or `-`, nor a `.` with a character of a name after it, follows
-it (`foundations/decisions.md.bak` and `myfoundations/decisions.md` are other files). It is a read
-of the index where the text of the result holds a line that begins with `# decision_index.py:`, the
-start of both title lines of the index (the index of decisions and the list of sections), which the
-number that a Read tool puts before a line may precede. The bytes are the UTF-8 bytes of the
-result's text as the transcript holds it: a result that is a text, or the `text` blocks of a result
-that is a list, joined with nothing between them (Codex: the blocks of type `input_text`); nothing
-else is counted, and a lone surrogate in the text counts as the three bytes it takes.
-
-What stays approximate:
+The counts stay approximate:
 
 - A search or a command over a directory that holds the log without naming it is not counted.
-- A command that names the log counts its whole output, other files' lines included; a call of any
-  tool that names the log in its input counts the text its result holds, whether the call read the
-  log or not (an edit of it, an agent told to read it).
-- A result that the tool cut, or kept in a file, counts what the transcript holds; a result that
-  reports an error counts the text of the error.
-- A copy of the log under another path is not counted; the-way's own log in a product's `.the-way/`
-  is counted, since its path ends with `foundations/decisions.md`. Passages of the log in a handoff,
-  and a part of the index read without its title line, are not counted.
+- A call that names the log in its input counts the whole text of its result, whether it read the log
+  or not, other files' lines, a cut text or the text of an error included.
+- A copy of the log under another path is not counted, nor are passages of the log in a handoff or a
+  part of the index read without its title line; the-way's own log in a product's `.the-way/` is
+  counted.
 - A text that quotes a title line of the index at the start of a line counts as a read of the index.
-- A forked Codex rollout that repeated its parent's tool records would count them again; the
-  rollouts read had no call id in common with their parent's.
+- A forked Codex rollout that repeated its parent's tool records would count them again.
 
-The transcript is untrusted input. Each field the reading needs has to be there, or the run ends with
-exit code 2 and a message that names the file, the line and the field: of a tool call its `id`,
-`name` and `input` (Codex: `call_id`, `name` and `arguments` or `input`), of a result its
+The transcript is untrusted input. A missing field that the reading needs, `null` included, ends the
+run with exit code 2 and a message that names the file, the line and the field: of a tool call its
+`id`, `name` and `input` (Codex: `call_id`, `name` and `arguments` or `input`), of a result its
 `tool_use_id` and `content` (Codex: `call_id` and `output`); of every assistant or user line its
 `message` and `message.content` (Codex: of every `response_item` its `payload`); of a text block of a
-result its `text`. A `null` is a missing field. A line or a block that is no tool call or result, a
-content that is no string or list, a block that is no object and a result that is no text are not
-counted and are no error. The `type` that tells one kind of block or record from another is not
-checked: one that lacks it is a kind the reading does not know. Nothing of a transcript reaches the
-file but through `cell`: the figures of the log and the index are whole numbers made here.
+result its `text`. Anything that is no tool call or result of a known `type`, content that is no
+string or list, a block that is no object and a result that is no text are not counted and are no
+error. Text of a transcript reaches the file only through `cell`.
 
 The file is Markdown, written to PATH or printed. Exit code: 0 when it is written; 2 with
-`Error: <message>` on stderr and nothing written otherwise, for a session that cannot be found or
-read, a line that is not JSON or too large to read into memory, a needed field that is missing or no
-whole number, and a rollout of a subagent named as a session. Arguments of a Codex function call
-too large to parse are searched as their text alone.
+`Error: <message>` on stderr and nothing written for a session that cannot be found or read, a line
+that is not JSON or too large to read into memory, a needed field that is missing or no whole number,
+and a rollout of a subagent named as a session. Arguments of a Codex function call too large to parse
+are searched as their text alone.
 
 Standard library only.
 """
@@ -123,9 +106,9 @@ REWRITE_FLOOR = 2000
 REWRITE_SHRINK_LIMIT = (
     7,
     10,
-)  # a context that falls to 7/10 of the previous one or less is a collapse
+)  # a fall to this share of the previous context or lower is a collapse
 LARGE_CONTEXT = 200000
-SEPARATORS = re.compile("[" + chr(92) * 2 + "/]+")  # the class `[\\/]`: a backslash or a slash
+SEPARATORS = re.compile("[" + chr(92) * 2 + "/]+")
 LOG_PATH = re.compile(r"(?<![\w.-])foundations/decisions\.md(?![\w-]|\.\w)")
 INDEX_TITLE = re.compile(r"^(?:[ \t]*\d+[\t\u2192])?# decision_index\.py:", re.MULTILINE)
 CLAUDE_TEXT_BLOCKS = frozenset({"text"})
@@ -139,8 +122,8 @@ class Call:
     at: datetime
     index: int
     context: int
-    # The cache figures of the call; 0 for a Codex call, whose record gives none. That they are
-    # unknown is held once, in `Agent.cache_known`, and no sum or rewrite is made without it.
+    # 0 for a Codex call, whose record gives none; `Agent.cache_known` keeps that 0 out of every
+    # sum and rewrite.
     read: int
     write: int
     write_5m: int
@@ -149,9 +132,6 @@ class Call:
 
 @dataclass
 class Reads:
-    """The bytes of the decision log and of the index of decisions that entered an agent's context,
-    and how many times each entered it."""
-
     log_bytes: int = 0
     log_reads: int = 0
     index_bytes: int = 0
@@ -193,8 +173,7 @@ def identifier(holder: object, key: str, name: str, where: str) -> str:
 
 
 def read_time(entry: dict, where: str) -> datetime:
-    """The time of a line as an aware time: a naive one is taken as UTC, another offset is kept.
-    A missing or unreadable time ends the reading."""
+    """A time with no offset is taken as UTC."""
     value = member(entry, "timestamp", "timestamp", where)
     if not isinstance(value, str):
         raise MeasuresError(f"{where}: field timestamp is not a time")
@@ -206,8 +185,7 @@ def read_time(entry: dict, where: str) -> datetime:
 
 
 def line_object(line: str, where: str) -> dict | None:
-    """The object of one line of a JSON Lines file; None for a blank line. A line that is not JSON,
-    or not an object, ends the reading with `where` named."""
+    """None for a blank line."""
     if not line.strip():
         return None
     try:
@@ -220,10 +198,8 @@ def line_object(line: str, where: str) -> dict | None:
 
 
 def json_lines(path: Path) -> Iterator[tuple[int, dict]]:
-    """Each non-blank line of a JSON Lines file, as its number and its object. A line that is not
-    JSON, not an object or too large to read into memory ends the reading with the file and the
-    line named."""
-    reading = 1  # the number of the line being read or parsed
+    """Each non-blank line of a JSON Lines file, with its number."""
+    reading = 1  # kept outside the loop for the message of a MemoryError
     try:
         with path.open(encoding="utf-8") as handle:
             for number, line in enumerate(handle, 1):
@@ -241,8 +217,7 @@ def json_lines(path: Path) -> Iterator[tuple[int, dict]]:
 
 
 def read_response(entry: dict, where: str, index: int) -> tuple[str, int, Call]:
-    """The identifier of a response, its output tokens and its call, from its line. Every needed
-    field is read: a missing one ends the reading, it is never taken as zero."""
+    """The id of a response, its output tokens and its call. A missing field is never taken as zero."""
     message = member(entry, "message", "message", where)
     usage = member(message, "usage", "message.usage", where)
     five_and_one = member(usage, "cache_creation", "message.usage.cache_creation", where)
@@ -278,8 +253,7 @@ def read_response(entry: dict, where: str, index: int) -> tuple[str, int, Call]:
 
 
 def text_values(value: object) -> Iterator[str]:
-    """Every string among the values of a JSON value at any depth, found without recursion, so that
-    a value nested as deeply as a line can be read ends no run."""
+    """No recursion, so that a value nested as deeply as a line can be read ends no run."""
     stack = [value]
     while stack:
         item = stack.pop()
@@ -292,16 +266,11 @@ def text_values(value: object) -> Iterator[str]:
 
 
 def names_log(texts: Iterable[str]) -> bool:
-    """Whether a text names the decision log: a path that ends with `foundations/decisions.md`, with
-    each run of backslashes and slashes taken as one slash, since a path in source text, such as the
-    input of a Codex custom tool call, is written with its backslashes doubled."""
     return any(LOG_PATH.search(SEPARATORS.sub("/", text)) for text in texts)
 
 
 def result_text(content: object, kinds: frozenset[str], label: str, where: str) -> str | None:
-    """The text of a result: a string as it is, a list as the `text` of its blocks of the given kinds
-    joined with nothing between them; None for any other content. A block of those kinds that lacks
-    its `text` ends the reading, naming `label[index].text`."""
+    """None for content that is neither a string nor a list."""
     if isinstance(content, str):
         return content
     if isinstance(content, list):
@@ -320,12 +289,11 @@ def result_text(content: object, kinds: frozenset[str], label: str, where: str) 
 
 
 class ReadCounter:
-    """Pairs the tool calls of one agent with their results and counts the reads of the log and of
-    the index. Each call id counts once."""
+    """Pairs the tool calls of one agent with their results."""
 
     def __init__(self) -> None:
         self.reads = Reads()
-        self.pending: dict[str, bool] = {}  # call id -> whether the call named the log
+        self.pending: dict[str, bool] = {}  # value: whether the call named the log
         self.settled: set[str] = set()
 
     def call(self, ident: str, named_log: bool) -> None:
@@ -339,7 +307,7 @@ class ReadCounter:
         self.settled.add(ident)
         if text is None:
             return
-        # A lone surrogate, which JSON allows in a string, counts as the three bytes it takes.
+        # JSON allows a lone surrogate in a string.
         size = len(text.encode("utf-8", errors="surrogatepass"))
         if named_log:
             self.reads.log_bytes += size
@@ -350,9 +318,6 @@ class ReadCounter:
 
 
 def read_claude_blocks(entry: dict, where: str, counter: ReadCounter) -> None:
-    """The tool calls of an assistant line and the results of a user line. Each field they need is
-    read: a missing one ends the reading, the `message` and the `message.content` of the line
-    included. A content that is no list, and anything that is no tool block, is not counted."""
     kind = entry.get("type")
     if kind not in ("assistant", "user"):
         return
@@ -378,8 +343,6 @@ def read_claude_blocks(entry: dict, where: str, counter: ReadCounter) -> None:
 
 
 def read_claude_agent(path: Path) -> tuple[list[Call], Reads]:
-    """The calls of the Claude Code agent whose transcript this is, in the order of their time, and
-    what it read of the decision log and of the index."""
     chosen: dict[str, tuple[int, Call]] = {}
     counter = ReadCounter()
     for number, entry in json_lines(path):
@@ -401,15 +364,12 @@ def read_claude_agent(path: Path) -> tuple[list[Call], Reads]:
 
 
 def cell(text: str) -> str:
-    """Text from a transcript on one line, with each bar and control character replaced, so that
-    it cannot break the table."""
+    """Text from a transcript, made unable to break the table."""
     cleaned = "".join(" " if unicodedata.category(char).startswith("C") else char for char in text)
     return " ".join(cleaned.split()).replace("|", "/")
 
 
 def read_subagent_name(transcript: Path, agent_id: str) -> str:
-    """`<description> (<agentType>)` from the agent's meta file; the id where the file or the
-    keys are missing."""
     meta_path = transcript.with_name(f"{transcript.stem}.meta.json")
     meta: object = {}
     if meta_path.is_file():
@@ -425,7 +385,6 @@ def read_subagent_name(transcript: Path, agent_id: str) -> str:
 
 
 def read_claude_session(path: Path) -> list[Agent]:
-    """The orchestrator of a Claude Code session and each subagent of its folder, each as an agent."""
     session_id = path.stem
     calls, reads = read_claude_agent(path)
     agents = [Agent(f"orchestrator {session_id}", True, calls, reads=reads)]
@@ -451,8 +410,7 @@ class RolloutMeta:
 
 
 def rollout_meta(path: Path) -> RolloutMeta | None:
-    """The identity of a rollout, read from its first line; None where that line is not the
-    session_meta of a Codex rollout."""
+    """None where the first line is not the session_meta of a Codex rollout."""
     first = next(json_lines(path), None)
     if first is None:
         return None
@@ -477,9 +435,6 @@ def rollout_meta(path: Path) -> RolloutMeta | None:
 
 
 def read_codex_record(entry: dict, where: str, counter: ReadCounter) -> None:
-    """A tool call or the output of one, from a record `response_item`. Each field it needs is read:
-    a missing one ends the reading, the `payload` of the record included. A payload that is no object
-    or of another kind is not counted."""
     payload = member(entry, "payload", "payload", where)
     kind = payload.get("type") if isinstance(payload, dict) else None
     if not isinstance(kind, str):
@@ -503,10 +458,9 @@ def read_codex_record(entry: dict, where: str, counter: ReadCounter) -> None:
 
 
 def read_codex_calls(path: Path, ident: str) -> tuple[list[Call], Reads]:
-    """The calls of the agent whose thread is `ident`: the token usage records of that thread, in
-    the order of their time, and what its tool calls read of the decision log and of the index. A
-    forked subagent's rollout repeats its parent's token usage records, which are no calls of its
-    own."""
+    """A forked subagent's rollout repeats its parent's token usage records, which are no calls of
+    its own.
+    """
     calls = []
     counter = ReadCounter()
     for number, entry in json_lines(path):
@@ -539,12 +493,9 @@ def read_codex_calls(path: Path, ident: str) -> tuple[list[Call], Reads]:
 def codex_subagents(
     home: Path, root: str, since: datetime | None
 ) -> list[tuple[Path, RolloutMeta]]:
-    """Every rollout under `home/sessions` that descends from `root`, as its path and identity. A
-    rollout descends from a rollout whose id its parent_thread_id names; the search goes level by
-    level, each level in the order of the paths. A rollout last modified more than a second before
-    `since`, the time of the orchestrator's first call, cannot be one of its subagents and is not
-    read; every other rollout is, and an unreadable first line of one ends the reading. A second
-    rollout with an id already found is left out, and a warning on stderr names it."""
+    """A subagent's rollout cannot be older than `since`, the orchestrator's first call; the second
+    of slack covers the rounding of file times.
+    """
     children: dict[str, list[tuple[Path, RolloutMeta]]] = {}
     sessions = home / "sessions"
     floor = None if since is None else since.timestamp() - 1
@@ -577,7 +528,6 @@ def codex_subagents(
 
 
 def read_codex_session(path: Path, meta: RolloutMeta, codex_home: Path) -> list[Agent]:
-    """The orchestrator of a Codex session and each subagent under it, each as an agent."""
     if meta.parent is not None:
         raise MeasuresError(f"{path} is a subagent's rollout, not an orchestrator's")
     calls, reads = read_codex_calls(path, meta.ident)
@@ -590,7 +540,6 @@ def read_codex_session(path: Path, meta: RolloutMeta, codex_home: Path) -> list[
 
 
 def read_session(path: Path, codex_home: Path) -> list[Agent]:
-    """The agents of one session, of either tool."""
     meta = rollout_meta(path)
     if meta is None:
         return read_claude_session(path)
@@ -601,11 +550,10 @@ def read_session(path: Path, codex_home: Path) -> list[Agent]:
 
 
 def rewrites(calls: list[Call]) -> list[int]:
-    """The tokens written again in each call of an agent that counts as a rewrite. What the earlier
-    call held in the cache and the later one did not read, at most what the later one wrote; it
-    counts only above the floor, and not where the context fell by 30% or more. A collapse of the
-    conversation drops part of the context and the cache is written anew after it though nothing
-    expired, so counted as a rewrite it would make a change that adds collapses look like a
+    """The tokens written again, per call that counts as a rewrite.
+
+    A context that collapses drops part of the conversation and the cache is written anew though
+    nothing expired; counted as a rewrite, it would make a change that adds collapses look like a
     worsening."""
     counted = []
     for before, after in itertools.pairwise(calls):
@@ -642,7 +590,7 @@ def mean(total: int, count: int) -> str:
 
 
 def share(part: int, whole_total: int) -> str:
-    """The share in per cent to one decimal, half up."""
+    """Per cent to one decimal, half up."""
     if whole_total == 0:
         return "unknown"
     tenths = (2000 * part + whole_total) // (2 * whole_total)
@@ -734,7 +682,6 @@ def default_home(variable: str, folder: str) -> Path:
 
 
 def current_session() -> str:
-    """The id of the session running this command, from the variable its tool sets."""
     found = {name: os.environ[name] for name in SESSION_VARIABLES if os.environ.get(name)}
     if len(found) == 1:
         return next(iter(found.values()))
