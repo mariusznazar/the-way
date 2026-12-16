@@ -1,9 +1,9 @@
 # Write a task's line in the backlog
 
-Read by `refine-task` where it makes a task's line or moves it to ready, and by `lead-project` where
-it moves a line to ready, brings the dependencies of lines in step with the plan (WAY-154) or, at the
+Read by `refine-task` where it makes a task's line, moves it to ready or returns it to refinement,
+and by `lead-project` where it moves a line to ready or back to refinement, brings the dependencies of lines in step with the plan (WAY-154) or, at the
 closing of a project, makes the line of a dropped task that becomes a task of its own. How a
-line is handled — the status of a new line, the move to ready, the form of the dependencies and of
+line is handled — the status of a new line, the move to ready, the return to refinement, the form of the dependencies and of
 the identifier a dependency names, how a line is found, which fields may change, what to do where
 an identifier is already carried — is the rules of the task place, never the-way's and never text
 written at the product (WAY-107): find them as `project-level/backlog_place.md` gives, the line
@@ -71,3 +71,14 @@ at acceptance — one lost, or never made — make it, already ready, as "Make t
 sections after it give it (identifier and dependencies of a plan task included), and say so in the
 record of the acceptance. A change of the line that follows from the task's later states in the plan
 (`in cycle`, `done`) is not made here.
+
+## Back to refinement
+
+When a task document returns to `refining` by the paragraph of `project-level/task/skill/draft.md`
+that begins "A task document written before and not yet in its cycle, an accepted one included, is
+refined from its text", its line in the task place returns in the same move to the status the rules
+of the task place give a task in refinement, for every task, of a project plan or of none. For a
+task of a project plan the project orchestrator does it, in the writes by which it returns the
+task's row to `to refine` (step 1 of `project-level/lead/skill/SKILL.md`); for any other task, the
+agent that refines the document. Where the rules do not say which status that is, ask the human
+once.

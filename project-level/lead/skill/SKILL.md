@@ -77,6 +77,23 @@ the path of its `SKILL.md`, so that no personal skill of the same name stands in
   request the human closed returns to refinement. Each time you reach this step, at the session
   start or after a merge in the middle of it, read `task_return.md` beside this skill when the
   human has said so.
+- Another return is supported, only on the human's word (WAY-425): a `ready for cycle` row whose
+  accepted document stands on a source that has changed goes back to `to refine` until the task's
+  cycle starts, with no closed request and no cycle trace to remove; a row for which the reader
+  proposes `in cycle` has started. Where you see such a change yourself, ask the human, showing what
+  changed and which passage of the task document it touches. Make the move in this order: the task
+  document's `Status:` to `refining`; the task's line in the task place, as
+  `project-level/task_line.md` gives; last the plan's row, with a change-log line naming the changed
+  source and the human's word. An interrupted write then leaves no ready document and no ready line
+  beside a row moved back, and no cycle starts on the old document.
+- A word for that return given beforehand with a condition you record in the plan's change log the
+  moment the human says it, by the `return on condition` item the plan template gives. Each time you
+  reach this step, search the plan once for `return on condition`, and for each such item that no
+  closing item names and whose condition is met, make the move and write the closing item, or, where
+  the template gives no move, tell the human and write the closing item that says so.
+- Read the `Status:` of the document of every row reading `ready for cycle`; the plan-state reader
+  reads none (WAY-153). Where it reads anything else, or you cannot read the document, show the
+  human the row and what you found, and do not treat the task as ready for its cycle.
 - Never run `git fetch --prune`: it removes every remote-tracking ref whose branch is gone, and
   with them the evidence of other tasks' closed-unmerged cycles that the human never named.
 - Resolve outcomes Git leaves unchecked through the PR route the product chose. A verified

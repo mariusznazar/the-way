@@ -5,7 +5,9 @@ closed.
 
 This transition is supported only on the human's word (WAY-269): a task whose blocked request the
 human closed returns to refinement, and its row reading `in cycle` or still `ready for cycle` goes
-to `to refine`, with a change-log line naming the request. The document cell stays. Before moving
+to `to refine`, with a change-log line naming the request. The document cell stays. Return the
+task's line in the task place to refinement before you move the row, as "Back to refinement" of
+`project-level/task_line.md` gives. Before moving
 the row, remove that one cycle's trace, naming what goes to the human and removing it on the same
 word, in this order:
 

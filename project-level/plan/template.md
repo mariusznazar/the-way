@@ -105,8 +105,15 @@ The states (WAY-142):
 | `done — goal delivered in task <n>` | another task delivered this task's goal |
 | `dropped — approved by human` | the human gave the task up |
 
-A row goes back to `to refine` from `in cycle` or `ready for cycle` only as `lead-project` gives,
-on the human's word (WAY-269).
+A row goes back to `to refine` only as `lead-project` gives, on the human's word, in two ways:
+
+- from `in cycle` or `ready for cycle`, once the human has closed the blocked request of the task's
+  cycle (WAY-269);
+- from `ready for cycle`, until the task's cycle has started, where the task's accepted document
+  stands on a source that has changed, as by a choice the human made in the refinement of another
+  task or by another task merged, with no closed request and no cycle trace to remove (WAY-425). The
+  human may give the word beforehand with a condition, such as "once task 8 is merged, task 4
+  returns"; the move is then made when the condition is met.
 
 During leading, agent turns, `questions` and question-specific `waits for task <n>` leave the row
 `to refine`; a presented human package or `ready for approval` makes it `waiting for human`.
@@ -171,6 +178,19 @@ One row for each projected entry of the definition, under its heading as the def
 One item for each change of the plan, oldest first: `- YYYY-MM-DD — <what changed> — <why>`. The
 first item records that the plan was written and the fingerprint of the definition it was written
 from (WAY-142).
+
+A word for a return given beforehand with a condition is recorded when the human says it and closed
+when the condition is met, by items in these two forms (WAY-425). `return on condition` is a fixed
+keyword, kept in English, and the closing item names the recording one by its date:
+
+```markdown
+- YYYY-MM-DD — return on condition: task <n> once <condition> — "<the human's words>"
+- YYYY-MM-DD — return on condition of YYYY-MM-DD: task <n> `ready for cycle` → `to refine` — <the source that changed>
+```
+
+Where the condition is met and the row does not read `ready for cycle`, or the task's cycle has
+started, no move is made, and the closing item reads
+`- YYYY-MM-DD — return on condition of YYYY-MM-DD: task <n> not moved — <why>`.
 
 Two tasks that realize the same projected entry go side by side, with no dependency between them,
 only where an item in this form lets them, one item for each entry they share, the entry's heading
