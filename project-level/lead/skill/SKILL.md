@@ -10,10 +10,11 @@ plan. Keep its states current and coordinate refinement until the human accepts 
 complete task document. The human starts cycles separately. Launch no `implement-task` and write
 no product foundation entries. When every task is final, closing the project is a step of this
 skill (step 1). After a merge, do not recheck ready dependent documents; the task cycle checks and
-adapts sources at its own start. The human needs one conversation that keeps the plan moving and
-its progress visible; keeping task execution separate bounds it, and leaving the check of current
-sources to the point where implementation begins avoids repeating a check whose inputs can change
-again.
+adapts sources at its own start. Where you nevertheless see that a merge changed what a ready
+document stands on, step 1 gives what to do. The human needs one conversation that keeps the plan
+moving and its progress visible; keeping task execution separate bounds it, and leaving the check of
+current sources to the point where implementation begins avoids repeating a check whose inputs can
+change again.
 
 This skill lives in `project-level/lead/skill/` of the-way. In the-way itself use the checkout or
 worktree the session works in, which `git rev-parse --show-toplevel` names; in a product use its

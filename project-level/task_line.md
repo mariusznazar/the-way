@@ -1,11 +1,12 @@
 # Write a task's line in the backlog
 
 Read by `refine-task` where it makes a task's line, moves it to ready or returns it to refinement,
-and by `lead-project` where it moves a line to ready or back to refinement, brings the dependencies of lines in step with the plan (WAY-154) or, at the
-closing of a project, makes the line of a dropped task that becomes a task of its own. How a
-line is handled — the status of a new line, the move to ready, the return to refinement, the form of the dependencies and of
-the identifier a dependency names, how a line is found, which fields may change, what to do where
-an identifier is already carried — is the rules of the task place, never the-way's and never text
+and by `lead-project` where it moves a line to ready or back to refinement, brings the dependencies
+of lines in step with the plan (WAY-154) or, at the closing of a project, makes the line of a dropped
+task that becomes a task of its own. How a line is handled — the status of a new line, the move to
+ready, the return to refinement, the form of the dependencies and of the identifier a dependency
+names, how a line is found, which fields may change, what to do where an identifier is already
+carried — is the rules of the task place, never the-way's and never text
 written at the product (WAY-107): find them as `project-level/backlog_place.md` gives, the line
 `Task rules`, and read the passages of those rules on a task's line before writing one. Where the
 rules are silent on a matter of that list, ask the human once; write no form of your own.

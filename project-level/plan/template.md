@@ -181,7 +181,8 @@ from (WAY-142).
 
 A word for a return given beforehand with a condition is recorded when the human says it and closed
 when the condition is met, by items in these two forms (WAY-425). `return on condition` is a fixed
-keyword, kept in English, and the closing item names the recording one by its date:
+keyword, kept in English, so that one search of the plan finds the words not yet carried out with
+no reading of the growing log, and the closing item names the recording one by its date:
 
 ```markdown
 - YYYY-MM-DD — return on condition: task <n> once <condition> — "<the human's words>"
