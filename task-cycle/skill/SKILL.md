@@ -17,11 +17,12 @@ The cycle has one ordinary human contact: the request. Do not pause for design, 
 implementation or review questions. Stop early only when the required outcome cannot be made under
 the available evidence, capabilities and binding rules, when a blocking finding survives the one
 fix a code review allows ("The end of a code review"), when a slice's executor fails after its
-one retry (step 9), or when an agent's question about a test that contradicts the requirement, or
+one retry (step 9), when an agent's question about a test that contradicts the requirement, or
 that it cannot pass by code that meets the requirement for every input, is settled by no source
-(WAY-410). A slow step, a failed test or an unclear way to make the change is work to resolve,
+(WAY-410), or when the question of a move made for the rule of size, where no part can be split off,
+is settled by no source (WAY-365). A slow step, a failed test or an unclear way to make the change is work to resolve,
 within that one retry for a slice, not a reason to ask the human, save the question about a test
-that no source settles. Where a binding rule
+or of a move that no source settles. Where a binding rule
 reserves a decision to a human and the code cannot proceed without it, open a blocked draft request
 with the evidence and stop.
 
@@ -930,8 +931,8 @@ form — the script is not changed in this cycle and the archive is not held bac
 The record's copy stays in the repository's history, and the repository may be read by anyone.
 Before every commit that adds the record to `docs/task-cycles/<task-slug>/` — step 12, its
 repetition in a correction (`correction.md`), the stop of a slice failed twice at step 9 sub-step 4,
-the blocked request of a question about a test that no source settles (the paragraph on a question
-about a test) and the blocked requests of `blocked_finding.md` and `reserved_return.md`
+the blocked request of a question about a test or of a move that no source settles (the paragraphs
+on a question about a test and on `blocked`) and the blocked requests of `blocked_finding.md` and `reserved_return.md`
 — the copy is cleaned of
 what only its author may see and checked, in every repository, public or private (WAY-308, WAY-309),
 and checked for image files, which no copy holds (WAY-316). The original in `.runs/` is never

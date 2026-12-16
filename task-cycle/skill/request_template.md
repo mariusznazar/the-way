@@ -1,8 +1,8 @@
 # The description of a request
 
 Read by the orchestrator of `implement-task` wherever it writes or rewrites a request's
-description — step 13, a slice failed twice at step 9.4, a question about a test that no source
-settles, `blocked_finding.md`, `reserved_return.md` and `correction.md` — and by the agent leading a change to the-way that `agent-instructions/README.md`
+description — step 13, a slice failed twice at step 9.4, a question about a test or of a move that
+no source settles, `blocked_finding.md`, `reserved_return.md` and `correction.md` — and by the agent leading a change to the-way that `agent-instructions/README.md`
 sends here. Every request of a cycle, blocked, reserved or corrected, has this one skeleton
 (WAY-287). The skeleton puts the same thing in the same place in every request, so the human finds
 it without reading the rest.
@@ -227,8 +227,8 @@ the order of their kinds.
 - **2.** *Questions*: only those the foundation step allows, which
   `task-cycle/skill/foundation_step.md` says, a reserved choice, a question about a test that
   no source settles (WAY-410), and the question of a move where no part can be split off (WAY-365),
-  each put as "What an item carries" gives for an item in which the human chooses, from the report of the agent that returned `blocked`, `reserved` or `questions`; the
-  recommendation, with its weak point, stands where that report holds one.
+  each put as "What an item carries" gives for an item in which the human chooses, from the report
+  of the agent that returned `blocked`, `reserved` or `questions`; the recommendation, with its weak point, stands where that report holds one.
 - **3.** *Human actions*: each action the task document places in the cycle, as the document names
   it, and each effect outside the repository the cycle found that the document does not name, for
   the human to place (WAY-140); from the task's *Human actions*, the Events and the reports. The
