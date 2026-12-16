@@ -84,10 +84,10 @@ none — WAY-384
 
 ### Size of a function and a file
 
-- **Decision:** WAY-385
+- **Decision:** WAY-385 · WAY-365
 - **Invariant:** function-and-file-size
 - **Good:** the part moved out goes into a file with what it changes together with, and neither of the two files uses the other's definitions
-- **Bad:** functions that change together divided between two files, one of which passes on the functions of the other
+- **Bad:** functions that change together divided between two files, one of which re-exports the functions of the other
 
 The rule covers scripts; a test file stands outside it. A function is counted with the functions
 nested in it, and a file by its lines. The thresholds and the exceptions stand in WAY-385 alone.

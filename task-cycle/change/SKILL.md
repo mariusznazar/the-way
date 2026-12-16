@@ -111,7 +111,10 @@ stands with what it changes with, within one file too. Where code leaves its fil
 two files re-exports what the other defines, the imports and the tests are pointed at the new places
 in the same step, and the file the code left and the file it went to do not use each other's
 definitions, those of types alone included; definitions both use may go into a third file
-(WAY-365). Only where no part can be split off so, commit what you have and return the status
+(WAY-365). No move is made ahead of the threshold without a written estimate of the addition: as the
+one author you write it, as the paragraph above gives, and a slice, a fix or a correction that
+another agent makes moves ahead only where the plan wrote that estimate beside the move. Only where
+no part can be split off so, commit what you have and return the status
 `blocked`, with a question of decision in your report, put as "How a skill asks" of
 `elements/common/way_of_working.md` gives it (in a product under `.the-way/`): the ways are a
 division along a part that a spec designs, an exception in the product's decision on the rule and a

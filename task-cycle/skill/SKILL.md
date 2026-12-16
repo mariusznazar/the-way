@@ -347,8 +347,8 @@ made for the rule of size where no part can be split off (WAY-365): supply the f
 permission where a source gives it and resume the agent; for a slice's executor that no source can
 help, step 9 gives one retry and then its stop; otherwise open the blocked draft request, the
 question or the missing fact or permission in its section for the human's decisions, as step 13
-gives. The question of a move gets no retry, since a stronger class does not make a part
-separable: where no source settles it, open the blocked draft request at once, as the paragraph
+gives. The question of a move gets no retry, since WAY-365 stops the work for the human where no
+part can be split off: where no source settles it, open the blocked draft request at once, as the paragraph
 above gives for a question about a test, the branch not reset and the description in the variant of
 the template for the question of a move.
 
