@@ -702,9 +702,18 @@ decision that a change adds or whose binding sentences it alters, a different di
 paragraphs included; any other decision over a limit stands in a list the check prints, and the
 list stops no change.
 
-- **Scope:** decisions
+Where a sentence does not fit a decision within these limits, the agent writing the entry moves a
+part that can change on its own (WAY-19) into a new decision, which a task's cycle marks `the
+cycle's` so that the human sees it at the merge (WAY-114), and neither drops a meaning of the other
+sentences nor moves a binding sentence into *Verification*, *Rationale*, a pair of examples or a file
+of guidelines. It stops to ask the human, in a task's cycle at a blocked draft request, only where no
+part can be split off. A kept row of a task's *Settlements to record* that the decision its column
+names cannot hold within these limits is written as such a new decision, and in this area this
+decision prevails over WAY-134.
+
+- **Scope:** decisions, task-cycle
 - **Based on:** none
-- **Relations:** none
+- **Relations:** narrows WAY-134
 - **Verification:** tests: that a paragraph of binding sentences over three sentences or over 300
   words, and binding sentences together over 600 words, are an error in a decision a change adds or
   whose binding sentences it alters, a different division of them into paragraphs included, and are
@@ -724,6 +733,14 @@ list stops no change.
     answers its own paragraph of one sentence;
   - violates: a part of another question is folded into the paragraph of the main question, which
     stays within three sentences and 300 words.
+  For a sentence that does not fit, an agent compares the change with the decision:
+  - complies: a cycle's writer finds that a new sentence would take a decision past its limit of
+    words, moves the part of the decision that can change on its own into a new decision marked `the
+    cycle's` with every meaning kept, and does the same for a row of a task whose named decision
+    cannot hold it;
+  - violates: the writer rewords the other sentences so that a condition or a list falls away; puts
+    binding sentences into *Verification* or a guidelines file; stops the cycle with a question
+    although a part could be split off.
 - **Origin:** none
 
 *Rationale:* a record written like a legal code is followed worse, and agents generalise from the
@@ -737,8 +754,23 @@ the main question, and a reader or a test finds its sentences without sifting th
 the entry's own question may stand in a paragraph of its own for the same reason. A limit in words
 beside the one in sentences keeps a paragraph short when its sentences are joined to stand under the
 count, and a limit for all the binding sentences together keeps an entry from growing without bound
-by adding paragraphs, which the limit of a paragraph alone allows.
-*Rejected:* prose without fields — nothing a script can read reliably; many fields and relations —
+by adding paragraphs, which the limit of a paragraph alone allows. A limit a writer meets with no
+way laid down is met by shortening what the other sentences say or by moving binding sentences where
+they do not bind; a part that can change on its own is a question of its own, so splitting it off
+keeps every meaning, and the human sees the new decision at the merge. A kept row is split the same
+way though a task's row otherwise goes to the human when it cannot be written as given, since the
+split changes the place of the meaning and not the meaning. In the product's own measurement over 32
+cycles of one product, agents reached the limit of all the binding sentences in 15 and cut words of
+other binding sentences in 10 of them; its record is not open to a reader of this repository.
+*Rejected:* every overflow stops the cycle with a question to the human — by the product's own
+measurement over 32 cycles of one product, whose record is not open to a reader of this repository,
+15 would have stopped, at least 11 of them also after its longest decisions were split; the task's
+refinement settles the split before the cycle where a row goes to a decision near its limit — it
+misses the executors and the agents of fixes, who met the limit in 5 of those cycles, and the cycle
+writes the wording, so refinement only estimates the length; no rule — the meaning of other
+sentences goes on being cut; rows of a task's document keep stopping the cycle with a question, the
+split without a question covering only sentences no row carries — a round with the human for each
+such row, of which one cycle had three; prose without fields — nothing a script can read reliably; many fields and relations —
 fields without a reader; a hand-written status — every entry of the log binds; a one-sentence entry
 — no reasoning beside the rule; "will" or "should" — an intent, not a state; capitals such as MUST —
 shouting reads worse, not stronger; examples written for the template — an example with gaps teaches
@@ -900,6 +932,12 @@ question the log holds rewrites that question's entry. When a new decision answe
 an older one answered in passing, the sentence moves to the new decision, and the older one loses it
 in the same change.
 
+A decision whose question holds for the whole product or for a whole part of it, such as what a role
+means or which controls the screens build on, answers it without naming how one screen, one endpoint
+or one other place applies the answer. A use that keeps the answer needs no sentence: the review of
+each change compares the use with it. A use that departs from it is a question of its own, answered
+by a decision, that of the place or a new one, which names the first as `narrows` (WAY-25).
+
 - **Scope:** decisions
 - **Based on:** none
 - **Relations:** derives from WAY-02
@@ -911,6 +949,13 @@ in the same change.
   - violates: the same question gets a second number; the sentence stays in both decisions; a part
     of a question that WAY-14 answers gets a number of its own although it cannot change without
     changing WAY-14.
+  For a decision on a whole product or a whole part of it, an agent compares the change with the
+  decision:
+  - complies: a decision on what a colour's role means gives the meaning and names no screen, a
+    screen that uses the role in that meaning adds no sentence to it, and a screen that uses it
+    otherwise has a decision that names it as `narrows`;
+  - violates: that decision gains a sentence on how one screen shows the role; a screen's decision
+    departs from it and names no `narrows`.
 - **Origin:** none
 
 *Rationale:* a permanent number lets references survive a change (WAY-02); a new answer rewrites
@@ -918,8 +963,14 @@ the one entry, so no reader assembles the decision from pieces; a sentence answe
 moves, because two entries answering one question drift apart; a part of a question that cannot
 change apart from its entry stands in that entry for the same reason, and a question that can
 change on its own keeps a number of its own; the product's prefix keeps numbers of different
-products apart in references.
-*Rejected:* a new number for every change, the old entry marked as replaced — references rewired or
+products apart in references. A decision on a whole product that lists its uses grows with every
+screen and endpoint until its sentences no longer fit their limits, and each such sentence repeats
+what the code of the place shows, while a departure stands as a decision of its own where a search
+finds it; the price is that nothing in the log lists where such an answer is applied.
+*Rejected:* a rule of this kind only for meanings on screens, held by the tests — it leaves out
+decisions such as which controls the screens build on, and no test checks the use of a role in its
+meaning; the rule with a test for each use that keeps the answer — a test quotes a sentence of the
+decision, so each use needs a sentence and the growth returns; a new number for every change, the old entry marked as replaced — references rewired or
 left on a dead entry; numbering by topic — topics move, and numbers would move with them; a new
 version of the number for every change — a reader assembles what binds from many copies (WAY-07).
 
@@ -10023,6 +10074,54 @@ searches existing guidelines for such sentences — a change to several skills a
 refresh mode of coding guidelines has heavy prerequisites; a separate task for the template, this
 change writing only the decision — until that task, agents writing guidelines by the template keep
 adding sentences the decision says to remove.
+
+### WAY-422 — What does a product's styleguide hold of one screen?
+
+A section of a product's styleguide on one screen describes it, what the user sees, the components
+it is built from and its states with the messages the user reads, while the code does not hold the
+screen whole; the change that finishes the screen turns the section, in that same change, into the
+numbers of the decisions the screen carries out, the file of the screen with what to look for in it,
+and a short list of the rules of that screen that no decision and no general rule states, each with
+its reason. A rule of that list that a second screen takes moves, in the change that gives it to
+that screen, to a general rule of the styleguide. The code of a finished screen is a pattern to
+compare with, not a specification: the decisions, the general rules and the list bind.
+
+- **Scope:** product-guidelines
+- **Based on:** none
+- **Relations:** derives from WAY-168 · derives from WAY-225
+- **Verification:** an agent compares the change with the decision:
+  - complies: the change that builds the last part of a screen replaces its description with the
+    numbers of its decisions, the screen's file with its layout to look for, and one rule that a
+    column is at least 12em so that the narrowest area holds two; a change that gives a second
+    screen a number joined to its unit moves that rule to the general rules;
+  - violates: a finished screen keeps the description of its states beside its code; a change that
+    builds a first part of a screen turns its whole section; one rule stands in the sections of two
+    screens; a reviewer holds a change to what the code of a screen happens to do as if it bound.
+- **Origin:** none
+
+*Rationale:* a styleguide that describes each screen grows with every screen built, and every agent
+whose work touches the user interface reads it whole (WAY-213), so past a size the reading no longer
+fits beside the rest of its work. What a finished screen shows, its code shows, and a description
+beside it is a second copy that goes stale (WAY-225). What the code cannot show, the choices and the
+rules of the screen, stays. The price: the code shows how the screen is, not how it should be, so an
+error of a screen can be copied as a pattern, and the review of a change against the decisions and
+the general rules is what catches it.
+*Rejected:* a styleguide too long for a slice's reading read by sections, as an exception in the
+plan's reading — the styleguide alone does not pass the limit, only with the rest of the reading, it
+has no sections that concern every change, and the problem moves to the reviewer of the whole change,
+who reads it with the other guidelines and the diff; the styleguide split into files by parts of the
+product — it divides a growing file and leaves what makes it grow; a finished screen's section with
+prohibitions alone — the commands of the screen that no decision states would have to be rewritten
+as prohibitions or are lost; the commands of a screen in the screen's decision — the limit of a
+decision then binds the screens' decisions, some already near it; no section for a finished screen,
+its file listed at the end of the styleguide and its prohibitions in the screen's decision — the
+screens' decisions grow and the problem moves to the log; the section kept as an example that binds
+nothing — prohibitions that live only in it stop binding; the screen's rules without their reasons,
+with an exception in the template — a shorter section, but an agent does not know why a rule stands
+and guesses at a borderline case; the section turned in the first change that puts the screen in the
+code — the parts not yet built lose their description and have no pattern; a rule moved to the
+general rules from the third screen — the same rule stands for a while in two sections; no number,
+the author and the reviewer judging — each time someone guesses.
 
 ## Writing and approving guidelines
 

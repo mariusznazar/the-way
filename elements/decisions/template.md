@@ -147,6 +147,20 @@ A field stays in the template only while someone or something reads it (WAY-05).
   meets them when a change next alters it, and until then the script only lists it. It counts a
   sentence as the point on the line `decision:` in "Verification" gives the start of one, and a word
   as a run of characters between spaces (WAY-05).
+- Where a sentence does not fit the decision within these limits, the agent writing the entry moves
+  a part that can change on its own, a question of its own ("Changing a decision"), into a new
+  decision, which a task's cycle marks `the cycle's`, so that the human sees it at the merge. It
+  drops no meaning of the other sentences and moves no binding sentence into *Verification*,
+  *Rationale*, a pair of examples or a file of guidelines. It asks the human, in a task's cycle at
+  a blocked draft request, only where no part can be split off. A kept row of a task's *Settlements
+  to record* that the decision its column *Goes to* names cannot hold within the limits is written
+  as such a new decision (WAY-05).
+- A decision whose question holds for the whole product or for a whole part of it — what a role
+  means, which controls the screens build on — answers it without naming how one screen, one
+  endpoint or one other place applies the answer. A use that keeps the answer needs no sentence:
+  the review of each change compares the use with it. A use that departs from it is a question of
+  its own, answered by a decision — the decision of that place or a new one — that names the first
+  as `narrows` (WAY-19, WAY-25).
 - Present tense, describing a state that is to be true, concrete enough to check (WAY-05).
 - Normative words — *must*, *must not* — appear only here, in lower case.
 - The words *should* and *will*, exclamation marks and the keywords of RFC 2119 in capitals (MUST,
