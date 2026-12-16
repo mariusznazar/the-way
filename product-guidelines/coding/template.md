@@ -48,6 +48,7 @@ of the coding discipline in their places.
 ### Secrets and personal data
 ### Logging scope
 ### Size of a function and a file
+### Comments
 ### <further rules of the whole product>
 
 ## Examples
@@ -67,15 +68,20 @@ of the coding discipline in their places.
   order above, and each that the product goes without reads `none — <PREFIX-NN>`, naming the
   product's decision that departs from it with its reason (WAY-202).
 - The six required rules on failures and logs, from `### Recording a failure` to `### Logging scope`,
-  follow the standing checks in the order above, and the rule of size below and then the product's
-  further rules follow those; a product that already has further rules takes the six in between
+  follow the standing checks in the order above, and the rule of size below, the rule of comments
+  and then the product's further rules follow those; a product that already has further rules takes the six in between
   when it adds them. A file of a kind holds none of the six.
-- The required rule `### Size of a function and a file` follows the six, and the product's further
-  rules follow it; a product that already has further rules takes it in between when it adds it. It
+- The required rule `### Size of a function and a file` follows the six, and the rule of comments
+  and then the product's further rules follow it; a product that already has further rules takes it
+  in between when it adds it. It
   is none of the three standing checks (WAY-202) and no rule of the linter's set. A file of a kind
   holds no such rule, and a product that goes without it reads `none — <PREFIX-NN>`, naming the
   product's decision that departs from it with its reason; a reviewer's finding about the structure
   of such a product's code is then always Minor (WAY-360, WAY-173, WAY-363).
+- The required rule `### Comments` follows the rule of size, and the product's further rules follow
+  it; a product that already has further rules takes it in between when it adds it. A file of a kind
+  holds no such rule, and a product that goes without it reads `none — <PREFIX-NN>`, naming the
+  product's decision that departs from it with its reason (WAY-423, WAY-173).
 - *Applies to* names every part of the product's map that holds code, the scripts of its build
   included.
 - `## When to read` gives the condition under which an agent reads the file: before any change of
@@ -253,6 +259,13 @@ those decisions and invariants in its own foundation; the coding guidelines name
     again. The invariant's *Part* names the parts holding the code it reads and the part holding the
     tool's configuration, as a standing check's does;
   - *Good* and *Bad*: this template proposes none; the product writes them or `none`.
+- **Comments** — rule. *Decision*: the product's decision adopting this template. *Invariant*:
+  `none`; the review of each change compares its comments with the rule (WAY-168). *Good* and *Bad*:
+  this template proposes none; the product writes them or `none`. A comment says why, not what. It
+  tells no history of changes, which git and the decision log keep. The identifier of a decision
+  stands beside the explanation, never in its place. A doc comment stands only where the contract of
+  a function does not follow from its name and types, and not at every function. The exemplar of a
+  kind of code meets this rule, since its comments are copied with it (WAY-423).
 - **Further rules of the whole product** — rule each, naming an invariant where a cheap test checks
   it on a convention of the code and otherwise `none` (WAY-168).
 - **`## Files of this kind`** — a table of the file of a kind, one row for each file of the kind it
@@ -271,7 +284,8 @@ those decisions and invariants in its own foundation; the coding guidelines name
   lies, what it calls, how it validates its input; a rule and an invariant each (WAY-198).
 - **`## Examples`** — example. The rest of the exemplar (WAY-198), and the rules of the linter's set
   kept for the reports they give that lead to no change of code worth making, each named as the tool
-  names it (WAY-203); nothing here binds (WAY-168).
+  names it (WAY-203); nothing here binds (WAY-168). The part on the rest of the exemplar also lists
+  the code that the files of the kind repeat on purpose (WAY-420).
 - **`## Where in code`** — in the general file, the configuration files of the standing checks and
   the product's tests of their invariants; in a file of a kind, the directories its files lie in;
   no value is copied from them.

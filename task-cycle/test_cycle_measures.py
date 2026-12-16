@@ -1901,7 +1901,7 @@ class CodexSearchTest(CodexTest):
 
 
 class ScriptTest(unittest.TestCase):
-    def test_the_script_imports_only_the_standard_library(self) -> None:
+    def test_the_script_imports_one_module_of_the_repository(self) -> None:
         tree = ast.parse(SCRIPT.read_text(encoding="utf-8"))
         modules: set[str] = set()
         for node in ast.walk(tree):
@@ -1912,10 +1912,9 @@ class ScriptTest(unittest.TestCase):
                     modules.add("<relative import>")
                 elif node.module:
                     modules.add(node.module.split(".")[0])
-        self.assertTrue(
-            modules <= set(sys.stdlib_module_names),
-            f"not standard library: {sorted(modules - set(sys.stdlib_module_names))}",
-        )
+        # The one function it shares with `gate_times.py` stands in `markdown_cell` (WAY-420).
+        others = modules - set(sys.stdlib_module_names) - {"markdown_cell"}
+        self.assertFalse(others, f"neither standard library nor markdown_cell: {sorted(others)}")
 
 
 if __name__ == "__main__":

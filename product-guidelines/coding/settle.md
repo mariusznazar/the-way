@@ -94,6 +94,16 @@ guidelines, settle of the standing checks only those the kind touches, as "A new
       `new_tools.md`;
     - or a departure from the rule, with its reason. Say what goes with it: with no rule of size, a
       reviewer's finding about the structure of the product's code is always Minor (WAY-363).
+  - where `guidelines/coding.md` does not yet hold `### Comments`, at the first guidelines, at any
+    extension whatever else the task is about, and at a refresh `recognize.md` sends here, whether
+    the product adopts the rule of comments, under its decision adopting the coding template, or
+    departs from it by a decision with its reason; the task is not ready without it (WAY-423). A
+    heading holding `none —` is no absence. It takes the rule, shown by its effect: a comment says
+    why the code is as it is and leaves out what the code already says and how it came to be, and a
+    function whose name and types say what it does gets no doc comment. Where the product has
+    exemplars, say too that the task that adopts the rule brings the comments of each to it, since
+    every new file of a kind copies them (WAY-423). Say what a departure leaves: nothing holds the
+    product's comments to any measure.
 - **Invariants.** A binding rule gets an invariant where a cheap test checks it on a convention of
   the product's code, the rule of each standing check always; a rule no such test checks gets none,
   and the review of each change it reaches compares the change with it (WAY-168, WAY-202). Propose,
@@ -110,6 +120,7 @@ guidelines, settle of the standing checks only those the kind touches, as "A new
     it is proposed;
   - for each rule a script checks of an exemplar, an invariant that checks it (WAY-198), and for
     each further rule of the whole product, an invariant where a cheap test checks it (WAY-168);
+  - for the rule of comments, none, since only a reading judges a comment (WAY-168);
   - for a rule on failures and logs, none, unless a cheap test checks the whole rule. A test that
     catches only a fragment of one, such as an empty block that catches an error, is a rule of the
     linter's set under the linter's invariant, once it passes the trial WAY-203 gives, and no rule
@@ -146,7 +157,9 @@ guidelines, settle of the standing checks only those the kind touches, as "A new
     dies whole writes only what it manages to;
   - for the rule of size, that a count of lines says nothing of whether a function is well made, and
     that a function can be split only to stand under a threshold, which the exceptions and the
-    review's question about the structure of the code a change leaves are there to meet (WAY-360).
+    review's question about the structure of the code a change leaves are there to meet (WAY-360);
+  - for the rule of comments, that no test checks it and only the review of each change compares
+    the comments it brings with it, so that the older comments outside the exemplars stay.
 - **The top of the audit's list.** Where step 3's audit ran, the proposal of which causes of the top
   the task takes joins the set, and the human decides on it, as "At step 4" in
   `product-guidelines/audit_end.md` gives (WAY-284).

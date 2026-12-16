@@ -124,7 +124,7 @@ the result counts. No exception allows comparing a whole state.
 
 ### Trust boundaries
 
-- **Decision:** WAY-392
+- **Decision:** WAY-392 · WAY-350
 - **Invariant:** readiness-check-refuses-non-utf-8 · project-plan-form · project-plan-state-evidence · cycle-stages-refuses-crafted-names · cycle-measures-refuses-nested-line · gate-times-refuses-impossible-entry · audit-count-refuses-record-links · check-instructions-refuses-outside-links · installation-paths-through-links
 - **Good:** none
 - **Bad:** none
@@ -135,6 +135,14 @@ sentence of the invariant gives the expected refusal. A boundary that does not r
 invariant marked violated; a boundary that is only the configuration of someone else's service
 stays with the review of each change that touches it. The-way has no users and no permissions, so
 the table of who, which resource and which action holds no row.
+
+At a boundary where a refusal means that the only copy of the data is lost, because no sender holds
+it, the rule points to a decision on whether the refused data is kept or lost, covering all that is
+done with it after the refusal; a sender is someone outside the-way, and a store the-way keeps
+itself is none. At such a boundary data that is badly formed is told from data that the rules of
+today make impossible, which is no ground to refuse it without a decision on what becomes of it.
+The registry of running gates is such data, and WAY-350 settles what becomes of a file of it that is
+refused. A boundary whose refusal leaves the data with its sender gets neither sentence.
 
 | Who | Resource | Action | Expected result | Decision |
 |---|---|---|---|---|

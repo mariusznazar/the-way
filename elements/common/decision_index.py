@@ -1,51 +1,49 @@
 """Index of the decisions a product's decision log selects, written to a file the agent names.
 
-Usage, from the root of a product or from anywhere; the script runs from the-way's copy it lies in:
+Usage, from anywhere:
 
     python -B <the-way>/elements/common/decision_index.py --output PATH
         [--part ID]... [--section HEADING]... [--decision ID]... [ROOT]
     python -B <the-way>/elements/common/decision_index.py --sections --output PATH [ROOT]
 
 ROOT is a directory of the product, the working directory by default. The script reads
-`foundations/decisions.md` under it, with or without a byte-order mark and with CRLF or LF line
-endings, and writes the file named by --output in UTF-8, first creating the missing directories of
-that file's path. It reads nothing else and needs no git.
+`foundations/decisions.md` under it (a byte-order mark and CRLF endings are accepted) and writes PATH
+in UTF-8, creating its missing directories. It reads nothing else and needs no git.
 
-The selection is given by switches, and the decisions it takes are listed in the order of the log:
+The decisions the switches take are listed in the order of the log:
 
-- `--part ID` (repeatable) takes each decision whose *Scope* names the part ID as a whole item, read
-  as the reading rule reads *Scope*: each `- **Scope:**` line with its indented continuation lines,
-  the items joined by `,` or ` · `;
-- `--section HEADING` (repeatable) takes every decision of the topical section named by the text of
-  its `## ` heading, other than the section "Withdrawn identifiers";
-- `--decision ID` (repeatable) takes the decision with that number. The value of the number decides,
-  not its prefix or its zeros, since a product keeps one log with one prefix (WAY-18): `107`,
-  `WAY-107`, `D-7` and `D-07` name the decisions numbered 107 and 7 of the log. An ID that the
-  log's list of withdrawn identifiers holds takes its successors in full, those of a successor that
-  is withdrawn itself too, down to the decisions that live; the index then holds, above its list,
-  the line `<ID> is withdrawn: <why>; its successors are listed in full`, with the `<ID>` of the
-  list and the reason it gives, or, where the chain ends in `none` and no decision lives at its end,
-  the line `<ID> is withdrawn: <why>; it has no successor`; a successor that is withdrawn stands in
-  the line as `its successor <ID> is withdrawn: <why>` before that ending.
+- `--part ID` (repeatable): each decision whose *Scope* names ID as a whole item. *Scope* is read as
+  the reading rule reads it: each `- **Scope:**` line with its indented continuation lines, the items
+  joined by `,` or ` · `.
+- `--section HEADING` (repeatable): every decision under that `## ` heading, which cannot be
+  "Withdrawn identifiers". With `--part` as well, the decisions outside the named sections whose
+  *Scope* names a given part follow, by heading alone.
+- `--decision ID` (repeatable): the decision with that number, whatever the prefix and the zeros,
+  since a product keeps one log with one prefix (WAY-18): `D-7` and `D-07` name the decision
+  numbered 7. A withdrawn ID takes its successors in full, followed to the decisions that live, and
+  the index says above its list `<ID> is withdrawn: <why>; its successors are listed in full`, with
+  the ID and the reason of the list of withdrawn identifiers, or, where no decision lives at the end,
+  `<ID> is withdrawn: <why>; it has no successor`. A withdrawn successor stands before that ending as
+  `its successor <ID> is withdrawn: <why>`.
+- `--sections`: the list of the log's sections instead, each with its heading, its sentence and the
+  number of its entries. It takes no other switch.
 
-Where `--section` and `--part` are both given, the decisions outside those sections whose *Scope*
-names a given part are listed by heading alone, after the others. `--sections` writes instead the
-list of the log's sections, each with its heading, its sentence and the number of its entries; it
-takes no other switch.
+The file opens with a title line that starts `# decision_index.py: ` and a line that counts the
+decisions listed in full and by heading alone (for `--sections`, the sections). A part of `--part`
+that no decision's *Scope* names is no error, and a further line names it, so that a misspelled part
+shows.
 
-The file opens with one fixed title line that holds the script's name, `# decision_index.py: ...`,
-and a line stating how many decisions it lists in full and how many by heading alone (for
-`--sections`, how many sections it lists). Where a part given by `--part` is named by the *Scope*
-of no decision of the log, a line after it names each such part, so that a misspelled part shows;
-a part no decision names yet is no error.
+Exit code: 0 when the file is written. 2 with `Error: <message>` on stderr and nothing written for:
 
-Exit code: 0 when it has written the file. 2 with `Error: <message>` on stderr and nothing written
-for a log it cannot read, a section the log does not hold, a number the log holds neither as a
-decision nor as a withdrawn identifier, a selection given no switch, a decision that lacks *Scope* or a heading of the form
-`### NUMBER — question`, a section that lacks its sentence in the list of sections and, where
-`--decision` is given, a list of withdrawn identifiers that lacks the column Identifier, Why or
-Successors, a row of it with no value in Why or Successors, or a successor that is neither a decision
-nor a withdrawn identifier nor `none`; the message names the file, the entry and the field.
+- a log that cannot be read, or no switch that selects;
+- a section the log does not hold, or one with no sentence in the list of sections;
+- a number that is neither a decision nor a withdrawn identifier;
+- a decision with no *Scope* or no heading of the form `### NUMBER — question`;
+- where `--decision` is given, a list of withdrawn identifiers without the column Identifier, Why or
+  Successors, a row with no Why or Successors, or a successor that is neither a decision, a withdrawn
+  identifier nor `none`.
+
+The message names the file, the entry and the field.
 """
 
 import argparse

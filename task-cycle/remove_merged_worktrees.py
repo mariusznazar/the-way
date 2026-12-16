@@ -7,50 +7,45 @@ Usage, from the root of the repository:
                                                     [--repository DIRECTORY] [--no-fetch]
 
 In a product, the path starts with `.the-way/`. Without `--apply` the script only prints, for each
-working directory that `git worktree list` names for the repository, `remove` or `keep` with the
-reason; with `--apply` it removes each directory marked `remove` with `git worktree remove` and
-nothing else. A removal cannot be undone.
+directory of `git worktree list`, `remove` or `keep` with the reason; with `--apply` it removes each
+directory marked `remove` with `git worktree remove` and nothing else. A removal cannot be undone.
 
-The remote is `origin` unless `--remote` names another, and the target branch, the one pull requests
-merge into, is the branch `--target` names on it, else the branch the remote's `HEAD` names, else
-`main`, else `master`. Before it judges, the script fetches the remote (`git fetch --no-tags
---no-prune`, so that no setting of `fetch.prune` takes away a remote-tracking ref), unless
-`--no-fetch` has it judge by the remote-tracking refs as they stand, which can only make it keep a
-directory it would remove. Where the fetch fails the script stops and judges nothing.
+The remote is `origin` unless `--remote` names another. The target branch, the one pull requests
+merge into, is the one `--target` names on the remote, else the branch the remote's `HEAD` names,
+else `main`, else `master`. The script fetches the remote first, and a failed fetch stops it before
+it judges; `--no-fetch` judges by the remote-tracking refs as they stand, which can only keep a
+directory it would remove. The fetch prunes nothing, so that no setting of `fetch.prune` takes away
+a remote-tracking ref.
 
-A directory is marked `remove` only where all of these hold at once:
+A directory is marked `remove` only where all of these hold:
 
-- the tree is clean as git's own check of `git worktree remove` reads it: no change in a tracked file
-  or in a submodule, whatever the configuration says of ignoring submodules, and no new file git does
-  not ignore; files git ignores do not count;
-- every commit of the directory is on the remote, as a remote-tracking ref of the remote contains
-  it;
-- its branch is merged: the branch's tip is the second parent of a merge commit on the first-parent
-  history of the target branch, which git alone tells, with no question to the host; a branch merged
-  by squash or rebase, a branch that stands at the target's tip with no commit of its own, and a
-  branch of a request closed unmerged are not merged. The first-parent history leaves out the merge
-  of the target branch into a task branch, whose second parent is a commit of the target;
-- the directory belongs to a cycle: it stands on a branch whose name begins with `task/`, or on any
-  other branch whose directory holds `.runs/task-cycles/`, the record directory of a cycle; or it
-  is a detached copy of a base, a directory directly under a `.runs/` directory named `base`,
-  `base-check`, `base-fix`, `base-check-<task>` or `base-fix-<task>`, where the copy named for a
-  task (`<task>` being the name of its branch `task/<task>`, local or on the remote) is removed only
-  where that branch is merged and a copy named for no task never stands alone;
+- git's check of `git worktree remove` finds the tree clean: no change in a tracked file or a
+  submodule, whatever the configuration says of ignoring submodules, and no new file that git does
+  not ignore;
+- a remote-tracking ref of the remote contains every commit of the directory;
+- its branch is merged: the tip is the second parent of a merge commit on the first-parent history of
+  the target branch, which git alone tells, with no question to the host. A branch merged by squash
+  or rebase, one that stands at the target's tip with no commit of its own, and one of a request
+  closed unmerged are not merged. The first-parent history leaves out a merge of the target into a
+  task branch, whose second parent is a commit of the target;
+- the directory belongs to a cycle: its branch begins with `task/`, or it stands on another branch
+  and holds `.runs/task-cycles/`, or it is a detached copy of a base directly under `.runs/`, named
+  `base`, `base-check`, `base-fix`, `base-check-<task>` or `base-fix-<task>`. A copy named for a
+  task goes only where its branch `task/<task>`, local or remote, is merged, and a copy named for no
+  task never goes on its own;
 - it is not locked, its path is no symbolic link or junction, and git reads it as a checkout of this
   repository.
 
-Detached checkouts nested in a directory marked `remove` go with it: each is removed first, and only
-where it is detached, clean and on the remote, whatever its name; otherwise the directory that holds
-it stays. A directory is never removed that is the main checkout, a bare repository, the directory
-the script is run from or `--repository` names, or one that holds the checkout of the script itself,
-nor any directory git does not name. The script removes no branch, local or remote.
+A detached checkout nested in a directory marked `remove` goes first, whatever its name, where it is
+clean and on the remote; otherwise the directory that holds it stays. The main checkout, a bare
+repository, the directory the script is run from or `--repository` names, the checkout that holds the
+script, and a directory git does not name are never removed. The script removes no branch.
 
-Standard output, in UTF-8: one line for each directory, `remove` or `keep`, its path, its branch (`detached`
-where it has none) and the reasons; under each `remove` the paths git ignores in it outside `.runs/`,
-skipping the known caches (`__pycache__`, `node_modules`, `dist` and the like), which end with the
-directory; with `--apply`, a line `removed` or `failed` for each removal; then the directories of a
-cycle that stay, as lines `- <name> | <branch> | <reason>`, with no absolute path, which the cycle
-carries to its record and to the description of its request.
+Standard output, in UTF-8: one line for each directory, `remove` or `keep`, its path, its branch
+(`detached` where it has none) and the reasons; under each `remove` the paths git ignores in it
+outside `.runs/`, except known caches, which end with the directory; with `--apply`, a line `removed`
+or `failed` for each removal; then each directory of a cycle that stays, as `- <name> | <branch> |
+<reason>` with no absolute path, which the cycle carries to its record and request.
 
 Exit code: 0 on success; 1 with `--apply` when a removal failed or left the directory standing; 2
 with `Error: <message>` on stderr for the script's own failure (a repository git cannot read, no
@@ -69,7 +64,7 @@ import subprocess
 import sys
 from dataclasses import dataclass, field
 
-# Ignored paths that a command makes again, which the listing of ignored paths leaves out.
+# Left out of the listing of ignored paths, since a command makes them again.
 KNOWN_CACHES = frozenset(
     {
         "__pycache__",
@@ -96,10 +91,9 @@ KNOWN_CACHES = frozenset(
     }
 )
 BASE_COPY = re.compile(r"base(?:-(?:check|fix)(?:-(?P<task>[A-Za-z0-9][A-Za-z0-9._-]*))?)?")
-# The sentence of git's refusal to remove a checkout that holds a populated submodule; the rest of its
-# message names the path, which can hold any word.
+# Only this sentence of git's refusal is matched: the rest names the path, which can hold any word.
 SUBMODULE_REFUSAL = b"working trees containing submodules cannot be moved or removed"
-IGNORED_SHOWN = 12  # the ignored paths shown for one directory; the rest are counted
+IGNORED_SHOWN = 12  # further ignored paths are only counted
 ENVIRONMENT = {"GIT_TERMINAL_PROMPT": "0", "LC_ALL": "C"}
 
 
@@ -114,8 +108,6 @@ class Parser(argparse.ArgumentParser):
 
 @dataclass
 class Entry:
-    """A working directory as `git worktree list` names it, and what the script finds of it."""
-
     path: str
     head: str | None = None
     branch: str | None = None
@@ -123,14 +115,14 @@ class Entry:
     bare: bool = False
     locked: bool = False
     prunable: bool = False
-    hard: list[str] = field(default_factory=list)  # forbids removal in any place
-    soft: list[str] = field(default_factory=list)  # forbids removal on its own, not with a parent
+    hard: list[str] = field(default_factory=list)  # reasons that forbid removal in any case
+    soft: list[str] = field(default_factory=list)  # reasons that a removed parent overrides
     owned: bool = False
-    task: str | None = None  # the task a base copy is named for
+    task: str | None = None  # set only on a base copy
     decision: str = "keep"
     reasons: list[str] = field(default_factory=list)
     ignored: list[str] = field(default_factory=list)
-    in_use: bool = False  # the directory the script runs in or from, no matter of a human's
+    in_use: bool = False  # left out of the list for a human: it stays only because it runs us
 
     @property
     def name(self) -> str:
@@ -164,8 +156,7 @@ def first_line(data: bytes) -> str:
 
 
 def parse_worktrees(data: bytes) -> list[Entry]:
-    """The entries of `git worktree list --porcelain -z`: attributes ended by NUL, a record by an
-    empty one."""
+    """The porcelain `-z` form: NUL ends an attribute, an empty one ends a record."""
     entries: list[Entry] = []
     current: Entry | None = None
     for item in data.split(b"\0"):
@@ -204,7 +195,6 @@ def same(first: str, second: str) -> bool:
 
 
 def holds(directory: str, place: str) -> bool:
-    """Whether `place` is `directory` or lies below it."""
     current = os.path.abspath(place)
     while True:
         if same(current, directory):
@@ -224,8 +214,6 @@ def is_link(path: str) -> bool:
 
 
 class Repository:
-    """The repository the script judges: its remote, target branch and what its history holds."""
-
     def __init__(self, directory: str, remote: str) -> None:
         if remote.startswith("-") or not remote:
             raise CleanupError(f"'{remote}' is no remote name")
@@ -279,8 +267,6 @@ class Repository:
         return self.target.removeprefix("refs/remotes/")
 
     def merged(self, commit: str | None) -> bool:
-        """Whether the commit is the second parent of a merge on the first-parent history of the
-        target branch."""
         if commit is None:
             return False
         if self.second_parents is None:
@@ -309,7 +295,6 @@ class Repository:
         return found.returncode == 0 and bool(text(found.stdout).strip())
 
     def task_branch_tips(self, task: str) -> list[str]:
-        """The tips of the branch `task/<task>` where it exists, local and on the remote."""
         tips = []
         for reference in (f"refs/heads/task/{task}", f"refs/remotes/{self.remote}/task/{task}"):
             found = git(self.top, "rev-parse", "--verify", "--quiet", f"{reference}^{{commit}}")
@@ -322,7 +307,7 @@ class Cleanup:
     def __init__(self, repository: Repository, entries: list[Entry], places: list[str]) -> None:
         self.repository = repository
         self.entries = entries
-        self.places = places  # directories that no removed directory may hold
+        self.places = places  # no removed directory may hold one of these
 
     def not_merged(self, subject: str) -> str:
         return (
@@ -331,7 +316,6 @@ class Cleanup:
         )
 
     def inspect(self, entry: Entry) -> None:
-        """Fills `hard` and `soft` of an entry, and its ownership."""
         main = self.entries[0]
         if entry is main:
             entry.hard.append("the main checkout")
@@ -486,8 +470,7 @@ class Cleanup:
 
 
 def removal_order(entries: list[Entry]) -> list[Entry]:
-    """The directories marked `remove`, the deepest first, so that a nested checkout goes before the
-    directory that holds it."""
+    """Deepest first, so that a nested checkout goes before the one that holds it."""
     chosen = [entry for entry in entries if entry.decision == "remove"]
     return sorted(
         chosen, key=lambda entry: (-len(os.path.abspath(entry.path).split(os.sep)), entry.path)
@@ -495,7 +478,7 @@ def removal_order(entries: list[Entry]) -> list[Entry]:
 
 
 def remove_entry(repository: Repository, entry: Entry) -> str | None:
-    """Removes one directory with `git worktree remove`; None on success, else what went wrong."""
+    """None on success, else what went wrong."""
     done = git(repository.top, "worktree", "remove", entry.path)
     if done.returncode != 0 and SUBMODULE_REFUSAL in done.stderr:
         # Git refuses to remove a checkout holding a populated submodule without `--force`; the

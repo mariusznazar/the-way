@@ -65,7 +65,8 @@ dispatched.
 
 A report of a slice's executor, or of the agent of the plan's *Foundation entries*, for which the
 files it writes the entries in take the place of a *Change*, may name places outside its *Change*
-that still state what it altered. As you take its work in, before you dispatch the next slice,
+that still state what it altered, and repeats of code it added that it could not merge within its
+*Change*; settle a repeat as such a place, the files of its merge standing for its file. As you take its work in, before you dispatch the next slice,
 settle each such place by the plan, which that agent does not see (WAY-420):
 
 - no slice's *Change* holds its file: send the same agent back to change the place, commit it and

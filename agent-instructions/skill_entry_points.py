@@ -5,22 +5,20 @@ Usage, from the root of the-way:
 
     python -B agent-instructions/skill_entry_points.py [--write]
 
-A skill of the-way is a file `SKILL.md` that `git ls-files --cached --others --exclude-standard`
-lists in this repository outside `.claude/` and `.agents/`, and that exists on disk. From its
-frontmatter the generator takes `name:` and `description:`, each on one line, and produces
-`.claude/skills/the-way-<name>/SKILL.md` for Claude Code and a byte-identical
-`.agents/skills/the-way-<name>/SKILL.md` for Codex. The header of each entry point holds
+A skill of the-way is a file `SKILL.md` on disk that git lists as tracked or untracked and not
+ignored, outside `.claude/` and `.agents/`. From the one-line `name:` and `description:` of its
+frontmatter the generator produces `.claude/skills/the-way-<name>/SKILL.md` for Claude Code and a
+byte-identical `.agents/skills/the-way-<name>/SKILL.md` for Codex. The header of each holds
 `disable-model-invocation: true`, which keeps the skill out of the model's list in Claude Code, and
-its text lists every skill with the path of its `SKILL.md`, which a session reads where one skill
-names another. The repository is the one this script lies in,
-whatever the current directory, so a run from a product's `.the-way` writes nothing into the
-product.
+its text lists the path of every skill's `SKILL.md`, which a session reads where one skill names
+another. The repository is the one this script lies in, whatever the current directory, so a run from
+a product's `.the-way` writes nothing into the product.
 
 Without --write the generator prints what it would create or change and writes nothing; with
 --write it writes those files, UTF-8 with LF line ends. Either way it prints each directory
-`the-way-*` under `.claude/skills/` or `.agents/skills/` that no skill produces, for the author to
-remove with `git rm -r`; it deletes nothing. A malformed frontmatter, a name two skills hold, or a
-failed git call stops the run before anything is written.
+`the-way-*` of the two skills directories that no skill produces, for the author to remove with
+`git rm -r`; it deletes nothing. A malformed frontmatter, a name two skills hold or a failed git call
+stops the run before anything is written.
 
 Exit code: 0 on success; 1 with `Error: <message>` on stderr otherwise, a `name:` or a
 `description:` with no value included; 2 with `Error: <message>` on stderr when the frontmatter of
@@ -78,8 +76,7 @@ def git(root: Path, *arguments: str) -> bytes:
 
 
 def skill_paths(root: Path) -> list[str]:
-    """Every skill's path, sorted, as git lists it: tracked or untracked and not ignored, outside
-    `.claude/` and `.agents/`, and present on disk."""
+    """The paths of the skills, sorted."""
     listed = git(
         root,
         "ls-files",
@@ -106,7 +103,6 @@ def skill_paths(root: Path) -> list[str]:
 
 
 def frontmatter(path: str, text: str) -> dict[str, str]:
-    """The first `name:` and `description:` between the file's first two `---` lines."""
     lines = text.splitlines()
     if not lines or lines[0].strip() != "---":
         raise GeneratorError(f"{path}: no frontmatter between the first two '---' lines")
@@ -156,7 +152,6 @@ def read_skill(root: Path, path: str) -> Skill:
 
 
 def discover(root: Path) -> list[Skill]:
-    """Every skill of the repository at `root`, sorted by path."""
     skills: list[Skill] = []
     holders: dict[str, str] = {}
     for path in skill_paths(root):
@@ -171,12 +166,11 @@ def discover(root: Path) -> list[Skill]:
 
 
 def skill_list(skills: list[Skill]) -> str:
-    """One list item per skill, in order: its name and the path of its `SKILL.md`, in backticks."""
     return "".join(f"- `{skill.name}`: `{skill.path}`\n" for skill in skills)
 
 
 def entry_point_text(skill: Skill, skills: list[Skill]) -> str:
-    """The text of both entry points of `skill`; each paragraph and list item is one line."""
+    """The text of both entry points of `skill`; each paragraph is one line."""
     name = PREFIX + skill.name
     return (
         "---\n"
@@ -217,7 +211,7 @@ def entry_point_text(skill: Skill, skills: list[Skill]) -> str:
 
 
 def produce(skills: list[Skill]) -> dict[str, str]:
-    """Path from the repository root -> text, two entry points per skill, in skill order."""
+    """The text of each entry point by its path from the repository root."""
     produced: dict[str, str] = {}
     for skill in skills:
         text = entry_point_text(skill, skills)
@@ -227,7 +221,6 @@ def produce(skills: list[Skill]) -> dict[str, str]:
 
 
 def orphans(root: Path, skills: list[Skill]) -> list[str]:
-    """Every directory `the-way-*` under either skills directory that no skill produces."""
     names = {PREFIX + skill.name for skill in skills}
     found = []
     for directory in ENTRY_DIRECTORIES:

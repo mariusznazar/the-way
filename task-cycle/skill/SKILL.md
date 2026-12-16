@@ -513,7 +513,8 @@ cannot choose a model, dispatch as it allows and record that the class was not a
         repair (WAY-148, WAY-164, WAY-260); any other mismatch goes as
         information to the review that judges the slice and does not return it; a test that its
         report shows failing on the base too, and that no *Goal* names, and a place outside the
-        slice's *Change* that its report names as stating what the slice altered, are handled as
+        slice's *Change* that its report names as stating what the slice altered, or a repeat it
+        could not merge within its *Change*, are handled as
         `task-cycle/skill/planning.md` gives, and a file outside *Change* that a report names as
         changed there because you sent its agent back to it, the agent of the plan's *Foundation
         entries* in the range of slice 1 included, is no mismatch with *Change*.

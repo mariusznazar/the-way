@@ -23,6 +23,9 @@ gives.
     `guidelines/coding.md`, or its marker, and, where the task adopts it, configure the tool that
     counts sizes with the thresholds and the exceptions of the decision and write the test of the
     rule's invariant as the coding template gives (WAY-360, WAY-361);
+  - where the task settles the rule of comments, write `### Comments` in `guidelines/coding.md`,
+    or its marker, and, where the task adopts it, bring the comments of each exemplar of the product
+    to it; an exemplar the task designates under that rule is brought to it too (WAY-423);
   - write the test of each new invariant in the product's suite, seen failing once (WAY-08,
     WAY-61);
   - apply `maintain-instruction-files` for the pointer in the product's root `AGENTS.md`, outside
@@ -45,7 +48,7 @@ gives.
   of the logging scope, the boundary of what an agent adds alone, the list of today with the number
   the product gives a user, the library that writes a line, where one is chosen, and the rule of
   size adopted with its thresholds, its exceptions and the tool that counts, or departed from with
-  its reason — each with
+  its reason, the rule of comments adopted or departed from with its reason — each with
   the human's words and date as its source, and the ways the human did not choose under it as the
   task template gives (WAY-134). The human's decision on the top of the audit's list and each answer
   on a backlog task stand here too, with the human's words and date.
