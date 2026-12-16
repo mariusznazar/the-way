@@ -64,3 +64,8 @@ names:
 
 Name a growth by those numbers, read the functions the diff reaches in the files that grew, and
 grade each finding as section 3 of `SKILL.md` gives it (WAY-363).
+
+Where the range moves code because of a threshold of that rule, as the plan, a report of an agent
+that made the change or the numbers above show, read WAY-365 whole and compare each such move with
+it. The entry stands in the log of the-way, `foundations/decisions.md`, in a product
+`.the-way/foundations/decisions.md`.
