@@ -7787,19 +7787,20 @@ to a slice added at the end, also where no slice changes its file — a full dis
 the change of one number is a cost with no gain; the orchestrator choosing between a slice added at
 the end and the fix after a review, writing the place into the findings of that fix — the place may
 not reach it; what counts as a place that states it left to the executor — history written in the
-foundation may be rewritten; for a repeat
-of code, the one author alone merging it — an executor changes only the files of its slice, so the
-argument of scope returns there; in addition the planner putting the file a repeat is taken from into
-the slice at planning — one more instruction, and a planner often does not know that a repeat will
-arise, so the route through the report stays anyway; merging only the new code with the code it was
-taken from, the other repeats named for the human — the older repeats stay and a fix still goes to
-each apart; a step before writing a helper to search for one and to justify not using it — the author
-of the repeat that prompted this justified it by the scope of the task, and repeats are few, so a
-step at every change would cost more than it gives; no line between shape and repeated code, or that
-line left to the agent's judgment — files similar by design get merged, or a repeated helper passes
-as shape, since a short function every file of a kind is to hold looks like one; what a kind repeats
-on purpose held as a rule of its guidelines — a rule needs a test a script can run, too heavy to add
-in the middle of a change; held in a new column of the table of the kind's files — the form of the
+foundation may be rewritten; for a repeat of code, the one author alone merging it — an executor
+changes only the files of its slice, so the argument of scope returns there; in addition the planner
+putting the file a repeat is taken from into the slice at planning — one more instruction, and a
+planner often does not know that a repeat will arise, so the route through the report stays anyway;
+merging only the new code with the code it was taken from, the other repeats named for the human —
+the older repeats stay and a fix still goes to each apart; a step before writing a helper to search
+for one and to justify not using it — an author who saw such a repeat justified it by the scope of
+the task all the same, and repeats are few, about 1% of the lines of the source of one product in
+the product's own measurement, whose record is not open to a reader of this repository, so a step at
+every change would cost more than it gives; no line between shape and repeated code, or that line
+left to the agent's judgment — files similar by design get merged, or a repeated helper passes as
+shape, since a short function every file of a kind is to hold looks like one; what a kind repeats on
+purpose held as a rule of its guidelines — a rule needs a test a script can run, too heavy to add in
+the middle of a change; held in a new column of the table of the kind's files — the form of the
 table changes in the template and in every product, and a list of code sits badly in a cell.
 
 ## Review of a change
@@ -10976,11 +10977,12 @@ it for the rule of size.
 - **Origin:** none
 
 *Rationale:* a comment that no rule measures grows by imitation: it restates the code, records how
-the code came to be, or cites a decision's number in place of its reason, and every reader pays for it.
-A sentence on comments in a decision of one product did not stop that style, and a rule a skill only
-proposes stays unadopted for as long as nobody takes the proposal up (WAY-202), so the rule is
-required and left out only by a decision with its reason. An exemplar is copied with its comments, so
-it has to meet the rule.
+the code came to be, or cites a decision's number in place of its reason, and every reader pays for
+it. A sentence on comments in a decision of one product did not stop that style, most of the comment
+blocks the product's own audit of that code criticised being written after it (the record of that
+audit is not open to a reader of this repository), and a rule a skill only proposes stays unadopted
+for as long as nobody takes the proposal up (WAY-202), so the rule is required and left out only by
+a decision with its reason. An exemplar is copied with its comments, so it has to meet the rule.
 *Rejected:* a sentence on comments in a decision of the product in place of a rule of its guidelines —
 such a sentence did not stop the style, the blocks it was to stop being mostly written after it; the
 rule only proposed, not required — a product could leave it out with no record, and a sentence that
@@ -11238,8 +11240,8 @@ on what becomes of it.
 The rule names data that the product itself keeps on the user's side, such as a save in the
 browser's storage, as a thing the product settles when it settles the rule, and does not settle it
 for the product. The skill proposes the decision when it settles the rule, and its audit, at a
-refresh or an extension, lists as a problem a boundary of this kind with no decision on the refused
-data.
+refresh or an extension, lists as a problem a boundary that loses the only copy with no decision on
+the refused data.
 
 - **Scope:** product-guidelines, invariants
 - **Based on:**
