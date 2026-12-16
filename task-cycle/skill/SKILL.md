@@ -347,8 +347,9 @@ made for the rule of size where no part can be split off (WAY-365): supply the f
 permission where a source gives it and resume the agent; for a slice's executor that no source can
 help, step 9 gives one retry and then its stop; otherwise open the blocked draft request, the
 question or the missing fact or permission in its section for the human's decisions, as step 13
-gives. The question of a move gets no retry, since WAY-365 stops the work for the human where no
-part can be split off: where no source settles it, open the blocked draft request at once, as the paragraph
+gives. The question of a move, which is neither a fact nor a permission, gets no retry of its own,
+since WAY-365 stops the work for the human where no part can be split off: where no source settles
+it, open the blocked draft request at once, as the paragraph
 above gives for a question about a test, the branch not reset and the description in the variant of
 the template for the question of a move.
 
@@ -539,8 +540,9 @@ cannot choose a model, dispatch as it allows and record that the class was not a
         fails: a stronger class does not settle what the requirement is, and the reset discards
         the slice's work; where no
         source settles the question, the blocked draft request opens at once, as that paragraph
-        gives (WAY-410). An executor that returns `blocked` with the question of a move where no
-        part can be split off (WAY-365) gets no retry either.
+        gives (WAY-410). The question of a move where no part can be split off (WAY-365), returned
+        with `blocked`, calls for no retry either; an executor that returns it and also reports a
+        failing check of its slice gets the retry above (WAY-229).
         An executor of the strongest class that fails, or a retry that fails, stops the cycle:
         record its last commit and reset the branch to the slice's base, run the gate on the
         change on your own system as step 10 gives its local run (at once, since no return step
