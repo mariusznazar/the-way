@@ -141,9 +141,8 @@ it, the rule points to a decision on whether the refused data is kept or lost, c
 done with it after the refusal; a sender is someone outside the-way, and a store the-way keeps
 itself is none. At such a boundary data that is badly formed is told from data that the rules of
 today make impossible, which is no ground to refuse it without a decision on what becomes of it.
-The registry of running gates, which `task-cycle/gate_times.py` keeps in the user's own directory,
-is such data: WAY-350 decides that a file of it whose times cannot be is deleted and counted for
-nothing. A boundary whose refusal leaves the data with its sender gets neither sentence.
+The registry of running gates is such data, and WAY-350 settles what becomes of a file of it that is
+refused. A boundary whose refusal leaves the data with its sender gets neither sentence.
 
 | Who | Resource | Action | Expected result | Decision |
 |---|---|---|---|---|

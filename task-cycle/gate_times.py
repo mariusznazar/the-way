@@ -39,10 +39,10 @@ The runs at the same time: each run makes an empty file in the registry (default
 ended one that started before this run ended and ended after it started, and a running one that
 started before this run ended and no more than six hours before it. A run starts by deleting ended
 files over a day old, running files over six hours old, and files whose time cannot be (an end or a
-start more than a minute after the present, or an end before its start), so that one damaged or
-hand-made file cannot count as another run for ever. A name of another form is left alone and counted
-for nothing. Where the registry cannot be made or listed, a `Warning:` goes to stderr and the count
-is `unknown`.
+start more than a minute after the present, or an end before its start). Such a file counts for
+nothing, also where it cannot be deleted, so that one damaged or hand-made file cannot count as
+another run for ever. A name of another form is left alone and counted for nothing. Where the
+registry cannot be made or listed, a `Warning:` goes to stderr and the count is `unknown`.
 
 The record is Markdown in UTF-8 with LF line ends, appended to PATH, with its heading and table
 header written first where PATH is missing or empty.

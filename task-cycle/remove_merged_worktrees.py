@@ -28,11 +28,11 @@ A directory is marked `remove` only where all of these hold:
   or rebase, one that stands at the target's tip with no commit of its own, and one of a request
   closed unmerged are not merged. The first-parent history leaves out a merge of the target into a
   task branch, whose second parent is a commit of the target;
-- the directory belongs to a cycle: its branch begins with `task/` or it holds
-  `.runs/task-cycles/`, or it is a detached copy of a base directly under `.runs/`, named `base`,
-  `base-check`, `base-fix`, `base-check-<task>` or `base-fix-<task>`. A copy named for a task goes
-  only where its branch `task/<task>`, local or remote, is merged, and a copy named for no task never
-  goes on its own;
+- the directory belongs to a cycle: its branch begins with `task/`, or it stands on another branch
+  and holds `.runs/task-cycles/`, or it is a detached copy of a base directly under `.runs/`, named
+  `base`, `base-check`, `base-fix`, `base-check-<task>` or `base-fix-<task>`. A copy named for a
+  task goes only where its branch `task/<task>`, local or remote, is merged, and a copy named for no
+  task never goes on its own;
 - it is not locked, its path is no symbolic link or junction, and git reads it as a checkout of this
   repository.
 

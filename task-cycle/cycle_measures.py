@@ -9,8 +9,9 @@ Usage:
 SESSION names one session of the cycle's orchestrator: the path of its transcript or rollout, or its
 id, found as `<claude home>/projects/*/<id>.jsonl` or `<codex home>/sessions/**/rollout-*-<id>.jsonl`.
 The homes default to CODEX_HOME and CLAUDE_CONFIG_DIR, and otherwise to `~/.codex` and `~/.claude`.
-Name every session of the run, in any order, of both tools together. Without SESSION, the session is
-taken from CLAUDE_CODE_SESSION_ID or CODEX_SESSION_ID where exactly one of them is set.
+Name every session of the run, in any order; sessions of both tools may be named together. Without
+SESSION, the session is taken from CLAUDE_CODE_SESSION_ID or CODEX_SESSION_ID where exactly one of
+them is set.
 
 The subagents of a Claude Code session are `<transcript without .jsonl>/subagents/agent-<id>.jsonl`,
 each described by `agent-<id>.meta.json` beside it. The subagents of a Codex session are the rollouts
@@ -399,9 +400,6 @@ def read_claude_session(path: Path) -> list[Agent]:
     return agents
 
 
-# Codex
-
-
 @dataclass(frozen=True)
 class RolloutMeta:
     ident: str
@@ -546,9 +544,6 @@ def read_session(path: Path, codex_home: Path) -> list[Agent]:
     return read_codex_session(path, meta, codex_home)
 
 
-# The measures
-
-
 def rewrites(calls: list[Call]) -> list[int]:
     """The tokens written again, per call that counts as a rewrite.
 
@@ -671,9 +666,6 @@ def report(agents: list[Agent]) -> str:
         *rows,
     ]
     return "\n".join(lines) + "\n"
-
-
-# Finding sessions
 
 
 def default_home(variable: str, folder: str) -> Path:

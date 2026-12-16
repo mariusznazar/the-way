@@ -24,7 +24,8 @@ gives.
     counts sizes with the thresholds and the exceptions of the decision and write the test of the
     rule's invariant as the coding template gives (WAY-360, WAY-361);
   - where the task settles the rule of comments, write `### Comments` in `guidelines/coding.md`,
-    or its marker (WAY-423);
+    or its marker, and, where the task adopts it, bring the comments of each exemplar of the product
+    to it; an exemplar the task designates under that rule is brought to it too (WAY-423);
   - write the test of each new invariant in the product's suite, seen failing once (WAY-08,
     WAY-61);
   - apply `maintain-instruction-files` for the pointer in the product's root `AGENTS.md`, outside

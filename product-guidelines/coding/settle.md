@@ -100,8 +100,10 @@ guidelines, settle of the standing checks only those the kind touches, as "A new
     departs from it by a decision with its reason; the task is not ready without it (WAY-423). A
     heading holding `none —` is no absence. It takes the rule, shown by its effect: a comment says
     why the code is as it is and leaves out what the code already says and how it came to be, and a
-    function whose name and types say what it does gets no comment above it. Say what a departure
-    leaves: nothing holds the product's comments to any measure.
+    function whose name and types say what it does gets no doc comment. Where the product has
+    exemplars, say too that the task that adopts the rule brings the comments of each to it, since
+    every new file of a kind copies them (WAY-423). Say what a departure leaves: nothing holds the
+    product's comments to any measure.
 - **Invariants.** A binding rule gets an invariant where a cheap test checks it on a convention of
   the product's code, the rule of each standing check always; a rule no such test checks gets none,
   and the review of each change it reaches compares the change with it (WAY-168, WAY-202). Propose,
@@ -157,7 +159,7 @@ guidelines, settle of the standing checks only those the kind touches, as "A new
     that a function can be split only to stand under a threshold, which the exceptions and the
     review's question about the structure of the code a change leaves are there to meet (WAY-360);
   - for the rule of comments, that no test checks it and only the review of each change compares
-    the comments it brings with it.
+    the comments it brings with it, so that the older comments outside the exemplars stay.
 - **The top of the audit's list.** Where step 3's audit ran, the proposal of which causes of the top
   the task takes joins the set, and the human decides on it, as "At step 4" in
   `product-guidelines/audit_end.md` gives (WAY-284).
