@@ -11270,8 +11270,8 @@ data.
   For data whose only copy a refusal loses, an agent compares the work with the decision:
   - complies: a game whose loader refuses a saved game that its server alone holds points to a
     decision that the refused save is kept, which covers the screen that would start a new game over
-    it; a save that today's rules of the game make impossible is loaded until a decision says what
-    becomes of it; an ordinary request over the network gets no sentence on the fate of its data;
+    it; a save that today's rules of the game make impossible is not refused until a decision says
+    what becomes of it; an ordinary request over the network gets no sentence on the fate of its data;
   - violates: the server that holds the save is taken for its sender; the refused save is overwritten
     by a new one with no decision; a loader refuses as crafted a save that only the rules of today
     make impossible; the product writes, at each boundary, that the refused data is lost.
