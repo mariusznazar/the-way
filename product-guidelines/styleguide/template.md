@@ -45,6 +45,7 @@ the styleguide in their places.
 ### A fault of one screen is fixed in its component
 ### Every value with its source
 ### The kitchen-sink page
+### Sections of screens
 ### <further rules of the product>
 ### <one section for each screen>
 
@@ -147,9 +148,15 @@ decisions and invariants in its own foundation; the styleguide names them.
   *Decision*: the product's decision adopting this template. *Invariant*: `none`, unless a cheap
   test decides on a convention of the product's code that a production build does not serve the
   page (WAY-168).
-- **A screen's section** — rule. Each screen has a section of its own under `## Rules`, headed by
-  the screen's name, with the fields of a rule, in one of two forms (WAY-422). Until the code holds
-  the screen whole — also while it is built over several changes — the section is its description:
+- **Sections of screens** — rule. Its text tells whoever changes the user interface what the
+  section of a screen holds and when it changes, as this item gives it: the author of the change
+  that finishes a screen reads the product's styleguide, not this template (WAY-213). *Decision*:
+  the product's decision adopting this template. *Invariant*: `none` — the review of each change to
+  a screen compares it with the rule and the screen's section (WAY-168).
+
+  Each screen has a section of its own under `## Rules`, after the product's further rules, headed
+  by the screen's name, with the fields of a rule, in one of two forms (WAY-422). Until the code
+  holds the screen whole — also while it is built over several changes — the section is its description:
   what the user sees, the components it is built from, and its states with the messages the user
   reads. The change that finishes the screen turns the section, in that same change, into a few
   lines:
@@ -165,9 +172,9 @@ decisions and invariants in its own foundation; the styleguide names them.
   compare with, not its specification, as a mockup is: the agent that changes the screen or builds
   one like it reads the code, and so does the reviewer, while what binds is the decisions, the
   general rules and the screen's list. A description kept beside the code that shows the same grows
-  the file with every screen and goes stale, and every agent reads the file whole. *Decision*: the
-  decisions the screen carries out, or `none`. *Invariant*: `none` — the review of each change to
-  the screen compares it with its section (WAY-168).
+  the file with every screen and goes stale, and every agent reads the file whole. The *Decision*
+  of a screen's section names the decisions the screen carries out, or reads `none`, and its
+  *Invariant* reads `none`.
 - **Mockups** — example. A mockup is a pattern a screen is compared against, not its
   specification: the meanings on a screen come from the styleguide, and its values from the file of
   design tokens. No check can tell from a commit whether a mockup was read as a specification, so

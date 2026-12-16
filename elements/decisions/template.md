@@ -103,7 +103,8 @@ the entry sets apart, one paragraph for each such part>
   source keeps when the human weighed them, and then stand in *Rejected*; where the source keeps
   none, *Rejected* holds no left-out part, and the decision names what it takes from the practice in
   its binding sentences or *Rationale* (WAY-100, which WAY-134 narrows here).
-- The *Rejected* of a decision marked `the cycle's` takes `unknown`, unless a statement of the human
+- The *Rejected* of a decision marked `the cycle's` takes `unknown`, unless it takes ways that move
+  to it from another entry with a part of that entry, or a statement of the human
   names the ways weighed — then those ways, or `none considered` where the human said so.
 - In the decision of a technology choice a project or a task settles, the lacks of the option chosen
   and the risks the human took with it stand in *Rationale*, each risk marked as a hypothesis, never
@@ -149,7 +150,8 @@ A field stays in the template only while someone or something reads it (WAY-05).
   as a run of characters between spaces (WAY-05).
 - Where a sentence does not fit the decision within these limits, the agent writing the entry moves
   a part that can change on its own, a question of its own ("Changing a decision"), into a new
-  decision, which a task's cycle marks `the cycle's`, so that the human sees it at the merge. It
+  decision, which a task's cycle marks `the cycle's`, so that the human sees it at the merge. The
+  reasons and the rejected ways that the old entry holds for the moved part move with it. It
   drops no meaning of the other sentences and moves no binding sentence into *Verification*,
   *Rationale*, a pair of examples or a file of guidelines. It asks the human, in a task's cycle at
   a blocked draft request, only where no part can be split off. A kept row of a task's *Settlements

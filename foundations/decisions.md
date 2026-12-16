@@ -770,7 +770,8 @@ misses the executors and the agents of fixes, who met the limit in 5 of those cy
 writes the wording, so refinement only estimates the length; no rule — the meaning of other
 sentences goes on being cut; rows of a task's document keep stopping the cycle with a question, the
 split without a question covering only sentences no row carries — a round with the human for each
-such row, of which one cycle had three; prose without fields — nothing a script can read reliably; many fields and relations —
+such row, of which one cycle had three;
+prose without fields — nothing a script can read reliably; many fields and relations —
 fields without a reader; a hand-written status — every entry of the log binds; a one-sentence entry
 — no reasoning beside the rule; "will" or "should" — an intent, not a state; capitals such as MUST —
 shouting reads worse, not stronger; examples written for the template — an example with gaps teaches
@@ -967,10 +968,11 @@ products apart in references. A decision on a whole product that lists its uses 
 screen and endpoint until its sentences no longer fit their limits, and each such sentence repeats
 what the code of the place shows, while a departure stands as a decision of its own where a search
 finds it; the price is that nothing in the log lists where such an answer is applied.
-*Rejected:* a rule of this kind only for meanings on screens, held by the tests — it leaves out
-decisions such as which controls the screens build on, and no test checks the use of a role in its
-meaning; the rule with a test for each use that keeps the answer — a test quotes a sentence of the
-decision, so each use needs a sentence and the growth returns; a new number for every change, the old entry marked as replaced — references rewired or
+*Rejected:* a rule of this kind only for meanings on screens — it leaves out decisions such as which
+controls the screens build on, which a product's next step is to divide, so it gives less than that
+step needs; the rule with a test for each use that keeps the answer — a test quotes a sentence of the
+decision, so each use needs a sentence and the growth returns;
+a new number for every change, the old entry marked as replaced — references rewired or
 left on a dead entry; numbering by topic — topics move, and numbers would move with them; a new
 version of the number for every change — a reader assembles what binds from many copies (WAY-07).
 
@@ -10093,7 +10095,7 @@ compare with, not a specification: the decisions, the general rules and the list
   - complies: the change that builds the last part of a screen replaces its description with the
     numbers of its decisions, the screen's file with its layout to look for, and one rule that a
     column is at least 12em so that the narrowest area holds two; a change that gives a second
-    screen a number joined to its unit moves that rule to the general rules;
+    screen a number joined to its unit moves the rule of a number so joined to the general rules;
   - violates: a finished screen keeps the description of its states beside its code; a change that
     builds a first part of a screen turns its whole section; one rule stands in the sections of two
     screens; a reviewer holds a change to what the code of a screen happens to do as if it bound.
@@ -10106,8 +10108,9 @@ beside it is a second copy that goes stale (WAY-225). What the code cannot show,
 rules of the screen, stays. The price: the code shows how the screen is, not how it should be, so an
 error of a screen can be copied as a pattern, and the review of a change against the decisions and
 the general rules is what catches it.
-*Rejected:* a styleguide too long for a slice's reading read by sections, as an exception in the
-plan's reading — the styleguide alone does not pass the limit, only with the rest of the reading, it
+*Rejected:* a guideline file that passes the reading limit by itself read by sections, as an
+exception in the plan's reading — the styleguide by itself does not pass the limit, only with the
+rest of the reading, so the exception never applies, it
 has no sections that concern every change, and the problem moves to the reviewer of the whole change,
 who reads it with the other guidelines and the diff; the styleguide split into files by parts of the
 product — it divides a growing file and leaves what makes it grow; a finished screen's section with

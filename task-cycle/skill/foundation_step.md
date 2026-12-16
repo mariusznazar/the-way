@@ -36,20 +36,24 @@ an invariant's *Derives from* or *Rests on*, does not; the request puts each ent
 the human (WAY-114), and the writer keeps in its report the added pair word for word for the
 description to quote under the entry. A question for the human arises only where
 the writer has no recommendation, an entry would change the meaning of an approved decision beyond
-what the accepted task document or plan carries (WAY-30), a row's meaning cannot hold — the code
-shows an exception the row does not allow, or the row collides with a current entry other than as
-the task commands —, a sentence does not fit its decision within the limits of the decisions'
-template and no part that can change on its own can be split off (WAY-05), or a row's entry needs a value neither the row nor the work gives — save a
+what the accepted task document or plan carries (WAY-30), a sentence does not fit its decision
+within the limits of the decisions' template and no part of the decision that can change on its own
+can be split off (WAY-05), a row's meaning cannot hold — the code shows an exception the row does
+not allow, or the row collides with a current entry other than as the task commands — or a row's
+entry needs a value neither the row nor the work gives — save a
 decision's *Rejected*, which takes the ways not chosen that the row's source keeps, `none
 considered` where the human said so, or `unknown`, as the decisions' template gives (WAY-134), and
 an entry marked `the cycle's` takes it as that template gives for such an entry; two decisions
 colliding with no precedence recorded raise one too, unless what the human accepted gives the
 outcome and the change may write the decision that prevails: then the writer records the precedence
 in that decision, marks it `the cycle's`, and keeps in its report the passages of what the human
-accepted that give the outcome, quoted (WAY-25). Where a part of a sentence that does not fit can be
-split off, a row's sentence included, the writer asks nothing: it moves that part into a new
-decision marked `the cycle's`, as "Binding sentences" of `elements/decisions/template.md` gives, in
-place of the decision a row's column names where that one cannot hold it (WAY-05).
-The writer never writes a row with another meaning:
+accepted that give the outcome, quoted (WAY-25). Where a sentence, a row's included, does not fit
+its decision and a part of the decision that can change on its own can be split off, the writer
+asks nothing: it moves that part, the new sentence or one the decision already holds, into a new
+decision marked `the cycle's`, drops no meaning of the other sentences and moves no binding
+sentence into *Verification*, *Rationale*, a pair of examples or a file of guidelines; a kept row
+that the decision its column names cannot hold within the limits is written as such a new decision,
+as "Binding sentences" of `elements/decisions/template.md` gives (WAY-05). The writer never writes a
+row with another meaning:
 it returns such a question with the status `blocked`, and the orchestrator opens the blocked draft
 request holding it, as `task-cycle/skill/request_template.md` gives.
