@@ -5403,7 +5403,7 @@ resolves outcomes Git cannot establish through the product's chosen PR tool or a
 when that tool is absent, and brings a closed-unmerged PR or a trace conflicting with the plan
 to the human without automatically correcting the plan. The reader reads no `Status:` line of a task
 document: the project orchestrator, reconciling progress, reads it for each row reading
-`ready for cycle` and shows the human a document that is not ready too.
+`ready for cycle` and shows the human each such document that is not ready.
 
 - **Scope:** project-level
 - **Based on:** none
@@ -5434,8 +5434,8 @@ leading session reconciles.
 *Rejected:* a state reader that reads the `Status:` of the document of every row reading ready for
 cycle and reports a mismatch as a conflict — a new read and its tests, and a change of what the
 reader reads and prints, on which products that pin the-way rely; a document in a private place is
-often unreadable, which gives one more unchecked line; a state reader that also queries the PR host — it couples observation to a host-specific
-executable; inferring completion from a local trace — unfinished or abandoned work looks delivered;
+often unreadable, which gives one more unchecked line; a state reader that also queries the PR
+host — it couples observation to a host-specific executable; inferring completion from a local trace — unfinished or abandoned work looks delivered;
 automatically normalizing conflicts — a plausible state hides the discrepancy the human needs.
 
 ### WAY-230 — How does a project plan order two tasks that realize the same projected entry?
