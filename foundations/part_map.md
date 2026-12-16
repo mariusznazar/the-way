@@ -115,6 +115,7 @@ them and for the definitions of the agent types that run those steps in Claude C
   task-cycle/stage_transcripts.py
   task-cycle/cycle_measures.py
   task-cycle/gate_times.py
+  task-cycle/markdown_cell.py
 
 ## foundation-review
 

@@ -1039,7 +1039,7 @@ class ErrorTest(GateTimesTest):
 
 
 class TextTest(GateTimesTest):
-    def test_script_imports_no_repository_module_and_starts_no_other_program(self) -> None:
+    def test_script_imports_one_module_of_the_repository_and_starts_no_other_program(self) -> None:
         tree = ast.parse(SCRIPT.read_text(encoding="utf-8"))
         imported = set()
         for node in ast.walk(tree):
@@ -1048,7 +1048,8 @@ class TextTest(GateTimesTest):
             elif isinstance(node, ast.ImportFrom):
                 self.assertEqual(0, node.level)
                 imported.add(node.module.split(".")[0])
-        self.assertTrue(imported <= set(sys.stdlib_module_names), imported)
+        # The one function it shares with `cycle_measures.py` stands in `markdown_cell` (WAY-420).
+        self.assertTrue(imported <= set(sys.stdlib_module_names) | {"markdown_cell"}, imported)
         started = []
         for node in ast.walk(tree):
             if (

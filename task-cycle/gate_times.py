@@ -52,7 +52,7 @@ code 2 with a first line `Error: gate_times.py: ...` on stderr for the script's 
 command, no --output, a PATH that cannot be appended to (all found before the command starts), a
 command that cannot be started, or a record that cannot be written.
 
-Standard library only.
+Standard library only, with `markdown_cell.py` beside it.
 """
 
 from __future__ import annotations
@@ -65,10 +65,11 @@ import shutil
 import subprocess
 import sys
 import time
-import unicodedata
 from collections import deque
 from datetime import datetime, timezone
 from pathlib import Path
+
+from markdown_cell import cell
 
 HOUR_MS = 3600 * 1000
 DAY_MS = 24 * HOUR_MS
@@ -145,12 +146,6 @@ def now_ms() -> int:
 def stamp(ms: int) -> str:
     moment = datetime.fromtimestamp(ms // 1000, tz=timezone.utc)
     return f"{moment:%Y-%m-%d %H:%M:%S}.{ms % 1000:03d}"
-
-
-def cell(text: str) -> str:
-    """Text from a gate's output, made unable to break the table."""
-    cleaned = "".join(" " if unicodedata.category(char).startswith("C") else char for char in text)
-    return " ".join(cleaned.split()).replace("|", "/")
 
 
 def cut(text: str) -> str:

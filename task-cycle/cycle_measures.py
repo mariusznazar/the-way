@@ -75,7 +75,7 @@ that is not JSON or too large to read into memory, a needed field that is missin
 and a rollout of a subagent named as a session. Arguments of a Codex function call too large to parse
 are searched as their text alone.
 
-Standard library only.
+Standard library only, with `markdown_cell.py` beside it.
 """
 
 from __future__ import annotations
@@ -86,12 +86,13 @@ import json
 import os
 import re
 import sys
-import unicodedata
 from collections.abc import Iterable, Iterator
 from dataclasses import dataclass
 from dataclasses import field as dataclass_field
 from datetime import datetime, timezone
 from pathlib import Path
+
+from markdown_cell import cell
 
 
 class MeasuresError(Exception):
@@ -362,12 +363,6 @@ def read_claude_agent(path: Path) -> tuple[list[Call], Reads]:
     calls = [call for _, call in chosen.values()]
     calls.sort(key=lambda call: (call.at, call.index))
     return calls, counter.reads
-
-
-def cell(text: str) -> str:
-    """Text from a transcript, made unable to break the table."""
-    cleaned = "".join(" " if unicodedata.category(char).startswith("C") else char for char in text)
-    return " ".join(cleaned.split()).replace("|", "/")
 
 
 def read_subagent_name(transcript: Path, agent_id: str) -> str:
