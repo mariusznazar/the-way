@@ -305,7 +305,7 @@ stage that looks complete, and an error hidden in it would reach the request. A 
 reviewer of the whole change knows from the index and did not open whole, as WAY-150 gives, is no
 gap. Under `make-change` the status is `done`, `done with concerns`, `questions`, `returned`,
 `reserved` or `blocked`; under `plan-task` it is `done`, `done with concerns`, `questions`,
-`returned` or `reserved`; under `review-change` it is the report's first line, `PASS <sha>`,
+`returned`, `reserved` or `blocked`; under `review-change` it is the report's first line, `PASS <sha>`,
 `FAIL <sha>` or `questions`; under `write-spec` the designer returns `questions`, `done` or
 `reserved` and its reviewer `PASS` or `FAIL`. A check a report says it ran carries its command and
 exit code; a report missing either returns to its agent for repair before dependent
@@ -341,11 +341,15 @@ the request is already open: it returns to a draft marked `blocked`, and its des
 rewritten as the template's variant for a question about a test gives.
 
 `blocked` is for a missing fact or
-permission, and for a question the foundation step leaves to the human: supply the fact or
+permission, for a question the foundation step leaves to the human, and for the question of a move
+made for the rule of size where no part can be split off (WAY-365): supply the fact or
 permission where a source gives it and resume the agent; for a slice's executor that no source can
 help, step 9 gives one retry and then its stop; otherwise open the blocked draft request, the
 question or the missing fact or permission in its section for the human's decisions, as step 13
-gives.
+gives. The question of a move gets no retry, since a stronger class does not make a part
+separable: where no source settles it, open the blocked draft request at once, as the paragraph
+above gives for a question about a test, the branch not reset and the description in the variant of
+the template for the question of a move.
 
 Advance on the short return, the record, the paths and the commits; do not load a stage agent's
 sources, full report or diff again merely to go on (WAY-148). Read the sources and the relevant
@@ -534,7 +538,8 @@ cannot choose a model, dispatch as it allows and record that the class was not a
         fails: a stronger class does not settle what the requirement is, and the reset discards
         the slice's work; where no
         source settles the question, the blocked draft request opens at once, as that paragraph
-        gives (WAY-410).
+        gives (WAY-410). An executor that returns `blocked` with the question of a move where no
+        part can be split off (WAY-365) gets no retry either.
         An executor of the strongest class that fails, or a retry that fails, stops the cycle:
         record its last commit and reset the branch to the slice's base, run the gate on the
         change on your own system as step 10 gives its local run (at once, since no return step

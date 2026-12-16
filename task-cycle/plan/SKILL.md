@@ -217,15 +217,27 @@ Write the plan in this form; the script reads the slice headings and the fields 
   that its walk covers those requirements too, and its *Read* names those passages. Its executor
   draws the cases from them (WAY-407); the plan writes no ready case of that walk.
 - Where a slice adds to a function or a file that stands over the threshold of the rule of size in
-  the product's coding guidelines (WAY-365), the plan begins with a slice that moves a part of that
-  function or file out without a change of behaviour, and the slice that adds depends on it. Read
-  the threshold in the product's decision on the rule that the guidelines name, and the size of
-  the function or the file from the code, or from the failure of the rule's test run on the base
+  the product's coding guidelines, or whose length now and the estimated addition together exceed it
+  (WAY-365), the plan begins with a slice that moves a part of that function or file out without a
+  change of behaviour, and the slice that adds depends on it. The part moved out can change on its
+  own, and each function moved stands with what it changes with, within one file too; where code
+  leaves its file, neither of the two files re-exports what the other defines, the imports and the
+  tests are pointed at the new places in the move's slice, and the two files do not use each other's
+  definitions, those of types alone included, though definitions both use may go into a third file.
+  Only where no part can be split off so, write no plan and return the status `blocked`, with a
+  question of decision in your report, put as "How a skill asks" of
+  `elements/common/way_of_working.md` gives it (in a product under `.the-way/`): the ways are a
+  division along a part that a spec designs, an exception in the product's decision on the rule and
+  a higher threshold. Read the
+  threshold in the product's decision on the rule that the guidelines name, and the size of the
+  function or the file from the code, or from the failure of the rule's test run on the base
   in a worktree in your directory for working copies that the dispatch names, which names each
   function and file over a threshold with its size (WAY-361). The move's slice names, in its *Goal*,
   what moves and that behaviour does not change, and its *Checks* are the tests that cover what
   moves. The move is a choice of how to make the
   change, not an open design choice: write it under *Choices* and write no spec for it (WAY-135).
+  Where the function or the file does not yet stand over the threshold, write the estimate of the
+  addition beside the move there; without that estimate, plan no move ahead of the threshold.
   Where the product's guidelines hold no rule of size, or the rule reads `none —`, this bullet
   asks nothing.
 - Order the slices so that each comes after what it depends on; the slices are made one after
@@ -267,6 +279,6 @@ under the cycle's file-transfer contract (WAY-148): the status, the plan's path,
 result naming failed or unchecked work, and the report's path; concerns stand in the report. The
 status is `done`; `done with concerns` where the report holds a concern, a reach or a guideline
 found missing or uncertain; `questions` where the plan waits for answers, written in the report;
-`returned` for an open design choice (section 2); or `reserved` for a reserved choice (section 2),
-with the report that section gives. The boundary is the finished plan: return
+`returned` for an open design choice (section 2); `blocked` for a move where no part can be split
+off (section 3); or `reserved` for a reserved choice (section 2), with the report that section gives. The boundary is the finished plan: return
 before any slice is made.
