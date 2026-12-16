@@ -709,11 +709,12 @@ sentences nor moves a binding sentence into *Verification*, *Rationale*, a pair 
 of guidelines. It stops to ask the human, in a task's cycle at a blocked draft request, only where no
 part can be split off. A kept row of a task's *Settlements to record* that the decision its column
 names cannot hold within these limits is written as such a new decision, and in this area this
-decision prevails over WAY-134.
+decision prevails over WAY-134 and over WAY-114, so that the human sees that decision at the merge
+although the row was accepted with the task document.
 
 - **Scope:** decisions, task-cycle
 - **Based on:** none
-- **Relations:** narrows WAY-134
+- **Relations:** narrows WAY-134 · narrows WAY-114
 - **Verification:** tests: that a paragraph of binding sentences over three sentences or over 300
   words, and binding sentences together over 600 words, are an error in a decision a change adds or
   whose binding sentences it alters, a different division of them into paragraphs included, and are
@@ -737,7 +738,7 @@ decision prevails over WAY-134.
   - complies: a cycle's writer finds that a new sentence would take a decision past its limit of
     words, moves the part of the decision that can change on its own into a new decision marked `the
     cycle's` with every meaning kept, and does the same for a row of a task whose named decision
-    cannot hold it;
+    cannot hold it, the request putting that decision before the human;
   - violates: the writer rewords the other sentences so that a condition or a list falls away; puts
     binding sentences into *Verification* or a guidelines file; stops the cycle with a question
     although a part could be split off.
@@ -759,7 +760,8 @@ way laid down is met by shortening what the other sentences say or by moving bin
 they do not bind; a part that can change on its own is a question of its own, so splitting it off
 keeps every meaning, and the human sees the new decision at the merge. A kept row is split the same
 way though a task's row otherwise goes to the human when it cannot be written as given, since the
-split changes the place of the meaning and not the meaning. In the product's own measurement over 32
+split changes the place of the meaning and not the meaning; the new decision is one the task
+document did not show, so the human sees it at the merge. In the product's own measurement over 32
 cycles of one product, agents reached the limit of all the binding sentences in 15 and cut words of
 other binding sentences in 10 of them; its record is not open to a reader of this repository.
 *Rejected:* every overflow stops the cycle with a question to the human — by the product's own

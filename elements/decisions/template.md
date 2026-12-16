@@ -151,7 +151,8 @@ A field stays in the template only while someone or something reads it (WAY-05).
 - Where a sentence does not fit the decision within these limits, the agent writing the entry moves
   a part that can change on its own, a question of its own ("Changing a decision"), into a new
   decision, which a task's cycle marks `the cycle's`, so that the human sees it at the merge. The
-  reasons and the rejected ways that the old entry holds for the moved part move with it. It
+  reasons and the rejected ways that the old entry holds for the moved part move with it, since they
+  are what tells why that part binds. It
   drops no meaning of the other sentences and moves no binding sentence into *Verification*,
   *Rationale*, a pair of examples or a file of guidelines. It asks the human, in a task's cycle at
   a blocked draft request, only where no part can be split off. A kept row of a task's *Settlements
