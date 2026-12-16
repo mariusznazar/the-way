@@ -17,11 +17,12 @@ The cycle has one ordinary human contact: the request. Do not pause for design, 
 implementation or review questions. Stop early only when the required outcome cannot be made under
 the available evidence, capabilities and binding rules, when a blocking finding survives the one
 fix a code review allows ("The end of a code review"), when a slice's executor fails after its
-one retry (step 9), or when an agent's question about a test that contradicts the requirement, or
+one retry (step 9), when an agent's question about a test that contradicts the requirement, or
 that it cannot pass by code that meets the requirement for every input, is settled by no source
-(WAY-410). A slow step, a failed test or an unclear way to make the change is work to resolve,
+(WAY-410), or when the question of a move made for the rule of size, where no part can be split off,
+is settled by no source (WAY-365). A slow step, a failed test or an unclear way to make the change is work to resolve,
 within that one retry for a slice, not a reason to ask the human, save the question about a test
-that no source settles. Where a binding rule
+or of a move that no source settles. Where a binding rule
 reserves a decision to a human and the code cannot proceed without it, open a blocked draft request
 with the evidence and stop.
 
@@ -305,7 +306,7 @@ stage that looks complete, and an error hidden in it would reach the request. A 
 reviewer of the whole change knows from the index and did not open whole, as WAY-150 gives, is no
 gap. Under `make-change` the status is `done`, `done with concerns`, `questions`, `returned`,
 `reserved` or `blocked`; under `plan-task` it is `done`, `done with concerns`, `questions`,
-`returned` or `reserved`; under `review-change` it is the report's first line, `PASS <sha>`,
+`returned`, `reserved` or `blocked`; under `review-change` it is the report's first line, `PASS <sha>`,
 `FAIL <sha>` or `questions`; under `write-spec` the designer returns `questions`, `done` or
 `reserved` and its reviewer `PASS` or `FAIL`. A check a report says it ran carries its command and
 exit code; a report missing either returns to its agent for repair before dependent
@@ -341,11 +342,16 @@ the request is already open: it returns to a draft marked `blocked`, and its des
 rewritten as the template's variant for a question about a test gives.
 
 `blocked` is for a missing fact or
-permission, and for a question the foundation step leaves to the human: supply the fact or
+permission, for a question the foundation step leaves to the human, and for the question of a move
+made for the rule of size where no part can be split off (WAY-365): supply the fact or
 permission where a source gives it and resume the agent; for a slice's executor that no source can
 help, step 9 gives one retry and then its stop; otherwise open the blocked draft request, the
 question or the missing fact or permission in its section for the human's decisions, as step 13
-gives.
+gives. The question of a move, which is neither a fact nor a permission, gets no retry of its own,
+since WAY-365 stops the work for the human where no part can be split off: where no source settles
+it, open the blocked draft request at once, as the paragraph
+above gives for a question about a test, the branch not reset and the description in the variant of
+the template for the question of a move.
 
 Advance on the short return, the record, the paths and the commits; do not load a stage agent's
 sources, full report or diff again merely to go on (WAY-148). Read the sources and the relevant
@@ -534,7 +540,9 @@ cannot choose a model, dispatch as it allows and record that the class was not a
         fails: a stronger class does not settle what the requirement is, and the reset discards
         the slice's work; where no
         source settles the question, the blocked draft request opens at once, as that paragraph
-        gives (WAY-410).
+        gives (WAY-410). The question of a move where no part can be split off (WAY-365), returned
+        with `blocked`, calls for no retry either; an executor that returns it and also reports a
+        failing check of its slice gets the retry above (WAY-229).
         An executor of the strongest class that fails, or a retry that fails, stops the cycle:
         record its last commit and reset the branch to the slice's base, run the gate on the
         change on your own system as step 10 gives its local run (at once, since no return step
@@ -925,8 +933,8 @@ form — the script is not changed in this cycle and the archive is not held bac
 The record's copy stays in the repository's history, and the repository may be read by anyone.
 Before every commit that adds the record to `docs/task-cycles/<task-slug>/` — step 12, its
 repetition in a correction (`correction.md`), the stop of a slice failed twice at step 9 sub-step 4,
-the blocked request of a question about a test that no source settles (the paragraph on a question
-about a test) and the blocked requests of `blocked_finding.md` and `reserved_return.md`
+the blocked request of a question about a test or of a move that no source settles (the paragraphs
+on a question about a test and on `blocked`) and the blocked requests of `blocked_finding.md` and `reserved_return.md`
 — the copy is cleaned of
 what only its author may see and checked, in every repository, public or private (WAY-308, WAY-309),
 and checked for image files, which no copy holds (WAY-316). The original in `.runs/` is never

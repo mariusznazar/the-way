@@ -7190,43 +7190,93 @@ its only cause a violation; the rule written also in the decision on flaky tests
 template of testing guidelines — one more binding sentence and one more line to keep in every
 product's guidelines, for a gain only in work outside the cycle.
 
-### WAY-365 — What does a change do where it adds to a function or a file that stands over the threshold of the rule of size?
+### WAY-365 — What does a change do where it adds to a function or a file that stands over the threshold of the rule of size, or takes it over?
 
-Where a slice of a plan adds to a function or a file that stands over the threshold of the product's
-rule of size, the plan begins with a slice that moves a part of that function or file out without a
-change of behaviour, writes the choice in its table of choices, and puts the slice that adds after
-it. The author of a change without a plan makes that move the first commit that changes the code.
-Such an addition is a choice of how to make the change and no open design choice, so it gets no spec
-(WAY-135).
+Where a change adds to a function or a file that stands over the threshold of the product's rule of
+size, or whose length now and the estimated addition together exceed that threshold, a part of it is
+moved out, with no change of behaviour, before the addition: the plan begins with a slice that makes
+the move, writes the choice in its table of choices, with that estimate where the threshold is not
+yet exceeded, and puts the slice that adds after it, while the author of a change without a plan
+makes the move the first commit that changes the code and names it among the choices of its report,
+with the estimate beside it in the same case. Without an estimate so written, no move is made ahead
+of the threshold. Such an addition is a choice of how to make the change and no open design choice,
+so it gets no spec (WAY-135).
+
+Every move made because of the threshold, by the planner, the author of a change without a plan, the
+executor of a slice, the agent of a fix of a review's findings or the agent of a correction, takes
+out a part that can change on its own, and each function it moves stands with what it changes with,
+within one file too. Where code leaves its file, neither of the two files re-exports what the other
+defines, the imports and the tests are pointed at the new places in the same step, and the file the
+code left and the file it went to do not use each other's definitions, those of types alone
+included, though definitions both use may go into a third file.
+
+The work stops to ask the human, in a task's cycle at a blocked draft request, only where no part
+can be split off so. The question is a question of decision that gives as ways a division along a
+part that a spec designs, an exception in the product's decision on the rule and a higher threshold,
+each with its cost, that of undoing it included, and recommends one with its weak point.
 
 - **Scope:** task-cycle
 - **Based on:** none
 - **Relations:** derives from WAY-136 · derives from WAY-360
-- **Verification:** an agent compares the plan, the author's commits and the record of choices with
-  the decision:
+- **Verification:** an agent compares the plan, the author's commits, the diff and the record of
+  choices with the decision:
   - complies: a task whose change adds a branch to a function that stands over its threshold gets a
     plan whose first slice moves a part of that function into a function of its own, with the tests
     that cover it as its checks, and whose second slice adds the branch, the move written in the
     table of choices; the one author of the same task makes the move its first commit of code, names
-    it among its choices, and adds the branch in the commit after it;
+    it among its choices, and adds the branch in the commit after it; a file a few lines under its
+    threshold that the change takes over it, by an estimate written beside the move, has a part moved
+    out before the addition; an executor or a fix that meets the threshold moves out a step of a long
+    function together with the data only that step reads; two files that a move leaves needing the
+    same types take them from a third one;
   - violates: a plan whose slice adds to a function over its threshold with no slice that moves a
     part of it out; a spec written for such an addition; an author who adds in place and moves in the
-    same commit or after it; a move that changes what the function does.
+    same commit or after it; a move that changes what the function does; a function cut at whatever
+    line brings it under its threshold; a move out of a file under its threshold with no estimate
+    written; a cycle that stops for the human although a part can be split off; the cut of the
+    program editor of loop2 made for the size of its files, which left operations that change
+    together in two files, had the editor re-export functions moved out of it, and left the editor
+    and a file cut out of it using each other's types.
 - **Origin:** none
 
 *Rationale:* a threshold stops a change only after the code is written, and where the rule's
 invariant is marked violated, an addition to a function not yet cleaned stops neither the test nor
 the review, which guards only a cleaned file and a new one (WAY-51); so the room is made before the
-addition. A move out with no change of behaviour is a change the tests that already cover the function
-can check, and the slice that adds then lands in a place under the threshold. Moving is a choice of
-how to make a change whose requirement the task and the foundation settle, so the plan's table of
-choices holds it, and the open design choice that WAY-135 sends to a spec is not met.
-*Rejected:* treating the addition as an open design choice, with a spec before the code — two further
-stages, the designer and the reviewer of the spec, at each such addition, and a change to WAY-135,
-whose reasoning ties the spec to a foundation entry that an agent designs; no change in the plan —
-where the rule's invariant is not marked violated, the excess shows only in the gate after the code
-is written, and where it is marked violated, an addition to a function not yet cleaned stops neither
-the test nor the review (WAY-51).
+addition, also where the addition is what would take the code over, since a red gate after the code
+is written costs a further round and a move made in haste. The estimate written beside such a move
+lets the review set it against what was added, and without one, moves made to be safe pile up that
+nothing asks for. A move out with no change of behaviour is a change the tests that already cover
+the function can check, and the slice that adds then lands in a place under the threshold. Moving is
+a choice of how to make a change whose requirement the task and the foundation settle, so the plan's
+table of choices holds it, and the open design choice that WAY-135 sends to a spec is not met. A
+limit on size has a price: a function can be split only to stand under a threshold (WAY-360), and an
+agent with no word on where to cut splits wherever the count allows. As with a sentence that does
+not fit a decision within its limits (WAY-05, the paragraph opening "Where a sentence does not fit a
+decision within these limits"), the part that leaves is one that can change on its own, so that what
+changes together stays together, and the human is asked only where there is no such part. A
+re-export keeps the old place answering for code that lives elsewhere, and two files that use each
+other's definitions show that the part moved does not change on its own; a dependency in both
+directions is found without judgment, and a third file for shared types costs little and once. A
+move within one file is held to the same choice of part, since a function can be cut at an arbitrary
+line without any code leaving its file.
+*Rejected:* treating the addition as an open design choice, with a spec before the code — two
+further stages, the designer and the reviewer of the spec, at each such addition, and a change to
+WAY-135, whose reasoning ties the spec to a foundation entry that an agent designs; no change in the
+plan — where the rule's invariant is not marked violated, the excess shows only in the gate after
+the code is written, and where it is marked violated, an addition to a function not yet cleaned
+stops neither the test nor the review (WAY-51); a part taken out where it can be named by one noun
+of the domain — the cut of the program editor of loop2 meets it, so it would not have stopped that
+case; sending a cut whose sense cannot be seen to a spec or to the human — further stages or a stop
+at each such addition, and additions that need a move are frequent; one rule for every hard limit,
+of words, of lines and of the reading of a slice — no cost to the product known; the rule for the
+planner and the one author alone — the executor of a slice that meets the threshold midway and the
+agent of a fix still cut with no guidance; the rule for moves between files alone — a function may
+be cut at any line so long as it stands under the threshold; a cycle of imports forbidden only in
+the running application, one of types alone allowed — the cut of the program editor of loop2 would
+pass the review; no condition on two files that use each other — at most the reviewer's judgment of
+what changes together catches it, and that cut would pass; a move ahead not required, the rule of
+the cut alone covering one — the plan adds at once, the gate turns the change away and the agent
+cuts after a red result, a further round of the cycle and a cut made in haste.
 
 ### WAY-373 — Where does an agent of a task cycle make a working copy to check something, and what happens to it?
 

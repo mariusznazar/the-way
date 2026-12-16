@@ -84,18 +84,25 @@ none — WAY-384
 
 ### Size of a function and a file
 
-- **Decision:** WAY-385
+- **Decision:** WAY-385 · WAY-365
 - **Invariant:** function-and-file-size
-- **Good:** a function that grows past its threshold is divided where its parts have a name of their own
-- **Bad:** a function cut at an arbitrary line only so that it stands under its threshold
+- **Good:** the part moved out goes into a file with what it changes together with, and neither of the two files uses the other's definitions
+- **Bad:** functions that change together divided between two files, one of which re-exports the functions of the other
 
 The rule covers scripts; a test file stands outside it. A function is counted with the functions
 nested in it, and a file by its lines. The thresholds and the exceptions stand in WAY-385 alone.
-A change that adds to a function or a file over its threshold begins with a move of a part of it out,
-with no change of behaviour (WAY-365). The test of the invariant runs apart from the linter and,
-where it fails, names every function and file over a threshold with its size; no command of its own
-that counts sizes stands beside the one command of the gate (WAY-361). The review of each change
-compares the changed files with the thresholds.
+A change that adds to a function or a file over its threshold, or whose length now and the estimated
+addition together exceed it, begins with a move of a part of it out, with no change of behaviour; the
+estimate stands beside the move where the threshold is not yet exceeded, and without one no move is
+made ahead. Every move made because of a threshold, whoever makes it, takes out a part that can change
+on its own, each function moved standing with what it changes with, within one file too. Where code
+leaves its file, neither of the two files re-exports what the other defines, the imports and the tests
+are pointed at the new places in the same step, and the two files do not use each other's definitions,
+those of types alone included, though definitions both use may go into a third file. The work stops to
+ask the human only where no part can be split off so (WAY-365). The test of the invariant runs apart
+from the linter and, where it fails, names every function and file over a threshold with its size; no
+command of its own that counts sizes stands beside the one command of the gate (WAY-361). The review
+of each change compares the changed files with the thresholds.
 
 ### Comments
 

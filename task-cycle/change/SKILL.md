@@ -97,12 +97,29 @@ yielding, make an exploratory edit where the change starts, follow what breaks, 
 before you commit.
 
 As the one author, where the change adds to a function or a file that stands over the threshold of
-the rule of size in the product's coding guidelines, make the first commit that changes the code a
-move of a part of that function or file out, with no change of behaviour and the tests that cover
-it passing, and add after it (WAY-365). Name the move among your choices in the report, with the
-way rejected. A slice of a plan that needs such a move has it as the slice before it; the plan
-gives it. Where the product's guidelines hold no rule of size, or the rule reads `none —`, nothing
-of this applies.
+the rule of size in the product's coding guidelines, or whose length now and your estimate of the
+addition together exceed it, make the first commit that changes the code a move of a part of that
+function or file out, with no change of behaviour and the tests that cover it passing, and add after
+it (WAY-365). Name the move among your choices in the report, with the way rejected and, where the
+threshold was not yet exceeded, the estimate beside it; without that estimate written, move nothing
+ahead of the threshold. A slice of a plan that needs such a move has it as the slice before it; the
+plan gives it.
+
+Whatever you make of section 1 — the whole change, a slice, a fix or a correction — every move you
+make because of that threshold takes out a part that can change on its own, and each function moved
+stands with what it changes with, within one file too. Where code leaves its file, neither of the
+two files re-exports what the other defines, the imports and the tests are pointed at the new places
+in the same step, and the file the code left and the file it went to do not use each other's
+definitions, those of types alone included; definitions both use may go into a third file
+(WAY-365). No move is made ahead of the threshold without a written estimate of the addition: as the
+one author you write it, as the paragraph above gives, and a slice, a fix or a correction that
+another agent makes moves ahead only where the plan wrote that estimate beside the move. Only where
+no part can be split off so, commit what you have and return the status
+`blocked`, with a question of decision in your report, put as "How a skill asks" of
+`elements/common/way_of_working.md` gives it (in a product under `.the-way/`): the ways are a
+division along a part that a spec designs, an exception in the product's decision on the rule and a
+higher threshold. Where the product's guidelines hold no rule of size, or the rule reads `none —`,
+nothing of this and of the paragraph above applies.
 
 ## 2. Tests
 
@@ -271,5 +288,6 @@ failed or did not run, and the report path (WAY-148). Where the work cannot proc
 answer, do not guess: commit what you have, write every question you can already see into the
 report in one batch, each with the answer you recommend, return with the status `questions`, and
 wait to be resumed with the answers. The questions stand in the report, so they survive an
-interrupted session. The status `blocked` is for a missing fact or permission (section 5) and for a
-question the cycle's foundation step leaves to the human.
+interrupted session. The status `blocked` is for a missing fact or permission (section 5), for a
+question the cycle's foundation step leaves to the human and for the question of a move where no
+part can be split off (section 1).

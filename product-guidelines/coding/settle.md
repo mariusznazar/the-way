@@ -76,7 +76,8 @@ guidelines, settle of the standing checks only those the kind touches, as "A new
     sizes that `trial_run.md` gives, on the product's existing code, and where the product has no
     code, with no trial run:
     - the rule, shown by its effect: a function or a file that grows past its size stops a change
-      from passing, and a change that adds to one already past it begins by moving a part out.
+      from passing, and a change that adds to one already past it, or that the addition would take
+      past it, begins by moving a part out.
       First say in plain words what the size of a function is: how many lines it takes, which makes
       it harder to read, test and change the longer it is;
     - the thresholds of a function and of a file, in lines. Show the trial run's count: how many
