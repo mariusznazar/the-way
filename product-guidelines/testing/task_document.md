@@ -27,7 +27,8 @@
   backlog task stand here too, with the human's words and date.
 - *Context*: the audit's list, in the form `product-guidelines/audit_end.md` gives, with the weights,
   the causes with their places, the order and the deferred causes with their reasons; for each trust
-  boundary, whether a test of its refusal exists; the research's sources where research ran, each
+  boundary, whether a test of its refusal exists, and, where a refusal loses the only copy of the
+  data, which decision settles what becomes of it; the research's sources where research ran, each
   page with its version; what the audit could not see.
 - *Settlements to record*: `refine-task` step 5 builds them through `find-foundation-entries` —
   the product's decisions, its invariants and the environment facts they rest on, the fact of each

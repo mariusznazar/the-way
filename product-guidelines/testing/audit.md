@@ -19,5 +19,7 @@ Where the product has tests:
   a test is due at under WAY-235 that has none is also a cause of the audit's list, its place the
   boundary's name. A boundary that is only the configuration of someone else's service has
   no test due and stays with the review of each change that touches it (WAY-48): say that beside it,
-  and it is no cause.
+  and it is no cause. At each boundary where a refusal loses the only copy of the data, say which
+  decision of the product settles what becomes of the refused data; where none does, that is also a
+  cause of the list, its place the boundary's name, weighed as every cause is (WAY-235).
 - The audit ends as `product-guidelines/audit_end.md` gives.

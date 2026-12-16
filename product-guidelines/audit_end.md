@@ -13,7 +13,8 @@ more findings, which one fix removes; a single finding can make a cause.
 Each discipline's audit comes first and brings here its findings, each with its place and effect:
 the styleguide's with the category of each cause, coding's with the files marked `do not copy` and
 the trial run's reports of the rules that block, testing's with the trust boundaries at which a test
-of refusal is due and none exists. Step 3 takes the sections below in their order, up to and
+of refusal is due and none exists, and those that lose the only copy of refused data with no
+decision on it. Step 3 takes the sections below in their order, up to and
 including "The list"; steps 4 and 5 take the last two.
 
 ## Merge into causes
@@ -53,11 +54,12 @@ free.
 
 - **Whether this audit stops.** Run the other skill's step 1 now, by the file this skill's step 3
   names, and take from it its mode alone: the check of the required headings of the rules on
-  failures and logs and of the rule of size, with the questions to the human they bring at a
-  refresh, waits for the turn of the skill whose step it is. This audit stops here where the mode gives the other skill the audit
-  in this task and that audit has not yet run. The test is the audit that runs, never what the
-  product has: the route of one kind of code and a new level of tests are no audit, so with either
-  of them this audit does not stop and closes the list here, as the audit that runs last.
+  failures and logs, of the rule of size and of the rule of comments, with the questions to the
+  human they bring at a refresh, waits for the turn of the skill whose step it is. This audit stops
+  here where the mode gives the other skill the audit in this task and that audit has not yet run.
+  The test is the audit that runs, never what the product has: the route of one kind of code and a
+  new level of tests are no audit, so with either of them this audit does not stop and closes the
+  list here, as the audit that runs last.
 - **Who hands back to step 4.** Closing the list and handing back are two things. The audit that
   runs last closes the list. The skill that leads its matters last hands back to `refine-task`
   step 4. A skill hands back to step 3 while the other discipline's skill has not led its matters

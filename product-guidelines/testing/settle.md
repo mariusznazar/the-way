@@ -36,6 +36,9 @@
     expected refusal from the product's decisions on permissions and seen failing once (WAY-235,
     WAY-08); a boundary that is only the configuration of someone else's service stays with the
     review of each change that touches it (WAY-48);
+  - ask at which boundary of the product a refusal loses the only copy of the data, and for such a
+    boundary propose a decision on whether the refused data is kept or lost, as the testing
+    template gives under `Trust boundaries` (WAY-235);
   - where a boundary does not refuse today, its invariant marked violated by a change of the
     foundation the human accepts, until the boundary refuses (WAY-51); its weak point, that until
     then no test guards the boundary and only the review of each change touching it keeps that

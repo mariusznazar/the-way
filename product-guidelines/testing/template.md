@@ -181,15 +181,29 @@ those decisions and invariants in its own foundation; the testing guidelines nam
   lasting identifier would serve the same behaviour, the exact wording of a message where the
   requirement asks only for a refusal, and the order of internal calls where only the result counts.
   No general exception allows comparing a whole state (WAY-234).
-- **Trust boundaries** — rule. *Decision*: the product's decision adopting this template, and the
-  product's decisions on permissions. *Invariant*: for each trust boundary of the product's map, at
+- **Trust boundaries** — rule. *Decision*: the product's decision adopting this template, the
+  product's decisions on permissions, and its decisions on the fate of refused data, as this bullet
+  gives below. *Invariant*: for each trust boundary of the product's map, at
   least one invariant that the boundary refuses crafted input or unauthorised access, checked by a
   permanent test that checks the refusal directly, takes the expected refusal from the product's
   decisions on permissions and is seen failing once (WAY-235, WAY-08). This is the one required rule
   whose *Invariant* is not `none`, although its tests check the product's behaviour rather than a
   convention of its code (WAY-235). A boundary that does not refuse today has its invariant marked
   violated (WAY-51); a boundary that is only the configuration of someone else's service stays with
-  the review of each change that touches it (WAY-48, WAY-235). For authorization, the text of the
+  the review of each change that touches it (WAY-48, WAY-235). At a boundary where a refusal means
+  that the only copy of the data is lost, because its sender does not hold it, the rule points to a
+  decision of the product on whether the refused data is kept or lost. A sender is someone outside
+  the product, a user or another system, and the product's own store, such as a server holding a
+  saved game, is none: such a boundary needs the decision wherever no copy that could be sent again
+  stays outside the product. Whether data that the product itself keeps on the user's side, such as
+  a save in the browser's storage, falls under this, the product settles when it settles this rule.
+  The decision covers all that the product does with refused data after the refusal, in whatever
+  file, and that the data is lost is the human's to decide (WAY-172). At such a boundary the rule
+  also tells data that is badly formed from data that the product's rules of today make impossible,
+  and the latter is no ground to refuse it without a decision on what becomes of it (WAY-235). A
+  boundary whose refusal leaves the data with its sender, such as an ordinary request over the
+  network, gets neither of these. The test of the refusal stays as it is: a test of what becomes of
+  the data comes with the product's decision, as with every decision. For authorization, the text of the
   rule holds a table of who, which resource and which action with the expected result — *Who*,
   *Resource*, *Action*, *Expected result*, *Decision* — each row naming by identifier the product's
   decision on permissions it comes from (WAY-235). Those decisions are grouped so that each keeps to

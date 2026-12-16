@@ -97,6 +97,22 @@ where it fails, names every function and file over a threshold with its size; no
 that counts sizes stands beside the one command of the gate (WAY-361). The review of each change
 compares the changed files with the thresholds.
 
+### Comments
+
+- **Decision:** WAY-379 · WAY-424
+- **Invariant:** none
+- **Good:** a comment at a limit that says why the limit is there
+- **Bad:** a docstring that says again what the name of its function says, or a comment that tells how the code came to be
+
+A comment says why, not what. It tells no history of changes, which git and the decision log keep.
+The identifier of a decision stands beside the explanation, never in its place. A docstring stands
+only where the contract of a function does not follow from its name and types, not at every
+function; the description at the head of a script is such a contract and stays as
+`### How a script starts and ends` gives it. The exemplar of a kind meets this rule, since its
+comments are copied with it. Existing comments are brought to it as WAY-424 gives: with a function a
+change alters, and with the description at the head of a file where the change alters what it says.
+The review of each change compares the comments it reaches with this rule.
+
 ### How a script starts and ends
 
 - **Decision:** none

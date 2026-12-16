@@ -7656,7 +7656,7 @@ test, and an option to hand the task to a human lowered the cheating of GPT-5 in
 contradiction in sight, and from whom code for one input comes, has no other way out than the
 workaround.
 
-### WAY-420 — Where does an agent of a task cycle whose change alters what a file states look for the other places that state it, and which of them does it change?
+### WAY-420 — Where does an agent of a task cycle whose change alters what a file states look for the other places that state it and which of them does it change, and what does it do with existing code its change repeats?
 
 An agent that alters what a file states — a count, a name, a list, a path — as the one author of a
 change, the executor of a slice, the agent of a plan's *Foundation entries* or of a planned
@@ -7686,10 +7686,24 @@ earlier slice already made holds it, it adds a slice at the end of the plan.
 In this area this decision prevails over WAY-229: the orchestrator sets the class of a slice it
 adds at the end of the plan, by the measure of that decision.
 
-- **Scope:** task-cycle
+An agent whose change takes over code that exists merges it, in that change, with its source and
+every other place holding the same code that it finds, also in files outside the task. Code that is
+similar but deliberately different is left apart, and the difference of a repeat that has drifted is named in the
+report before the merge.
+
+Shape taken from the exemplar of a kind is no repeat, while a repeated function, helper or block that
+the kind's guidelines do not list, in their part on the rest of the exemplar, as repeated on purpose
+is merged. An agent that holds that it is to repeat adds it there.
+
+The one author and the return step of a planned change merge a repeat wherever it lies. The executor
+of a slice and the agent of *Foundation entries* merge it within their *Change* and otherwise name it
+for the orchestrator to settle as such a place, and a fix or a correction merges the repeats it
+added.
+
+- **Scope:** task-cycle, product-guidelines
 - **Based on:** none
 - **Relations:** derives from WAY-136 · derives from WAY-148 · derives from WAY-161 ·
-  derives from WAY-162 · narrows WAY-229
+  derives from WAY-162 · derives from WAY-198 · narrows WAY-229
 - **Verification:** an agent compares the agent's report, the plan, the diff, the review, the
   request and the cycle with the decision:
   - complies: the one author of a change that adds a fourth check to a list of three changes the
@@ -7721,6 +7735,17 @@ adds at the end of the plan, by the measure of that decision.
     or hands such a place to the fix after a review; an agent in a product changes a line of the
     pinned the-way that states the old name; an agent rewrites the record of an earlier cycle or
     the *Rejected* of an earlier decision to the new count.
+  For a repeat of code, an agent compares the change with the decision:
+  - complies: the one author of a change that adds a command built like two others, each holding the
+    same helper for a path, moves the helper into one place and has all three call it, although the
+    older commands lie outside the task; the executor of a slice whose new file repeats a function of
+    a file outside its *Change* names it, and the orchestrator adds the merge to a later slice; a fix
+    merges the helper it repeated; a new check of a kind takes the shape of its exemplar and calls
+    the shared helpers;
+  - violates: an author keeps a repeated helper because a shared one would change files outside the
+    task; merges two readers that differ on purpose; merges two repeats that had drifted without
+    naming the difference; passes a repeated helper as part of the shape of a kind whose guidelines
+    do not list it.
 - **Origin:** none
 
 *Rationale:* a place left stating the old count or name says in one file what another denies, and
@@ -7746,6 +7771,12 @@ product does not change, so a search there shows nothing the agent may repair. A
 only names would otherwise end in a report that nobody puts before the human, and a place that a
 fix left stale is the fix's own omission, which graded as an issue outside its diff could never
 block.
+A repeat left in place is
+corrected once in each place that holds it, and the scope of a task is a reason every author finds at hand, so the
+change that adds the repeat removes it, along the way a stale statement already takes, which needs
+no second route and reaches every agent that writes code. Removing only the new repeat would leave the
+older ones to drift apart. A line added to the list of what a kind repeats on purpose shows in the
+diff, so the review meets it as a change of the guidelines rather than as the author's judgment.
 *Rejected:* a fix and a correction changing only the files they touch anyway and naming the rest,
 the orchestrator putting it before the human in the request — what a fix altered stays stated the
 old way in another file until the human decides, and the human gets an item with one obvious answer;
@@ -7756,7 +7787,20 @@ to a slice added at the end, also where no slice changes its file — a full dis
 the change of one number is a cost with no gain; the orchestrator choosing between a slice added at
 the end and the fix after a review, writing the place into the findings of that fix — the place may
 not reach it; what counts as a place that states it left to the executor — history written in the
-foundation may be rewritten.
+foundation may be rewritten; for a repeat
+of code, the one author alone merging it — an executor changes only the files of its slice, so the
+argument of scope returns there; in addition the planner putting the file a repeat is taken from into
+the slice at planning — one more instruction, and a planner often does not know that a repeat will
+arise, so the route through the report stays anyway; merging only the new code with the code it was
+taken from, the other repeats named for the human — the older repeats stay and a fix still goes to
+each apart; a step before writing a helper to search for one and to justify not using it — the author
+of the repeat that prompted this justified it by the scope of the task, and repeats are few, so a
+step at every change would cost more than it gives; no line between shape and repeated code, or that
+line left to the agent's judgment — files similar by design get merged, or a repeated helper passes
+as shape, since a short function every file of a kind is to hold looks like one; what a kind repeats
+on purpose held as a rule of its guidelines — a rule needs a test a script can run, too heavy to add
+in the middle of a change; held in a new column of the table of the kind's files — the form of the
+table changes in the template and in every product, and a list of code sits badly in a cell.
 
 ## Review of a change
 
@@ -10481,7 +10525,7 @@ with no weight, and the problem returns later.
 ## Coding guidelines
 
 A product's exemplar, its standing checks, its linters and formatters, the audit of its
-dependencies, and the rule of the size of functions and files.
+dependencies, the rule of the size of functions and files, and the rule of comments.
 
 ### WAY-198 — How does a product's exemplar bind?
 
@@ -10835,7 +10879,7 @@ violated until that code is cleaned (WAY-51).
 - **Verification:** an agent compares the template, the skill of the coding guidelines and a
   product's work with the decision:
   - complies: the required form of the general file holds `### Size of a function and a file` after
-    `### Logging scope`, and the product's further rules follow it; a product whose code holds one
+    `### Logging scope`, and `### Comments` and the product's further rules follow it; a product whose code holds one
     function far longer than the rest sets its thresholds after the trial run shows it, lists that
     function as an exception with its reason in its decision where the human keeps it whole, and
     marks the rule's invariant violated where other code stands over; a product of one small script
@@ -10907,6 +10951,40 @@ threshold, so the size of a function under its threshold shows only in the diff.
 run by the orchestrator before the review of the whole change — a new decision with a second exception
 to WAY-16, a second command in every product and a step of the orchestrator in every cycle, for a
 count of functions under the threshold, which by the threshold are in order.
+
+### WAY-423 — Does the template of the coding discipline require a rule of comments, and how does it reach a product?
+
+The template of the coding discipline requires, in the general file of a product's coding
+guidelines, a rule of what a comment says under the heading `### Comments`, after the rule of the
+size of a function and a file, and the exemplar of a kind meets it. A product adopts it or departs
+from it only by a decision of its log that gives the reason (WAY-173), and a product that already has
+coding guidelines gets it by an ordinary extension, as the skill `maintain-coding-guidelines` gives
+it for the rule of size.
+
+- **Scope:** product-guidelines
+- **Based on:** none
+- **Relations:** derives from WAY-173 · derives from WAY-168
+- **Verification:** an agent compares the template, the skill of the coding guidelines and a
+  product's work with the decision:
+  - complies: the required form of the general file holds `### Comments`; a product adopts it under
+    its decision adopting the template; a product that goes without it reads `none —` with the
+    decision that gives its reason; a refresh that finds the heading missing proposes the rule, and
+    the human's yes makes the task an extension; the exemplar of a kind carries no comment that the
+    rule rules out;
+  - violates: the template offers the rule as a further rule a product may take up; a product leaves
+    the heading out with no decision; a refresh passes over the missing heading in silence.
+- **Origin:** none
+
+*Rationale:* a comment that no rule measures grows by imitation: it restates the code, records how
+the code came to be, or cites a decision's number in place of its reason, and every reader pays for it.
+A sentence on comments in a decision of one product did not stop that style, and a rule a skill only
+proposes stays unadopted for as long as nobody takes the proposal up (WAY-202), so the rule is
+required and left out only by a decision with its reason. An exemplar is copied with its comments, so
+it has to meet the rule.
+*Rejected:* a sentence on comments in a decision of the product in place of a rule of its guidelines —
+such a sentence did not stop the style, the blocks it was to stop being mostly written after it; the
+rule only proposed, not required — a product could leave it out with no record, and a sentence that
+nothing enforced did not stop the style.
 
 ## Rules of a product's tests
 
@@ -11148,6 +11226,21 @@ permissions it comes from. In the area of trust boundaries this decision prevail
 *Invariant* of the rule on trust boundaries names the refusal invariant of each boundary, although
 its test checks the product's behaviour rather than a convention of the product's code.
 
+At a boundary where a refusal means that the only copy of the data is lost, because its sender,
+someone outside the product such as a user or another system and never the product's own store, does
+not hold it, the rule points to a decision of the product on whether the refused data is kept or
+lost, covering all that the product does with it after the refusal, in whatever file; the human
+decides that it is lost, and a test of what becomes of it comes with that decision and not with the
+test of the refusal. At such a boundary the rule tells data that is badly formed from data that the
+product's rules of today make impossible, and the latter is no ground to refuse it without a decision
+on what becomes of it.
+
+The rule names data that the product itself keeps on the user's side, such as a save in the
+browser's storage, as a thing the product settles when it settles the rule, and does not settle it
+for the product. The skill proposes the decision when it settles the rule, and its audit, at a
+refresh or an extension, lists as a problem a boundary of this kind with no decision on the refused
+data.
+
 - **Scope:** product-guidelines, invariants
 - **Based on:**
   https://raw.githubusercontent.com/OWASP/CheatSheetSeries/cefb3e95ae33162bac8339ed15a265ed738aaf1a/cheatsheets/Authorization_Regression_Testing_Cheat_Sheet.md
@@ -11174,6 +11267,14 @@ its test checks the product's behaviour rather than a convention of the product'
     through today gets no invariant until it is fixed; the rule on trust boundaries reads `none` in
     *Invariant* because its tests check behaviour rather than a convention of the code; the table of
     permissions stands in a decision of the product.
+  For data whose only copy a refusal loses, an agent compares the work with the decision:
+  - complies: a game whose loader refuses a saved game that its server alone holds points to a
+    decision that the refused save is kept, which covers the screen that would start a new game over
+    it; a save that today's rules of the game make impossible is loaded until a decision says what
+    becomes of it; an ordinary request over the network gets no sentence on the fate of its data;
+  - violates: the server that holds the save is taken for its sender; the refused save is overwritten
+    by a new one with no decision; a loader refuses as crafted a save that only the rules of today
+    make impossible; the product writes, at each boundary, that the refused data is lost.
 - **Origin:** none
 
 *Rationale:* authorization rarely stays still: a new endpoint or a reworked query breaks a refusal
@@ -11186,13 +11287,26 @@ permissions rather than from a fault elsewhere. The expected refusal is a value 
 it comes from the product's decision on permissions (WAY-232). The table of who, what and how stands
 in the guidelines, since a decision has no place for a table, and each row names its decision, so
 that the meaning stands once. A boundary that is only someone else's configuration would have its
-test check someone else's code. The price: a product's invariants grow by entries of security, the
-benefit rests on standards rather than on a measurement, and the rule is only as good as the part
-map that names the boundaries.
+test check someone else's code. Refusing is safe for the product and can still destroy what nobody
+else holds, and a rule that asks only for refusal says nothing of that, so there a human decides; a
+boundary whose sender keeps the data loses nothing, and a sentence required there would only be a
+formality. The price: a product's invariants grow by entries of security, the benefit rests on
+standards rather than on a measurement, and the rule is only as good as the part map that names the
+boundaries.
 *Rejected:* a permanent test of refusal with no invariant — a second rule of a test seen failing
 once beside WAY-08's; the review aimed at the boundary alone, as WAY-48 gives every change touching
 it — a refusal broken by a change to another part passes unseen; the table of permissions held in a
-decision — a decision holds one to three binding sentences and no table.
+decision — a decision holds one to three binding sentences and no table; a sentence on the fate of
+refused data at every trust boundary — nearly always empty, which teaches that the point is a
+formality; only at a boundary refusing data the product stores for a user — a file a user uploaded
+and no longer holds could count as an ordinary request and be lost with no decision; the criterion
+with no definition of the sender — the product's own server holding a saved game would pass as a
+sender that holds the data; only what the product does after the refusal, with no sender — data lost
+with no act of the product is not reached; a permanent test at every such boundary that the refused
+data stays where the decision puts it — more tests in every product, and the data may be destroyed in
+another file than the refusal, which the test of the refusal does not cover; widening the check of an
+operation that cannot be undone to the paths of the running product — every slice of a plan that
+touches saving would carry a risk mark and a separate review.
 
 ### WAY-236 — How does AI enter a product's tests?
 
@@ -12345,6 +12459,48 @@ every change. The return of a tool is tied to the case it is for: a part whose c
 computation, where a missing assertion lets an error through (WAY-252).
 *Rejected:* a mutation tool for the parts whose complexity lies in computation — a separate choice of
 technology, with the cost of its configuration.
+
+### WAY-424 — Which comments of the-way's code does its rule of comments reach?
+
+The rule `### Comments` of the-way's coding guidelines reaches the comments a change writes and,
+with a function a change alters, the docstring and every comment of that function, and the
+description at the head of a file where the change alters what it says. What agents copy or are told
+to read stands in the form of the rule also where no change touches it: the exemplar of each kind of
+the-way's code and the description at the head of `elements/common/decision_index.py`.
+
+- **Scope:** elements-common, part-map, relation-model, project-level, task-cycle, gate,
+  agent-instructions, instruction-files, installation, process-audit, product-guidelines
+- **Based on:** none
+- **Relations:** derives from WAY-379 · derives from WAY-423
+- **Verification:** an agent compares a change with the decision:
+  - complies: a change that alters one function of a long script brings the docstring and comments of
+    that function to the rule and leaves the others; a change that adds a switch rewrites the
+    description at the head of the script to the rule; a new exemplar holds no comment the rule
+    rules out;
+  - violates: a change leaves in a function it altered a comment that says again what the code says;
+    a change of one function rewrites every comment of its file; an exemplar keeps such a comment
+    until a change meets it.
+- **Origin:** none
+
+*Rationale:* what agents copy spreads its comments, and a description an instruction has them read
+shows them how such text is written, so those stand in the form of the rule at once; the rest of the
+code is met as it is touched, where the cost grows with work already on that place and the line is
+plain to the author and to the review. In the product's own measurement of its code without tests,
+bringing every comment and docstring to the rule meant judging some 3,500 lines, more than one change
+can take beside other work; its record is not open to a reader of this repository. Agents of a
+product run the-way's scripts and do not read their code. The price: the older comments stay until a
+change meets them, and a new script may still copy the style of a function that is not an exemplar.
+*Rejected:* departing from the rule by a decision — no honest reason, since the descriptions of the
+scripts carry contracts the rule admits, and the style that products imitate would stay with a
+recorded permission; trimming the existing comments in a separate task — the source of the style is
+repaired together with what it has spoiled; the descriptions of every script whose description reaches
+an agent — a much larger change, and agents of a product seldom see them; every comment and docstring
+of the code — about twice the change, while the prose of the skills stays as it is; only the comments
+a change itself writes or alters — the review compares those already, so nothing is added and the code
+clears very slowly; every comment of a file a change alters — a small change grows by hundreds of
+lines unrelated to the task, and the review reads mostly text of others; the exemplars met only when
+touched, the guidelines saying that they do not yet meet the rule — every new script copies the old
+style until then; a decision departing from the sentence on exemplars — no honest reason.
 
 ## Withdrawn identifiers
 

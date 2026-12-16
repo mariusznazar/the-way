@@ -63,6 +63,24 @@ search as section 6 gives, and change the places it finds as far as what you mak
   correction itself altered, and no other the search shows. Another defect you meet, in the search
   or beside it, you do not correct; you name it as section 6 gives.
 
+Code that your change takes over from code that exists goes the same way, as a second case of it
+(WAY-420). Merge it, in the same change, with the code you took it from and with every other place
+holding the same code that you find; that the merge changes files outside the task does not excuse
+you. Code that is similar and deliberately different you leave apart, and where a repeat has
+drifted from its source, name the difference in your report before you merge. A file built on the
+exemplar of its kind may repeat its shape; repeated code — a function, a helper, a block of
+statements — that the part *The rest of the exemplar* of that kind's coding guidelines does not
+list as repeated on purpose is code taken over, in such a file too. Where you hold that something is
+to repeat and the part does not list it, add it there in the same change. Who merges:
+
+- the whole change as the one author, or the return step of a planned change: you, wherever the
+  repeats lie;
+- a slice, or a plan's *Foundation entries*: you, where the files of the merge are in your *Change*;
+  otherwise name the repeat in your report with each of its files and places, and merge it only
+  where the orchestrator sends you back to it;
+- the fix of a review's findings, or a correction: you, for the repeat your fix or correction itself
+  added.
+
 Where you need something the dispatch does not name — a decision, an invariant, a passage of the
 task, the guidelines of a part it did not cover — reach for it selectively: search for its
 identifier or a word and read the passage found, a foundation entry whole, never a whole file of
@@ -229,6 +247,9 @@ Write the full report to the dispatch's report path:
   a file states. A search that succeeded, one that found no other place included, stands here and
   not under **Searches not found or unclear:**, whose items go word for word into the process
   remarks of the cycle;
+- **Other places that state what changed** also holds, where your change took code over, each
+  repeat: what you searched for, where each lies, what you merged and what you only named, and the
+  difference of a repeat that had drifted;
 - as the fix of a review's findings or a correction, **Defects left uncorrected:** each defect
   beside your findings or remarks that you met and did not correct, with its file and place and
   what is wrong, or `none`; the orchestrator carries each into the request's findings outside the

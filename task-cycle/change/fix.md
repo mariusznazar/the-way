@@ -13,7 +13,8 @@ walk through the running product, and what it does with a finding of a reserved 
   findings is the likeliest to draw a new serious finding, and a new Critical or Important finding
   in a fix made for Minor findings alone gives the whole fix up. Changing the other places that
   state what your fix itself altered, as section 1 of `SKILL.md` gives, is no such growth: a place
-  left saying the old thing is an effect of the same change (WAY-420).
+  left saying the old thing is an effect of the same change (WAY-420). Nor is merging the code your
+  fix itself repeated, as that section gives.
 - A handoff that asks for a walk through the running product does not make the fix walk it: the fix
   of a review's findings does not repeat the walk (WAY-406).
 
