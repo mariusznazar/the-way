@@ -20,6 +20,9 @@ Where the product has code:
     (WAY-198);
   - `do not copy` for each file that breaks a rule the product holds or the task settles, with the
     file and line of the place that breaks it, and `copy` for every other file of the kind.
+
+  Where the product's coding guidelines hold the rule `### Comments` or the task settles it, *To do*
+  gains bringing each exemplar the task designates to it, on the route of one kind too (WAY-423).
 - **Findings**, in the audit and not on the route of one kind. Each place marked
   `do not copy` is a finding, with one sentence of its effect, and a file with two breaks holds two
   findings. The `do not copy` list stays apart, whole, under no limit, and tells the next agent what
