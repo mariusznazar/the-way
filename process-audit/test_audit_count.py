@@ -4234,7 +4234,7 @@ class Run(AuditCountCase):
             "process-audit/stage_pricing.py",
             "process-audit/price_list.md",
             "task-cycle/remarks_check.py",
-            "project-level/command_line.py",
+            "elements/common/command_line.py",
         ]
         names += [
             f"process-audit/{path.name}"

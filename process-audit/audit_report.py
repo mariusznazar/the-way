@@ -33,7 +33,7 @@ from version_analysis import (
     unknown_rows,
 )
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "project-level"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "elements" / "common"))
 from command_line import display  # noqa: E402
 
 RESULTS_ENTRY = "audit_results"

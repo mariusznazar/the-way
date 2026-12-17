@@ -457,7 +457,7 @@ from audit_report import (  # noqa: E402  the writing of the result, in the dire
 )
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "task-cycle"))
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "project-level"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "elements" / "common"))
 from command_line import Parser, display  # noqa: E402
 import remarks_check  # noqa: E402  the cutting of a record's lines, shared with its check
 

@@ -530,9 +530,9 @@ class ApplyTest(unittest.TestCase):
         self.fx.copy.parent.mkdir(parents=True)
         shutil.copy(SCRIPT, self.fx.copy)
         # The script imports its parser from this place relative to itself.
-        imported = self.fx.copy.parent.parent / "project-level"
+        imported = self.fx.copy.parent.parent / "elements" / "common"
         imported.mkdir(parents=True)
-        shutil.copy(SCRIPT.parent.parent / "project-level" / "command_line.py", imported)
+        shutil.copy(SCRIPT.parent.parent / "elements" / "common" / "command_line.py", imported)
         result = self.fx.run_copy("--apply")
         self.assertEqual(0, result.returncode, result.stderr)
         self.assertTrue(merged.is_dir())

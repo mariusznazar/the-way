@@ -65,7 +65,7 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "project-level"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "elements" / "common"))
 from command_line import Parser  # noqa: E402
 
 # Left out of the listing of ignored paths, since a command makes them again.

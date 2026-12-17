@@ -28,7 +28,7 @@ included; 2 with `Error: <message>` on stderr when the argument is wrong, RECORD
 or `cycle.md` cannot be read as UTF-8. The script reads `cycle.md` and nothing else, runs nothing and
 writes no file.
 
-Standard library, with `process-audit/record_items.py` and `project-level/command_line.py`.
+Standard library, with `process-audit/record_items.py` and `elements/common/command_line.py`.
 """
 
 from __future__ import annotations
@@ -40,7 +40,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "process-audit"))
-sys.path.insert(0, str(HERE.parent / "project-level"))
+sys.path.insert(0, str(HERE.parent / "elements" / "common"))
 
 import record_items  # noqa: E402  the reader of the item that the count of the audit uses
 from command_line import Parser, display  # noqa: E402

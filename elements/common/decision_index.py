@@ -52,11 +52,10 @@ import re
 import sys
 from pathlib import Path
 
+from command_line import Parser
 from foundation_check import binding, blocks, fields, items, located
 
 sys.dont_write_bytecode = True
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "project-level"))
-from command_line import Parser  # noqa: E402
 
 DECISIONS = "foundations/decisions.md"
 WITHDRAWN = "Withdrawn identifiers"

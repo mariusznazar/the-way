@@ -22,6 +22,7 @@ from dataclasses import dataclass, field
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "elements" / "common"))
 from command_line import display  # noqa: E402
 import plan_check  # noqa: E402
 import readiness_check  # noqa: E402

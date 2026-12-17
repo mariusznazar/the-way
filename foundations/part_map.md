@@ -71,9 +71,10 @@ the references of a product's guidelines included, with the module that reads th
 it and the module that reads the text of an entry for it, the script that migrates a foundation from
 the earlier form of the-way, the script that writes the index of the decisions a reading selects
 from a product's decision log, the script that compares the entries of two copies of a decision log,
-the skill that finds entries in a source, the critique skill, which reads a proposal critically
-before the human sees it, and the test that every directory of an element holds its template, its
-examples or a pointer to them, and its skill.
+the module that scripts of several parts import for the parser of their command line and for holding
+text they do not control inside one line of their output, the skill that finds entries in a source,
+the critique skill, which reads a proposal critically before the human sees it, and the test that
+every directory of an element holds its template, its examples or a pointer to them, and its skill.
 
 - **Files:** elements/common/**
 - **Depends on:** project-level · decisions · invariants · glossary · part-map · environment-facts ·
@@ -92,10 +93,8 @@ and its reader of task-cycle evidence for plan states. It also answers for the g
 writing or completing a product's deployment skill reads,
 `project-level/task/deployment_skill_guide.md`, for when the line of a task in the product's
 backlog is written, given its dependencies, moved to ready and returned to refinement, and for the
-derivation of the identifier of a task of a plan, and for the module that scripts of several parts
-import for the parser of their command line and for holding text they do not control inside one
-line of their output, but not for the rest of how a line is made, which the rules of the task place
-say (WAY-107).
+derivation of the identifier of a task of a plan, but not for the rest of how a line is made, which
+the rules of the task place say (WAY-107).
 
 - **Files:** project-level/**
 - **Depends on:** decisions · invariants · glossary · part-map · environment-facts ·
@@ -139,7 +138,7 @@ answers how the whole process fares over many cycles, which is not how one task 
 what only work on the audit needs stays out of what every agent of the cycle reads.
 
 - **Files:** process-audit/**
-- **Depends on:** task-cycle · project-level · gate
+- **Depends on:** task-cycle · project-level · gate · elements-common
 - **Trust boundary:** process-audit/audit_count.py
   process-audit/record_items.py
   process-audit/problem_register.py

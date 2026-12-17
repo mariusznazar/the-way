@@ -75,7 +75,7 @@ from series_summary import (
 )
 from stage_pricing import TEXT_CAP, UNKNOWN, Prices
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "project-level"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "elements" / "common"))
 from command_line import display  # noqa: E402
 
 # The script that measures the cost spans two files, `cycle_stages.py` and the module

@@ -52,7 +52,7 @@ code 2 with a first line `Error: gate_times.py: ...` on stderr for the script's 
 command, no --output, a PATH that cannot be appended to (all found before the command starts), a
 command that cannot be started, or a record that cannot be written.
 
-Standard library only, with `markdown_cell.py` beside it and `command_line.py` of `project-level/`.
+Standard library only, with `markdown_cell.py` beside it and `command_line.py` of `elements/common/`.
 """
 
 from __future__ import annotations
@@ -68,7 +68,7 @@ from collections import deque
 from datetime import datetime, timezone
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "project-level"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "elements" / "common"))
 from command_line import Parser  # noqa: E402
 from markdown_cell import cell
 
