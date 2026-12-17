@@ -5401,29 +5401,43 @@ without guessing, changes no plan or task document and reports what it cannot es
 orchestrator applies supported transitions with a reason and evidence in the plan's log,
 resolves outcomes Git cannot establish through the product's chosen PR tool or asks the human
 when that tool is absent, and brings a closed-unmerged PR or a trace conflicting with the plan
-to the human without automatically correcting the plan.
+to the human without automatically correcting the plan. The reader reads no `Status:` line of a task
+document: the project orchestrator, reconciling progress, reads it for each row reading
+`ready for cycle` and shows the human each such document that is not ready.
 
 - **Scope:** project-level
 - **Based on:** none
 - **Relations:** derives from WAY-38 · derives from WAY-142 · derives from
   WAY-147
 - **Verification:** invariants: project-plan-state-evidence · project-plan-state-subprocesses ·
-  blocked-request-wording · blocked-request-label. For applying proposals and resolving PR outcomes,
-  an agent compares the evidence and leading session with the decision:
+  blocked-request-wording · blocked-request-label. For applying proposals, resolving PR outcomes and
+  the `Status:` of task documents, an agent compares the evidence and leading session with the
+  decision:
   - complies: the project orchestrator applies supported transitions with a reason and evidence
     in the plan's log, resolves an unchecked PR outcome through the product's chosen PR tool,
-    and shows a closed-unmerged PR to the human without automatic correction;
-  - violates: the project orchestrator treats an unchecked observation as completion without
+    and shows a closed-unmerged PR to the human without automatic correction; it finds a row
+    reading `ready for cycle` whose task document reads `refining`, shows the human both and does
+    not treat the task as ready;
+  - violates: the plan-state reader reads the `Status:` lines of task documents; the project
+    orchestrator treats a `ready for cycle` row as ready without reading its document's `Status:`;
+    the project orchestrator treats an unchecked observation as completion without
     resolving it, silently normalizes a conflicting trace, or guesses the PR outcome when the
     product's PR tool is absent instead of asking the human.
 - **Origin:** none
 
 *Rationale:* evidence-backed progress prevents a stale plan from hiding delivered work without letting
 an uncertain observation claim delivery. Separating observation from the plan write keeps the
-human-facing judgment visible; unresolved host outcomes cost a lookup or a question.
-*Rejected:* a state reader that also queries the PR host — it couples observation to a host-specific
-executable; inferring completion from a local trace — unfinished or abandoned work looks delivered;
-automatically normalizing conflicts — a plausible state hides the discrepancy the human needs.
+human-facing judgment visible; unresolved host outcomes cost a lookup or a question. A row can read
+ready over a document reopened for refinement, and the orchestrator, which reaches the task place,
+checks it there, so the reader stays on git alone; the price is that the mismatch shows only when a
+leading session reconciles.
+*Rejected:* a state reader that reads the `Status:` of the document of every row reading ready for
+cycle and reports a mismatch as a conflict — a new read and its tests, and a change of what the
+reader reads and prints, on which products that pin the-way rely; a document in a private place is
+often unreadable, which gives one more unchecked line; a state reader that also queries the PR
+host — it couples observation to a host-specific executable; inferring completion from a local
+trace — unfinished or abandoned work looks delivered; automatically normalizing conflicts — a
+plausible state hides the discrepancy the human needs.
 
 ### WAY-230 — How does a project plan order two tasks that realize the same projected entry?
 
@@ -5634,6 +5648,38 @@ leaves two records of one task for a reader to reconcile. The project orchestrat
 body because the closing is the one point that holds the goal, the questions and the entry together.
 *Rejected:* `Project relation: independent` — the task breaks its tie with the definition, and its
 question and its entry enter as plain text, not as settlements taken over from the definition.
+
+### WAY-425 — How does an accepted task of a project plan return to refinement when a source of its document changes?
+
+A `ready for cycle` row of a project plan whose accepted task document stands on a source that has
+changed returns to `to refine` before the task's cycle starts, on the human's word and with no
+closed request. The human may give that word at the change or beforehand with a condition, the move
+following when the condition is met, and where the project orchestrator sees the change itself, it
+asks for the word, showing what changed and which passage of the task document the change touches.
+
+- **Scope:** project-level
+- **Based on:** none
+- **Relations:** derives from WAY-124
+- **Verification:** an agent compares the work on a plan with the decision:
+  - complies: task 4 reads ready for cycle, the human says that it returns once task 8 is merged,
+    and after that merge the project orchestrator moves its row to `to refine` with no further
+    question; an orchestrator that sees a merge change what a passage of a ready document stands on
+    asks the human, naming the change and the passage, and leaves the row until the word;
+  - violates: the project orchestrator moves a ready row back on its own once it has shown that the
+    source changed; it asks the human to close a request that does not exist before it moves the
+    row; it moves back by this way a task whose cycle has started.
+- **Origin:** none
+
+*Rationale:* a source can change after the human accepted a document and put in question what the
+human accepted, and before the cycle starts nothing is built on that document, so returning it costs
+the refinement alone. Whether a change matters to the task is the human's to judge, since returning
+asks the human to accept the whole document again (WAY-124). A word given with a condition lets the
+human decide once, when the coming change is already known. The price: a return waits for the human
+wherever no word was given beforehand.
+*Rejected:* the project orchestrator returning the task on its own once it shows that a source
+changed — it can return a task for a reason the human would not hold material, and the human pays
+with accepting a document that has not changed; the-way would also have to define what counts as a
+source a document stands on.
 
 ## Task refinement and readiness
 

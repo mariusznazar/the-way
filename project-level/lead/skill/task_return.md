@@ -5,9 +5,12 @@ closed.
 
 This transition is supported only on the human's word (WAY-269): a task whose blocked request the
 human closed returns to refinement, and its row reading `in cycle` or still `ready for cycle` goes
-to `to refine`, with a change-log line naming the request. The document cell stays. Before moving
-the row, remove that one cycle's trace, naming what goes to the human and removing it on the same
-word, in this order:
+to `to refine`, with a change-log line naming the request. The document cell stays. Make the move
+in this order: the task document's `Status:` to `refining`; the task's line in the task place, as
+"Back to refinement" of `project-level/task_line.md` gives; the removal of the cycle's trace, as
+below; last the plan's row, with its change-log line. The document comes first so that no cycle
+starts on the old description before a refiner takes it up. Remove that one cycle's trace, naming
+what goes to the human and removing it on the same word, in this order:
 
 1. its worktree, where it ran in one of its own; where it ran in a checkout that stays, only
    that checkout's ignored `.runs/task-cycles/<task-name>` directory;

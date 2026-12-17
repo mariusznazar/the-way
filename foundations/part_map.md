@@ -91,9 +91,9 @@ done, delivered in another task or dropped, and the tests of its readiness check
 and its reader of task-cycle evidence for plan states. It also answers for the guide that an agent
 writing or completing a product's deployment skill reads,
 `project-level/task/deployment_skill_guide.md`, for when the line of a task in the product's
-backlog is written, given its dependencies and moved to ready, and for the derivation of the
-identifier of a task of a plan, but not for the rest of how a line is made, which the rules of the
-task place say (WAY-107).
+backlog is written, given its dependencies, moved to ready and returned to refinement, and for the
+derivation of the identifier of a task of a plan, but not for the rest of how a line is made, which
+the rules of the task place say (WAY-107).
 
 - **Files:** project-level/**
 - **Depends on:** decisions · invariants · glossary · part-map · environment-facts ·
