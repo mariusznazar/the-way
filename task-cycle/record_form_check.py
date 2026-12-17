@@ -40,6 +40,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "process-audit"))
+sys.path.insert(0, str(HERE.parent / "elements" / "common"))
 
 import record_items  # noqa: E402  the reader of the item that the count of the audit uses
 from command_line import Parser, display  # noqa: E402
