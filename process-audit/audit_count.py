@@ -457,9 +457,9 @@ from audit_report import (  # noqa: E402  the writing of the result, in the dire
 )
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "task-cycle"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "elements" / "common"))
+from command_line import Parser, display  # noqa: E402
 import remarks_check  # noqa: E402  the cutting of a record's lines, shared with its check
-
-display = remarks_check.display
 
 DEFAULT_LOCATIONS = "~/.the-way/locations.json"
 REGISTER_ENTRY = "problem_register"
@@ -482,11 +482,6 @@ TURN_SUFFIX = re.compile(r" — turn [0-9]{1,6}$")
 # path, which is the user's (WAY-320).
 LOCATIONS_LABEL = "the locations file (`--locations`)"
 PRICES_LABEL = "the price list (`--prices`)"
-
-
-class Parser(argparse.ArgumentParser):
-    def error(self, message: str) -> None:  # type: ignore[override]
-        raise AuditCountError(message)
 
 
 # The locations file
@@ -840,7 +835,7 @@ def main(argv: list[str] | None = None) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
         sys.stderr.reconfigure(encoding="utf-8", errors="backslashreplace")
-    parser = Parser(description=__doc__.split("\n\n")[0])
+    parser = Parser(AuditCountError, description=__doc__.split("\n\n")[0])
     parser.add_argument("--locations", default=DEFAULT_LOCATIONS, metavar="FILE")
     parser.add_argument("--repository", action="append", default=[], metavar="KEY")
     parser.add_argument("--prices", default=str(PRICES), metavar="FILE")

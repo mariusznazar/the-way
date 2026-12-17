@@ -28,12 +28,13 @@ Exit code: 0 when every entry is the same byte for byte in both copies and nothi
 text or that holds no entry; the message names the file.
 """
 
-import argparse
 import collections
 import re
 import sys
 
 sys.dont_write_bytecode = True
+
+from command_line import Parser  # noqa: E402
 
 ENTRY = re.compile(r"^### ([A-Z][A-Z0-9]*-[0-9]+) — ")
 HEADING = re.compile(r"^#{1,6}(\s|$)")
@@ -44,11 +45,6 @@ Block = collections.namedtuple("Block", "key line lines")
 
 class Failure(Exception):
     """A reason the script stops with exit code 2, its message written after `Error: `."""
-
-
-class Parser(argparse.ArgumentParser):
-    def error(self, message):
-        raise Failure(message)
 
 
 def read_blocks(path):
@@ -181,6 +177,7 @@ def run(before_path, after_path):
 
 def parser():
     found = Parser(
+        Failure,
         prog="compare_log_entries.py",
         description="Comparison of the entries of two copies of a decision log.",
     )

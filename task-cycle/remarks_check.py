@@ -52,12 +52,14 @@ Standard library only.
 
 from __future__ import annotations
 
-import argparse
 import re
 import sys
 from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "elements" / "common"))
+from command_line import Parser, display  # noqa: E402
 
 SECTION = "searches not found or unclear"
 REMARKS_PREFIXES = (
@@ -88,16 +90,6 @@ BLOCK_SEPARATOR = "\x00"
 
 class RemarksCheckError(Exception):
     """An argument that is wrong or a file that cannot be read."""
-
-
-class Parser(argparse.ArgumentParser):
-    def error(self, message: str) -> None:  # type: ignore[override]
-        raise RemarksCheckError(message)
-
-
-def display(value: object) -> str:
-    """Keep text taken from the files inside one report line."""
-    return "".join(char if char.isprintable() else ascii(char)[1:-1] for char in str(value))
 
 
 def split_lines(text: str) -> list[str]:
@@ -388,7 +380,7 @@ def check(record: Path) -> Result:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = Parser(description=__doc__.split("\n\n")[0])
+    parser = Parser(RemarksCheckError, description=__doc__.split("\n\n")[0])
     parser.add_argument("record", type=Path, metavar="RECORD")
     try:
         args = parser.parse_args(argv)

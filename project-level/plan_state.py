@@ -22,6 +22,8 @@ from dataclasses import dataclass, field
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "elements" / "common"))
+from command_line import display  # noqa: E402
 import plan_check  # noqa: E402
 import readiness_check  # noqa: E402
 
@@ -33,11 +35,6 @@ PR_LINK = re.compile(
 # The wording of the field `Request URL and status` in a record committed before its request exists
 # (task-cycle/skill/reserved_return.md, blocked_finding.md): the whole line, nothing else.
 BLOCKED_DRAFT = "- Request URL and status: blocked draft, opened on this commit"
-
-
-def display(value):
-    """Keep untrusted paths, Git diagnostics and record text inside one report line."""
-    return "".join(char if char.isprintable() else ascii(char)[1:-1] for char in str(value))
 
 
 class GitError(Exception):

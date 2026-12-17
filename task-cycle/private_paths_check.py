@@ -59,12 +59,14 @@ Standard library only.
 
 from __future__ import annotations
 
-import argparse
 import codecs
 import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "elements" / "common"))
+from command_line import Parser, display  # noqa: E402
 
 # Where an absolute path may start: not inside a word, a URL or a longer path, and not after a
 # backslash, where the letter ends an escape sequence such as `\d` of a regular expression.
@@ -111,16 +113,6 @@ KIND_LINK = "note link"
 
 class PrivatePathsError(Exception):
     """An argument that is wrong or a file that cannot be read."""
-
-
-class Parser(argparse.ArgumentParser):
-    def error(self, message: str) -> None:  # type: ignore[override]
-        raise PrivatePathsError(message)
-
-
-def display(value: object) -> str:
-    """Keep text taken from the files inside one report line."""
-    return "".join(char if char.isprintable() else ascii(char)[1:-1] for char in str(value))
 
 
 @dataclass
@@ -187,7 +179,7 @@ def check(target: Path) -> Result:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = Parser(description=__doc__.split("\n\n")[0])
+    parser = Parser(PrivatePathsError, description=__doc__.split("\n\n")[0])
     parser.add_argument("target", type=Path, metavar="TARGET")
     try:
         args = parser.parse_args(argv)

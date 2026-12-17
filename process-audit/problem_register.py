@@ -20,9 +20,9 @@ from audit_shared import MAX_BYTES, THE_WAY, AuditCountError, is_separator, tabl
 from stage_pricing import TEXT_CAP
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "task-cycle"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "elements" / "common"))
+from command_line import display  # noqa: E402
 import remarks_check  # noqa: E402  the cutting of a record's lines, shared with its check
-
-display = remarks_check.display
 
 COSTS_TITLE = "Costs of an occurrence"
 # The five tables of the register, each under its heading, with the header row the template gives.
