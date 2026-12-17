@@ -17,7 +17,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "elements" / "common"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "project-level"))
 from command_line import display  # noqa: E402
 
 THE_WAY = "the-way"

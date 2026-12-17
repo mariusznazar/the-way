@@ -33,7 +33,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-sys.path.insert(0, str(HERE.parent / "elements" / "common"))
+sys.path.insert(0, str(HERE.parent / "project-level"))
 
 from command_line import display  # noqa: E402
 import private_paths_check  # noqa: E402

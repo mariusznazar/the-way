@@ -68,7 +68,7 @@ import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "elements" / "common"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "project-level"))
 from command_line import Parser, display  # noqa: E402
 
 TOP_HEADINGS = ("What you will see", "For you to decide", "Cost", "How to merge")

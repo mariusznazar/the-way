@@ -39,7 +39,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "elements" / "common"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "project-level"))
 from command_line import Parser  # noqa: E402
 
 # One number for every product. At 60 merges a review falls every 2 to 10 weeks when the-way merges

@@ -1,6 +1,6 @@
 """Tests of `command_line.py`, which the scripts of several parts import.
 
-Run from the root of the-way: python -B gate/run_tests.py elements/common
+Run from the root of the-way: python -B gate/run_tests.py project-level
 """
 
 import sys

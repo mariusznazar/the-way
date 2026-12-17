@@ -1045,7 +1045,7 @@ class TextTest(GateTimesTest):
         sources = [
             SCRIPT,
             SCRIPT.with_name("markdown_cell.py"),
-            SCRIPT.parent.parent / "elements" / "common" / "command_line.py",
+            SCRIPT.parent.parent / "project-level" / "command_line.py",
         ]
         imported = set()
         started = []

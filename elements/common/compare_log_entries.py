@@ -31,9 +31,11 @@ text or that holds no entry; the message names the file.
 import collections
 import re
 import sys
+from pathlib import Path
 
 sys.dont_write_bytecode = True
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent / "project-level"))
 from command_line import Parser  # noqa: E402
 
 ENTRY = re.compile(r"^### ([A-Z][A-Z0-9]*-[0-9]+) — ")
