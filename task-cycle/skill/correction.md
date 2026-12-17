@@ -61,13 +61,17 @@ accepted despite the finding, then run what has not run on that code. For a requ
 a test blocked (WAY-410), the human's answer is the input: resume the author with it, and run what
 has not run on the code it leads to. For a request the question of a move where no part can be split
 off blocked (WAY-365), the human's answer is the input. Where it takes the way of a division along a
-part that a spec designs, run step 6 of `implement-task` with it and step 7, which chooses the route
-again. Otherwise resume the agent that asked with the answer, the planner included; where the harness
+part that a spec designs, the answer opens a design choice: discard the code the stop left as
+"Design and execution choice" of `implement-task` gives for an open design choice, record it as it
+gives, run step 6 with the answer and step 7, which chooses the route again, and go on from there
+through every later step of `implement-task` on that route, as for a new change, to the request.
+Otherwise resume the agent that asked with the answer, the planner included; where the harness
 cannot resume it, a fresh agent of its stage takes its place, on the class of model that the one that
 asked was dispatched on (WAY-229). Then run what the stop left out, from the stage that asked, in
-this order: the review of the plan (step 8), the plan's *Foundation entries*, the slices not made,
-each with its check and review (step 9), the review of the fix where a fix asked, the review of the
-whole change and the return step (step 11). Rewrite
+this order: the review of the plan (step 8), the plan's *Foundation entries*, the review of the fix
+where a fix asked or of the correction where the agent of a correction asked, the slices not made,
+each with its check and review (step 9), the review of the whole change and the return step
+(step 11). Rewrite
 `request.md` by `task-cycle/skill/request_template.md`, in its variant for a correction, for the
 state after the correction, with the link to the record's new commit and with the pairs of the
 correction in one sentence as the item of kind 17 in *You accept by merging* (WAY-287), check it

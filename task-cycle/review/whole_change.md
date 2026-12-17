@@ -41,7 +41,9 @@ review of the plan saw only that the plan names it.
 ## The structure of the code the change leaves
 
 Judge, besides the task, what the change leaves in the structure of the code: the growth of a
-function or a file, code that has no user after the change, and a name that stopped being true.
+function or a file, code that has no user after the change, a name that stopped being true, code
+that the change repeats from code that already exists instead of merging it (WAY-420), and a
+comment that breaks the rule `### Comments` of the product's coding guidelines.
 A diff shows the lines a change adds, not the size of the function or the file they reach, so a
 reviewer reading it sees each addition as small while the function grows. Take your numbers from two
 runs of your own, the first in the reviewed worktree, which it changes
