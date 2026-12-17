@@ -8200,28 +8200,28 @@ graded as any other finding.
 - **Origin:** none
 
 *Rationale:* whether a structure is good is a judgment, and a grade that follows it blocks or lets
-through a change by the reviewer's impression, with the same chance in the grade that a remark on the
-form of an entry shows (WAY-364). A Minor finding within the task is still fixed before the request
-opens (WAY-161), and only a finding the review lists is fixed, so what the change itself leaves, such as code with no user and a name no longer
-true, is repaired in the review of the whole change, and the finding is left out of the blocking only.
-Where code stands over the threshold, a number settles it and not the reviewer's impression: the test
-of the rule of size stops the change, and where the rule's invariant is marked violated, the review
-that keeps a cleaned file or a new one from breaking it stops it (WAY-51). Where the product has no
-rule of size there is no threshold and no such test, so the same reasoning leaves a finding of
-structure Minor and not blocking. The reviewer still judges the scope of each finding, so a
-restructuring of code from before the change reaches the request's list and not the fix.
+through a change by the reviewer's impression, with the same chance in the grade that a remark on
+the form of an entry shows (WAY-364). A Minor finding within the task is still fixed before the
+request opens (WAY-161), and only a finding the review lists is fixed, so what the change itself
+leaves, such as code with no user and a name no longer true, is repaired in the review of the whole
+change, and the finding is left out of the blocking only. Where code stands over the threshold, a
+number settles it and not the reviewer's impression: the test of the rule of size stops the change,
+and where the rule's invariant is marked violated, the review that keeps a cleaned file or a new one
+from breaking it stops it (WAY-51). Where the product has no rule of size there is no threshold and
+no such test, so the same reasoning leaves a finding of structure Minor and not blocking. The
+reviewer still judges the scope of each finding, so a restructuring of code from before the change
+reaches the request's list and not the fix.
 *Rejected:* the reviewer grading findings of structure as any other — a finding of structure can
-block the change and give a round of fixes on the reviewer's impression of the structure;
-findings of structure always outside the task's scope, on the request's list and for the
-review of the foundation — code with no user and a name no longer true, which the change itself
-left, are cleaned only by a separate task after the review of the foundation, a full cycle; the
-finding graded as any other where the product has no rule of size — with no threshold a finding of
-structure can block the change on the reviewer's impression and give a round of correction; a
-question of the review whether a person from outside the project understands the code without the
-decision log — it rests on the reviewer's impression and rewards comments that explain the rules
-themselves, against the rule on comments; a separate exception for a name or a comment that stopped
-being true — the rule on merging and repairing what a change leaves stale already covers it
-(WAY-420).
+block the change and give a round of fixes on the reviewer's impression of the structure; findings
+of structure always outside the task's scope, on the request's list and for the review of the
+foundation — code with no user and a name no longer true, which the change itself left, are cleaned
+only by a separate task after the review of the foundation, a full cycle; the finding graded as any
+other where the product has no rule of size — with no threshold a finding of structure can block the
+change on the reviewer's impression and give a round of correction; a question of the review whether
+a person from outside the project understands the code without the decision log — it rests on the
+reviewer's impression and rewards comments that explain the rules themselves, against the rule on
+comments; a separate exception for a name or a comment that stopped being true — the rule on merging
+and repairing what a change leaves stale already covers it (WAY-420).
 
 ### WAY-364 — How does a reviewer grade a finding that a foundation entry departs from the form of its template?
 

@@ -222,8 +222,9 @@ the order of their kinds.
 
 - **1.** *What a blocked request needs to go on*, from the cause that blocked it (the variants
   below), and the stages the cycle did not run because it stopped there — the return step, the
-  reconciliation, the slices not made, the review of the whole change. They stand here, since they
-  cannot be run until the human decides, and kind 4 does not list them again.
+  reconciliation, the slices not made, the review of the whole change, and any other its variant
+  names. They stand here, since they cannot be run until the human decides, and kind 4 does not list
+  them again.
 - **2.** *Questions*: only those the foundation step allows, which
   `task-cycle/skill/foundation_step.md` says, a reserved choice, a question about a test that
   no source settles (WAY-410), and the question of a move where no part can be split off (WAY-365),
