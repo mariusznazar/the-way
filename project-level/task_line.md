@@ -82,4 +82,5 @@ of the task place give a task in refinement, for every task, of a project plan o
 task of a project plan the project orchestrator does it, in the writes by which it returns the
 task's row to `to refine` (step 1 of `project-level/lead/skill/SKILL.md`); for any other task, the
 agent that refines the document. Where the rules do not say which status that is, ask the human
-once.
+once. The line returns so that the view of tasks does not list as ready a task whose document is in
+refinement and whose cycle would refuse to start.

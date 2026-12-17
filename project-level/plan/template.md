@@ -191,7 +191,8 @@ no reading of the growing log, and the closing item names the recording one by i
 
 Where the condition is met and the row does not read `ready for cycle`, or the task's cycle has
 started, no move is made, and the closing item reads
-`- YYYY-MM-DD — return on condition of YYYY-MM-DD: task <n> not moved — <why>`.
+`- YYYY-MM-DD — return on condition of YYYY-MM-DD: task <n> not moved — <why>`. The closing item
+is written then too, so that no word stays open for good on a row it can no longer move.
 
 Two tasks that realize the same projected entry go side by side, with no dependency between them,
 only where an item in this form lets them, one item for each entry they share, the entry's heading
