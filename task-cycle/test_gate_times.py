@@ -1039,31 +1039,38 @@ class ErrorTest(GateTimesTest):
 
 
 class TextTest(GateTimesTest):
-    def test_script_imports_one_module_of_the_repository_and_starts_no_other_program(self) -> None:
-        tree = ast.parse(SCRIPT.read_text(encoding="utf-8"))
+    def test_script_and_the_modules_it_calls_start_no_program_but_the_gate(self) -> None:
+        # The script calls code of these two modules of the repository, which it shares with other
+        # scripts (WAY-420), so what they start is started by the script.
+        sources = [
+            SCRIPT,
+            SCRIPT.with_name("markdown_cell.py"),
+            SCRIPT.parent.parent / "elements" / "common" / "command_line.py",
+        ]
         imported = set()
-        for node in ast.walk(tree):
-            if isinstance(node, ast.Import):
-                imported.update(alias.name.split(".")[0] for alias in node.names)
-            elif isinstance(node, ast.ImportFrom):
-                self.assertEqual(0, node.level)
-                imported.add(node.module.split(".")[0])
-        # The one function it shares with `cycle_measures.py` stands in `markdown_cell` (WAY-420).
-        self.assertTrue(imported <= set(sys.stdlib_module_names) | {"markdown_cell"}, imported)
         started = []
-        for node in ast.walk(tree):
-            if (
-                isinstance(node, ast.Call)
-                and isinstance(node.func, ast.Attribute)
-                and isinstance(node.func.value, ast.Name)
-            ):
-                owner, name = node.func.value.id, node.func.attr
-                if owner == "subprocess" or (
-                    owner == "os"
-                    and name.startswith(("system", "popen", "exec", "spawn", "posix_spawn"))
+        for source in sources:
+            tree = ast.parse(source.read_text(encoding="utf-8"))
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Import):
+                    imported.update(alias.name.split(".")[0] for alias in node.names)
+                elif isinstance(node, ast.ImportFrom):
+                    self.assertEqual(0, node.level)
+                    imported.add(node.module.split(".")[0])
+                elif (
+                    isinstance(node, ast.Call)
+                    and isinstance(node.func, ast.Attribute)
+                    and isinstance(node.func.value, ast.Name)
                 ):
-                    started.append(f"{owner}.{name}")
-        self.assertEqual(["subprocess.Popen"], started)
+                    owner, name = node.func.value.id, node.func.attr
+                    if owner == "subprocess" or (
+                        owner == "os"
+                        and name.startswith(("system", "popen", "exec", "spawn", "posix_spawn"))
+                    ):
+                        started.append(f"{source.name}: {owner}.{name}")
+        own = imported - set(sys.stdlib_module_names)
+        self.assertEqual({"command_line", "markdown_cell"}, own)
+        self.assertEqual(["gate_times.py: subprocess.Popen"], started)
 
 
 if __name__ == "__main__":

@@ -33,10 +33,8 @@ from version_analysis import (
     unknown_rows,
 )
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "task-cycle"))
-import remarks_check  # noqa: E402  the cutting of a record's lines, shared with its check
-
-display = remarks_check.display
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "elements" / "common"))
+from command_line import display  # noqa: E402
 
 RESULTS_ENTRY = "audit_results"
 SHARE = Decimal("0.1")

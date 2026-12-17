@@ -75,10 +75,8 @@ from series_summary import (
 )
 from stage_pricing import TEXT_CAP, UNKNOWN, Prices
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "task-cycle"))
-import remarks_check  # noqa: E402  the cutting of a record's lines, shared with its check
-
-display = remarks_check.display
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "elements" / "common"))
+from command_line import display  # noqa: E402
 
 # The script that measures the cost spans two files, `cycle_stages.py` and the module
 # `stage_transcripts.py` it imports, and no other: a change of either between two versions starts a

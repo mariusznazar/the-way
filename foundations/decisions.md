@@ -8169,51 +8169,58 @@ finding of a later review, the collision reaches the merge.
 
 ### WAY-363 — How does a reviewer grade a finding about the structure of code?
 
-A reviewer grades as Minor a finding about the structure of code that lies below the threshold of the
-rule of size in the product's coding guidelines, and every such finding in a product that has no rule
-of size, whatever the reason: for example, it departed from the rule by a decision, it has no
-coding guidelines at all, or its guidelines were written before the rule existed. The reviewer judges
-its scope as for any finding (WAY-161). A finding about a function or a file over a threshold is
-graded as any other finding.
+A reviewer reports, and grades as Minor, a finding about the structure of code that lies below the
+threshold of the rule of size in the product's coding guidelines, and every such finding in a
+product that has no rule of size, whatever the reason: for example, it departed from the rule by a
+decision, it has no coding guidelines at all, or its guidelines were written before the rule
+existed. The reviewer judges its scope as for any finding (WAY-161). A finding about a function or a
+file over a threshold is graded as any other finding.
 
 - **Scope:** task-cycle, product-guidelines
 - **Based on:** none
 - **Relations:** narrows WAY-161
 - **Verification:** an agent compares a review finding with the decision:
-  - complies: a reviewer who finds that a change added forty lines to a function that stays under the
-    threshold, or left a helper with no caller, grades each finding Minor, and the fix for Minor
-    findings (WAY-161) takes in what the change itself left; a reviewer who finds that a script of
-    a product that has no coding guidelines grew by forty lines in one function,
-    or a product that departed from the rule of size by a decision, or whose guidelines were written
-    before the rule and hold none of it, grades the finding Minor; a finding that a function the
-    change pushed over the threshold stands over it is graded as any other finding; a finding about
-    code from before the change, which restructuring would reach, goes to the request's list as a
-    finding outside the task;
-  - violates: a finding that a function grew but stays under the threshold is graded Important and
-    blocks the change; a finding about structure in a product with no rule of size is graded
-    Important and blocks the change; a finding about a function over a threshold is graded Minor
-    because it is about structure; the orchestrator regrades a finding of structure or moves it
-    between the lists.
+  - complies: a reviewer who finds that a change added forty lines to a function that stays under
+    the threshold, or left a helper with no caller, grades each finding Minor, and the fix for Minor
+    findings (WAY-161) takes in what the change itself left; a reviewer who sees that a change
+    copied a helper into a file under the threshold lists the copy as a Minor finding; a reviewer
+    who finds that a script of a product that has no coding guidelines grew by forty lines in one
+    function, or a product that departed from the rule of size by a decision, or whose guidelines
+    were written before the rule and hold none of it, grades the finding Minor; a finding that a
+    function the change pushed over the threshold stands over it is graded as any other finding; a
+    finding about code from before the change, which restructuring would reach, goes to the
+    request's list as a finding outside the task;
+  - violates: a reviewer sees a copied helper in a file under the threshold, notes that it would be
+    Minor at most and leaves it out of the findings; a finding that a function grew but stays under
+    the threshold is graded Important and blocks the change; a finding about structure in a product
+    with no rule of size is graded Important and blocks the change; a finding about a function over
+    a threshold is graded Minor because it is about structure; the orchestrator regrades a finding
+    of structure or moves it between the lists.
 - **Origin:** none
 
 *Rationale:* whether a structure is good is a judgment, and a grade that follows it blocks or lets
-through a change by the reviewer's impression, with the same chance in the grade that a remark on the
-form of an entry shows (WAY-364). A Minor finding within the task is still fixed before the request
-opens (WAY-161), so what the change itself leaves, such as code with no user and a name no longer
-true, is repaired in the review of the whole change, and the finding is left out of the blocking only.
-Where code stands over the threshold, a number settles it and not the reviewer's impression: the test
-of the rule of size stops the change, and where the rule's invariant is marked violated, the review
-that keeps a cleaned file or a new one from breaking it stops it (WAY-51). Where the product has no
-rule of size there is no threshold and no such test, so the same reasoning leaves a finding of
-structure Minor and not blocking. The reviewer still judges the scope of each finding, so a
-restructuring of code from before the change reaches the request's list and not the fix.
+through a change by the reviewer's impression, with the same chance in the grade that a remark on
+the form of an entry shows (WAY-364). A Minor finding within the task is still fixed before the
+request opens (WAY-161), and only a finding the review lists is fixed, so what the change itself
+leaves, such as code with no user and a name no longer true, is repaired in the review of the whole
+change, and the finding is left out of the blocking only. Where code stands over the threshold, a
+number settles it and not the reviewer's impression: the test of the rule of size stops the change,
+and where the rule's invariant is marked violated, the review that keeps a cleaned file or a new one
+from breaking it stops it (WAY-51). Where the product has no rule of size there is no threshold and
+no such test, so the same reasoning leaves a finding of structure Minor and not blocking. The
+reviewer still judges the scope of each finding, so a restructuring of code from before the change
+reaches the request's list and not the fix.
 *Rejected:* the reviewer grading findings of structure as any other — a finding of structure can
-block the change and give a round of fixes on the reviewer's impression of the structure;
-findings of structure always outside the task's scope, on the request's list and for the
-review of the foundation — code with no user and a name no longer true, which the change itself
-left, are cleaned only by a separate task after the review of the foundation, a full cycle; the
-finding graded as any other where the product has no rule of size — with no threshold a finding of
-structure can block the change on the reviewer's impression and give a round of correction.
+block the change and give a round of fixes on the reviewer's impression of the structure; findings
+of structure always outside the task's scope, on the request's list and for the review of the
+foundation — code with no user and a name no longer true, which the change itself left, are cleaned
+only by a separate task after the review of the foundation, a full cycle; the finding graded as any
+other where the product has no rule of size — with no threshold a finding of structure can block the
+change on the reviewer's impression and give a round of correction; a question of the review whether
+a person from outside the project understands the code without the decision log — it rests on the
+reviewer's impression and rewards comments that explain the rules themselves, against the rule on
+comments; a separate exception for a name or a comment that stopped being true — the rule on merging
+and repairing what a change leaves stale already covers it (WAY-420).
 
 ### WAY-364 — How does a reviewer grade a finding that a foundation entry departs from the form of its template?
 

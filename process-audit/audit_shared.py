@@ -17,10 +17,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "task-cycle"))
-import remarks_check  # noqa: E402  the cutting of a record's lines, shared with its check
-
-display = remarks_check.display
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "elements" / "common"))
+from command_line import display  # noqa: E402
 
 THE_WAY = "the-way"
 # A copy's file larger than this is not read: no record or `stages.md` comes near it.

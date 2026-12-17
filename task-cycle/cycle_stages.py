@@ -383,6 +383,8 @@ def one_line(text: str) -> str:
 
 
 def cell(text: str) -> str:
+    # Kept apart from `markdown_cell.cell` on purpose: that one also blanks control and format
+    # characters, which would change what this report prints.
     return one_line(text).replace("|", "/")
 
 

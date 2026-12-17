@@ -1,7 +1,5 @@
 """The text of a cell of a Markdown table that a script of the task cycle writes from text it does not
 control, such as a gate's output or a transcript.
-
-Imported by `gate_times.py` and `cycle_measures.py`, never run.
 """
 
 import unicodedata

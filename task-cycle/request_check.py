@@ -63,11 +63,13 @@ Standard library only.
 
 from __future__ import annotations
 
-import argparse
 import re
 import sys
 from dataclasses import dataclass, field
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "elements" / "common"))
+from command_line import Parser, display  # noqa: E402
 
 TOP_HEADINGS = ("What you will see", "For you to decide", "Cost", "How to merge")
 LOWER_HEADINGS = (
@@ -127,16 +129,6 @@ WORD = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)?")
 
 class RequestCheckError(Exception):
     """An argument that is wrong or a file that cannot be read."""
-
-
-class Parser(argparse.ArgumentParser):
-    def error(self, message: str) -> None:  # type: ignore[override]
-        raise RequestCheckError(message)
-
-
-def display(value: object) -> str:
-    """Keep text taken from the files inside one report line."""
-    return "".join(char if char.isprintable() else ascii(char)[1:-1] for char in str(value))
 
 
 @dataclass
@@ -747,7 +739,7 @@ def read(path: Path) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = Parser(description=__doc__.split("\n\n")[0])
+    parser = Parser(RequestCheckError, description=__doc__.split("\n\n")[0])
     parser.add_argument("description", type=Path, metavar="DESCRIPTION")
     parser.add_argument("--task", type=Path, required=True, metavar="TASK")
     try:

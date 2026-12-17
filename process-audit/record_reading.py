@@ -30,6 +30,8 @@ from stage_pricing import (
 )
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "task-cycle"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "elements" / "common"))
+from command_line import display  # noqa: E402
 import remarks_check  # noqa: E402  the cutting of a record's lines, shared with its check
 from record_items import (  # noqa: E402  the reading of the items of a record
     ITEM_DISCARDED,
@@ -42,8 +44,6 @@ from record_items import (  # noqa: E402  the reading of the items of a record
     reads_none_first,
     review_rounds,
 )
-
-display = remarks_check.display
 
 RECORDS = "docs/task-cycles/"
 # A commit as a record writes it: 7 to 40 hexadecimal characters, a digit among them, so that an

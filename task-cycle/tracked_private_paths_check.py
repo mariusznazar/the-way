@@ -33,7 +33,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent / "elements" / "common"))
 
+from command_line import display  # noqa: E402
 import private_paths_check  # noqa: E402
 from private_paths_check import PrivatePathsError  # noqa: E402
 
@@ -45,12 +47,10 @@ def git(root: Path | None, *arguments: str) -> bytes:
     try:
         run = subprocess.run(["git", *arguments], cwd=root, capture_output=True)
     except OSError as error:
-        raise PrivatePathsError(f"cannot run git: {private_paths_check.display(error)}") from error
+        raise PrivatePathsError(f"cannot run git: {display(error)}") from error
     if run.returncode != 0:
         message = run.stderr.decode("utf-8", "replace").strip()
-        raise PrivatePathsError(
-            f"git {arguments[0]} failed: {private_paths_check.display(message)}"
-        )
+        raise PrivatePathsError(f"git {arguments[0]} failed: {display(message)}")
     return run.stdout
 
 
@@ -69,9 +69,7 @@ def sentence_of(root: Path, invariant: str) -> str:
     try:
         lines = path.read_text(encoding="utf-8").splitlines()
     except (OSError, UnicodeDecodeError) as error:
-        raise PrivatePathsError(
-            f"cannot read {INVARIANTS_FILE}: {private_paths_check.display(error)}"
-        ) from error
+        raise PrivatePathsError(f"cannot read {INVARIANTS_FILE}: {display(error)}") from error
     heading = f"## {invariant}"
     for index, line in enumerate(lines):
         if line.rstrip() == heading:
@@ -95,7 +93,7 @@ def skipped_files(root: Path, invariant: str, tracked: list[str]) -> list[str]:
     if untracked:
         raise PrivatePathsError(
             f"the sentence of {invariant} names files git does not track: "
-            + ", ".join(private_paths_check.display(name) for name in untracked)
+            + ", ".join(display(name) for name in untracked)
         )
     return names
 

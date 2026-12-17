@@ -28,7 +28,7 @@ included; 2 with `Error: <message>` on stderr when the argument is wrong, RECORD
 or `cycle.md` cannot be read as UTF-8. The script reads `cycle.md` and nothing else, runs nothing and
 writes no file.
 
-Standard library and `process-audit/record_items.py`.
+Standard library, with `process-audit/record_items.py` and `elements/common/command_line.py`.
 """
 
 from __future__ import annotations
@@ -40,8 +40,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent / "process-audit"))
+sys.path.insert(0, str(HERE.parent / "elements" / "common"))
 
 import record_items  # noqa: E402  the reader of the item that the count of the audit uses
+from command_line import Parser, display  # noqa: E402
 import remarks_check  # noqa: E402  the lines and the fence flags, and the way of a wrong call
 
 
@@ -67,11 +69,11 @@ def check(record: Path) -> Result:
     cycle = record / "cycle.md"
     if not cycle.is_file():
         raise remarks_check.RemarksCheckError(
-            f"{remarks_check.display(record)} holds no cycle.md; give the cycle-record directory"
+            f"{display(record)} holds no cycle.md; give the cycle-record directory"
         )
     lines = remarks_check.split_lines(remarks_check.read(cycle))
     rounds, reason = record_items.read_rounds(lines, remarks_check.fenced_flags(lines))
-    where = remarks_check.display(cycle.as_posix())
+    where = display(cycle.as_posix())
     result = Result()
     if rounds is None:
         result.listed.append(f"{where}: {reason}")
@@ -79,13 +81,13 @@ def check(record: Path) -> Result:
     result.rounds = len(rounds)
     for entry in rounds:
         if entry.kind == record_items.FINDINGS and entry.contradiction is None:
-            path = remarks_check.display(entry.path)
+            path = display(entry.path)
             result.listed.append(f"{where}: {unmarked_reason(entry.path)} ({path})")
     return result
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = remarks_check.Parser(description=__doc__.split("\n\n")[0])
+    parser = Parser(remarks_check.RemarksCheckError, description=__doc__.split("\n\n")[0])
     parser.add_argument("record", type=Path, metavar="RECORD")
     try:
         args = parser.parse_args(argv)

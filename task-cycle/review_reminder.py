@@ -35,10 +35,12 @@ Standard library only; the only program started is git.
 
 from __future__ import annotations
 
-import argparse
 import subprocess
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "elements" / "common"))
+from command_line import Parser  # noqa: E402
 
 # One number for every product. At 60 merges a review falls every 2 to 10 weeks when the-way merges
 # 6 to 26 requests a week and every 3 to 15 weeks when a product merges 4 to 21, and about every 10
@@ -51,11 +53,6 @@ TAG_PATTERN = "foundation-review/*"
 
 class ReminderError(Exception):
     """A branch that cannot be counted on or a repository git cannot read."""
-
-
-class Parser(argparse.ArgumentParser):
-    def error(self, message: str) -> None:  # type: ignore[override]
-        raise ReminderError(message)
 
 
 def git(directory: Path, *arguments: str) -> subprocess.CompletedProcess:
@@ -108,7 +105,7 @@ def count(directory: Path, branch: str) -> tuple[str | None, int]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = Parser(description=__doc__.split("\n\n")[0])
+    parser = Parser(ReminderError, description=__doc__.split("\n\n")[0])
     parser.add_argument("branch", metavar="BRANCH")
     parser.add_argument("--repository", type=Path, default=Path("."), metavar="DIRECTORY")
     try:

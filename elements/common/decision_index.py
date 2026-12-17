@@ -46,13 +46,13 @@ Exit code: 0 when the file is written. 2 with `Error: <message>` on stderr and n
 The message names the file, the entry and the field.
 """
 
-import argparse
 import collections
 import os
 import re
 import sys
 from pathlib import Path
 
+from command_line import Parser
 from foundation_check import binding, blocks, fields, items, located
 
 sys.dont_write_bytecode = True
@@ -74,11 +74,6 @@ Withdrawn = collections.namedtuple("Withdrawn", "identifier why successors")
 
 class Failure(Exception):
     """A reason the script stops with exit code 2, its message written after `Error: `."""
-
-
-class Parser(argparse.ArgumentParser):
-    def error(self, message):
-        raise Failure(message)
 
 
 def read_log(root):
@@ -314,7 +309,7 @@ def run(args):
 
 
 def parser():
-    found = Parser(prog="decision_index.py", description="Index of a product's decisions.")
+    found = Parser(Failure, prog="decision_index.py", description="Index of a product's decisions.")
     found.add_argument(
         "root",
         nargs="?",

@@ -63,6 +63,10 @@ import re
 import subprocess
 import sys
 from dataclasses import dataclass, field
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "elements" / "common"))
+from command_line import Parser  # noqa: E402
 
 # Left out of the listing of ignored paths, since a command makes them again.
 KNOWN_CACHES = frozenset(
@@ -99,11 +103,6 @@ ENVIRONMENT = {"GIT_TERMINAL_PROMPT": "0", "LC_ALL": "C"}
 
 class CleanupError(Exception):
     """A failure of the script itself: a repository git cannot read, no target branch, no fetch."""
-
-
-class Parser(argparse.ArgumentParser):
-    def error(self, message: str) -> None:  # type: ignore[override]
-        raise CleanupError(message)
 
 
 @dataclass
@@ -548,7 +547,9 @@ def report(entries: list[Entry], applied: list[str] | None) -> list[str]:
 
 
 def parse_arguments(argv: list[str]) -> argparse.Namespace:
-    parser = Parser(prog="remove_merged_worktrees.py", description=__doc__.split("\n\n")[0])
+    parser = Parser(
+        CleanupError, prog="remove_merged_worktrees.py", description=__doc__.split("\n\n")[0]
+    )
     parser.add_argument("--apply", action="store_true")
     parser.add_argument("--target", metavar="BRANCH")
     parser.add_argument("--remote", default="origin", metavar="NAME")
