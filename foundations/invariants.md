@@ -227,7 +227,8 @@ repeated or unexpected required second-level section, or required sections out o
 ## project-readiness-check
 
 Before approval, the project readiness check rejects a definition with a missing or unresolved
-required section, an open question with no place of resolution, or an unfinished candidate search.
+required section, an open question with no place of resolution, an unfinished candidate search, or
+a projected decision whose binding sentences run past a limit of WAY-05.
 
 - **Method:** test
 - **Rests on:** none

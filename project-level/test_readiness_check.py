@@ -701,6 +701,182 @@ class ApprovalRecord(unittest.TestCase):
         self.assertEqual(conditions(text), [])
 
 
+def sentences(*counts):
+    """One paragraph of sentences with the numbers of words given, each ending `end.` as its last
+    word, so that every full stop is followed by a space and begins a sentence."""
+    return " ".join(" ".join(["w"] * (count - 1) + ["end."]) for count in counts)
+
+
+def decision_with(paragraphs, heading="#### (new) — What does the archive exclude for good?"):
+    """A projected decision whose binding sentences are the paragraphs given, then its fields."""
+    return DECISION.replace(
+        "#### (new) — What does the archive exclude for good?\n\nThe archive has no public write API.",
+        "%s\n\n%s" % (heading, "\n\n".join(paragraphs)),
+    )
+
+
+def lengths(decisions, before_approval=True):
+    """(line, message) of each finding of condition h of a definition whose Decisions subsection
+    holds the entries."""
+    text = definition(
+        bodies={"Projected foundation changes": projected("### Decisions\n\n" + decisions)}
+    )
+    return [
+        (f.line, f.message)
+        for f in readiness_check.check(text, before_approval)
+        if f.condition == "h"
+    ]
+
+
+class DecisionLengths(unittest.TestCase):
+    # decision: WAY-05 "A decision entry opens with one to three binding sentences that answer its question"
+    # The limits are those of WAY-05: three sentences and 300 words in a paragraph of binding
+    # sentences, 600 words in all the binding sentences of a decision.
+
+    def test_four_sentences_in_a_paragraph_are_reported_with_the_heading_and_the_measure(self):
+        # invariant: project-readiness-check
+        found = lengths(decision_with([sentences(3, 3, 3, 3)]))
+        self.assertEqual(len(found), 1)
+        _, message = found[0]
+        self.assertIn("`#### (new) — What does the archive exclude for good?`", message)
+        self.assertIn("paragraph 1 of its binding sentences has 4 sentences (at most 3)", message)
+
+    def test_the_finding_stands_at_the_heading_line(self):
+        text = definition(
+            bodies={
+                "Projected foundation changes": projected(
+                    "### Decisions\n\n" + decision_with([sentences(3, 3, 3, 3)])
+                )
+            }
+        )
+        heading = (
+            text.splitlines().index("#### (new) — What does the archive exclude for good?") + 1
+        )
+        self.assertEqual(
+            [f.line for f in readiness_check.check(text, True) if f.condition == "h"], [heading]
+        )
+
+    def test_three_sentences_and_300_words_pass(self):
+        self.assertEqual(lengths(decision_with([sentences(100, 100, 100)])), [])
+
+    def test_301_words_in_one_sentence_are_reported(self):
+        found = lengths(decision_with([sentences(301)]))
+        self.assertEqual(len(found), 1)
+        self.assertIn(
+            "paragraph 1 of its binding sentences has 301 words (at most 300)", found[0][1]
+        )
+        self.assertNotIn("sentences (at most", found[0][1])
+
+    def test_both_measures_over_their_limits_stand_in_one_finding(self):
+        found = lengths(decision_with([sentences(80, 80, 80, 80)]))
+        self.assertEqual(len(found), 1)
+        self.assertIn("has 4 sentences (at most 3) and 320 words (at most 300)", found[0][1])
+
+    def test_the_second_paragraph_is_named_by_its_number(self):
+        found = lengths(decision_with([sentences(5), sentences(3, 3, 3, 3)]))
+        self.assertEqual(len(found), 1)
+        self.assertIn("paragraph 2 of its binding sentences has 4 sentences", found[0][1])
+
+    def test_paragraphs_within_their_limits_but_over_600_words_together_are_reported(self):
+        # invariant: project-readiness-check
+        found = lengths(decision_with([sentences(200), sentences(200), sentences(201)]))
+        self.assertEqual(len(found), 1)
+        self.assertIn("its binding sentences have 601 words in all (at most 600)", found[0][1])
+
+    def test_600_words_in_three_paragraphs_pass(self):
+        self.assertEqual(
+            lengths(decision_with([sentences(200), sentences(200), sentences(200)])), []
+        )
+
+    def test_a_full_stop_inside_quotation_marks_begins_no_sentence(self):
+        quoted = 'He says "Saved. Next game is ready" now. Then it ends. And one more.'
+        self.assertEqual(lengths(decision_with([quoted])), [])
+        self.assertEqual(len(lengths(decision_with([quoted + " A fourth."]))), 1)
+
+    def test_a_change_of_a_current_decision_is_read_by_its_heading(self):
+        found = lengths(
+            decision_with(
+                [sentences(3, 3, 3, 3)], heading="#### WAY-05 — How is a decision entry written?"
+            )
+        )
+        self.assertEqual(len(found), 1)
+        self.assertIn("`#### WAY-05 — How is a decision entry written?`", found[0][1])
+
+    def test_each_decision_over_a_limit_is_reported_apart(self):
+        entries = (
+            "\n\n".join(
+                decision_with([sentences(3, 3, 3, 3)], heading="#### (new) — Question %d?" % n)
+                for n in (1, 2)
+            )
+            + "\n\n"
+            + decision_with([sentences(5)], heading="#### (new) — Short?")
+        )
+        self.assertEqual(len(lengths(entries)), 2)
+
+    def test_in_an_approved_definition_the_finding_is_only_listed(self):
+        # decision: WAY-118 "A projected decision whose paragraph of binding sentences runs past three sentences or 300 words"
+        # No finding of `check`: plan_state.py takes every finding of it as a failure of an
+        # approved definition.
+        text = definition(
+            bodies={
+                "Projected foundation changes": projected(
+                    "### Decisions\n\n" + decision_with([sentences(3, 3, 3, 3)])
+                )
+            }
+        )
+        self.assertEqual(lengths(decision_with([sentences(3, 3, 3, 3)]), before_approval=False), [])
+        listed = readiness_check.listed_lines(text)
+        self.assertEqual(len(listed), 1)
+        self.assertRegex(
+            listed[0], r"^listed: h — line \d+: `#### \(new\) — .*4 sentences \(at most 3\)"
+        )
+
+    def test_a_heading_that_is_no_decision_heading_is_not_read(self):
+        long = sentences(3, 3, 3, 3)
+        for heading in (
+            "#### Some words",
+            "#### (new) —",
+            "#### one-workspace-per-document",
+            "##### (new) — Deep?",
+        ):
+            with self.subTest(heading=heading):
+                self.assertEqual(lengths(decision_with([long], heading=heading)), [])
+
+    def test_an_entry_outside_the_decisions_subsection_is_not_read(self):
+        entries = "### Invariants\n\n" + decision_with([sentences(3, 3, 3, 3)])
+        text = definition(bodies={"Projected foundation changes": projected(entries)})
+        self.assertEqual([c for c, _ in conditions(text, True)], [])
+
+    def test_a_definition_without_the_decisions_subsection_has_no_finding(self):
+        for entries in ("none", "### Invariants\n\n" + INVARIANT):
+            with self.subTest(entries=entries):
+                text = definition(bodies={"Projected foundation changes": projected(entries)})
+                self.assertEqual(conditions(text, True), [])
+
+    def test_a_decision_with_no_binding_text_or_only_blank_lines_has_no_finding(self):
+        for body in ("", "\n\n   \n"):
+            with self.subTest(body=repr(body)):
+                self.assertEqual(lengths(decision_with([body])), [])
+
+    def test_the_meaning_sentence_is_no_binding_sentence(self):
+        entry = "#### (new) — Q?\n\n%s\n\n> **Meaning (pl):** %s" % (
+            sentences(3),
+            sentences(3, 3, 3, 3),
+        )
+        self.assertEqual(lengths(entry), [])
+
+    def test_a_decision_with_a_very_long_paragraph_is_measured(self):
+        found = lengths(decision_with([sentences(*([2] * 40000))]))
+        self.assertEqual(len(found), 2)
+        self.assertIn("has 40000 sentences (at most 3) and 80000 words (at most 300)", found[0][1])
+        self.assertIn("80000 words in all (at most 600)", found[1][1])
+
+    def test_a_decision_heading_that_is_the_last_line_is_read(self):
+        entries = "### Decisions\n\n#### (new) — Q?"
+        text = definition(bodies={"Projected foundation changes": projected(entries)})
+        self.assertEqual(conditions(text, True), [])
+
+
 class Command(unittest.TestCase):
     def run_main(self, text, *args, encoding="utf-8"):
         with tempfile.TemporaryDirectory() as directory:
@@ -747,6 +923,45 @@ class Command(unittest.TestCase):
         with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
             code = readiness_check.main([os.path.join(tempfile.gettempdir(), "no-such-file.md")])
         self.assertEqual(code, 2)
+
+    def test_a_decision_over_a_limit_stops_the_approval_with_exit_one(self):
+        # decision: WAY-118 "A projected decision whose paragraph of binding sentences runs past three sentences or 300 words"
+        # invariant: project-readiness-check
+        # Exit code 1 for findings: the description at the head of readiness_check.py.
+        text = definition(
+            status="Status: awaiting approval",
+            approval="",
+            bodies={
+                "Projected foundation changes": projected(
+                    "### Decisions\n\n" + decision_with([sentences(3, 3, 3, 3)])
+                )
+            },
+        )
+        code, out, _ = self.run_main(text, "--before-approval")
+        self.assertEqual(code, 1)
+        self.assertIn("4 sentences (at most 3)", out)
+        self.assertTrue(
+            out.endswith("readiness: 1 finding(s) (approval record left out: --before-approval)\n")
+        )
+
+    def test_a_broken_structure_in_an_approved_definition_ends_with_findings_and_no_crash(self):
+        text = definition(order=[n for n in FORM[:-1] if n != "Projected foundation changes"])
+        code, out, err = self.run_main(text)
+        self.assertEqual((code, err), (1, ""))
+        self.assertIn("the section `## Projected foundation changes` is missing", out)
+
+    def test_a_decision_over_a_limit_in_an_approved_definition_is_printed_with_exit_zero(self):
+        text = definition(
+            bodies={
+                "Projected foundation changes": projected(
+                    "### Decisions\n\n" + decision_with([sentences(3, 3, 3, 3)])
+                )
+            }
+        )
+        code, out, _ = self.run_main(text)
+        self.assertEqual(code, 0)
+        self.assertIn("4 sentences (at most 3)", out)
+        self.assertTrue(out.endswith("readiness: nothing found\n"))
 
     def test_a_crlf_definition_gives_the_fingerprint_of_its_lf_copy(self):
         text = definition()

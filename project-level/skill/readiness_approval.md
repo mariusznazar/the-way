@@ -13,8 +13,11 @@ status only after the human's approval is recorded through the project orchestra
    finding of condition f goes back to step 5 (`find_entries.md` beside this file); a finding of
    condition g, or of condition a in "Technology", goes back to step 6 (`technology.md` beside
    this file); a finding of condition a inside a projected entry goes to the skill of its element
-   in projected mode, which completes that entry's wording; any other finding goes back to step 4
-   (`rounds.md` beside this file).
+   in projected mode, which completes that entry's wording; a finding of condition h, a projected
+   decision over the limits of its binding sentences, goes to the skill of decisions in projected
+   mode, which words it as the third paragraph of WAY-05 gives — the part that can change on its
+   own moves into a new projected decision, with no meaning of the other sentences dropped; any
+   other finding goes back to step 4 (`rounds.md` beside this file).
 2. Search the whole foundation once for what the definition and its projected entries touch
    (WAY-118), with what each element's skill adds to the search of the foundation: the entries
    that name an entry the definition projects a change to; an entry that already states what a

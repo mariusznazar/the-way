@@ -25,10 +25,17 @@ The definition follows `project-level/definition_template.md`. The check reports
 - g — "Technology" lists the choices the project needs, each item ending
   `— held by: <PREFIX>-<NN>` or `— projected: <question>`, whose question a heading
   `#### <identifier> — <question>` under "Projected foundation changes" holds; no item still
-  reads `— open`, and the section never reads `none`.
+  reads `— open`, and the section never reads `none`;
+- h — no projected decision, a heading `#### (new) — <question>` or `#### <PREFIX>-<NN> —
+  <question>` under `### Decisions` of "Projected foundation changes", has a paragraph of binding
+  sentences of more than three sentences or 300 words, or binding sentences of more than 600 words
+  in all (WAY-05), the limits and the count of `elements/common/foundation_text.py`, which
+  `foundation_check.py` reports in the entry once a task writes it.
 
 With --before-approval the check leaves out e and the approval record, since the human has not
-approved yet. --fingerprint prints the fingerprint the approval record is to carry, once the
+approved yet, and reports h as a finding. Without it h is a line beginning `listed:`, counted in
+no total and changing no exit code: a definition already approved is not approved again for a
+decision the log holds shorter. --fingerprint prints the fingerprint the approval record is to carry, once the
 structure holds. Exit codes: 0 nothing found, 1 findings, 2 the call or the file is wrong. The
 check decides neither condition c (the one search of the whole foundation an agent makes at the
 readiness approval) nor what the human approved; no projected entry carries a field of approval.
@@ -43,7 +50,9 @@ from dataclasses import dataclass
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(HERE, "..", "relation-model"))
+sys.path.insert(0, os.path.join(HERE, "..", "elements", "common"))
 from fingerprint import fingerprint  # noqa: E402
+from foundation_text import ENTRY_LIMIT, binding, excess  # noqa: E402
 
 SECTIONS = (
     "Goal",
@@ -79,6 +88,8 @@ TECHNOLOGY_ITEM = re.compile(
 )
 DECISION_IDENTIFIER = re.compile(r"^[A-Z][A-Z0-9]*-\d+$")
 PROJECTED_HEADING = re.compile(r"^#### .+? — (.+?)\s*$")
+DECISIONS = "### Decisions"
+DECISION_HEADING = re.compile(r"^#### (?:\(new\)|[A-Z][A-Z0-9]*-\d+) — \S")
 FIELD = re.compile(r"^- \*\*([^*]+):\*\*")
 MEANING = re.compile(r"^>")
 STATUS = re.compile(
@@ -346,6 +357,49 @@ def check_technology(section, projected_section):
     return findings
 
 
+def projected_decisions(section):
+    """(line number, heading, binding paragraphs) of each decision under `### Decisions` of a
+    section, read as `foundation_check.py` reads an entry: from its heading to the next line that
+    begins with `#`, the binding sentences before its first field, `*Rationale:*` or `*Rejected:*`.
+    A meaning sentence, a line beginning with `>`, ends them too."""
+    found, inside, body = [], False, None
+    for number, line in section.lines:
+        if line.startswith("#"):
+            body = None
+            if line.startswith("### "):
+                inside = line.rstrip() == DECISIONS
+            elif inside and DECISION_HEADING.match(line):
+                body = []
+                found.append((number, line.rstrip(), body))
+        elif body is not None:
+            body.append((number, line))
+    result = []
+    for number, heading, body in found:
+        end = next((i for i, (_, line) in enumerate(body) if MEANING.match(line)), len(body))
+        result.append((number, heading, binding(body[:end])))
+    return result
+
+
+def check_decision_lengths(section):
+    """Condition h: the projected decisions hold the limits of WAY-05 that the foundation check
+    holds the entry to once a task writes it."""
+    findings = []
+    for number, heading, paragraphs in projected_decisions(section):
+        found = [
+            "paragraph %d of its binding sentences has %s" % (index, " and ".join(over))
+            for index, paragraph in enumerate(paragraphs, start=1)
+            if (over := excess(paragraph))
+        ]
+        words = sum(len(paragraph.split()) for paragraph in paragraphs)
+        if words > ENTRY_LIMIT:
+            found.append(
+                "its binding sentences have %d words in all (at most %d)" % (words, ENTRY_LIMIT)
+            )
+        for what in found:
+            findings.append(Finding("h", number, "`%s`: %s" % (heading, what)))
+    return findings
+
+
 def definition_fingerprint(text):
     """The fingerprint of the definition: of its text from the `## Goal` line up to the
     `## Approval record` line, that line left out."""
@@ -397,9 +451,24 @@ def check(text, before_approval=False):
     findings += check_open_questions(by_name[OPEN_QUESTIONS])
     findings += check_candidates(by_name[PROJECTED])
     findings += check_technology(by_name[TECHNOLOGY], by_name[PROJECTED])
+    if before_approval:
+        findings += check_decision_lengths(by_name[PROJECTED])
     if not before_approval:
         findings += check_approval_record(by_name[APPROVAL_RECORD], text)
     return sorted(findings, key=lambda f: f.line)
+
+
+def listed_lines(text):
+    """The lines that report condition h in a definition already approved: no finding, so that a
+    caller that takes the findings of `check` as failures does not take these."""
+    _, sections = split(text)
+    section = next((s for s in sections if s.name == PROJECTED), None)
+    if section is None:
+        return []
+    return [
+        "listed: %s — line %d: %s" % (f.condition, f.line, f.message)
+        for f in check_decision_lengths(section)
+    ]
 
 
 def read(path):
@@ -445,6 +514,9 @@ def main(argv=None):
     findings = check(text, before_approval=args.before_approval)
     for finding in findings:
         print(finding)
+    if not args.before_approval:
+        for line in listed_lines(text):
+            print(line)
     left_out = " (approval record left out: --before-approval)" if args.before_approval else ""
     print(
         "readiness: %s%s"

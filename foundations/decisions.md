@@ -3923,10 +3923,17 @@ record then names the approver and the fingerprint of the definition's sections 
 Projected foundation changes, and no projected entry carries a field of approval. A change to those
 sections after approval goes through the readiness approval again before breakdown relies on it.
 
+A projected decision whose paragraph of binding sentences runs past three sentences or 300 words,
+or whose binding sentences together run past 600 words (WAY-05), blocks the readiness approval too;
+in a definition already approved the readiness check only prints it and leaves its exit code as it
+was.
+
 - **Scope:** project-level
 - **Based on:** none
 - **Relations:** none
-- **Verification:** invariants: project-readiness-check. For the foundation search and human
+- **Verification:** invariants: project-readiness-check. tests: that a projected decision over the
+  limits of WAY-05 is a finding of the check before the approval and only a printed line after it.
+  For the foundation search and human
   approval, an agent compares the work with the decision:
   - complies: the script stops an unfinished candidate table, the agent resolves a collision with
     an existing decision found by the one search at the readiness approval, and the

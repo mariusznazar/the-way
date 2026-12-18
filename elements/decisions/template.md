@@ -124,7 +124,7 @@ A field stays in the template only while someone or something reads it (WAY-05).
 |---|---|
 | number (heading) | references from entries, tests and code (WAY-02); `elements/common/foundation_check.py`, which reports a number the log does not hold |
 | question (heading) | the author and the skill: does the log already answer this question (WAY-19); an agent reading the index of a selection of decisions (WAY-150) |
-| binding sentences | an agent comparing a change with the decision (WAY-12); an agent reading the index of a selection of decisions (WAY-150); the author's search of the foundation (WAY-33); `foundation_check.py`, which compares them with the quotation of each line `decision:` of a test (WAY-02), with those at the base to find a decision a change alters (WAY-12), and counts the sentences and the words of each of their paragraphs, and the words of all of them together, in every decision, reporting an excess as an error in one a change adds or alters, a different division into paragraphs included, and listing it in any other (WAY-05) |
+| binding sentences | an agent comparing a change with the decision (WAY-12); an agent reading the index of a selection of decisions (WAY-150); the author's search of the foundation (WAY-33); `foundation_check.py`, which compares them with the quotation of each line `decision:` of a test (WAY-02), with those at the base to find a decision a change alters (WAY-12), and counts the sentences and the words of each of their paragraphs, and the words of all of them together, in every decision, reporting an excess as an error in one a change adds or alters, a different division into paragraphs included, and listing it in any other (WAY-05); `project-level/readiness_check.py`, which counts the same limits, with the same code, in each decision a project definition projects (WAY-05, WAY-118) |
 | Scope | finding the decisions for a change (WAY-21); the index of a selection of decisions, which gives it beside each (WAY-150); `foundation_check.py`, which reports a part the map does not hold |
 | Based on | the author of a change to a fact or a source, searching for what rests on it (WAY-33); `foundation_check.py`, which reports a fact the foundation does not hold |
 | Relations | an agent meeting two decisions that collide (WAY-25); the author's search of the foundation (WAY-33) |
@@ -147,7 +147,9 @@ A field stays in the template only while someone or something reads it (WAY-05).
   division into paragraphs included, and reports an excess as an error; an older entry over a limit
   meets them when a change next alters it, and until then the script only lists it. It counts a
   sentence as the point on the line `decision:` in "Verification" gives the start of one, and a word
-  as a run of characters between spaces (WAY-05).
+  as a run of characters between spaces (WAY-05). The readiness check of a project definition
+  (`project-level/readiness_check.py`) counts the same limits, with the same code, in each decision
+  a definition projects, and stops the readiness approval at one over a limit (WAY-118).
 - Where a sentence does not fit the decision within these limits, the agent writing the entry moves
   a part that can change on its own, a question of its own ("Changing a decision"), into a new
   decision, which a task's cycle marks `the cycle's`, so that the human sees it at the merge. The
