@@ -352,7 +352,9 @@ Candidates: 3 shown, 2 accepted — 2026-01-01
   `readiness_check.py` counts as `foundation_check.py` does (WAY-05): a paragraph of at most three
   sentences and 300 words, all its paragraphs together at most 600 words. A decision over a limit
   stops the readiness approval; the part that can change on its own moves into a projected
-  decision of its own.
+  decision of its own. A `###` heading that is none of the subsections above, and a `####` heading
+  under `### Decisions` that is no decision heading of the table, are findings too, since a
+  decision under them would pass unmeasured.
 
 A section with no projected entry reads the line and `none`.
 

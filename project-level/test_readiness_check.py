@@ -831,21 +831,67 @@ class DecisionLengths(unittest.TestCase):
             listed[0], r"^listed: h — line \d+: `#### \(new\) — .*4 sentences \(at most 3\)"
         )
 
-    def test_a_heading_that_is_no_decision_heading_is_not_read(self):
+    def test_a_heading_under_decisions_that_is_no_decision_heading_is_a_finding_that_names_it(self):
+        # decision: WAY-344 "A script of the-way that reads a file an agent or a human writes checks that the file holds each field"
+        # invariant: project-readiness-check
+        # A decision under such a heading would pass unmeasured: the dash, the case of `(new)` and
+        # the identifier form are what the template gives (definition_template.md).
         long = sentences(3, 3, 3, 3)
         for heading in (
             "#### Some words",
             "#### (new) —",
             "#### one-workspace-per-document",
-            "##### (new) — Deep?",
+            "#### (new) - Hyphen?",
+            "#### (new) \u2013 En dash?",
+            "#### (New) \u2014 Capital?",
+            "#### D-40 (changed)",
         ):
             with self.subTest(heading=heading):
-                self.assertEqual(lengths(decision_with([long], heading=heading)), [])
+                found = lengths(decision_with([long], heading=heading))
+                self.assertEqual(len(found), 1)
+                self.assertIn("`%s` is no heading the check reads" % heading, found[0][1])
+                self.assertIn("`#### (new) \u2014 <question>`", found[0][1])
 
-    def test_an_entry_outside_the_decisions_subsection_is_not_read(self):
-        entries = "### Invariants\n\n" + decision_with([sentences(3, 3, 3, 3)])
-        text = definition(bodies={"Projected foundation changes": projected(entries)})
-        self.assertEqual([c for c, _ in conditions(text, True)], [])
+    def test_a_deeper_heading_is_no_decision_and_no_finding(self):
+        self.assertEqual(
+            lengths(decision_with([sentences(3, 3, 3, 3)], heading="##### (new) \u2014 Deep?")), []
+        )
+
+    def test_a_subsection_that_is_none_of_the_templates_is_a_finding_that_names_it(self):
+        # decision: WAY-344 "A script of the-way that reads a file an agent or a human writes checks that the file holds each field"
+        # invariant: project-readiness-check
+        for name in ("### Decision", "### decisions", "### Decisions and more"):
+            with self.subTest(name=name):
+                entries = name + "\n\n" + decision_with([sentences(3, 3, 3, 3)])
+                text = definition(bodies={"Projected foundation changes": projected(entries)})
+                found = [m for c, m in conditions(text, True) if c == "h"]
+                self.assertEqual(len(found), 1)
+                self.assertIn("`%s` is no heading the check reads" % name, found[0])
+                self.assertIn("`### Decisions`", found[0])
+
+    def test_the_other_subsections_of_the_template_and_the_working_table_are_no_finding(self):
+        for name in (
+            "### Invariants",
+            "### Glossary",
+            "### Environment facts",
+            "### Part map",
+            "### Candidates in progress",
+        ):
+            with self.subTest(name=name):
+                entries = name + "\n\n" + decision_with([sentences(3, 3, 3, 3)])
+                text = definition(bodies={"Projected foundation changes": projected(entries)})
+                self.assertEqual([c for c, _ in conditions(text, True) if c == "h"], [])
+
+    def test_a_fenced_example_holds_no_heading(self):
+        example = "```markdown\n### Decisions\n\n%s\n```" % decision_with([sentences(3, 3, 3, 3)])
+        text = definition(bodies={"Projected foundation changes": projected(example)})
+        self.assertEqual([c for c, _ in conditions(text, True) if c == "h"], [])
+
+    def test_a_meaning_sentence_above_the_binding_sentences_leaves_them_measured(self):
+        entry = "#### (new) \u2014 Q?\n\n> **Meaning (pl):** Znaczenie.\n\n%s" % sentences(
+            3, 3, 3, 3
+        )
+        self.assertEqual(len(lengths(entry)), 1)
 
     def test_a_definition_without_the_decisions_subsection_has_no_finding(self):
         for entries in ("none", "### Invariants\n\n" + INVARIANT):
@@ -864,6 +910,11 @@ class DecisionLengths(unittest.TestCase):
             sentences(3, 3, 3, 3),
         )
         self.assertEqual(lengths(entry), [])
+
+    def test_many_curly_openers_that_no_mark_closes_are_measured_quickly(self):
+        found = lengths(decision_with(["Word \u201c. " * 100000]))
+        self.assertEqual(len(found), 2)
+        self.assertIn("sentences (at most 3)", found[0][1])
 
     def test_a_decision_with_a_very_long_paragraph_is_measured(self):
         found = lengths(decision_with([sentences(*([2] * 40000))]))
@@ -960,8 +1011,26 @@ class Command(unittest.TestCase):
         )
         code, out, _ = self.run_main(text)
         self.assertEqual(code, 0)
-        self.assertIn("4 sentences (at most 3)", out)
+        self.assertRegex(out, r"(?m)^listed: h \u2014 line \d+: .*4 sentences \(at most 3\)")
+        self.assertNotIn("fail:", out)
         self.assertTrue(out.endswith("readiness: nothing found\n"))
+
+    def test_a_heading_the_check_cannot_read_in_an_approved_definition_is_printed_with_exit_zero(
+        self,
+    ):
+        text = definition(
+            bodies={
+                "Projected foundation changes": projected(
+                    "### Decisions\n\n"
+                    + decision_with([sentences(3, 3, 3, 3)], heading="#### (new) - Hyphen?")
+                )
+            }
+        )
+        code, out, _ = self.run_main(text)
+        self.assertEqual(code, 0)
+        self.assertRegex(
+            out, r"(?m)^listed: h \u2014 line \d+: `#### \(new\) - Hyphen\?` is no heading"
+        )
 
     def test_a_crlf_definition_gives_the_fingerprint_of_its_lf_copy(self):
         text = definition()

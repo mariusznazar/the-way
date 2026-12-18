@@ -129,8 +129,8 @@ that does not exist, `master`. The commit the branch left it from is `git merge-
 branch (the `{fork-point}` of `elements/common/rules.md`); `fork_point` gives it and `at_commit`
 reads a file as that commit holds it, for the checks that compare the foundation with it; both
 stand in `foundation_source.py` beside this file, as the readers of the text of an entry — `blocks`,
-`fields`, `located`, `binding`, `begins_sentence`, `table` and `items`, and the limits of a decision's
-binding sentences with `excess`, which measures a paragraph against them — stand in
+`fields`, `located`, `binding`, `begins_sentence`, `table` and `items`, and the limits of a
+decision's binding sentences with `measures`, which counts them against the limits — stand in
 `foundation_text.py`, which other scripts import through this file. Where
 there is no such branch or no merge base (no remote HEAD, no `main`, no `master`, a shallow history,
 no commit), the base is unknown, and so it is for a file the base lacks or git cannot give as UTF-8
@@ -150,16 +150,15 @@ import tempfile
 
 from foundation_source import at_commit, fork_point, git, read
 from foundation_text import (
-    ENTRY_LIMIT,
     FIELD,
     QUOTED,
     begins_sentence,
     binding,
     blocks,
-    excess,
     fields,
     items,
     located,
+    measures,
     table,
 )
 
@@ -852,16 +851,7 @@ class Foundation:
         for key, body in sorted(self.bodies.items()):
             paragraphs = binding(body)
             changed = before is not None and before.get(key) != paragraphs
-            found = [
-                "paragraph %d of its binding sentences has %s" % (number, " and ".join(over))
-                for number, paragraph in enumerate(paragraphs, start=1)
-                if (over := excess(paragraph))
-            ]
-            words = sum(len(paragraph.split()) for paragraph in paragraphs)
-            if words > ENTRY_LIMIT:
-                found.append(
-                    "its binding sentences have %d words in all (at most %d)" % (words, ENTRY_LIMIT)
-                )
+            found = measures(paragraphs)
             label = "`%s-%02d`" % (self.prefix, key)
             for what in found:
                 if changed:

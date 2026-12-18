@@ -18,6 +18,7 @@ sys.dont_write_bytecode = True
 FIELD = re.compile(r"^- \*\*(.+?):\*\*(?: (.*))?$")
 ITEM = re.compile(r"[^·,\n]+")
 QUOTED = re.compile(r"\"[^\"]*\"|[\u201c\u201e][^\u201d]*\u201d")
+STRAIGHT = re.compile(r"\"[^\"]*\"")
 # The limits of a paragraph of the binding sentences of a decision, and of all of them (WAY-05).
 SENTENCE_LIMIT = 3
 WORD_LIMIT = 300
@@ -90,8 +91,18 @@ def binding(body):
 
 
 def quoted_spans(paragraph):
-    """(start, end) of each passage of the paragraph between quotation marks."""
-    return [match.span() for match in QUOTED.finditer(paragraph)]
+    """(start, end) of each passage of the paragraph between quotation marks, as `QUOTED` finds
+    them one after another. Past the last closing curly mark no curly opener can match, so the
+    search there takes the straight marks alone: an opener that no mark closes is not scanned to
+    the end of the paragraph again for each of its fellows."""
+    spans, position, last = [], 0, paragraph.rfind("\u201d")
+    while position <= len(paragraph):
+        match = (QUOTED if position <= last else STRAIGHT).search(paragraph, position)
+        if not match:
+            break
+        spans.append(match.span())
+        position = match.end()
+    return spans
 
 
 def begins_sentence(paragraph, start, spans=None):
@@ -123,6 +134,23 @@ def excess(paragraph):
         (len(paragraph.split()), "words", WORD_LIMIT),
     )
     return ["%d %s (at most %d)" % (n, name, limit) for n, name, limit in measures if n > limit]
+
+
+def measures(paragraphs):
+    """The measures of the binding sentences of a decision, given as its paragraphs, that stand
+    over their limits (WAY-05): each as `paragraph 2 of its binding sentences has 4 sentences (at
+    most 3)`, and the words of all the paragraphs together over ENTRY_LIMIT."""
+    found = [
+        "paragraph %d of its binding sentences has %s" % (number, " and ".join(over))
+        for number, paragraph in enumerate(paragraphs, start=1)
+        if (over := excess(paragraph))
+    ]
+    words = sum(len(paragraph.split()) for paragraph in paragraphs)
+    if words > ENTRY_LIMIT:
+        found.append(
+            "its binding sentences have %d words in all (at most %d)" % (words, ENTRY_LIMIT)
+        )
+    return found
 
 
 def table(lines, title):
