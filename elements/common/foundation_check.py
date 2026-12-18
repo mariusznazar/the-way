@@ -129,7 +129,8 @@ that does not exist, `master`. The commit the branch left it from is `git merge-
 branch (the `{fork-point}` of `elements/common/rules.md`); `fork_point` gives it and `at_commit`
 reads a file as that commit holds it, for the checks that compare the foundation with it; both
 stand in `foundation_source.py` beside this file, as the readers of the text of an entry — `blocks`,
-`fields`, `located`, `binding`, `begins_sentence`, `table` and `items` — stand in
+`fields`, `located`, `binding`, `begins_sentence`, `table` and `items`, and the limits of a decision's
+binding sentences with `excess`, which measures a paragraph against them — stand in
 `foundation_text.py`, which other scripts import through this file. Where
 there is no such branch or no merge base (no remote HEAD, no `main`, no `master`, a shallow history,
 no commit), the base is unknown, and so it is for a file the base lacks or git cannot give as UTF-8
@@ -149,11 +150,13 @@ import tempfile
 
 from foundation_source import at_commit, fork_point, git, read
 from foundation_text import (
+    ENTRY_LIMIT,
     FIELD,
     QUOTED,
     begins_sentence,
     binding,
     blocks,
+    excess,
     fields,
     items,
     located,
@@ -177,10 +180,6 @@ BASE_FILES = (DECISIONS, INVARIANTS)
 UNKNOWN_BASE = (
     "the commit the branch left the main branch from is not known, so nothing was compared with it"
 )
-# The limits of a paragraph of the binding sentences of a decision, and of all of them (WAY-05).
-SENTENCE_LIMIT = 3
-WORD_LIMIT = 300
-ENTRY_LIMIT = 600
 
 WORDS = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 # An identifier, with what the old form put after it: `@<fingerprint>` or `/<version>`.
@@ -318,19 +317,6 @@ def invariant_entries(lines):
             continue
         found.setdefault(match.group(1), (number, " ".join(binding(body)), entry_fields))
     return found
-
-
-def excess(paragraph):
-    """The measures of a paragraph of binding sentences that stand over their limits, each as
-    `4 sentences (at most 3)` or `301 words (at most 300)`. A sentence begins as `begins_sentence`
-    gives it; a word is a run of characters between spaces."""
-    stops = re.finditer(r"\. ", paragraph)
-    sentences = 1 + sum(begins_sentence(paragraph, stop.end()) for stop in stops)
-    measures = (
-        (sentences, "sentences", SENTENCE_LIMIT),
-        (len(paragraph.split()), "words", WORD_LIMIT),
-    )
-    return ["%d %s (at most %d)" % (n, name, limit) for n, name, limit in measures if n > limit]
 
 
 def entry_texts(lines, level, heading, key=str):

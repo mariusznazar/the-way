@@ -1,20 +1,27 @@
 """The ways `foundation_check.py` reads the text of the entries of a foundation: the blocks a heading
 opens, the fields of a block, the items of a list, the rows of a table and the binding sentences of
-a decision, cut into paragraphs, with the place where a sentence of one begins.
+a decision, cut into paragraphs, with the place where a sentence of one begins, and the limits of
+a paragraph and of all the binding sentences of a decision (WAY-05).
 
-The module is imported by `foundation_check.py`, which reports what the text breaks; the scripts
-that import names from that file get these through it. Importing it runs nothing. It reads no file
-and asks no git.
+The module is imported by `foundation_check.py`, which reports what the text breaks, and by
+`project-level/readiness_check.py`, which reports the same limits in the projected decisions of a
+definition; the scripts that import other names from `foundation_check.py` get these through it.
+Importing it runs nothing. It reads no file and asks no git.
 """
 
 import re
 import sys
+from bisect import bisect_right
 
 sys.dont_write_bytecode = True
 
 FIELD = re.compile(r"^- \*\*(.+?):\*\*(?: (.*))?$")
 ITEM = re.compile(r"[^·,\n]+")
 QUOTED = re.compile(r"\"[^\"]*\"|[\u201c\u201e][^\u201d]*\u201d")
+# The limits of a paragraph of the binding sentences of a decision, and of all of them (WAY-05).
+SENTENCE_LIMIT = 3
+WORD_LIMIT = 300
+ENTRY_LIMIT = 600
 
 
 def blocks(lines, level):
@@ -82,15 +89,40 @@ def binding(body):
     return paragraphs
 
 
-def begins_sentence(paragraph, start):
+def quoted_spans(paragraph):
+    """(start, end) of each passage of the paragraph between quotation marks."""
+    return [match.span() for match in QUOTED.finditer(paragraph)]
+
+
+def begins_sentence(paragraph, start, spans=None):
     """Whether a sentence of the paragraph begins at `start`: at the start of the paragraph, or after
-    a full stop and a space, the full stop standing outside a passage between quotation marks."""
+    a full stop and a space, the full stop standing outside a passage between quotation marks.
+    `spans` is `quoted_spans(paragraph)`, which a caller that asks of many places gives once."""
     if start == 0:
         return True
     stop = start - 2
     if paragraph[stop:start] != ". ":
         return False
-    return not any(match.start() <= stop < match.end() for match in QUOTED.finditer(paragraph))
+    if spans is None:
+        spans = quoted_spans(paragraph)
+    # The passages do not overlap, so the last one that starts at or before the stop is the only
+    # one the stop can stand in.
+    before = bisect_right(spans, (stop, len(paragraph) + 1)) - 1
+    return before < 0 or stop >= spans[before][1]
+
+
+def excess(paragraph):
+    """The measures of a paragraph of binding sentences that stand over their limits, each as
+    `4 sentences (at most 3)` or `301 words (at most 300)`. A sentence begins as `begins_sentence`
+    gives it; a word is a run of characters between spaces."""
+    spans = quoted_spans(paragraph)
+    stops = re.finditer(r"\. ", paragraph)
+    sentences = 1 + sum(begins_sentence(paragraph, stop.end(), spans) for stop in stops)
+    measures = (
+        (sentences, "sentences", SENTENCE_LIMIT),
+        (len(paragraph.split()), "words", WORD_LIMIT),
+    )
+    return ["%d %s (at most %d)" % (n, name, limit) for n, name, limit in measures if n > limit]
 
 
 def table(lines, title):
