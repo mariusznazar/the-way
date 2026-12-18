@@ -3923,10 +3923,17 @@ record then names the approver and the fingerprint of the definition's sections 
 Projected foundation changes, and no projected entry carries a field of approval. A change to those
 sections after approval goes through the readiness approval again before breakdown relies on it.
 
+A projected decision whose paragraph of binding sentences runs past three sentences or 300 words,
+or whose binding sentences together run past 600 words (WAY-05), blocks the readiness approval too;
+in a definition already approved the readiness check only prints it and leaves its exit code as it
+was.
+
 - **Scope:** project-level
 - **Based on:** none
 - **Relations:** none
-- **Verification:** invariants: project-readiness-check. For the foundation search and human
+- **Verification:** invariants: project-readiness-check. tests: that a projected decision over the
+  limits of WAY-05 is a finding of the check before the approval and only a printed line after it.
+  For the foundation search and human
   approval, an agent compares the work with the decision:
   - complies: the script stops an unfinished candidate table, the agent resolves a collision with
     an existing decision found by the one search at the readiness approval, and the
@@ -3941,13 +3948,19 @@ sections after approval goes through the readiness approval again before breakdo
 *Rationale:* a warning lets a later step guess precisely what definition was meant to settle;
 blocking exposes the missing answer while the person who can give it is present. The fingerprint
 shows which wording was approved. Once every projected entry is written, one search sees them all
-and the definition's own text; the approval record approves them together.
+and the definition's own text; the approval record approves them together. A decision over the
+limits of WAY-05 stops only the approval to come, since a definition already approved may hold it
+longer than the log keeps it once a task writes it, and the foundation check stops it there.
 *Rejected:* a final checklist that only warns — it cannot prevent an unfinished search from
 passing; an approval without a content fingerprint — later edits would still look approved; a
 search of the whole foundation when the candidates are named and for each projected entry as well
 as at the readiness approval — it repeats that search on wording not yet
 settled; *Approved by* in each
-projected decision — it repeats the approval record.
+projected decision — it repeats the approval record; stopping a definition already approved for a
+projected decision over the limits of WAY-05 — every approved definition that holds one goes
+through the readiness approval again for a decision the log keeps shorter, no cost to the product
+known; a warning that leaves the result of the approval as it is — the final checklist that only
+warns.
 
 ### WAY-126 — How does a projected entry enter the foundation?
 

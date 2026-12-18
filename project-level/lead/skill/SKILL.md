@@ -46,7 +46,8 @@ the path of its `SKILL.md`, so that no personal skill of the same name stands in
   `python -B <the-way>/project-level/readiness_check.py <definition>`
   and `python -B <the-way>/project-level/plan_check.py <plan>` on the original whole files and read
   their reports. A draft, finding, unreadable source or failed command is an obstacle, never
-  agreement. Verify the definition's approved Status and actual human approval record as well;
+  agreement; a line beginning `listed:` is no finding. Verify the definition's approved Status and
+  actual human approval record as well;
   fingerprint/check agreement alone does not establish approval. A changed definition follows
   step 5 below; ordinary plan findings return to its
   owning workflow, not a task-body repair.

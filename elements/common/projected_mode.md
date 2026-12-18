@@ -22,8 +22,9 @@ differences, and each element's skill adds its own:
 - Step 4.3: write the entry under "Projected foundation changes" of the definition, in the
   subsection of its kind and with the heading `project-level/definition_template.md` gives,
   followed by its meaning sentence; write nothing into `foundations/`. Run no foundation check, and
-  tell the human that no script checked the entry: the check runs in the task that writes the entry
-  into the foundation.
+  tell the human that no script checked the entry, save the length of a projected decision's
+  binding sentences, which `project-level/readiness_check.py` counts at the readiness approval:
+  the check of the rest runs in the task that writes the entry into the foundation.
 - Step 4.4: what follows from the entry is another projected entry, or, where it cannot be written
   before the code exists, an open question of the definition with its place of resolution. Where
   `find-foundation-entries` called the skill, report what follows to it, which adds it to its

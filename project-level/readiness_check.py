@@ -25,13 +25,23 @@ The definition follows `project-level/definition_template.md`. The check reports
 - g — "Technology" lists the choices the project needs, each item ending
   `— held by: <PREFIX>-<NN>` or `— projected: <question>`, whose question a heading
   `#### <identifier> — <question>` under "Projected foundation changes" holds; no item still
-  reads `— open`, and the section never reads `none`.
+  reads `— open`, and the section never reads `none`;
+- h — no projected decision, a heading `#### (new) — <question>` or `#### <PREFIX>-<NN> —
+  <question>` under `### Decisions` of "Projected foundation changes", has a paragraph of binding
+  sentences of more than three sentences or 300 words, or binding sentences of more than 600 words
+  in all (WAY-05), the limits and the count of `elements/common/foundation_text.py`, which
+  `foundation_check.py` reports in the entry once a task writes it; and no `###` heading there is
+  none of the template's subsections, and no other line under `### Decisions` that begins with `#`
+  is no decision heading, since a decision under such a heading would pass unmeasured.
 
 With --before-approval the check leaves out e and the approval record, since the human has not
-approved yet. --fingerprint prints the fingerprint the approval record is to carry, once the
-structure holds. Exit codes: 0 nothing found, 1 findings, 2 the call or the file is wrong. The
-check decides neither condition c (the one search of the whole foundation an agent makes at the
-readiness approval) nor what the human approved; no projected entry carries a field of approval.
+approved yet, and reports h as a finding. Without it h is a line beginning `listed:`, counted in
+no total and changing no exit code: a definition already approved is not approved again for a
+decision the log holds shorter. --fingerprint prints the fingerprint the approval record is to
+carry, once the structure holds. Exit codes: 0 nothing found, 1 findings, 2 the call or the file
+is wrong. The check decides neither condition c (the one search of the whole foundation an agent
+makes at the readiness approval) nor what the human approved; no projected entry carries a field of
+approval.
 """
 
 import argparse
@@ -43,7 +53,9 @@ from dataclasses import dataclass
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(HERE, "..", "relation-model"))
+sys.path.insert(0, os.path.join(HERE, "..", "elements", "common"))
 from fingerprint import fingerprint  # noqa: E402
+from foundation_text import binding, measures  # noqa: E402
 
 SECTIONS = (
     "Goal",
@@ -79,6 +91,14 @@ TECHNOLOGY_ITEM = re.compile(
 )
 DECISION_IDENTIFIER = re.compile(r"^[A-Z][A-Z0-9]*-\d+$")
 PROJECTED_HEADING = re.compile(r"^#### .+? — (.+?)\s*$")
+DECISIONS = "### Decisions"
+DECISION_HEADING = re.compile(r"^#### (?:\(new\)|[A-Z][A-Z0-9]*-\d+) — \S")
+SUBSECTIONS = tuple(
+    "### " + name
+    for name in ("Decisions", "Invariants", "Glossary", "Environment facts", "Part map")
+)
+SUBSECTION_FORM = "one of " + ", ".join("`%s`" % name for name in SUBSECTIONS)
+DECISION_FORM = "`#### (new) — <question>` or `#### <PREFIX>-<NN> — <question>`"
 FIELD = re.compile(r"^- \*\*([^*]+):\*\*")
 MEANING = re.compile(r"^>")
 STATUS = re.compile(
@@ -346,6 +366,54 @@ def check_technology(section, projected_section):
     return findings
 
 
+def read_decisions(section):
+    """The projected decisions of a section and the headings that keep one from being read.
+
+    Returns (line number, heading, binding paragraphs) of each decision under `### Decisions`,
+    read as `foundation_check.py` reads an entry: from its heading to the next line that begins
+    with `#`, the binding sentences before its first field, `*Rationale:*` or `*Rejected:*`, a
+    meaning sentence (a line beginning with `>`) left out; and (line number, heading, what it
+    should read) of each `###` heading that is none of the template's subsections and each other
+    line under `### Decisions` that begins with `#` and is no decision heading. A line inside a
+    fenced block is never a heading."""
+    decisions, odd, inside, body, fenced = [], [], False, None, False
+    for number, line in section.lines:
+        if FENCE.match(line):
+            fenced = not fenced
+        heading = None if fenced else line.startswith("#")
+        if not heading:
+            if body is not None and not MEANING.match(line):
+                body.append((number, line))
+            continue
+        body = None
+        if line.startswith("### "):
+            inside = line.rstrip() == DECISIONS
+            if line.rstrip() not in SUBSECTIONS and line.rstrip() != WORKING_TABLE:
+                odd.append((number, line.rstrip(), SUBSECTION_FORM))
+        elif inside:
+            if DECISION_HEADING.match(line):
+                body = []
+                decisions.append((number, line.rstrip(), body))
+            else:
+                odd.append((number, line.rstrip(), DECISION_FORM))
+    return [(number, heading, binding(body)) for number, heading, body in decisions], odd
+
+
+def check_projected_decisions(section):
+    """Condition h: a decision that is read holds the limits of WAY-05 that the foundation check
+    holds the entry to once a task writes it, and a heading that keeps a decision from being read
+    is a finding, since the decision would pass unmeasured (WAY-344)."""
+    decisions, odd = read_decisions(section)
+    findings = [
+        Finding("h", number, "`%s` is no heading the check reads: it reads %s" % (heading, form))
+        for number, heading, form in odd
+    ]
+    for number, heading, paragraphs in decisions:
+        for what in measures(paragraphs):
+            findings.append(Finding("h", number, "`%s`: %s" % (heading, what)))
+    return findings
+
+
 def definition_fingerprint(text):
     """The fingerprint of the definition: of its text from the `## Goal` line up to the
     `## Approval record` line, that line left out."""
@@ -397,9 +465,24 @@ def check(text, before_approval=False):
     findings += check_open_questions(by_name[OPEN_QUESTIONS])
     findings += check_candidates(by_name[PROJECTED])
     findings += check_technology(by_name[TECHNOLOGY], by_name[PROJECTED])
+    if before_approval:
+        findings += check_projected_decisions(by_name[PROJECTED])
     if not before_approval:
         findings += check_approval_record(by_name[APPROVAL_RECORD], text)
     return sorted(findings, key=lambda f: f.line)
+
+
+def listed_lines(text):
+    """The lines that report condition h in a definition already approved: no finding, so that a
+    caller that takes the findings of `check` as failures does not take these."""
+    _, sections = split(text)
+    section = next((s for s in sections if s.name == PROJECTED), None)
+    if section is None:
+        return []
+    return [
+        "listed: %s — line %d: %s" % (f.condition, f.line, f.message)
+        for f in check_projected_decisions(section)
+    ]
 
 
 def read(path):
@@ -445,6 +528,9 @@ def main(argv=None):
     findings = check(text, before_approval=args.before_approval)
     for finding in findings:
         print(finding)
+    if not args.before_approval:
+        for line in listed_lines(text):
+            print(line)
     left_out = " (approval record left out: --before-approval)" if args.before_approval else ""
     print(
         "readiness: %s%s"

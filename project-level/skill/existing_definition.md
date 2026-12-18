@@ -7,7 +7,8 @@ definition.
   "Projected foundation changes" means step 5 (`find_entries.md` beside this file) is under way,
   and an item of "Technology" ending `— open` that step 6 (`technology.md` beside this file) is. A
   definition whose status reads `approved` is checked first:
-  `python -B <the-way>/project-level/readiness_check.py <definition>`. A finding that its
+  `python -B <the-way>/project-level/readiness_check.py <definition>`; a line beginning `listed:`
+  is no finding. A finding that its
   fingerprint no longer matches means the definition changed after the
   readiness approval, and it goes
   through step 7 (`readiness_approval.md` beside this file) again.

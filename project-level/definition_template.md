@@ -79,7 +79,7 @@ the title where the place of the definition asks for one.
 | Status | When |
 |---|---|
 | `definition — open: <sections>` | some section above the approval record still holds `TODO`, or the step that settles the technology has not ended |
-| `awaiting approval` | `readiness_check.py --before-approval` reports nothing: no section above the approval record holds a `TODO` it counts as a gap |
+| `awaiting approval` | `readiness_check.py --before-approval` reports nothing: no section above the approval record holds a `TODO` it counts as a gap, no projected decision runs past the limits of its binding sentences, and no heading under which the check cannot read a decision stands in the section |
 | `approved YYYY-MM-DD` | the approval record is written |
 
 ## Every section, and the words `none` and `TODO`
@@ -346,8 +346,15 @@ Candidates: 3 shown, 2 accepted — 2026-01-01
   a source, a verification, the parts, the links, each a line `- **<Field>:** …` with the indented
   lines that continue it — may read `TODO`, as may a meaning sentence; the task that writes the
   entry into the foundation completes those fields, and `elements/common/foundation_check.py`
-  checks the entry there. `TODO` anywhere else in the section is a gap
+  checks the rest of the entry there. `TODO` anywhere else in the section is a gap
   (WAY-118).
+- The binding sentences of a projected decision keep the limits of a decision of the log, which
+  `readiness_check.py` counts as `foundation_check.py` does (WAY-05): a paragraph of at most three
+  sentences and 300 words, all its paragraphs together at most 600 words. A decision over a limit
+  stops the readiness approval; the part that can change on its own moves into a projected
+  decision of its own. A `###` heading that is none of the subsections above, and any other line
+  under `### Decisions` that begins with `#` and is no decision heading of the table, are findings
+  too, since a decision under them would pass unmeasured.
 
 A section with no projected entry reads the line and `none`.
 
