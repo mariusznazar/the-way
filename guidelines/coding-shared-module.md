@@ -12,6 +12,8 @@ Before adding or changing a file of the kind `shared-module`: a module that othe
 | File | Status | Decision |
 |---|---|---|
 | `relation-model/fingerprint.py` | `exemplar` | WAY-391 |
+| `elements/common/foundation_text.py` | `copy` | — |
+| `elements/common/command_line.py` | `copy` | — |
 
 ## Rules
 

@@ -18,7 +18,8 @@ sys.dont_write_bytecode = True
 FIELD = re.compile(r"^- \*\*(.+?):\*\*(?: (.*))?$")
 ITEM = re.compile(r"[^·,\n]+")
 QUOTED = re.compile(r"\"[^\"]*\"|[\u201c\u201e][^\u201d]*\u201d")
-STRAIGHT = re.compile(r"\"[^\"]*\"")
+OPENER = re.compile(r"[\"\u201c\u201e]")
+CLOSERS = {'"': '"', "\u201c": "\u201d", "\u201e": "\u201d"}
 # The limits of a paragraph of the binding sentences of a decision, and of all of them (WAY-05).
 SENTENCE_LIMIT = 3
 WORD_LIMIT = 300
@@ -92,16 +93,20 @@ def binding(body):
 
 def quoted_spans(paragraph):
     """(start, end) of each passage of the paragraph between quotation marks, as `QUOTED` finds
-    them one after another. Past the last closing curly mark no curly opener can match, so the
-    search there takes the straight marks alone: an opener that no mark closes is not scanned to
-    the end of the paragraph again for each of its fellows."""
-    spans, position, last = [], 0, paragraph.rfind("\u201d")
-    while position <= len(paragraph):
-        match = (QUOTED if position <= last else STRAIGHT).search(paragraph, position)
-        if not match:
-            break
-        spans.append(match.span())
-        position = match.end()
+    them one after another. Each opener looks for its closer once, at the next closing mark after
+    it, and a kind of closer that is missing once is missing for every opener after it, so the
+    time grows with the length of the paragraph in every case."""
+    spans, position, missing = [], 0, set()
+    while opener := OPENER.search(paragraph, position):
+        start = opener.start()
+        closer = CLOSERS[opener.group()]
+        end = -1 if closer in missing else paragraph.find(closer, start + 1)
+        if end < 0:
+            missing.add(closer)
+            position = start + 1
+        else:
+            spans.append((start, end + 1))
+            position = end + 1
     return spans
 
 

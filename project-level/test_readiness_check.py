@@ -852,10 +852,20 @@ class DecisionLengths(unittest.TestCase):
                 self.assertIn("`%s` is no heading the check reads" % heading, found[0][1])
                 self.assertIn("`#### (new) \u2014 <question>`", found[0][1])
 
-    def test_a_deeper_heading_is_no_decision_and_no_finding(self):
-        self.assertEqual(
-            lengths(decision_with([sentences(3, 3, 3, 3)], heading="##### (new) \u2014 Deep?")), []
-        )
+    def test_a_line_beginning_with_a_hash_under_decisions_is_a_finding_that_names_it(self):
+        # decision: WAY-344 "A script of the-way that reads a file an agent or a human writes checks that the file holds each field"
+        # invariant: project-readiness-check
+        # A level-five heading, a heading with no space after the hashes and a level-one line in
+        # an entry each keep the decision from being read as the template's form gives it.
+        long = sentences(3, 3, 3, 3)
+        for heading in ("##### (new) \u2014 Deep?", "####(new) \u2014 No space?"):
+            with self.subTest(heading=heading):
+                found = lengths(decision_with([long], heading=heading))
+                self.assertEqual(len(found), 1)
+                self.assertIn("`%s` is no heading the check reads" % heading, found[0][1])
+        found = lengths(decision_with([sentences(3), "# A level-one line", long]))
+        self.assertEqual(len(found), 1)
+        self.assertIn("`# A level-one line` is no heading the check reads", found[0][1])
 
     def test_a_subsection_that_is_none_of_the_templates_is_a_finding_that_names_it(self):
         # decision: WAY-344 "A script of the-way that reads a file an agent or a human writes checks that the file holds each field"
@@ -913,6 +923,11 @@ class DecisionLengths(unittest.TestCase):
 
     def test_many_curly_openers_that_no_mark_closes_are_measured_quickly(self):
         found = lengths(decision_with(["Word \u201c. " * 100000]))
+        self.assertEqual(len(found), 2)
+        self.assertIn("sentences (at most 3)", found[0][1])
+
+    def test_a_closing_mark_before_many_openers_that_none_closes_is_measured_quickly(self):
+        found = lengths(decision_with(["\u201d " + "Word \u201c. " * 100000]))
         self.assertEqual(len(found), 2)
         self.assertIn("sentences (at most 3)", found[0][1])
 

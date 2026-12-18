@@ -28,6 +28,11 @@ class QuotedSpans(unittest.TestCase):
         text = "\u201ca \u201cb\u201d c"
         self.assertEqual(foundation_text.quoted_spans(text), [(0, 6)])
 
+    def test_a_stray_closer_before_the_openers_ends_no_passage_and_costs_no_square(self):
+        self.assertEqual(foundation_text.quoted_spans("\u201d a \u201c b \u201e c"), [])
+        many = "\u201d" + " Word \u201c. " * 100000
+        self.assertEqual(foundation_text.quoted_spans(many), [])
+
     def test_a_straight_passage_after_the_last_curly_closer_is_found(self):
         text = '\u201ca\u201d x "b. c" y'
         self.assertEqual(foundation_text.quoted_spans(text), [(0, 3), (6, 12)])

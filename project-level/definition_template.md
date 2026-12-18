@@ -79,7 +79,7 @@ the title where the place of the definition asks for one.
 | Status | When |
 |---|---|
 | `definition — open: <sections>` | some section above the approval record still holds `TODO`, or the step that settles the technology has not ended |
-| `awaiting approval` | `readiness_check.py --before-approval` reports nothing: no section above the approval record holds a `TODO` it counts as a gap, and no projected decision runs past the limits of its binding sentences |
+| `awaiting approval` | `readiness_check.py --before-approval` reports nothing: no section above the approval record holds a `TODO` it counts as a gap, no projected decision runs past the limits of its binding sentences, and no heading under which the check cannot read a decision stands in the section |
 | `approved YYYY-MM-DD` | the approval record is written |
 
 ## Every section, and the words `none` and `TODO`
@@ -352,9 +352,9 @@ Candidates: 3 shown, 2 accepted — 2026-01-01
   `readiness_check.py` counts as `foundation_check.py` does (WAY-05): a paragraph of at most three
   sentences and 300 words, all its paragraphs together at most 600 words. A decision over a limit
   stops the readiness approval; the part that can change on its own moves into a projected
-  decision of its own. A `###` heading that is none of the subsections above, and a `####` heading
-  under `### Decisions` that is no decision heading of the table, are findings too, since a
-  decision under them would pass unmeasured.
+  decision of its own. A `###` heading that is none of the subsections above, and any other line
+  under `### Decisions` that begins with `#` and is no decision heading of the table, are findings
+  too, since a decision under them would pass unmeasured.
 
 A section with no projected entry reads the line and `none`.
 

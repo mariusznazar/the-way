@@ -31,8 +31,8 @@ The definition follows `project-level/definition_template.md`. The check reports
   sentences of more than three sentences or 300 words, or binding sentences of more than 600 words
   in all (WAY-05), the limits and the count of `elements/common/foundation_text.py`, which
   `foundation_check.py` reports in the entry once a task writes it; and no `###` heading there is
-  none of the template's subsections, and no `####` heading under `### Decisions` is no decision
-  heading, since a decision under such a heading would pass unmeasured.
+  none of the template's subsections, and no other line under `### Decisions` that begins with `#`
+  is no decision heading, since a decision under such a heading would pass unmeasured.
 
 With --before-approval the check leaves out e and the approval record, since the human has not
 approved yet, and reports h as a finding. Without it h is a line beginning `listed:`, counted in
@@ -373,9 +373,9 @@ def read_decisions(section):
     read as `foundation_check.py` reads an entry: from its heading to the next line that begins
     with `#`, the binding sentences before its first field, `*Rationale:*` or `*Rejected:*`, a
     meaning sentence (a line beginning with `>`) left out; and (line number, heading, what it
-    should read) of each `###` heading that is none of the template's subsections and each `####`
-    heading under `### Decisions` that is no decision heading. A line inside a fenced block is
-    never a heading."""
+    should read) of each `###` heading that is none of the template's subsections and each other
+    line under `### Decisions` that begins with `#` and is no decision heading. A line inside a
+    fenced block is never a heading."""
     decisions, odd, inside, body, fenced = [], [], False, None, False
     for number, line in section.lines:
         if FENCE.match(line):
@@ -390,7 +390,7 @@ def read_decisions(section):
             inside = line.rstrip() == DECISIONS
             if line.rstrip() not in SUBSECTIONS and line.rstrip() != WORKING_TABLE:
                 odd.append((number, line.rstrip(), SUBSECTION_FORM))
-        elif line.startswith("#### ") and inside:
+        elif inside:
             if DECISION_HEADING.match(line):
                 body = []
                 decisions.append((number, line.rstrip(), body))

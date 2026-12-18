@@ -13,9 +13,11 @@ because a project definition is a source.
 - Whenever an approved definition is used, run
   `python -B <the-way>/project-level/readiness_check.py <definition>` before relying on its
   approval; a finding returns to `define-project`. A line beginning `listed:` is no finding: it
-  names a projected decision over the limits of WAY-05. Where the task being refined is to write
+  names a projected decision over the limits of WAY-05, or a heading under which the check cannot
+  read a decision, so that its length is not measured. Where the task being refined is to write
   that decision, put the line's heading and measure under *Questions carried to cycle* of its
-  document as a decision to divide by the third paragraph of WAY-05.
+  document, a decision over a limit as one to divide by the third paragraph of WAY-05, and a
+  heading the check cannot read as one to correct before the decision is written.
 
 Read the product root `AGENTS.md` section `## Backlog` to find the task system, as
 `project-level/backlog_place.md` gives. Check whether it can hold the whole document. If it holds
