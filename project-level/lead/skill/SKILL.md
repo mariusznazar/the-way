@@ -53,7 +53,8 @@ the path of its `SKILL.md`, so that no personal skill of the same name stands in
   owning workflow, not a task-body repair.
 - Inspect existing `.runs/project-refinement/<task-name>.md` files for this plan. Verify each
   header's repository/plan/task identity before reuse; a same-named task from another plan must
-  not be overwritten. Read all turns and source identities, pending human answers, final
+  not be overwritten. Read each as the paragraph on resumption of
+  `conversation_template.md` gives, and from it the source identities, pending human answers, final
   acceptance and next actor. Resume the recorded actor; an interrupted write is unfinished work.
   Reconcile an interrupted final acceptance by step 4, not by inferring agreement from a status.
   Recover a pending readiness approval of the definition or plan recheck before permitting
@@ -149,7 +150,9 @@ the path of its `SKILL.md`, so that no personal skill of the same name stands in
    and retain file:line/revision separately. Missing/conflicting sources stay unresolved.
    Resume that round's sole answerer for later answering turns; if a session interruption needs
    a replacement, recover from files and retire the previous writer before dispatching it.
-3. Read the files to assemble one round package: unanswered questions, complete candidate tables
+3. Read the files to assemble one round package: unanswered questions, each with its full material,
+   a question the last refiner's turn does not write in full taken from its newest version, found as
+   the paragraph on resumption of `conversation_template.md` gives (WAY-427), complete candidate tables
    for Settlements to record, Human-action placement, complete wording proposals, and every
    document quotation answer as question, full quotation and source (WAY-155). Keep code facts
    separately identified. Preserve the answerer's canonical question and affected tasks so an
@@ -209,7 +212,9 @@ do not repeat an already settled human choice unless its meaning or source chang
   missing writes, the line's among them, only if that acceptance still applies and the readiness
   checks still hold. A changed body needs renewed
   acceptance, not a reconstructed approval.
-- Before deleting the exact conversation file, verify all resolved answers, original sources,
+- Before deleting the exact conversation file, read from its list of headings the newest version of
+  every question, every `### Answers` section and every `### Human answers` section, as the section
+  "Acceptance and cleanup" of `conversation_template.md` gives, and verify all resolved answers, original sources,
   the ways the human did not choose, accepted candidate meanings and required information survive
   in the task document (WAY-134); canonical
   answers must survive in every affected task and no remaining conversation may need an answer

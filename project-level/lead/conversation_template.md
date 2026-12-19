@@ -45,12 +45,41 @@ canonical with its affected tasks, as for a question. Keep distinct scopes separ
 answer itself, its original source and its ways not chosen into every affected task, not only a
 link to this file.
 
-On resumption, read the header and all turns, check source revisions and pending human material,
-then continue from the recorded next actor. An unfinished write, missing source/capability,
-changed answer or conflicting source is visible unfinished work, never inferred approval. Reopen
-an affected question when its source no longer holds. A human-struck quotation cannot be reused
-as a settled answer. No source or child capability means a concrete obstacle/request with what
-will resolve it, not a fabricated settlement or nested dispatch.
+A refiner's turn writes in full only the questions that are new and those in which any field
+changes, the field *Answer review* included (WAY-427). Every other question of the conversation,
+open or settled, it names in one line with its ID and the number of the turn that holds its newest
+version in full, such as `Q10 — unchanged, newest version in Turn 5`, and gives that line no
+heading of its own. The newest version of a question is its last heading in the file, wherever that
+stands.
+
+On resumption, by whichever agent takes up the file, read these parts and not the whole file
+(WAY-426):
+
+- the header;
+- the whole turns from the last refiner's turn to the end of the file, or the whole file where no
+  refiner's turn stands yet;
+- every section `### Human answers` of the file;
+- for each question the last refiner's turn does not write in full, its newest version and every
+  section `### Answers` in the turns after that version (a conversation written before this rule
+  keeps the answering agent's answers in such sections);
+- an earlier part only where the text read points to it, by turn number, question ID or line. Read
+  no older version of a question that a newer one replaced.
+
+Find these ranges from the file's lines that begin with a heading mark or with `Actor:`, listed with
+their line numbers, for example `rg -n '^(#{1,4} |Actor: )' <file>`, and read chosen line ranges. Do
+not search the file by its content: its lines run to several thousand characters. The last refiner's
+turn is the last turn whose `Actor:` line says refiner. No script and no list of turns in the
+header stand in for this listing.
+
+Then check source revisions and pending human material, and continue from the recorded next actor.
+An unfinished write, missing source/capability, changed answer or conflicting source is visible
+unfinished work, never inferred approval. Reopen an affected question when its source no longer
+holds. A human-struck quotation cannot be reused as a settled answer. In the range read, an
+unfinished write shows in the last turn; a pending or struck answer in the newest version of a
+question (*Answer review*) and in the sections `### Human answers`; the source of an answer in the
+*Source* field of the newest version of its question. No source or child capability means a
+concrete obstacle/request with what will resolve it, not a fabricated settlement or nested
+dispatch.
 
 ## Fillable file
 
@@ -149,7 +178,10 @@ remains unmet.
 
 Before removing this exact file, verify that all resolved answers and original sources, the ways
 the human did not choose, accepted candidate meanings and necessary task information live in the
-task document. Verify transfer of
+task document. Read for this more than a resumption reads, since the removal cannot be undone and a
+conversation written before WAY-426 may hold an answer only in an older `### Answers` section: from
+the list of headings, the newest version of every question of the conversation, every section
+`### Answers` and every section `### Human answers`. Verify transfer of
 canonical answers into every affected task and that no surviving conversation relies on an
 answer available only here. Delete only this conversation, never sweep its directory. If transfer
 is incomplete, resume a refiner first. After interruption, reconcile the recorded acceptance,
