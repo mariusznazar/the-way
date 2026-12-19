@@ -1,0 +1,10 @@
+# Handoff — the fix of a review's findings, `make-change`
+
+You are the one author, resumed. Variant: "the fix of a review's findings". Worktree `the root of the task's worktree`, branch `task/rejected-ways-and-rule-reasons`, reviewed head `4e88c184`. Method: `task-cycle/change/SKILL.md` (the variant's section; read a file it names only when its step comes).
+
+Findings file: `.runs/task-cycles/rejected-ways-and-rule-reasons/reports/fix-1-findings.md` (five blocking findings I1-I5, then Minor M1-M3 of the review of the whole change, which are fixed too). Fix all of them in one fix, or answer with evidence a finding you hold wrong. Notes:
+- I3: keep WAY-05: either state the whole-field clause within the 600-word budget in WAY-134's binding sentences (together with I1's narrowing of "only", which must keep the old meaning that derived ways never enter), or split the rule into a new decision marked `the cycle's` as `elements/decisions/skill/SKILL.md` and WAY-05 give. Choose the smaller reversible one and say why in the report.
+- I5: the place for the questions about reasons is in `task-cycle/skill/request_template.md`; make the smallest change that gives the question a place that does not block the request (read the file whole first), and mention it as a change outside the first commit's files. Keep it consistent with WAY-29's existing treatment of a human's decision.
+- Run `python -B elements/common/foundation_check.py` and the tests of the directories you touch (`python -B gate/run_tests.py <dir>`), and a request-template test if one exists. Commit by path, English message. Do not run the whole gate. Do not start the return step yet.
+- Working copies in `.runs/author-fix/` only, removed before you return.
+Report: `.runs/task-cycles/rejected-ways-and-rule-reasons/reports/author-fix-report.md` (input of `task-cycle/remarks_check.py`), with commands and exit codes, **Unread material**, **Searches not found or unclear**, **Defects left uncorrected**, **Other places that state what changed**.
