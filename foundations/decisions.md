@@ -1215,6 +1215,42 @@ that meets it; letting only the task exclude an entry, not its spec — where a 
 entry for each of several choices, the cycle writes a decision for every one of them and the log
 grows.
 
+### WAY-428 — What does the *Rejected* of a decision hold when its sentences have different sources?
+
+The *Rejected* of a decision follows the source of each of its sentences, not the mark of its entry:
+a change to a decision keeps the ways its *Rejected* holds for the sentences the change leaves, and
+a sentence the change rewrites keeps its ways as WAY-07 gives. A sentence the change writes from a
+row of a task's *Settlements to record* adds the ways not chosen that the row's source keeps, as
+WAY-134 gives for a decision written from a row, and a sentence the cycle writes on its own adds a
+line saying that what was weighed for it is `unknown`, unless the ways move to it with a part of
+another entry or a statement of the human names the ways weighed, which then stand. A new entry made
+of rows and of the cycle's own sentences takes the same mix, only an entry the cycle writes whole on
+its own takes `unknown` for the whole field, and a way the writer derives never enters it.
+
+- **Scope:** decisions, task-cycle
+- **Based on:** none
+- **Relations:** narrows WAY-134 · derives from WAY-07
+- **Verification:** an agent compares the change with the decision:
+  - complies: a sentence added to a current decision from a row adds the ways that row's source
+    keeps, and the ways held for the other sentences stay; a sentence the cycle adds on its own adds
+    the line `unknown` beside the ways held; a new entry of two rows and a sentence of the
+    cycle's own holds the ways of the rows and the line `unknown` for that sentence; an entry the
+    cycle writes whole on its own reads `unknown`;
+  - violates: a decision changed in one sentence takes `unknown` for the whole field; a sentence
+    written from a row gets no ways of its row's source, or ways the writer derived; a new entry of
+    rows and of the cycle's own sentences reads `unknown` as a whole.
+- **Origin:** none
+
+*Rationale:* the mark `the cycle's` says who wrote an entry, not whose word each sentence carries,
+and a cycle that reads the mark alone settles the field of a changed decision one way in one cycle
+and another in the next, so the field follows the source of each sentence. A way the human weighed
+for a sentence outlives the change only in the field, and `unknown` for a sentence nobody weighed
+keeps the reader from taking the other ways for all that was weighed.
+*Rejected:* a rule of rejected ways only for a change of one sentence of an existing decision — a
+new entry of rows and of the cycle's own sentences would take `unknown` for the whole field, and the
+case came up in two cycles; the old ways kept when the change leaves untouched the question they
+answer — it leaves open whether the ways of the new sentence's row are added.
+
 ## Accepting and applying decisions
 
 Who accepts a decision and from when it binds, what a decision is to refinement, what settles a
@@ -5899,34 +5935,6 @@ options by the cycle from the practice's source, WAY-100 prevailing — a part n
 reads as one the human refused, and the human merging does not read the *Rejected* of an entry; the
 two rules left with no precedence — each cycle reads the collision as it can, and the next row that
 adopts a practice meets it again.
-
-### WAY-428 — What does the *Rejected* of a decision hold when its sentences have different sources?
-
-The *Rejected* of a decision follows the source of each of its sentences, not the mark of its entry: a change to a decision keeps the ways its *Rejected* holds for the sentences the change leaves, and a sentence the change rewrites keeps its ways as WAY-07 gives. A sentence the change writes from a row of a task's *Settlements to record* adds the ways not chosen that the row's source keeps, as WAY-134 gives for a decision written from a row, and a sentence the cycle writes on its own adds a line saying that what was weighed for it is `unknown`, unless the ways move to it with a part of another entry or a statement of the human names the ways weighed, which then stand. A new entry made of rows and of the cycle's own sentences takes the same mix, only an entry the cycle writes whole on its own takes `unknown` for the whole field, and a way the writer derives never enters it.
-
-- **Scope:** decisions, task-cycle
-- **Based on:** none
-- **Relations:** narrows WAY-134 · derives from WAY-07
-- **Verification:** an agent compares the change with the decision:
-  - complies: a sentence added to a current decision from a row adds the ways that row's source
-    keeps, and the ways held for the other sentences stay; a sentence the cycle adds on its own adds
-    the line `unknown` beside the ways held; a new entry of two rows and a sentence of the cycle's own
-    holds the ways of the rows and the line `unknown` for that sentence; an entry the cycle writes
-    whole on its own reads `unknown`;
-  - violates: a decision changed in one sentence takes `unknown` for the whole field; a sentence
-    written from a row gets no ways of its row's source, or ways the writer derived; a new entry of
-    rows and of the cycle's own sentences reads `unknown` as a whole.
-- **Origin:** none
-
-*Rationale:* the mark `the cycle's` says who wrote an entry, not whose word each sentence carries,
-and a cycle that reads the mark alone settles the field of a changed decision one way in one cycle
-and another in the next, so the field follows the source of each sentence. A way the human weighed
-for a sentence outlives the change only in the field, and `unknown` for a sentence nobody weighed
-keeps the reader from taking the other ways for all that was weighed.
-*Rejected:* a rule of rejected ways only for a change of one sentence of an existing decision — a new
-entry of rows and of the cycle's own sentences would take `unknown` for the whole field, and the case
-came up in two cycles; the old ways kept when the change leaves untouched the question they answer —
-it leaves open whether the ways of the new sentence's row are added.
 
 ### WAY-140 — How does a task change something outside the product's repository?
 
