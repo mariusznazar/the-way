@@ -6322,6 +6322,86 @@ could not be assessed, and a critic could call a matter right while the agent wa
 the full list stays in the file and the refining agent checks the critique's quotations, those of the
 guesses kept from the human included.
 
+### WAY-426 — What does an agent that takes up a project refinement conversation read of it, and how does it find what to read?
+
+An agent that takes up work on a project refinement conversation reads its header; the whole turns
+from the last refiner's turn to the end of the file, or the whole file where no refiner's turn
+stands yet; every section `### Human answers`; for each question that the last refiner's turn does
+not write in full, its newest version and every section `### Answers` in the turns after that
+version; and an earlier part only where the text read points to it by turn number, question ID or
+line. It finds those ranges by listing the heading lines of the file, and the `Actor:` line of each
+turn, with their line numbers and reading chosen line ranges, the newest version of a question being
+the last heading of that question in the file, with no script and no list of turns in the header,
+and it reads no older version that a newer one replaced.
+
+Before the conversation is removed at the acceptance of its task document, the agent that checks the
+transfer reads, found by the same listing, the newest version of every question, every section
+`### Answers` and every section `### Human answers`, since the removal cannot be undone.
+
+- **Scope:** project-level
+- **Based on:** none
+- **Relations:** derives from WAY-154
+- **Verification:** an agent compares the work on a conversation with the decision:
+  - complies: an agent resuming a conversation of many turns lists the heading lines with their
+    numbers, reads the header, the turns from the last refiner's turn, every `### Human answers`
+    section and, for a question the last refiner's turn names in one line, its newest version, and
+    reads an earlier turn only where a line it read names it; before removing a conversation it
+    also reads every `### Answers` section, those before a question's newest version included;
+  - violates: an agent reads every turn of a long conversation on resuming it; an agent reads an
+    older version of a question that a newer version replaced; a refinement conversation gets a
+    script that lists the ranges, or a list of turns in its header, with no decision; an agent deletes a conversation after reading
+    only the range of a resumption.
+- **Origin:** none
+
+*Rationale:* a conversation grows with every round, and an agent that reads all of it pays for text
+no later work uses, while the guarantees that the reading serves, which are the unfinished write, the
+answer a human has yet to give, the answer changed or resting on a source that stopped holding and
+the quotation a human struck, each stand in a part that this reading includes: the last turn, the
+newest version of each question and the sections of human answers. Finding the newest version of a
+question by the list of headings costs one listing and one read for each such question. The price:
+a question the last refiner's turn does not write is read from a turn that may lie far above, and an
+agent that skips the listing reads a version that a newer one replaced. The ranges are first found by
+the agent's own reading of the text, and a script is added only where that fails in real resumptions.
+*Rejected:* the header, the last turn, the pending answers and the turns they point to — an open
+question and its source that the last turn does not point to are missed, so the guarantee that an
+answer is reopened when its source stops holding is lost; a script that lists the ranges to read and
+signals an unfinished last turn, in the manner of the index of decisions — a script with its tests
+and the coding guidelines, a cycle clearly larger, and moderate to undo; a list of turns with line
+numbers in the header, written by the author of each turn — a write that breaks off leaves the list
+stale, so it is checked against the file all the same.
+
+### WAY-427 — What does a refiner's turn write of the questions of a project refinement conversation?
+
+A refiner's turn writes in full only the questions that are new and those in which any field
+changes, the field *Answer review* included; it names every other question of the conversation, open
+or settled, in one line with its identifier and the number of the turn that holds its newest version
+in full, and gives that line no heading of its own. The round package for the human carries the full
+material of every open question all the same: the agent that assembles it takes a question that the
+last refiner's turn does not write in full from its newest version, and not from the last turn.
+
+- **Scope:** project-level
+- **Based on:** none
+- **Relations:** derives from WAY-154 · derives from WAY-155 · derives from WAY-426
+- **Verification:** an agent compares the turns and the human package with the decision:
+  - complies: a refiner whose turn changes Q3 and adds Q9 writes both in full and writes Q4 as
+    "Q4 — unchanged, newest version in Turn 2", with no heading; the round package shows Q4 whole,
+    taken from Turn 2;
+  - violates: a refiner rewrites every question in full in its turn, or writes Q4's line as a heading
+    of its own; a package shows Q4 as the one line of the last turn, or takes a question from the
+    last turn's text where its newest version stands in an earlier turn.
+- **Origin:** none
+
+*Rationale:* a refiner that rewrites each question in every turn makes the file grow by the
+questions that did not change, which is the cost that reading by ranges only treats at the reader's
+end; writing only what changed removes it where it arises. The human still sees every open question
+whole, since the package is assembled from the newest versions, so what the human reads does not
+shrink. The price: a turn no longer holds all its questions, so a reader finds an unchanged question
+in an earlier turn, which WAY-426 gives the way to find, and a one-line mention that names the wrong
+turn misleads the reader until the headings are checked. The rule leaves the conversations already
+written as they are, since the reading by ranges covers them.
+*Rejected:* each turn writing every question in full, as before — the cost of writing a turn stays
+and the file keeps growing with each round.
+
 ## The course of a task cycle
 
 The weight of a task's process, the methods of the cycle, when it writes a spec or a plan, on which

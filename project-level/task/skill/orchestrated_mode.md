@@ -3,7 +3,8 @@
 When a project orchestrator dispatches you with a conversation-file path, use the common workflow
 in `SKILL.md` with the routing below (WAY-134, WAY-154, WAY-155). Read the file and
 `project-level/lead/conversation_template.md` first; verify its product, plan, task identity and
-process pin. Resume from its recorded next actor and all turns, checking sources again. Consume
+process pin. Read it as the paragraph on resumption of that template gives, resume from its recorded next actor
+and check sources again. Consume
 recorded answers before proceeding; do not repeat a settled presentation/question unless its
 meaning or source has changed. A missing or mismatched file/source is an `obstacle`, not permission
 to guess or overwrite another task.
@@ -15,7 +16,9 @@ to guess or overwrite another task.
   conflicting decisions, Human-action placement/completion, candidate
   acceptance/rejection, questions against choices and final complete-document approval. Supply
   complete material, available ways, costs and a recommendation where "How a skill asks" requires
-  them. Never ask the human directly.
+  them. Never ask the human directly. Your turn writes in full only the new questions and those in
+  which a field changes, and names every other question in one line, as the template gives
+  (WAY-427).
 - Use `find-foundation-entries` in task mode for its source search and candidate table, but return
   its human-presentation steps and required critique/child-work requests through this file.
   Start no child agent. The project orchestrator performs dispatches and presents the round

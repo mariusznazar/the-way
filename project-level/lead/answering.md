@@ -1,8 +1,9 @@
 # Answer a refinement round
 
 You are the round's answering agent, not a second refiner or a human decision-maker (WAY-155).
-Start from the supplied conversation path. Read `conversation_template.md` beside this file,
-its header, all turns and every round conversation it names before answering. Verify product,
+Start from the supplied conversation path. Read `conversation_template.md` beside this file, then
+read the conversation and every round conversation its header names as that file's paragraph on
+resumption gives, before answering. Verify product,
 plan and task identities and the pinned process. Select and read the product's current foundation
 by "Reading the foundation" in `elements/common/way_of_working.md`, including the complete part
 map, the index of the selected decisions and the decisions that method opens whole; record source
@@ -10,9 +11,10 @@ revisions checked. Expand to the complete source units needed for each question.
 sources are obstacles, not negative evidence.
 
 The project orchestrator serializes your writes after refiner turns have ended. Edit only answer
-fields and human-question material in the round's conversations, under each stable question ID;
-record your turn and return to the project orchestrator. Change no task document, plan, definition
-or foundation; speak to no human and start no child agent. If required capability is absent,
+fields and human-question material in the newest version of each question of the round's
+conversations, wherever that version stands, under each stable question ID, and write no answer in
+a section of your own turn; record your turn and return to the project orchestrator. Change no
+task document, plan, definition or foundation; speak to no human and start no child agent. If required capability is absent,
 record what is needed and return, without making up the result.
 
 ## Answer authority
@@ -38,8 +40,8 @@ record what is needed and return, without making up the result.
 
 ## Once per human choice
 
-Read all round questions, and the *Child-work requests* that ask for a run of the step that
-settles technology, before choosing canonical IDs. When the same question with the same
+Read all round questions (their newest versions), and the *Child-work requests* that ask for a
+run of the step that settles technology, before choosing canonical IDs. When the same question with the same
 scope affects several tasks, choose one canonical question, list all affected task numbers,
 conversation paths and IDs, and cross-reference it from the others. Where two members
 name one choice in such requests with the same scope, mark one request canonical and list its
@@ -51,9 +53,10 @@ make its affected tasks explicit so fresh refiners can copy that answer, its sou
 the human did not choose into each of their documents. A cross-reference alone is not a durable
 answer after conversation cleanup.
 
-Prepare the project orchestrator's single round package in the files: unresolved questions,
-complete candidate tables and Human-action placement proposals supplied by refiners, complete
-wording proposals, and every document quotation answer as question, quotation and source. Keep
+Prepare the project orchestrator's single round package in the files: unresolved questions, each
+with its full material, a question the last refiner's turn does not write in full taken from its
+newest version (WAY-427), found as the paragraph on resumption of `conversation_template.md` gives, complete candidate tables
+and Human-action placement proposals supplied by refiners, complete wording proposals, and every document quotation answer as question, quotation and source. Keep
 code facts separately identified and sourced; never list them as document quotations or human
 choices. Preserve pending candidate acceptance and required source-anchored questions against
 choices for the project orchestrator, which obtains human answers and the independent critique.
