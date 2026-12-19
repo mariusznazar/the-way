@@ -91,9 +91,10 @@ sections and required rules to it at the places it names.
   or request that brought the rule, the human — and the change does not set the rule, the reason
   reads `reason unknown`. The reason the agent would give goes to the human as a question in the
   description of the request, as WAY-29 has it for a decision of a human; the human answers those
-  they know, and the rest stay `reason unknown`. The change writes the reason only of a rule the
-  agent set itself: a rule that comes from a human's settlement with no reason given goes the same
-  way as a rule with no source (WAY-168).
+  they know, and the rest stay `reason unknown`. The change writes a reason of its own only for a
+  rule the agent set itself: a rule that comes from a human's settlement with no reason given goes
+  the same way as a rule with no source. The question stands in item 6 of the description of the
+  request, which blocks nothing (WAY-168).
 - **A rule lists no state and repeats no decision or value.** It does not list the state of the
   product's code or of the product, such as the endpoints the code has today, and it repeats neither
   a decision of the product's log nor a value taken from a configuration file, such as the version of

@@ -549,8 +549,8 @@ entry's *Rejected* holds for it, except the one the new wording takes.
     it stay, except the one the new wording takes;
   - violates: a change to a decision is appended as a second entry under the same number; an entry
     keeps a sentence that no longer binds beside the one that replaced it; a reworded fact's heading
-    gains a version; a rewritten sentence loses the ways its *Rejected* held, and no row's ways or
-    line `unknown` takes their place.
+    gains a version; a rewritten sentence loses the ways its *Rejected* held, whether or not the ways of
+    its row or a line `unknown` take their place.
 - **Origin:** none
 
 *Rationale:* the log is read for what binds today (WAY-01), and an entry that holds only its current
@@ -5776,10 +5776,9 @@ parts the task touches, or a projected entry the task carries, already states is
 The task's cycle writes each kept row whole in the place its column gives, in the same change as the
 code, in its foundation step, or in its return step where the foundation step missed it, one that no
 code makes true included, keeping its meaning and choosing its wording, and gives a decision written
-from a row, or each sentence a row writes, as its rejected options only the ways not
-chosen that the row's source keeps, `none considered` where the human said so, or `unknown`, and a
-sentence of its own the line `unknown`; where that meaning cannot hold, or the entry
-needs any other value neither the row nor the cycle's work gives, the cycle asks the human through a
+from a row as its rejected options only the ways not chosen that the row's source keeps, `none
+considered` where the human said so, or `unknown` (WAY-428 where the entry is changed in a sentence
+or has several sources); where that meaning cannot hold, or the entry needs any other value neither the row nor the cycle's work gives, the cycle asks the human through a
 blocked draft request rather than write another entry, and otherwise the entry's meaning is the one
 the human accepted with the row in the task document (WAY-114); a kept row whose settlement the
 cycle's search of the whole foundation (WAY-33) finds already stated becomes no second entry, the
@@ -5822,10 +5821,7 @@ prevails over WAY-100, which asks a decision that adopts a practice to put what 
     human accepts it with the other rows, and the cycle writes the line in the skill in the same
     change as the code; a decision row whose source keeps a way with only the cost of a gate to
     reopen gives that way `no cost to the product known` in the decision's rejected options, and
-    leaves out the way that only chose when the answer is recorded; a decision changed in one
-    sentence keeps the ways its *Rejected* holds for the parts the change leaves, and adds the ways
-    of the row that writes the sentence, or the line `unknown` for a sentence the cycle writes on its
-    own; a new entry of rows and of the cycle's own sentences takes the same mix;
+    leaves out the way that only chose when the answer is recorded;
   - violates: the cycle writes the entry with another meaning, or leaves out a kept settlement
     because no code makes it true; a settlement that goes to a skill, to guidelines or to the
     product's code is left out of the table because it is no entry, or is written into the log as a
@@ -5840,9 +5836,7 @@ prevails over WAY-100, which asks a decision that adopts a practice to put what 
     a part of an outside practice that the row's source does not keep, because WAY-100 asks for what
     a practice leaves out; the cycle puts in the rejected options a way of the process, such as when
     an answer is recorded, or leaves a way whose source keeps no cost without the words `no cost to
-    the product known`; a decision changed in one sentence takes `unknown` for the whole field, and
-    drops the ways of the parts the change leaves; a sentence a row writes into an entry gets no
-    ways of the row's source.
+    the product known`.
 - **Origin:** none
 
 *Rationale:* a settlement the human makes while a task is refined binds after the merge as much as
@@ -5878,10 +5872,7 @@ with no cost or with only a cost of the process, or keeps a way of the process s
 an answer is recorded, agents settled the case one way in one cycle and another way in the next, so
 this decision settles it once. The price: the refinement of a row that adopts a practice asks one
 question more, and a decision from a row whose source kept no left-out part says nothing in
-*Rejected* of what the practice leaves out. The mark of an entry says who wrote the entry, not whose
-word each sentence carries, and the cycles that read the mark alone settled the field of a changed
-decision one way in one cycle and another in the next, so the field follows the source of each
-sentence.
+*Rejected* of what the practice leaves out.
 *Rejected:* whole entries written while the task is refined, as a project definition projects them —
 a task has no readiness approval to approve their wording, and refining a task would
 weigh as much as defining a
@@ -5907,11 +5898,35 @@ choice to enter, and this decision needs a stronger rebuild; the parts a practic
 options by the cycle from the practice's source, WAY-100 prevailing — a part nobody turned down
 reads as one the human refused, and the human merging does not read the *Rejected* of an entry; the
 two rules left with no precedence — each cycle reads the collision as it can, and the next row that
-adopts a practice meets it again; a rule of rejected ways only for a change of one sentence of an
-existing decision — a new entry of rows and of the cycle's own sentences would take `unknown` for
-the whole field, and the case came up in two cycles; the old ways kept when the change leaves
-untouched the question they answer — it leaves open whether the ways of the new sentence's row are
-added.
+adopts a practice meets it again.
+
+### WAY-428 — What does the *Rejected* of a decision hold when its sentences have different sources?
+
+The *Rejected* of a decision follows the source of each of its sentences, not the mark of its entry: a change to a decision keeps the ways its *Rejected* holds for the sentences the change leaves, and a sentence the change rewrites keeps its ways as WAY-07 gives. A sentence the change writes from a row of a task's *Settlements to record* adds the ways not chosen that the row's source keeps, as WAY-134 gives for a decision written from a row, and a sentence the cycle writes on its own adds a line saying that what was weighed for it is `unknown`, unless the ways move to it with a part of another entry or a statement of the human names the ways weighed, which then stand. A new entry made of rows and of the cycle's own sentences takes the same mix, only an entry the cycle writes whole on its own takes `unknown` for the whole field, and a way the writer derives never enters it.
+
+- **Scope:** decisions, task-cycle
+- **Based on:** none
+- **Relations:** narrows WAY-134 · derives from WAY-07
+- **Verification:** an agent compares the change with the decision:
+  - complies: a sentence added to a current decision from a row adds the ways that row's source
+    keeps, and the ways held for the other sentences stay; a sentence the cycle adds on its own adds
+    the line `unknown` beside the ways held; a new entry of two rows and a sentence of the cycle's own
+    holds the ways of the rows and the line `unknown` for that sentence; an entry the cycle writes
+    whole on its own reads `unknown`;
+  - violates: a decision changed in one sentence takes `unknown` for the whole field; a sentence
+    written from a row gets no ways of its row's source, or ways the writer derived; a new entry of
+    rows and of the cycle's own sentences reads `unknown` as a whole.
+- **Origin:** none
+
+*Rationale:* the mark `the cycle's` says who wrote an entry, not whose word each sentence carries,
+and a cycle that reads the mark alone settles the field of a changed decision one way in one cycle
+and another in the next, so the field follows the source of each sentence. A way the human weighed
+for a sentence outlives the change only in the field, and `unknown` for a sentence nobody weighed
+keeps the reader from taking the other ways for all that was weighed.
+*Rejected:* a rule of rejected ways only for a change of one sentence of an existing decision — a new
+entry of rows and of the cycle's own sentences would take `unknown` for the whole field, and the case
+came up in two cycles; the old ways kept when the change leaves untouched the question they answer —
+it leaves open whether the ways of the new sentence's row are added.
 
 ### WAY-140 — How does a task change something outside the product's repository?
 
@@ -10096,8 +10111,8 @@ only where a cheap test of the product's suite checks the rule on a convention o
 code; a rule no such test can check names none, and the review of each change the rule reaches
 compares the change with it.
 
-The reason of a rule that reads `none` in *Decision* is written by a change only for a rule the
-agent set itself. For a rule the change does not set, or one set by a human's settlement that gives
+A change writes a reason of its own for a rule that reads `none` in *Decision* only where the
+agent set the rule itself. For a rule the change does not set, or one set by a human's settlement that gives
 no reason, and for which no source gives the reason, the reason reads `reason unknown`, and the
 reason the agent would give goes to the human as a question, never into the rule.
 
@@ -10117,7 +10132,8 @@ reason the agent would give goes to the human as a question, never into the rule
     into a list of rules writes `reason unknown` for a rule that no earlier text, decision, commit or
     human gives a reason for, and puts the reason it would give to the human as a question;
   - violates: a reason the agent made up for a rule it did not set, or for a rule from a human's
-    settlement with no reason, stands in the rule as a fact; a rule of a styleguide repeats its decision's rationale and rejected options; a rule
+    settlement with no reason, stands in the rule as a fact; a rule of a styleguide repeats its
+    decision's rationale and rejected options; a rule
     that executes a choice with a real cost reads `none` in *Decision*; a rule that only says how to
     write carries a paragraph of reasons and rejected options; a rule whose meaning only a reading
     can judge

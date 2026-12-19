@@ -167,8 +167,7 @@ decisions and invariants in its own foundation; the styleguide names them.
     prohibitions of the form "not X but Y" and commands alike, each with its short reason, such as
     a column at least 12em wide, so that the narrowest area holds two columns. The reason of a rule
     of the list follows the rule of `product-guidelines/template.md` for a rule with *Decision*
-    `none`: a reason no source gives for a rule the change did not set reads `reason unknown`, and
-    the reason the agent would give goes to the human as a question (WAY-168). A screen whose rules
+    `none`, the case of a rule from a human's settlement included (WAY-168). A screen whose rules
     all stand in decisions and general rules writes the list as `none`.
 
   The change that gives a second screen a rule of that list moves the rule to a general rule of the

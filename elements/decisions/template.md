@@ -107,15 +107,17 @@ the entry sets apart, one paragraph for each such part>
   `unknown`, unless it takes ways that move to it from another entry with a part of that entry, or a
   statement of the human names the ways weighed — then those ways, or `none considered` where the
   human said so. A decision of which the cycle writes only some sentences follows the next point.
-- The *Rejected* follows the source of each part of a decision, not the mark of its entry. A change
-  to a current decision keeps the ways its *Rejected* holds for the parts the change leaves; a
-  sentence the change writes from a row adds the ways that row's source keeps, as for a decision
-  written from a row, and a sentence the cycle writes on its own adds a line saying that what was
-  weighed for that sentence is `unknown`. A sentence the change rewrites keeps its old ways, except
-  the one the new wording takes, which is no longer rejected, and gains the ways of its row or the
-  line `unknown` as a sentence added. A new entry made of rows and of the cycle's own sentences takes
-  the same mix, and only an entry the cycle writes whole on its own takes `unknown` for the whole
-  field (WAY-134, WAY-07).
+- The *Rejected* follows the source of each part of a decision, not the mark of its entry (WAY-428).
+  A change to a current decision keeps the ways its *Rejected* holds for the parts the change
+  leaves; a sentence the change writes from a row adds the ways that row's source keeps, as for a
+  decision written from a row; a sentence the cycle writes on its own adds a line saying that what
+  was weighed for it is `unknown`, unless the ways move to it with a part of another entry or a
+  statement of the human names the ways weighed, which then stand. A sentence the change rewrites
+  keeps its old ways, except the one the new wording takes, which is no longer rejected, and gains
+  the ways of its row or the line `unknown` as a sentence added; the old ways it keeps are no way
+  the writer derives (WAY-07). A new entry made of rows and of the cycle's own sentences takes the
+  same mix, and only an entry the cycle writes whole on its own takes `unknown` for the whole
+  field.
 - In the decision of a technology choice a project or a task settles, the lacks of the option chosen
   and the risks the human took with it stand in *Rationale*, each risk marked as a hypothesis, never
   in *Based on* (WAY-138). The writer of a decision from a row whose *Source* names a question a run
