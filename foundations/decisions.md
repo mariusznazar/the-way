@@ -535,7 +535,8 @@ checking.
 
 A foundation entry of any element carries no version: it is edited in place, on the main branch as
 before it, and holds only its current wording; the decision log has one entry for each number, and
-git keeps the earlier wordings.
+git keeps the earlier wordings. A sentence a change rewrites keeps the ways not chosen that the
+entry's *Rejected* holds for it, except the one the new wording takes.
 
 - **Scope:** decisions, invariants, glossary, part-map, environment-facts, elements-common
 - **Based on:** none
@@ -544,16 +545,22 @@ git keeps the earlier wordings.
   - complies: a decision whose rule changes is rewritten in its own entry, which then says only
     what binds; an invariant's sentence is reworded in place, and its heading stays
     `## <identifier>`; a part whose responsibility narrows has its sentence rewritten in the same
-    change as the code;
+    change as the code; a sentence of a decision is rewritten and the ways its *Rejected* holds for
+    it stay, except the one the new wording takes;
   - violates: a change to a decision is appended as a second entry under the same number; an entry
     keeps a sentence that no longer binds beside the one that replaced it; a reworded fact's heading
-    gains a version.
+    gains a version; a rewritten sentence loses the ways its *Rejected* held, and no row's ways or
+    line `unknown` takes their place.
 - **Origin:** none
 
 *Rationale:* the log is read for what binds today (WAY-01), and an entry that holds only its current
 wording is read whole, without assembling it from earlier ones; what an entry said before is
-seldom needed, and git keeps it.
-*Rejected:* a log that only grows on the main branch, every change a new version of its number —
+seldom needed, and git keeps it; a way not chosen is another matter, since it is the human's
+refusal and the log holds the only record of it that a reader meets.
+*Rejected:* the old ways of a rewritten sentence going with its old wording, those of its row or a
+line `unknown` taking their place — the human's refusals vanish from the log without a trace,
+many times in a rebuild of one product, and recovering them takes the earlier wordings; a log that
+only grows on the main branch, every change a new version of its number —
 a version restates the sentences the change leaves alone, and a reader assembles what binds from
 many copies; an entry fixed from the moment it is written — every edit made during a task becomes a
 version that never bound anything; an archive of past maps beside the map — git is one already; a
@@ -5769,8 +5776,9 @@ parts the task touches, or a projected entry the task carries, already states is
 The task's cycle writes each kept row whole in the place its column gives, in the same change as the
 code, in its foundation step, or in its return step where the foundation step missed it, one that no
 code makes true included, keeping its meaning and choosing its wording, and gives a decision written
-from a row as its rejected options only the ways not chosen that the row's source keeps, `none
-considered` where the human said so, or `unknown`; where that meaning cannot hold, or the entry
+from a row, or each sentence a row writes, as its rejected options only the ways not
+chosen that the row's source keeps, `none considered` where the human said so, or `unknown`, and a
+sentence of its own the line `unknown`; where that meaning cannot hold, or the entry
 needs any other value neither the row nor the cycle's work gives, the cycle asks the human through a
 blocked draft request rather than write another entry, and otherwise the entry's meaning is the one
 the human accepted with the row in the task document (WAY-114); a kept row whose settlement the
@@ -5814,7 +5822,10 @@ prevails over WAY-100, which asks a decision that adopts a practice to put what 
     human accepts it with the other rows, and the cycle writes the line in the skill in the same
     change as the code; a decision row whose source keeps a way with only the cost of a gate to
     reopen gives that way `no cost to the product known` in the decision's rejected options, and
-    leaves out the way that only chose when the answer is recorded;
+    leaves out the way that only chose when the answer is recorded; a decision changed in one
+    sentence keeps the ways its *Rejected* holds for the parts the change leaves, and adds the ways
+    of the row that writes the sentence, or the line `unknown` for a sentence the cycle writes on its
+    own; a new entry of rows and of the cycle's own sentences takes the same mix;
   - violates: the cycle writes the entry with another meaning, or leaves out a kept settlement
     because no code makes it true; a settlement that goes to a skill, to guidelines or to the
     product's code is left out of the table because it is no entry, or is written into the log as a
@@ -5829,7 +5840,9 @@ prevails over WAY-100, which asks a decision that adopts a practice to put what 
     a part of an outside practice that the row's source does not keep, because WAY-100 asks for what
     a practice leaves out; the cycle puts in the rejected options a way of the process, such as when
     an answer is recorded, or leaves a way whose source keeps no cost without the words `no cost to
-    the product known`.
+    the product known`; a decision changed in one sentence takes `unknown` for the whole field, and
+    drops the ways of the parts the change leaves; a sentence a row writes into an entry gets no
+    ways of the row's source.
 - **Origin:** none
 
 *Rationale:* a settlement the human makes while a task is refined binds after the merge as much as
@@ -5865,7 +5878,10 @@ with no cost or with only a cost of the process, or keeps a way of the process s
 an answer is recorded, agents settled the case one way in one cycle and another way in the next, so
 this decision settles it once. The price: the refinement of a row that adopts a practice asks one
 question more, and a decision from a row whose source kept no left-out part says nothing in
-*Rejected* of what the practice leaves out.
+*Rejected* of what the practice leaves out. The mark of an entry says who wrote the entry, not whose
+word each sentence carries, and the cycles that read the mark alone settled the field of a changed
+decision one way in one cycle and another in the next, so the field follows the source of each
+sentence.
 *Rejected:* whole entries written while the task is refined, as a project definition projects them —
 a task has no readiness approval to approve their wording, and refining a task would
 weigh as much as defining a
@@ -5891,7 +5907,11 @@ choice to enter, and this decision needs a stronger rebuild; the parts a practic
 options by the cycle from the practice's source, WAY-100 prevailing — a part nobody turned down
 reads as one the human refused, and the human merging does not read the *Rejected* of an entry; the
 two rules left with no precedence — each cycle reads the collision as it can, and the next row that
-adopts a practice meets it again.
+adopts a practice meets it again; a rule of rejected ways only for a change of one sentence of an
+existing decision — a new entry of rows and of the cycle's own sentences would take `unknown` for
+the whole field, and the case came up in two cycles; the old ways kept when the change leaves
+untouched the question they answer — it leaves open whether the ways of the new sentence's row are
+added.
 
 ### WAY-140 — How does a task change something outside the product's repository?
 
@@ -10076,6 +10096,11 @@ only where a cheap test of the product's suite checks the rule on a convention o
 code; a rule no such test can check names none, and the review of each change the rule reaches
 compares the change with it.
 
+The reason of a rule that reads `none` in *Decision* is written by a change only for a rule the
+agent set itself. For a rule the change does not set, or one set by a human's settlement that gives
+no reason, and for which no source gives the reason, the reason reads `reason unknown`, and the
+reason the agent would give goes to the human as a question, never into the rule.
+
 - **Scope:** product-guidelines, decisions, invariants, task-cycle
 - **Based on:** none
 - **Relations:** derives from WAY-22 · derives from WAY-18 · derives from WAY-08
@@ -10088,8 +10113,11 @@ compares the change with it.
     with it; a rule that a test is named after the behaviour it checks, which carries no choice
     with a real cost, stands in the testing guidelines with *Decision* reading `none` and its
     reason in one sentence; a sentence on how one team likes to name its branches, which states no
-    rule, stands among the examples;
-  - violates: a rule of a styleguide repeats its decision's rationale and rejected options; a rule
+    rule, stands among the examples; the change that turns the description of a finished screen
+    into a list of rules writes `reason unknown` for a rule that no earlier text, decision, commit or
+    human gives a reason for, and puts the reason it would give to the human as a question;
+  - violates: a reason the agent made up for a rule it did not set, or for a rule from a human's
+    settlement with no reason, stands in the rule as a fact; a rule of a styleguide repeats its decision's rationale and rejected options; a rule
     that executes a choice with a real cost reads `none` in *Decision*; a rule that only says how to
     write carries a paragraph of reasons and rejected options; a rule whose meaning only a reading
     can judge
@@ -10113,8 +10141,19 @@ instruction file leads to and that carries a choice thus carries a decision the 
 the case in which WAY-130 lets a rule stand with no mistake behind it. A cheap test on a convention of the code catches a breach of its rule on every change for
 little, while a rule whose meaning only a reading can judge is read by the review that reads every
 change anyway (WAY-08); an agent run as its check would cost more than that review and could flag
-sound code unseen.
-*Rejected:* guidelines keeping their choices with reasons and rejected options in a log of their
+sound code unseen. A reason that no source gives and an agent writes reads as the reason the rule
+was made, and then defends a rule nobody justified, so it goes to the human as a question, as for a
+decision of a human (WAY-29), and the reason of a rule the agent set itself is the agent's to write.
+*Rejected:* a reason unknown only at the list of rules of a finished screen, in the styleguide
+template and in the entry on the styleguide of a screen (WAY-422) — a rule moved from that list to
+the general rules would break the wording of this entry, a review of the change would report a
+contradiction, and the guidelines of code and tests would keep the gap; the reason the agent would
+give written nowhere, the request's description naming only the rules with no reason — the risk
+refused once for guidelines returns, that the agent does not know what the rule is for and guesses
+in a borderline case, and fewer reasons are recovered from the human; a reason written by the
+change for every rule it brings, a rule from a human's settlement included — the fault the
+change mends returns, a reason made up for a rule of the human and entered as a fact, and this entry
+parts from WAY-29; guidelines keeping their choices with reasons and rejected options in a log of their
 own, narrowing WAY-18 and WAY-22 — a second log, whose collisions with the product's decisions no
 search of the whole foundation sees, and approval and the review of changes built again for it;
 guidelines with no reasons anywhere — the meanings read from the options a choice rejected are lost;
