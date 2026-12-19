@@ -107,6 +107,9 @@ Sources checked: <file/item/section and revision or content identity; findings, 
 
 ### Questions
 
+<one line for each question this turn does not write in full:
+`Q<number> — unchanged, newest version in Turn <number>`; none where there is no such question>
+
 #### Q<stable number>
 
 Question: <complete question>

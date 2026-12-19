@@ -145,7 +145,7 @@ the path of its `SKILL.md`, so that no personal skill of the same name stands in
 2. Wait for refiner turns to finish, then dispatch exactly one answering agent for the round
    through one conversation path whose header names the others. It follows
    `project-level/lead/answering.md`, reads all round questions and alone writes their answer
-   sections during that turn. It edits no task body. Check that a required-behavior answer is a
+   fields during that turn. It edits no task body. Check that a required-behavior answer is a
    sourced document quotation, never code or inference; code facts answer only current behavior
    and retain file:line/revision separately. Missing/conflicting sources stay unresolved.
    Resume that round's sole answerer for later answering turns; if a session interruption needs

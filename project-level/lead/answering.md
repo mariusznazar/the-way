@@ -55,7 +55,7 @@ answer after conversation cleanup.
 
 Prepare the project orchestrator's single round package in the files: unresolved questions, each
 with its full material, a question the last refiner's turn does not write in full taken from its
-newest version (WAY-427), found as the paragraph on resumption gives, complete candidate tables
+newest version (WAY-427), found as the paragraph on resumption of `conversation_template.md` gives, complete candidate tables
 and Human-action placement proposals supplied by refiners, complete wording proposals, and every document quotation answer as question, quotation and source. Keep
 code facts separately identified and sourced; never list them as document quotations or human
 choices. Preserve pending candidate acceptance and required source-anchored questions against

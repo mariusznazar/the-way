@@ -6334,17 +6334,23 @@ turn, with their line numbers and reading chosen line ranges, the newest version
 the last heading of that question in the file, with no script and no list of turns in the header,
 and it reads no older version that a newer one replaced.
 
+Before the conversation is removed at the acceptance of its task document, the agent that checks the
+transfer reads, found by the same listing, the newest version of every question, every section
+`### Answers` and every section `### Human answers`, since the removal cannot be undone.
+
 - **Scope:** project-level
 - **Based on:** none
 - **Relations:** derives from WAY-154
 - **Verification:** an agent compares the work on a conversation with the decision:
   - complies: an agent resuming a conversation of many turns lists the heading lines with their
     numbers, reads the header, the turns from the last refiner's turn, every `### Human answers`
-    section and, for a question the last refiner's turn names in one line, the turn that holds its
-    newest version, and reads an earlier turn only where a line it read names it;
+    section and, for a question the last refiner's turn names in one line, its newest version, and
+    reads an earlier turn only where a line it read names it; before removing a conversation it
+    also reads every `### Answers` section, those before a question's newest version included;
   - violates: an agent reads every turn of a long conversation on resuming it; an agent reads an
     older version of a question that a newer version replaced; a refinement conversation gets a
-    script that lists the ranges, or a list of turns in its header, with no decision.
+    script that lists the ranges, or a list of turns in its header, with no decision; an agent deletes a conversation after reading
+    only the range of a resumption.
 - **Origin:** none
 
 *Rationale:* a conversation grows with every round, and an agent that reads all of it pays for text
