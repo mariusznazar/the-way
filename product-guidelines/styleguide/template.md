@@ -165,7 +165,10 @@ decisions and invariants in its own foundation; the styleguide names them.
     areas and its cards;
   - a short list of the rules of this screen that no decision and no general rule states,
     prohibitions of the form "not X but Y" and commands alike, each with its short reason, such as
-    a column at least 12em wide, so that the narrowest area holds two columns.
+    a column at least 12em wide, so that the narrowest area holds two columns. The reason of a rule
+    of the list follows the rule of `product-guidelines/template.md` for a rule with *Decision*
+    `none`, the case of a rule from a human's settlement included (WAY-168). A screen whose rules
+    all stand in decisions and general rules writes the list as `none`.
 
   The change that gives a second screen a rule of that list moves the rule to a general rule of the
   styleguide, so that each rule stands in one place. The code of a finished screen is a pattern to

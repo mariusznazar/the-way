@@ -337,7 +337,10 @@ the order of their kinds.
   whole as approved, are not here; they stand
   under *Foundation entries*. Also here: a guidelines rule with no decision that the cycle found
   itself, named as a rule whose *Decision* reads `none`, with one plain sentence of what it asks for;
-  the human accepts it at the merge (WAY-172).
+  the human accepts it at the merge (WAY-172). Also here: each guidelines rule whose reason the
+  change wrote as `reason unknown`, with the reason the agent would give, marked as the agent's
+  guess, as a question the human may answer in the review of the request or leave; the question
+  blocks nothing, and a rule left unanswered keeps `reason unknown` (WAY-168, WAY-29).
 - **7.** *Changed invariant tests, surfaces and Violated marks*, in plain words (WAY-03, WAY-51),
   from the changed files read against the invariants file and the part map, and from the
   record's *Return step*. The writer of this description runs
