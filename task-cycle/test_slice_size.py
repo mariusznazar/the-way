@@ -257,8 +257,7 @@ class SliceSizeTest(unittest.TestCase):
         # (400 005 / 2.5 = 160 002), over the limit. Its line 3 is beyond it.
         self.file("task-cycle/big.py", "one\n" + "x" * 400_000 + "\n")
         code, output, _ = self.run_plan(
-            "### Slice 1\n- **Change:** `task-cycle/big.py`\n"
-            "- **Read:** `task-cycle/big.py:3-3`\n"
+            "### Slice 1\n- **Change:** `task-cycle/big.py`\n- **Read:** `task-cycle/big.py:3-3`\n"
         )
         self.assertEqual(code, 1)
         self.assertEqual(

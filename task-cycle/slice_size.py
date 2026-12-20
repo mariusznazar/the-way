@@ -23,18 +23,16 @@ files of its parts and WAY-04 names as the foundation's elements — the decisio
 invariants, the glossary, the environment facts and the part map — which a slice changes entry by
 entry and reads by the ranges of its entries. A file of *Change* that is no file of the foundation
 counts whole, as its agent reads it, whatever ranges of it *Read* names within its lines, with one
-exception: a
-slice too large only because one file of *Change* counts whole — one that would fit were that file
-counted by the ranges *Read* names of it — is reported `fits by ranges of <file>`, the first such
-file in *Change*, instead of `too large`; its agent changes that file by search, and the characters
-and tokens of its row are those with that file counted by its ranges. A slice over the limit of
-files, or one that no single file counted by ranges brings under the limit of reading, stays `too
-large`. Any other file counts whole where either field names it whole, otherwise the lines its
-ranges name; a file that *Read* names whole counts whole, whatever ranges of it *Read* names beside
-within its lines.
-Its size to read is the number
-of characters of that text, and its tokens are estimated from them as the source below gives, never
-counted by a tokenizer: the estimate is rough, and how many steps an agent takes is not in it. A
+exception: a slice too large only because one file of *Change* counts whole — one that would fit
+were that file counted by the ranges *Read* names of it — is reported `fits by ranges of <file>`,
+the first such file in *Change*, instead of `too large`; its agent changes that file by search, and
+the characters and tokens of its row are those with that file counted by its ranges. A slice over
+the limit of files, or one that no single file counted by ranges brings under the limit of
+reading, stays `too large`. Any other file counts whole where either field names it whole,
+otherwise the lines its ranges name; a file that *Read* names whole counts whole, whatever ranges
+of it *Read* names beside within its lines. Its size to read is the number of characters of that
+text, and its tokens are estimated from them as the source below gives, never counted by a
+tokenizer: the estimate is rough, and how many steps an agent takes is not in it. A
 slice is too large when its estimated tokens exceed READ_LIMIT_TOKENS or it changes more than
 CHANGE_LIMIT files. A slice with neither field, a path that leaves DIR or names something other than
 a file there — in *Read*, anything but an existing file — or a range in *Change* leaves the slice
@@ -248,7 +246,8 @@ def fitted_by_ranges(item: Slice, root: Path, size: Size) -> Size:
         if found is None:
             continue
         trial = measure(item, root, frozenset({found}))
-        # A trial with problems has no size to compare; the first measure names them.
+        # The first measure's checks leave a trial no problems of its own; one that has them has
+        # no size to compare and is skipped.
         if trial.problems:
             continue
         if trial.characters < size.characters and trial.tokens <= READ_LIMIT_TOKENS:
