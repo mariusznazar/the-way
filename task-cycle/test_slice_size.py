@@ -252,6 +252,75 @@ class SliceSizeTest(unittest.TestCase):
             ["unchecked", "`short.md:2-5` goes beyond the file's 2 lines"],
         )
 
+    def test_range_beyond_a_changed_file_too_large_by_reading_is_unchecked(self) -> None:
+        # The file has 2 lines and 400 005 characters, 160 002 tokens counted whole
+        # (400 005 / 2.5 = 160 002), over the limit. Its line 3 is beyond it.
+        self.file("task-cycle/big.py", "one\n" + "x" * 400_000 + "\n")
+        code, output, _ = self.run_plan(
+            "### Slice 1\n- **Change:** `task-cycle/big.py`\n"
+            "- **Read:** `task-cycle/big.py:3-3`\n"
+        )
+        self.assertEqual(code, 1)
+        self.assertEqual(
+            self.row(output, "1")[4:6],
+            ["unchecked", "`task-cycle/big.py:3-3` goes beyond the file's 2 lines"],
+        )
+
+    def test_range_beyond_a_changed_file_that_fits_is_unchecked(self) -> None:
+        # "line one\nline two\nline three\n" is 29 characters in 3 lines, so the slice fits;
+        # its range 4-4 is beyond the file, so its size is not known.
+        self.file("task-cycle/tool.py", "line one\nline two\nline three\n")
+        code, output, _ = self.run_plan(
+            "### Slice 1\n- **Change:** `task-cycle/tool.py`\n"
+            "- **Read:** `task-cycle/tool.py:4-4`\n"
+        )
+        self.assertEqual(code, 1)
+        self.assertEqual(
+            self.row(output, "1")[4:6],
+            ["unchecked", "`task-cycle/tool.py:4-4` goes beyond the file's 3 lines"],
+        )
+
+    def test_changed_file_read_whole_and_beyond_is_unchecked(self) -> None:
+        # The file has 3 lines; the slice reads it whole and also its line 4, beyond it.
+        self.file("foundations/decisions.md", "one\ntwo\nthree\n")
+        code, output, _ = self.run_plan(
+            "### Slice 1\n- **Change:** `foundations/decisions.md`\n"
+            "- **Read:** `foundations/decisions.md` · `foundations/decisions.md:4-4`\n"
+        )
+        self.assertEqual(code, 1)
+        self.assertEqual(
+            self.row(output, "1")[4:6],
+            ["unchecked", "`foundations/decisions.md:4-4` goes beyond the file's 3 lines"],
+        )
+
+    def test_range_beyond_a_file_over_the_limit_of_files_is_too_large(self) -> None:
+        self.file("big.py", "one\n" + "x" * 400_000 + "\n")
+        others = " · ".join(f"`f{number}.py`" for number in range(10))
+        code, output, _ = self.run_plan(
+            f"### Slice 1\n- **Change:** `big.py` · {others}\n- **Read:** `big.py:3-3`\n"
+        )
+        self.assertEqual(code, 1)
+        self.assertEqual(
+            self.row(output, "1")[4:6],
+            [
+                "too large",
+                "changes 11 files, more than 10; `big.py:3-3` goes beyond the file's 2 lines",
+            ],
+        )
+
+    def test_a_trial_by_ranges_with_problems_is_skipped_not_compared(self) -> None:
+        # The size is set by hand as the first measure counts the file whole: 400 005 characters.
+        # The trial by ranges reads line 3, beyond the file, so it has no size to compare.
+        self.file("task-cycle/big.py", "one\n" + "x" * 400_000 + "\n")
+        item = slice_size.Slice(
+            "1",
+            change=["task-cycle/big.py"],
+            read=["task-cycle/big.py:3-3"],
+            fields={"Change", "Read"},
+        )
+        size = slice_size.Size("1", 1, 400_005, [])
+        self.assertIs(slice_size.fitted_by_ranges(item, self.root.resolve(), size), size)
+
     def test_slice_with_neither_field_is_unchecked(self) -> None:
         code, output, _ = self.run_plan("### Slice 1 — Think\n- **Goal:** none\n")
         self.assertEqual(code, 1)
