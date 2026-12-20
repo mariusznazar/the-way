@@ -1,0 +1,5 @@
+# Handoff — the return step
+
+Delegation, worktree and branch as in `reports/author-handoff.md`; head `7bc3a59d` (reviewed, PASS). Stage: the return step, by `task-cycle/skill/return_step.md` (read it whole) — it writes as the foundation step writes, `task-cycle/skill/foundation_step.md` (read it whole too), and the `SKILL.md` of an element at the path it gives when you write an entry of that element.
+Frozen task: `.runs/task-cycles/slice-size-range-beyond-file/task.md`; rows 1 and 2 of its *Settlements to record* go to the code (the description at the head of `task-cycle/slice_size.py` and the tests) — both are written. Correct in the same change whatever no longer matches the foundation, commit by path (English message), or commit nothing where nothing differs.
+Working copies only in `.runs/author-return/`, removed by full path before you return. Report: `reports/author-return-report.md`, with the fields the return step gives, **Unread material**, **Searches not found or unclear**, and the own-work check. Do not run the full gate.
