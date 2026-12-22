@@ -766,8 +766,9 @@ human with a way to shorten it (WAY-421); where no run is long, the description 
     `task-cycle/private_paths_check.py`, and correct it until both checks pass, as the template
     gives, and publish it from that file (WAY-309). Recover the task's parts from its
     frozen task and changed files through the part map when preparing the request, and keep that
-    classification as evidence with the check, not as a separate record of the selected parts
-    (WAY-261). Never present partial work as complete.
+    classification as evidence with the check, not as a separate record of the selected parts. A check
+    that failed and passed when run again, and whose file belongs to another part, stands beside the
+    findings outside the task's scope (WAY-261). Never present partial work as complete.
 14. Before reporting completion, confirm that the record lists every dispatch, choice, check, fix,
     review round and skipped stage, every remainder of a working copy that a report names and every
     directory of an earlier task that the script of step 4 kept. The
