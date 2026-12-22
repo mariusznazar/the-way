@@ -9466,8 +9466,8 @@ reached its repository on 2026-11-06.
 
 ## Process audit
 
-How the cost and the measures of cycles are counted and compared across versions of the process, and
-where the audit gets the cost of a problem.
+How the cost and the measures of cycles are counted and compared across versions of the process,
+where the audit gets the cost of a problem and which activities of the cycle it proposes to remove.
 
 ### WAY-330 — Where does the audit of the process get the class, weight and cost of an occurrence of each problem, and the tie of a problem to the fix meant to remove it?
 
@@ -9586,8 +9586,8 @@ changes a tool that measures — the script that measures the cost, the script t
 measures of context and cache use, the script that records the gate times or the test runner of the
 process — the audit gives the measures of that tool for that cycle as unknown, with the reason that
 the cycle changed the tool that wrote them, and its other measures as they stand under the version
-it ran on. The audit shows each series as an image of all its cycles — what its
-kind carries, the answer Q3 and the fall standing only where two groups meet (WAY-417) — and,
+it ran on. The count gives each series as an image of all its cycles - what its
+kind carries, the answer Q3 and the fall standing only where two groups meet (WAY-417) - and,
 inside it, as a comparison before and after a change: the cycles on the versions that hold the
 change against those on the versions that lack it, both groups of that series, the version a cycle
 ran on, never its date, deciding its group; for the times of the gate both take only the runs that
@@ -9624,7 +9624,7 @@ takes its figures from the file of the other.
   that the cycle changed the tool, and its other measures as they stand under the version it ran on;
   that the stage report holds, for each stage and model, the tokens written to the cache at each
   lifetime, and that the script that measures the cost and the script of the other measures count
-  the same tokens from the transcripts; that the audit shows each series as an image of all its
+  the same tokens from the transcripts; that the count gives each series as an image of all its
   cycles that carries what its kind carries and neither the answer Q3 nor a fall, and, for each fixed
   issue of the register with a fix commit that has cycles of the series on both sides of it, as a
   comparison before and after the fix of the cycles on the versions that hold it against those on
@@ -10063,6 +10063,65 @@ of any longer series comes out `yes` almost always, since one cycle is enough, a
 one group has nothing to be compared with; numbers for the image of a series and for the
 comparisons before and after a change alone, with the answer Q1 of the rows of the versions as a
 word — two forms of the same answer in one result.
+
+### WAY-435 — Which activities of the task cycle does the audit of the process propose to remove?
+
+At each run the audit of the process proposes to the human at most three activities of the task cycle
+for removal, an activity being one thing that the-way tells agents to do in every cycle or in every
+one where its condition holds. It proposes only an activity that itself leaves a result in the
+cycle's record, and only where the return of the error that the activity guards against would show
+elsewhere.
+
+The audit reads what an activity gave from the records of cycles and from the register of problems.
+The cycle records nothing new for this, and the script that counts the audit does not count it.
+
+- **Scope:** process-audit, task-cycle
+- **Based on:** none
+- **Relations:** derives from WAY-330
+- **Verification:** an agent compares a change with the decision:
+  - complies: the session of the audit proposes to remove a check that found nothing in its last
+    runs and whose error the review of the change would show, and names the cycles it read this from;
+    the session proposes nothing, since no activity fits;
+  - violates: the session proposes to remove a safeguard whose error would return with no sign; a
+    change adds to the cycle's record a field that only says what an activity gave, or adds to the
+    count of the audit a table of activities.
+- **Origin:** none
+
+*Rationale:* each activity entered the cycle for a reason, and agents pay for its description and its
+steps in every task. A process that only adds activities grows until a large project cuts it. A long
+time without a find does not prove that an activity is needless, since it may be what keeps the error
+away. An activity whose error would show elsewhere can be removed and the mistake noticed. The price:
+an agent counts from free text and can count wrongly, and an activity whose error would return
+silently stays even where it never found anything.
+*Rejected:* a proposal for every activity with no result, with only its risk described - the human
+gets questions that the data cannot settle; a table of activities in the script that counts the
+audit - new code and tests, and many values would come out unknown, since the fields hold free text;
+it comes back if counting from the text proves unreliable; the result of each activity written by
+the cycle in a fixed form - it adds an activity to every cycle, the thing the proposals are to
+reduce.
+
+### WAY-436 — Which series of its measures does the session of the audit show?
+
+The session of the audit shows the series that got a cycle since the earlier audit and names the
+others in one sentence.
+
+- **Scope:** process-audit
+- **Based on:** none
+- **Relations:** derives from WAY-339
+- **Verification:** an agent compares a change with the decision:
+  - complies: the count gives every series, and the session shows the two that got a cycle since the
+    earlier audit and names the rest in one sentence;
+  - violates: the session goes through every series of the count, those with no new cycle included;
+    the count leaves out a series because it got no new cycle.
+- **Origin:** none
+
+*Rationale:* the series grow in number with each change that begins one, and the session cannot read
+them all. The cycles of a series with no new cycle are those that the earlier audit showed. The
+price: where the register names a new fix in such a series, the session does not show the comparison
+that the fix brings.
+*Rejected:* reading the count by its sections with every series still shown - the matter of the
+versions would still take too much of the count to read; a smaller result of the count - a change of
+code and tests of its own, while the size does no harm to a session that reads selectively.
 
 ## Product guidelines and their rules
 
