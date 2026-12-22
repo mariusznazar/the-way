@@ -717,7 +717,7 @@ class GateComparison(unittest.TestCase):
         return gate_comparison("slow", FIX, before, after)
 
     def test_each_measure_has_a_pair_of_rows_with_the_runs_compared_and_not_compared(self):
-        # decision: WAY-339 "The audit shows each series as an image of all its cycles"
+        # decision: WAY-339 "The count gives each series as an image of all its cycles"
         # Total: compared 100 and 110 (105.000), not compared 200 (200.000); after: compared 90
         # (90.000), not compared 5.000 and 300.000 (152.500): 90 is lower than 105, so yes. gate/a:
         # 65.0 before (120.0 apart), 80.0 after: not lower, so no. gate/b: after only, not

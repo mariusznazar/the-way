@@ -1,6 +1,6 @@
 ---
 name: the-way-audit-process
-description: Use when the weekly audit of the process has to be led with the human — the weekly task of the backlog starts it, or the human asks for it — reading the latest result of the counting command, putting before the human what came back after a fix, what still waits and what each version of the process shows, and writing the audit's result into the user's place outside every repository. Use this checkout's own the-way.
+description: Use when the weekly audit of the process has to be led with the human - the weekly task of the backlog starts it, or the human asks for it - reading the latest result of the counting command and the records of the cycles, putting before the human what came back after a fix, what still waits, what is new in the versions of the process and which activities of the cycle could be removed, and writing the audit's result into the user's place outside every repository. Use this checkout's own the-way.
 disable-model-invocation: true
 ---
 

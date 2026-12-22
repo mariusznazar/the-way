@@ -144,7 +144,8 @@ with the commit the branch left the main branch from.
 - `process-audit/` — the weekly audit of the process: the template of the register of problems that
   the user's own tool fills, the price list of the models, the command that counts the cycles and
   their problems from the user's repositories and register, and the skill that leads the weekly
-  session with a human, which reads the count and writes the audit's result outside every repository.
+  session with a human, which reads the count and the records of the cycles, proposes activities of
+  the cycle to remove and writes the audit's result outside every repository.
 
 ## Using the skills
 

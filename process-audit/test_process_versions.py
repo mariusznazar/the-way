@@ -2029,7 +2029,7 @@ class SeriesImages(VersionsCase):
         return v1, v2
 
     def test_a_series_of_two_versions_with_two_cycles_each_has_an_image_of_each_kind(self):
-        # decision: WAY-339 "The audit shows each series as an image of all its cycles"
+        # decision: WAY-339 "The count gives each series as an image of all its cycles"
         # decision: WAY-417 "The image of a series, which sets no two groups against each other"
         # decision: WAY-417 "The answer Q1 of the audit, whether a contradiction"
         # Every figure by hand from the description of SPECS. Cost: the cycles 4, the known costs 3
@@ -2102,7 +2102,7 @@ class SeriesImages(VersionsCase):
         self.assertTrue(reason.startswith("the item `Discarded attempt` opens with no marker"))
 
     def test_the_image_stands_under_the_heading_of_the_series_before_its_table_per_version(self):
-        # decision: WAY-339 "The audit shows each series as an image of all its cycles"
+        # decision: WAY-339 "The count gives each series as an image of all its cycles"
         # The image carries no Q3 and no fall: its columns are those of its kind alone.
         self.two_versions(self.SPECS)
         expected = {
@@ -2147,7 +2147,7 @@ class SeriesImages(VersionsCase):
         self.assertEqual("Version (commit)", self.tables("Count of remarks", 1)[-1][0][0])
 
     def test_the_image_of_a_series_takes_only_the_cycles_of_that_series(self):
-        # decision: WAY-339 "The audit shows each series as an image of all its cycles"
+        # decision: WAY-339 "The count gives each series as an image of all its cycles"
         # A change of the stage script splits the series of the cost and of the count of remarks
         # between v1 (a and b) and v2 (c and d) and splits neither the mechanism measures nor the
         # gate times. Cost: 2 and 4 dollars, median 3; then 1 dollar, d's cost unknown. Q1: a yes
@@ -2406,7 +2406,7 @@ class SeriesComparisons(VersionsCase):
 
     def test_the_gate_times_compare_the_runs_compared_and_show_the_others_apart(self):
         # decision: WAY-350 "The audit compares the times of the gate between versions"
-        # decision: WAY-339 "The audit shows each series as an image of all its cycles"
+        # decision: WAY-339 "The count gives each series as an image of all its cycles"
         # Total: compared 100.000 and 110.000 before (105.000); after, c's 90.000 compared (90.000
         # is lower than 105.000, yes), and apart the failed 5.000 and d's 300.000 (152.500).
         # gate/a: 65.0 before, 80.0 after, not lower, no. gate/b: only after, the failed run
@@ -2491,7 +2491,7 @@ class SeriesComparisons(VersionsCase):
         )
 
     def test_the_comparison_stands_between_the_image_and_the_table_of_the_versions(self):
-        # decision: WAY-339 "The audit shows each series as an image of all its cycles"
+        # decision: WAY-339 "The count gives each series as an image of all its cycles"
         way, v1, fix, v2 = self.history()
         self.fixed("slow", fix=fix)
         self.run_specs(way, [v1, v2], self.SPECS)
@@ -2500,7 +2500,7 @@ class SeriesComparisons(VersionsCase):
         self.assertLess(part.index("Before and after a fix"), part.index("By version:"))
 
     def test_a_version_that_is_later_by_date_but_lacks_the_fix_lands_before_it(self):
-        # decision: WAY-339 "The audit shows each series as an image of all its cycles"
+        # decision: WAY-339 "The count gives each series as an image of all its cycles"
         # v1, the fix on it, v3 on the fix and, later by date than v3, v2 on v1 beside the fix: v2
         # lacks the fix. Costs: x on v1 4 dollars, y on v3 1, z on v2 2. Before: x and z, median 3;
         # after: y, 1. A reading by date would put z after, with 1 and 2, median 1.5, and x alone
@@ -2531,7 +2531,7 @@ class SeriesComparisons(VersionsCase):
         )
 
     def test_a_series_with_cycles_on_one_side_of_the_fix_only_has_no_comparison(self):
-        # decision: WAY-339 "The audit shows each series as an image of all its cycles"
+        # decision: WAY-339 "The count gives each series as an image of all its cycles"
         # The fix is a commit after both versions, which both lack, and then the first version
         # itself, which both hold: in each case the cycles of every series stand on one side.
         for case in ("after both versions", "the first version"):
@@ -2546,7 +2546,7 @@ class SeriesComparisons(VersionsCase):
                 self.assertNotIn("Before and after a fix, inside the series", self.latest())
 
     def test_a_fix_that_the_checkout_lacks_gives_no_comparison_and_an_unknown_value(self):
-        # decision: WAY-339 "The audit shows each series as an image of all its cycles"
+        # decision: WAY-339 "The count gives each series as an image of all its cycles"
         # The register names a commit the checkout of the-way does not hold: no version can be put
         # before or after it. The reason is one value of the issue, not one for each series.
         way, v1, _fix, v2 = self.history()
@@ -2629,7 +2629,7 @@ class SeriesComparisons(VersionsCase):
         self.assertNotIn("Before and after a fix, inside the series", self.latest())
 
     def test_a_version_whose_answer_is_unknown_stands_on_neither_side(self):
-        # decision: WAY-339 "The audit shows each series as an image of all its cycles"
+        # decision: WAY-339 "The count gives each series as an image of all its cycles"
         # Three versions: the answer of `holds` for the first is no, for the second yes, for the
         # third unknown (a shallow clone says that its history may lack the fix). The cycle of the
         # third is on neither side, and the reason is the value of that version (WAY-330: an
