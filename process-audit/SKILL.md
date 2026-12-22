@@ -174,23 +174,23 @@ Point 5 reads every earlier note.
 Take the matters one at a time, in this order, and wait for the human's word on each before the
 next. Show each matter of points 1-4 as the rows of the count quoted word for word with the header
 row of their table, then what follows from them and what does not, then the question that the rows
-shown answer. Point 5 says how to show an activity. Before the question, name from the rows what
-they show as broken or out of date and a step can change — a repository on an old version of the
-process, a count that did not succeed, an issue with no task — and put each such thing as a question
-of decision, as "How a skill asks" gives it (WAY-113). When every matter that will carry a
-recommendation is prepared, and before you show the first, send them all to one fresh critic in the
-background, as `critique` gives it for a set. Give the critic each recommended step with the rows or
-the lines of the records it rests on, and this skill's rules on what a recommendation rests on. Do
-not give it the task a step may join. Check at the source each claim of the critic that would change
-a recommendation, give each recommendation as it stands after that, and say beside it in one
-sentence what the critique changed. A recommendation takes no reason from the critic that this skill
-forbids it to rest on. In points 1-4 the recommendation rests on what the rows show as broken, never
-on how often the issue came back, how long it has waited or the level of the cost of an occurrence;
-the rules of working on those two stand as they are. In point 5 it rests on the runs of the activity
-that gave nothing or a false alarm. Where the rows show nothing to change, say so in one sentence;
-the question that the rows answer is then a question of assessment, open and with no recommendation.
-A matter ends in one of three outcomes: the human weighs it further, decides on a step, or sets it
-aside.
+shown answer. Point 5 says how to show an activity. In points 1-4, before the question, name from
+the rows what they show as broken or out of date and a step can change - a repository on an old
+version of the process, a count that did not succeed, an issue with no task - and put each such
+thing as a question of decision, as "How a skill asks" gives it (WAY-113). When every matter that
+will carry a recommendation is prepared, and before you show the first, send them all to one fresh
+critic in the background, as `critique` gives it for a set. Give the critic each recommended step
+with the rows or the lines of the records it rests on, and this skill's rules on what a
+recommendation rests on. Do not give it the task a step may join. Check at the source each claim of
+the critic that would change a recommendation, give each recommendation as it stands after that, and
+say beside it in one sentence what the critique changed. A recommendation takes no reason from the
+critic that this skill forbids it to rest on. In points 1-4 the recommendation rests on what the
+rows show as broken, never on how often the issue came back, how long it has waited or the level of
+the cost of an occurrence; the rules of working on those two stand as they are. In point 5 it rests
+on the runs of the activity that gave nothing or a false alarm. Where the rows of points 1-4 show
+nothing to change, say so in one sentence; the question that the rows answer is then a question of
+assessment, open and with no recommendation. A matter ends in one of three outcomes: the human
+weighs it further, decides on a step, or sets it aside.
 
 1. **What the count could not read.** The *Repositories* table: any repository read `no`, a shallow
    clone whose history may lack cycles, a repository the human expected that is missing. Then the
@@ -367,6 +367,7 @@ aside.
      nothing or mostly false alarms there. Read then its window, the last 30 runs, in earlier cycles
      too where their version of the-way had the activity. The number 30 is a starting value, assumed
      and not measured. Propose the candidate only where each of these holds:
+     - The activity itself leaves its result in the cycle's record.
      - The window is full, and in it the activity gave nothing or mostly false alarms. An older find
        does not rule the candidate out.
      - The return of the error that the activity guards against would show elsewhere: in another
