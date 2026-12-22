@@ -34,8 +34,9 @@ projected entry left `TODO` — makes the entry `the cycle's`, save a pair kept 
 the same change holds the sentence, and a link written into its *Relations* or *Based on*, or into
 an invariant's *Derives from* or *Rests on*, does not; the request puts each entry so marked before
 the human (WAY-114), and the writer keeps in its report the added pair word for word for the
-description to quote under the entry. A question for the human arises only where
-the writer has no recommendation, an entry would change the meaning of an approved decision beyond
+description to quote under the entry. Where the cycle has a plan, the report also gives beside
+each entry its row in the plan, as `Foundation entries, row <n>`. A question for the human arises
+only where the writer has no recommendation, an entry would change the meaning of an approved decision beyond
 what the accepted task document or plan carries (WAY-30), a sentence does not fit its decision
 within the limits of the decisions' template and no part of the decision that can change on its own
 can be split off (WAY-05), a row's meaning cannot hold — the code shows an exception the row does

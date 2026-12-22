@@ -35,7 +35,10 @@ Read what your dispatch names; the orchestrator has selected it for your work (W
   `SKILL.md`, as `task-cycle/skill/foundation_step.md` gives, that file selects the reading the entry
   needs.
 - Every file you change, whole, before you change it — of a file of the foundation, the entries you
-  change and the section a new entry goes into, by the ranges your dispatch names.
+  change and the section a new entry goes into, by the ranges your dispatch names; of a file your
+  handoff says the plan's measure fits only by its ranges, those ranges, and you change it by
+  search: find each place your change touches by its words and read the passage around it before you
+  change it.
 
 Where your change alters what a file states — a count, a name, a list, a path — search the whole
 repository for the other places that state it, so that none is left saying the old thing (WAY-420).

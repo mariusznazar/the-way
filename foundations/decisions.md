@@ -6802,19 +6802,6 @@ the cycle's record directory — other agents' handoffs, reports and findings �
 unless its handoff names them, and an answer or choice that binds an agent goes into that agent's
 handoff or the message that resumes it.
 
-Where the section of the plan that a slice's handoff carries names a row of the task's *Settlements
-to record* by its number, the handoff carries under that section, apart from its copied words, a
-block with one line for each such number that gives the words of that row from the task and, where
-the foundation step wrote an entry for the row, the entry's identifier beside them. Such a number is
-also each one that the cell *From* of a row of the plan's *Foundation entries* gives where the
-section names that row, while a number that names a row of a table of the plan is itself no number
-of a row of *Settlements to record*; a number names a row of a table of the plan only where its word
-`row` or `rows` stands right after the table's name, written with its capitals, plain or marked with
-`*`, with or without a comma between. Before the orchestrator sends such a handoff it runs on it a
-script of the-way that ends with an error where a number has no line with the words of its row,
-prints the lines missing and, with its switch `--fix`, writes them into the block itself; the script
-does not check the identifier.
-
 The orchestrator records the event and relevant choices before dependent dispatch and reads
 authoritative sources and relevant report evidence before deciding a question, settling a finding,
 accepting a foundation meaning or verifying disputed or incomplete evidence, while routine
@@ -6830,14 +6817,8 @@ log, with no method of the cycle keeping a log of its own beside it.
   § "Model tier (best-effort)", the executor prompt template — "Full description: {paste the
   Step's bullets from PLAN.md Implementation Plan}"; read 2026-10-23
 - **Relations:** derives from WAY-125 · derives from WAY-100
-- **Verification:** tests: that the script that checks the block under a slice's section ends with
-  an error where a number of a row of *Settlements to record* that the section names after the word
-  `row` has no line with the words of its row, prints the lines missing, writes them into the block
-  with its switch `--fix` and takes the identifier for no part of the check; that a number whose word
-  `row` or `rows` stands right after the name of a table of the plan, with or without a comma
-  between, is by itself no such number, and that where the section so names a row of *Foundation
-  entries*, a number which the cell *From* of that row gives is one. For the rest, an agent compares
-  the stage handoff, return, report and orchestrator's ruling with the decision:
+- **Verification:** an agent compares the stage handoff, return, report and orchestrator's ruling
+  with the decision:
   - complies: a short return names its report, commit range and failed or unchecked checks, and
     the record permits resumption from files; a slice's handoff holds its section of the plan
     copied word for word and names the plan's path; an agent's questions stand in its report and
@@ -6876,40 +6857,8 @@ before it gives its own assessment assesses under its influence; a reviewer of a
 a game product read the log to see whether the orchestrator had already ruled on the designer's
 points, and found no ruling there, and no harm to the assessment was found. The handoff says it,
 because the handoff is the one text every stage agent reads in every harness, a stage dispatched
-without its type included, and the sentence then stands in one place. A slice's executor does
-not open the task, so a row its section of the plan names by number alone is a reference it cannot
-follow, and it guesses the row or passes it over; the words of the row stand beside the number
-always, since a row may write no entry, and the identifier beside them where the entry stands,
-while the section itself stays as the plan wrote it. A section also reaches a row of the task
-through an entry the plan lists for it, and the executor, who gets no table of the plan, can follow
-that reference no better than a bare number. A number of a row of a table of the plan taken for a
-row of the task puts before the executor a settlement unrelated to its slice, which it may then
-carry out, while a settlement dropped leaves the executor without one it needs, with nothing that
-shows the lack. A rule of text that had the orchestrator name
-such entries by identifier was once passed over, and what can be checked without an agent is
-checked by a script; one that prints the lines it misses and writes them itself leaves the
-orchestrator to copy by hand only the identifier, which it does not check. The price: a row whose
-entry stands reaches the executor with its words alone where the orchestrator forgets the
-identifier.
-*Rejected:* the number of a row replaced by the identifier of its entry in the section of the plan
-that the handoff carries — the section would no longer be copied word for word, and the reviewer of
-the slice would get a text other than the plan's; the planner writing the words of the row beside
-its number — the planner does not know the identifier, which the foundation step makes, so the
-orchestrator would add it all the same and the rule would stand in two places; the rule in the
-orchestrator's instructions alone, with no script — a rule of text of that kind has already been
-passed over, and a checkable rule left only in prose escapes the gate; a script that looks for the
-identifier or the words of the row anywhere in the handoff, with no block — it ties no identifier
-to its number, so a handoff whose list of readings carries the numbers of other decisions passes; a
-script that also checks that the identifier stands in the foundation — the identifiers of three
-kinds of entries make a larger script that reads the files of a product's foundation, for a case
-that has not occurred; a block with no switch that writes its lines, the orchestrator writing them
-by hand — a line written by hand for a row with no entry is the weak point the script removes, and
-the orchestrator would copy what the script already holds; a number after the name of a table of
-the plan counted as no row of the task at all — a reference through an entry of the plan would then
-give no settlement, and the executor would lose it again; the plan writing every reference to a row
-of the task with the name of the task's table, and the script reading that form alone — a bare
-number of a row would no longer be caught;
-the line of the check result dropped from the skill of the stage that plans — the
+without its type included, and the sentence then stands in one place.
+*Rejected:* the line of the check result dropped from the skill of the stage that plans — the
 orchestrator learns of a path left unchecked only from the full report, which routine progression
 does not read; the line asked only of a stage that checks the product — whether a stage gives it
 then depends on whether the agent reads its skill or the decision, and a reviewer comparing with
@@ -7163,6 +7112,94 @@ record as well as in the row of events — a second copy of the same information
 the rewritten documents does not need; no conversion kept anywhere — an old commit or an earlier
 remark of the human that carries an old number becomes unreadable; the rule as a sentence of the
 skill alone, with no entry — the rejected ways would stand nowhere an agent reads.
+
+### WAY-429 — What does a slice's handoff carry for the rows that its section of the plan names?
+
+Where the section of the plan that a slice's handoff carries names a row of the task's *Settlements
+to record* by its number, the handoff carries under that section, apart from its copied words, a
+block with one line for each such number that gives the words of that row from the task and, where
+the foundation step wrote an entry for the row, the entry's identifier beside them. Such a number is
+also each one that the cell *From* of a row of the plan's *Foundation entries* gives where the
+section names that row, while a number that names a row of a table of the plan is itself no number
+of a row of *Settlements to record*; a number names a row of a table of the plan only where its word
+`row` or `rows` stands right after the table's name, written with its capitals, plain or marked with
+`*`, with or without a comma between. Where that section names a row of the plan's *Foundation
+entries*, the handoff carries under it a second block with one line for each such row, which gives
+the words of its cell *Entry* and, where the entry stands, its identifier, and each line of either
+block names its table before the number.
+
+Before the orchestrator sends such a handoff it runs on it a script of the-way that ends with an
+error where a number has no line with the words of its row, or a named row of *Foundation entries*
+no line with the words of its cell *Entry*, prints the lines missing and, with its switch `--fix`,
+writes them into the blocks itself. The script warns of each line of either block that counts for a
+row the section names and after whose words nothing but dashes stands, saying to write there the
+identifier of the entry or `no entry`; a warning changes no exit code, and the script does not check
+what stands after the words.
+
+- **Scope:** task-cycle
+- **Based on:** none
+- **Relations:** derives from WAY-148
+- **Verification:** tests: that the script that checks the blocks under a slice's section ends with
+  an error where a number of a row of *Settlements to record* that the section names after the word
+  `row`, or a row of *Foundation entries* that it names, has no line with the words of that row,
+  prints the lines missing, writes them into the blocks with its switch `--fix` and names in each
+  line its table; that it warns of a line of a named row with nothing after its words, naming what
+  to write there, with no change of the exit code, and takes what stands there for no part of the
+  check; that a number whose word `row` or `rows` stands right after the name of a table of the
+  plan, with or without a comma between, is by itself no number of *Settlements to record*, and that
+  where the section so names a row of *Foundation entries*, a number which the cell *From* of that
+  row gives is one. For the rest, an agent compares the slice's handoff with the decision:
+  - complies: before it sends a handoff whose section names row 11 of *Foundation entries*, the
+    orchestrator writes after that line the identifier that the report of the foundation step gives
+    for the row, or `no entry` where the row gives none, and leaves the section as the plan wrote
+    it;
+  - violates: the orchestrator sends a handoff with a line that ends after its words although the
+    entry of its row stands, or replaces a row number of the copied section by the identifier.
+- **Origin:** none
+
+*Rationale:* a slice's executor does not open the task, so a row its section of the plan names by
+number alone is a reference it cannot follow, and it guesses the row or passes it over; the words of
+the row stand beside the number always, since a row may write no entry, and the identifier beside
+them where the entry stands, while the section itself stays as the plan wrote it. A section also
+reaches a row of the task through an entry the plan lists for it, and the executor, who gets no
+table of the plan, can follow that reference no better than a bare number. A number of a row of a
+table of the plan taken for a row of the task puts before the executor a settlement unrelated to its
+slice, which it may then carry out, while a settlement dropped leaves the executor without one it
+needs, with nothing that shows the lack. A rule of text that had the orchestrator name such entries
+by identifier was once passed over, and what can be checked without an agent is checked by a script;
+one that prints the lines it misses and writes them itself leaves the orchestrator to copy by hand
+only an identifier that the plan does not give, which the script does not check. The plan numbers
+the rows of its table of entries apart from the rows of the task, so a reference to an entry by its
+row means nothing to an agent without the plan and reads as a row of the task; the words and the
+identifier of the entry say which one is meant, and the name of the table before each number keeps
+the two numberings apart. A line with nothing after its words is warned of rather than refused,
+since a line may rightly have no identifier and an error would cost every handoff a second run; the
+warning names the line and what to write. The price: the warning stops nothing, so a row whose entry
+stands reaches the executor with its words alone where the orchestrator passes the warning over.
+*Rejected:* the number of a row replaced by the identifier of its entry in the section of the plan
+that the handoff carries — the section would no longer be copied word for word, and the reviewer of
+the slice would get a text other than the plan's; the planner writing the words of the row beside
+its number — the planner does not know the identifier, which the foundation step makes, so the
+orchestrator would add it all the same and the rule would stand in two places; the rule in the
+orchestrator's instructions alone, with no script — a rule of text of that kind has already been
+passed over, and a checkable rule left only in prose escapes the gate; a script that looks for the
+identifier or the words of the row anywhere in the handoff, with no block — it ties no identifier to
+its number, so a handoff whose list of readings carries the numbers of other decisions passes; a
+script that also checks that the identifier stands in the foundation — the identifiers of three
+kinds of entries make a larger script that reads the files of a product's foundation, for a case
+that has not occurred; a block with no switch that writes its lines, the orchestrator writing them
+by hand — a line written by hand for a row with no entry is the weak point the script removes, and
+the orchestrator would copy what the script already holds; a number after the name of a table of the
+plan counted as no row of the task at all — a reference through an entry of the plan would then give
+no settlement, and the executor would lose it again; the plan writing every reference to a row of
+the task with the name of the task's table, and the script reading that form alone — a bare number
+of a row would no longer be caught; the entry of a row of *Foundation entries* named by the
+orchestrator on the rule of its instructions alone, with no second block — cheaper, but a rule of
+text to write the identifier was passed over, and the sentence removes no collision of the numbers
+of the two tables; a line with nothing after its words as an error of the script — the tightest, but
+every correct handoff would pay for one more run; no signal for such a line, the rule standing in
+the orchestrator's instructions alone — a rule of text of that kind was passed over, and new entries
+would go on reaching the executor unnamed.
 
 ## The work of a cycle's agents
 
