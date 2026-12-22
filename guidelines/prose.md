@@ -97,7 +97,8 @@ beside each part of the passage.
 
 Write a hyphen where you would write an em dash or an en dash. Put spaces around it where it stands
 for a dash. In a range of numbers, such as 12-40, put no space around it. A dash stays where it
-belongs to a form or a quotation. Do not start a line with a hyphen and a space, because Markdown makes a list item of it.
+belongs to a form or a quotation. Do not start a line with a hyphen and a space, because Markdown
+makes a list item of it.
 
 Before you hand a change over, add each new file to git (`git add`), or the command below passes over
 it. Run the command from the root of the repository in a POSIX shell such as Git Bash:

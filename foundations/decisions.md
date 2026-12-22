@@ -18,8 +18,8 @@ with its files, the files that configure the whole repository, which its part ma
 `.claude/agents/`, the CI configuration under `.github/workflows/` and the directory `guidelines/`
 with the guidelines of the-way's own code, tests and prose, which the map gives to
 `agent-instructions` (WAY-44, WAY-167), a `README.md` that describes the repository and a `LICENSE`
-that gives the terms on which others may use the-way. A directory reaches the main branch only once it holds what
-its part requires: an element its template and rules, examples or a pointer to entries of the-way
+that gives the terms on which others may use the-way. A directory reaches the main branch only once
+it holds what its part requires: an element its template and rules, examples or a pointer to entries of the-way
 that serve as its examples, and a skill that writes its entries; any other directory what the
 sentence of its part in the part map names. The entries in `foundations/` are checked by
 `elements/common/foundation_check.py`.
@@ -69,9 +69,9 @@ product's screens built on a meaning nobody approved, guidelines telling agents 
 not those of instruction files; the review of a product's foundation answers neither the question
 of a task cycle nor that of an element, so its skill stands apart from both; the audit of the process
 over many cycles answers neither of those questions either, so its template, command and skill stand
-in a directory of their own. The guidelines of the-way's own code and tests direct whoever
-carries out its tasks, as its instruction files do, so they stand in the directory where a product
-keeps its guidelines (WAY-167) and belong to the part that holds those files.
+in a directory of their own. The guidelines of the-way's own code, tests and prose direct whoever
+carries out its tasks, as its instruction files do. So they stand in the directory where a product
+keeps its guidelines and belong to the part that holds those files (WAY-167).
 *Rejected:* material merged as soon as it is written — a store from the first day; an element whose
 only tool is a skill — the form holds only while someone remembers to run it; one `tools/` directory
 for everything shared — it matches no part and grows into a store; one set of template, skill and
@@ -82,7 +82,8 @@ principles of instruction files folded into this repository's own agent instruct
 answers for the-way's own instructions, and its failures differ; the templates of guidelines under
 `elements/` — guidelines are no element of the foundation (WAY-04); the same folded into
 `instruction-files/` — that part answers for instruction files of any repository, and its failures
-differ.
+differ. For the guidelines of prose: the rules of writing whole in the root instruction file - they
+load into every session, even when nobody writes a text (WAY-128).
 
 ### WAY-27 — Where may this repository point for its reasoning?
 
@@ -12900,18 +12901,19 @@ limits on the sentences of a foundation entry prevail over the rule of one thoug
   - violates: a new paragraph puts the same identifier behind each of its clauses.
 - **Origin:** none
 
-*Rationale:* five of the rules are taken from private notes of the author of the-way on how he writes
-in Polish and in public: the concrete thing in place of a general word, a given name kept out of
-ordinary description, a verb in place of a noun, no rhetorical effect and a hyphen in place of a dash.
-The notes give what to write instead of each fault, and say that readers take a dash for a sign of
-text an AI wrote. They are not open to a reader of this repository. The other two rules are the-way's
-own. An audit of one product's code read long sentences with an identifier behind every clause, in
+*Rationale:* five of the rules are taken from private rules of writing: the notes of the author of
+the-way on his own style, and rules for agents that write Polish text to an issue tracker and a wiki.
+Those five are the concrete thing in place of a general word, a given name kept out of ordinary
+description, a verb in place of a noun, no rhetorical effect and a hyphen in place of a dash. Both
+sources give what to write instead of a fault. The rules for agents say that readers take a dash for
+a sign of text an AI wrote. Neither source is open to a reader of this repository. The other two rules
+are the-way's own. An audit of one product's code read long sentences with an identifier behind every clause, in
 the-way's text, as the model its agents' comments follow. That is an inference from reading and no
 measurement, and the record of the audit is not open to a reader of this repository.
 *Rejected:* the five taken rules alone - long sentences with an identifier behind every clause stay;
-the source's rule against Polish verbs of place and motion copied from English - it concerns Polish;
-the source's rule that only a person performs a human action in a sentence - in the-way a skill, a
-cycle and a script do perform actions; the source's ban on stock phrases - their English
+a source's rule against Polish verbs of place and motion copied from English - it concerns Polish;
+a source's rule that only a person performs a human action in a sentence - in the-way a skill, a
+cycle and a script do perform actions; a source's ban on stock phrases - their English
 counterparts "worth noting" and "crucial" occurred nowhere in the-way's text when it was searched.
 
 ### WAY-434 — How are the rules of writing the-way's text kept?
