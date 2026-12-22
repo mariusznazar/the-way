@@ -24,8 +24,8 @@ first hand-over comes, and follow it. The repository under review is the one the
 the-way itself, or a product that pins it — and the review runs from that repository's root.
 
 A request's description asks for this review once the main branch holds as many merges since the
-last review tag as the threshold of the task cycle's reminder script gives (WAY-300); the human may
-start it at any time.
+last review tag as the threshold of the task cycle's reminder script gives, unless an open line of
+the review stands in the backlog (WAY-300); the human may start it at any time.
 
 ## 1. Fix the range
 

@@ -794,6 +794,26 @@ class ApplyTest(unittest.TestCase):
         )
         self.assertEqual(run_main([str(record)])[0], 0)
 
+    def test_the_opening_words_and_a_lone_none_hold_no_item(self) -> None:
+        # decision: WAY-294 "It adds everything it takes for an item, once for each report that gives it"
+        # Each item is a part of the line that opens the remarks; none of them is a remark there.
+        items = ["no", "one", "the-way", "Process remarks", "the route"]
+        for none in (": none\n", ":\n  - `none`\n", ":\n"):
+            with self.subTest(none=none), tempfile.TemporaryDirectory() as directory:
+                self.root = Path(directory)
+                record = self.record(
+                    f"- Process remarks on the-way{none}", {"01-report.md": section(*items)}
+                )
+                self.assertEqual(run_main(["--apply", str(record)])[0], 0)
+                first = self.cycle_of(record)
+                self.assertEqual(
+                    first,
+                    "- Process remarks on the-way:\n"
+                    + "".join(f"  - reports/01-report.md: {item}\n" for item in items),
+                )
+                self.assertEqual(run_main(["--apply", str(record)])[0], 0)
+                self.assertEqual(self.cycle_of(record), first)
+
     def test_none_goes_when_the_first_remark_comes(self) -> None:
         for none in (": none\n", ": `none`\n", ":\n  - none\n", ":\n"):
             with self.subTest(none=none), tempfile.TemporaryDirectory() as directory:

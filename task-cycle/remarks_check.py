@@ -40,7 +40,8 @@ as that review cuts them. An item is in the remarks when its words, with each ru
 taken as one space, stand in them word for word and in the same case. An item that two
 reports give stands once for each report that gives it: the remarks hold it as many times as the
 reports do, since repeated items are kept apart. Words that stand only inside a longer item of the
-reports count for that longer item. A remark that names its report, as `reports/<file>.md: <item>`,
+reports count for that longer item. The opening words of the item `Process remarks on the-way` and a
+`none` that is all it holds count for no item. A remark that names its report, as `reports/<file>.md: <item>`,
 counts for that report first.
 
 Without `--apply` the script writes no file. It prints each item the remarks do not hold on stdout
@@ -352,6 +353,18 @@ def remark_blocks(text: str) -> list[str]:
     return blocks
 
 
+def held_remarks(block: str) -> str:
+    """The text of a block in which the items are looked for. The opening words of the item
+    `Process remarks on the-way` and a `none` that is all it holds are no remark."""
+    first, _, rest = block.partition("\n")
+    entry = ENTRY.fullmatch(first)
+    if not entry:
+        return block
+    held = f"{entry.group('rest')}\n{rest}".strip()
+    marker = MARKER.fullmatch(held)
+    return "" if reads_none(marker.group("text") if marker else held) else held
+
+
 def missing_items(given: list[tuple[str, str]], remarks: str) -> list[bool]:
     """Whether the remarks lack each pair of a report's name and an item, in the order given."""
     places: dict[str, list[int]] = {}
@@ -449,7 +462,7 @@ def check(record: Path) -> Result:
         raise RemarksCheckError(
             f"{display(record)} holds no cycle.md; give the cycle-record directory"
         )
-    remarks = collapse(BLOCK_SEPARATOR.join(remark_blocks(read(cycle))))
+    remarks = collapse(BLOCK_SEPARATOR.join(map(held_remarks, remark_blocks(read(cycle)))))
     result = Result()
     reports_dir = record / "reports"
     names = (
