@@ -23,7 +23,8 @@ Standard output, four lines:
     threshold: <the number of merges from which the reminder is written>
     reminder: <yes when the count has reached the threshold, no otherwise>
 
-The reminder blocks nothing; whoever writes the request's description reads the lines. The
+The reminder blocks nothing; whoever writes the request's description reads the lines, and
+writes no reminder while an open line of the review stands in the backlog (WAY-300). The
 threshold is one number for every product.
 
 Exit code: 0 on success; 2 with `Error: <message>` on stderr when BRANCH names no commit or starts

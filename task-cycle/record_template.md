@@ -46,7 +46,7 @@ not authorize running it.
   route; after an open design choice, spec review and renewed judgment; after a reserved choice, the
   blocked draft request; after size, planning. Where the cycle discarded more than one attempt,
   nothing after the colon and, under this line, one sub-item for each
-  attempt, all at one indent with
+  attempt, the first rewritten as one too, all at one indent with
   no other line at that indent, each written as above and opening with its own `reason: ` and
   reason; every line of the item stands indented under this line, since a line at the left margin
   ends the item, and the text of one attempt holds no other `reason: ` followed by a backtick>
@@ -144,9 +144,8 @@ decisions") gives. Record the evidence
 read for a question or finding in the questions table, rather than loading every stage's full
 report and sources again. This record is the cycle's only log; no method keeps one beside it.
 During work this file, the frozen task, `stages.md` (step 12), `mechanism_measures.md` (step 12),
-`gate_times.md` (created by the first gate run on the cycle's own system: step 2's where the pin
-moved, else step 4's, and step 10's where step 4 skips its run and CI is not the final gate; each
-later such run appends to it, and a cycle with no such run has none), `spec.md`, `plan.md`,
+`gate_times.md` (created by the first gate run on the cycle's own system, step 2's where the pin
+moved; each later such run appends to it, and a cycle with no such run has none), `spec.md`, `plan.md`,
 `plan-size.md`, `request.md` and `reports/` live under the ignored `.runs/task-cycles/<task-slug>/`
 directory. At the request, copy
 that whole directory to `docs/task-cycles/<task-slug>/`, link the reports from these rows, clean
@@ -181,13 +180,10 @@ there.
 | Command or manual check | Actor, commit and environment | Exit code and result | Failed or unchecked |
 |---|---|---|---|
 
-Record the checks already failing on the base apart from the runs after the change. Where the cycle
-ran no gate on the base because step 4 of `task-cycle/skill/SKILL.md` took the list from the final
-gate of the earlier cycle, the list stands there in the place of that run, with the commit and the
-file of the earlier cycle's record that it was taken from, and the run of the failing tests on the
-base follows it where step 4 gives that run, with its result. Where the task moved the pin, record
-the gate on the commit that moved it apart as well, naming each check that fails there and is not
-among those failing on the base: that is work the task carries. An executed
+Where the task moved the pin, record the gate on the commit that moved it apart from the runs after
+the change, naming each check that fails there and passes on the base state (step 10 of
+`task-cycle/skill/SKILL.md`): that is work the task carries. A run of failing checks on the base
+state has a row of its own, with that commit and the result of each check. An executed
 check is its command and exit code, with its result in one line; a check that its report gives as
 longer than 15 minutes, or as stopped after 30, stands with that time, and so does a check command
 the orchestrator runs and times itself that takes longer than 15 minutes: the orchestrator writes
@@ -202,7 +198,7 @@ gate on the tree that goes into the request where it does not (step 10 of
 `task-cycle/skill/SKILL.md`), and the rows say which. Where CI is the final gate, a row written at
 step 10, before the copy is made, says that the final gate is the CI run on the request's last
 head, that the cycle has no local time of it and that its result stands in *Checks* of the
-request's description, so that the next cycle's step 4 finds it there and the audit of the process
+request's description, so that the audit of the process
 tells this cycle from one whose measuring script failed; the result itself is a row of the
 original, written at step 12 once the run ends: the link to the run in place of the command, its
 conclusion as the result with the name and the time of each of its checks, from its start to its
@@ -211,23 +207,16 @@ waited for stands the same way, with that head. These times, those of `gate_time
 reports give and those of the orchestrator's own check commands are what "Long checks" of
 `task-cycle/skill/SKILL.md` reads. The committed copy holds the row of step 10 and the result's row
 only for the runs before its own head, since the run on the head that removes the copy comes after
-it. Where the run gave no result in 30 minutes, the original's row says that CI did not answer, or,
+it. Where the run gave no result in 30 minutes (step 12 of `task-cycle/skill/SKILL.md`), the
+original's row says that CI did not answer, or,
 where a check that started had not ended, that CI gave no result in 30 minutes and how long each
 such check had run, and that the gate ran locally, with its command and exit code and the failures
-it names; that run's time
-reaches the original's `gate_times.md` and no copy.
+it names.
 Name every check that failed or did not run, with the reason; an unrun check is unchecked,
 never passed. Each failing run of a check remains in the record with its command and result, even
-if the check passes when run again. A check that fails in a cycle run and passes when run again
-follows the product's rule on flaky tests (the testing guidelines' *Flaky tests*, WAY-243): rerunning
-serves only to diagnose what makes it flaky, never to make a gate run pass. Apply this rule even when
-the product has no *Flaky tests* section in its guidelines. When a check has both a failing and a
-passing run during the cycle, the request lists it under *Checks* as failed, with the rerun result
-and the number of cycle runs in which it failed and passed. When preparing the request, recover the
-task's parts from its frozen task and changed files through the part map; if the check's file belongs
-to a different part, list it beside findings outside the task's scope (WAY-261). Keep that classification
-as evidence with the check, not as a separate record of selected parts. For an invariant's test the
-change writes, record its failing run and its passing run as the author reports them.
+if the check passes when run again. Such a check follows step 10 of `task-cycle/skill/SKILL.md`; its
+rows give the rerun's result and the number of cycle runs in which it failed and passed.
+For an invariant's test the change writes, record its failing run and its passing run as the author reports them.
 For a UI change, record the author's or executor's state check and screenshot inspection: affected
 components and states, method, observed result and evidence. The evidence of a screenshot is the
 address of the place where it lies, never the file, which the record's copy must not hold
@@ -276,30 +265,13 @@ invariant covers it.
   - correction <n>, remarks `reports/<file>.md`: <each pair `<source> · <kind>` of the correction
     once, joined by `, `>
 - Process remarks on the-way: <`none`, or the sub-items under this line>
-  - <stage name>, <full report path from the repository's root>: <an item of that report's
-    **Searches not found or unclear** other than `none`, copied word for word>
-  - <the orchestrator>: <a remark of its own about the-way, such as a listing of
-    `task-cycle/remarks_check.py` or of `task-cycle/record_form_check.py` the cycle holds wrong>
+  - reports/<file>.md: <an item of that report's **Searches not found or unclear** other than
+    `none`, word for word, as `task-cycle/remarks_check.py` adds it>
+  - <the orchestrator>: <a remark of its own about the-way>
 
-The corrections stand as one line for each correction after the request opened, written by the
-orchestrator when the correction's record is prepared; the file in `reports/` holds the
-human's remarks of that correction word for word, also where they came in conversation or concern
-only the refreshing of the target branch. A pair is the source and the kind of a cause. The source
-is read, not judged: `item <n>` is the human's answer to an item of the request's *For you to
-decide*, `<n>` being the number of that item's kind in `task-cycle/skill/request_template.md`
-(`item 8`, not the number the item had in that description); `remark` is a remark of the human
-outside any item; `target-branch` is a correction that exists only to refresh the target branch at
-the human's request. The kind is the orchestrator's judgment by one test against the documents,
-`defect` where what the correction changes was required by the approved task or by the foundation,
-or is a regression, as `project-level/task/template.md` gives it for a task that fixes a defect;
-`not-required` where it was not required; `none`, only with `target-branch`. A pair keeps apart
-who raised a correction, which is read, and what was wrong, which is judged, so that two numbers
-come out of the pairs: a defect that the review of the change let through, `remark · defect`, and
-a defect that the cycle saw and left, `item · defect`. The item
-stands before the process remarks, which stay the last item of the record. The title of the commit
-that adds a copy of the record holds no cause. The cause stands in the record because the record is
-the cycle's only log and the place the nightly review of cycles reads, which the title of a commit
-is not.
+The corrections stand as one line for each correction after the request opened, written as
+`task-cycle/skill/correction.md` gives: when the line is written, and the source and the kind of each
+pair. The item stands before the process remarks, which stay the last item of the record.
 
 The remarks stand in this form only: the item that opens with `Process remarks on the-way`, the
 sub-items indented under it, one for each item of each stage report, repeated items kept apart, and
@@ -308,4 +280,4 @@ file of their own. It is the
 last item of the record, and nothing at the level of its marker follows it. The nightly review of
 cycles and `task-cycle/remarks_check.py` cut the block as that item and the lines under it. Before
 the record is committed, `task-cycle/skill/SKILL.md` ("The record before it is committed") has the
-check run on the original and on the cleaned copy until it lists nothing.
+script add the items to the original and compare the cleaned copy with its reports.

@@ -3079,10 +3079,16 @@ system is the orchestrator's alone: no author, executor or reviewer runs it, and
 *Checks* nor a handoff names a run of it. Where CI runs on a request whose code is finished — one
 open for review, or one that waits only for human actions in the cycle — the CI run on the head
 pushed last is the final gate, and the orchestrator runs no full gate itself at the end of the cycle
-or after the merge with the target branch; the run on the base of the task branch and the run after
-the pin of the-way moves stay the orchestrator's own, since no request stands then, and where CI
+or after the merge with the target branch; the run after
+the pin of the-way moves stays the orchestrator's own, since no request stands then, and where CI
 runs on no request, or the request is left blocked for unfinished code, the orchestrator runs the
 gate itself on the tree that goes into it, save where that tree is one already run.
+
+Where the gate is red, after a move of the pin as well, the orchestrator runs the checks that failed,
+and no others, on the last commit of the target branch that the task branch already holds, to tell a
+fault of the change from a fault already there. That run only diagnoses and turns no red result green:
+a check that fails there too is not fixed in the cycle and stands in the request's *Checks*. The cycle
+draws up no list of the checks that fail before the change.
 
 The orchestrator waits for the result of the CI run on each head it pushes to the request, a
 correction's included, treats a red result as a failed gate, handled as the cycle's gate gives — a
@@ -3097,7 +3103,7 @@ long each such check had run, in place of saying that CI did not answer; a reque
 blocked for unfinished code is out of that wait, its description
 saying that the result of the CI run stands on the request's page and was not waited for. Where CI
 is the final gate, the cycle's record says so before it is copied, and names the request whose
-description gives the result, so that the next cycle takes the list of failing tests from there.
+description gives the result.
 
 - **Scope:** task-cycle
 - **Based on:** none
@@ -3154,7 +3160,12 @@ not so just where the human needs to know how long the check runs, and two accou
 the human to guess which holds. The price is that a failure of the gate comes after
 the return step, that the human receives the request later, by the time CI takes, and that a product
 whose CI runs on fewer systems than the product works on leaves the others unchecked at the end of
-the cycle.
+the cycle. A list of the checks that fail before the change costs every cycle a run of the gate or
+the reading of an earlier record. It was empty in the last 30 runs in which a cycle drew it up; the
+count is the product's own, and its record is not open to a reader of this repository. The checks that
+failed, run on the base once the gate is red, tell a fault of the change from an older one just as
+well. The last commit of the target branch that the task branch holds serves before and after the
+merge with the target branch, because a cycle merges that branch and never rebases.
 *Rejected:* the gate's full output kept in a file of the cycle, with its failure lines brought into
 the orchestrator's context — the exit code and the failures named settle the same; executor checks
 in place of the gate on the finished change — the combined result is never checked; an exit code
@@ -3163,8 +3174,12 @@ gate's run by the number of slices and holds each slice for it; rerunning after 
 only the checks that read the foundation — the-way does not know which checks of a product read its
 foundation; a cycle that hands over the request and leaves the CI result to the human — an error
 visible only on the CI's system reaches the human and returns as a round of corrections; the CI
-run in place of the gate also on the base of the branch and after the pin moves — the cycle would
-push the branch and open a working request at its start, a larger change for two rare cases; a
+run in place of the gate also after the pin moves — the cycle would
+push the branch and open a working request at its start, a larger change for a rare case; a list of
+the checks that fail before the change, drawn up in every cycle — it stays empty; the failing checks
+run always on the commit the cycle started from — a test that another's change broke looks like a
+fault of the task, and the cycle may fix it; a rule of its own for the state after the merge with the
+target branch — a few sentences more in the skill; a
 cycle that stops and leaves the request blocked until CI answers, for the human to resume — a
 failure of the host of the repository stops the work.
 
@@ -7332,24 +7347,25 @@ runs.
 
 Every task-cycle stage's report states each thing the agent looked for and did not find, or found
 unclear, wherever it arose, or `none`; it keeps this separate from the report's account of each
-reach beyond the dispatch. The orchestrator copies every such item other than `none` word for word,
-with the stage name and full report path, into the cycle record's *Process remarks on the-way*,
-without combining repeated items.
+reach beyond the dispatch. The-way's script adds every such item other than `none` word for word,
+with the path of its report, to the cycle record's *Process remarks on the-way*, without combining
+repeated items (WAY-294).
 
 - **Scope:** task-cycle
 - **Based on:** none
 - **Relations:** derives from WAY-148
-- **Verification:** an agent compares a stage report and cycle record with the decision:
-  - complies: each stage reports its unsuccessful searches and unclear points, or `none`, and the
-    orchestrator copies each item word for word with its stage and report path, keeping repeats;
-  - violates: the report omits unsuccessful searches or unclear points, or the orchestrator omits,
-    edits or combines a reported item.
+- **Verification:** tests: that the script adds each item that the remarks lack word for word with
+  the path of its report, once for each report that gives it. For the rest, an agent compares a stage
+  report with the decision:
+  - complies: each stage reports its unsuccessful searches and unclear points, or `none`;
+  - violates: the report omits unsuccessful searches or unclear points.
 - **Origin:** none
 
 *Rationale:* a stage can resolve a gap itself without asking the orchestrator, but the next person
 working on the process still needs to see where the work could not find or understand something.
 Keeping this account beside the report's existing reach account preserves both kinds of evidence;
-copying each item unchanged leaves the later reader able to compare the record with its source.
+copying each item unchanged leaves the later reader able to compare the record with its source, and
+the path of the report beside it lets that reader open the source from the record itself.
 *Rejected:* recording only gaps in the-way's instructions — an agent must decide whose gap it is
 while it is stuck, and some reports are lost; extending the reach account — routine reads would add
 noise and change what that account means; collecting reports only from authors and reviewers — gaps
@@ -7357,7 +7373,8 @@ from designers and planners would disappear; combining repeated items — one ma
 incorrect match; adding the rule to the existing handoff decision — that decision is already long,
 and a second purpose would make the reason for collecting gaps point to a decision chiefly about
 something else; a condition for revisiting the scope — it needs a measure to be settled and an
-obligation to check it in the decision.
+obligation to check it in the decision; the name of the stage beside the path, which the script would
+derive from the name of the file — more code and tests, and it repeats the path that stands beside it.
 
 ### WAY-261 — What does a task cycle report about a check that fails and passes when run again?
 
@@ -8578,8 +8595,7 @@ gap was not closed on the way by that reviewer, or a fresh one, reading what sta
 unfixed findings the product's user or the human working with the process will feel, the decisions
 of the task's own sections, in a blocked request what the cycle needs to go on, the human actions,
 the changed invariant tests, surfaces and *Violated* marks, the additions a change makes to a
-product's logging scope, a listing of the remarks check or of the check of the record's item
-*Review rounds* that the cycle holds wrong (WAY-295), an
+product's logging scope, an
 error of the form check that the cycle holds wrong, the pairs that give the cause of a correction
 after the request opened, each descriptive `TODO` in an invariant's *Rests on* or *Derives from* or
 in a decision's *Based on* or *Relations* that stands on the main branch after the change (WAY-71),
@@ -8611,7 +8627,7 @@ template of a request's description lists every kind.
     keeps their evidence; a request that needs no answer and has no choice beyond the task reads
     `none` alone in the section; a request with one choice beyond the task and nothing else keeps
     all three headings, with `none` under the first two; a request whose
-    cycle holds a listing of the remarks check wrong, or an error of the form check wrong, names it
+    cycle holds an error of the form check wrong names it
     in that section; a request after a correction made for a remark of the human puts one sentence
     in *You accept by merging* that says the correction answered the remark and whether the cycle
     judged that the task required what the correction changed, so the section does not read `none`;
@@ -8816,44 +8832,48 @@ the code and the task and does not run the product.
 ### WAY-294 — How does the cycle make sure its process remarks hold every item its stage reports give?
 
 Before every commit that adds the cycle record to the product's repository, the orchestrator runs
-the-way's script that lists each item other than `none` under **Searches not found or unclear** in
-the record's stage reports — the `.md` files of the cycle's `reports/` directory whose name holds
-neither `handoff` nor `findings` — that the record's process remarks do not hold word for word,
-appends each listed item word for word with its stage name and full report path, and runs the script again until
-it lists nothing. The commits that add the record are its copy for a request, the repetition of that
-copy in a correction after review, and the copy of a request blocked for any cause. The script only
-lists, and an item that two reports give is listed again until the remarks hold it twice; a report
-without the section gives no item and does not end the script with an error, which narrows WAY-344
-for the reports this script reads.
+the-way's script, which adds to the record's process remarks each item other than `none` under
+**Searches not found or unclear** in the record's stage reports that the remarks do not hold word for
+word. The stage reports are the `.md` files of the cycle's `reports/` directory whose name holds
+neither `handoff` nor `findings`. The commits that add the record are its copy for a request, the
+repetition of that copy in a correction after review, and the copy of a request blocked for any cause.
+
+The script only adds: it changes and removes no line of the record except a `none` that the first
+remark replaces, a second run on the same record adds nothing, and a report it cannot read ends it
+with an error and leaves the record as it was. It adds everything it takes for an item, once for each
+report that gives it, and the cycle reports no mistake of the script apart; a report without the
+section gives no item and does not end the script with an error, which narrows WAY-344 for the reports
+this script reads. It writes only where the call asks for it, and otherwise lists what is missing, as
+on the cleaned copy of the record (WAY-309).
 
 - **Scope:** task-cycle
 - **Based on:** none
 - **Relations:** derives from WAY-260 · narrows WAY-344
-- **Verification:** an agent compares a cycle and its record with the decision:
-  - complies: a stage report that works after the request opened gives one item beside three lines
-    reading `none found`; the script lists that item with its report path, the orchestrator appends
-    it and runs the script again, which lists nothing, and only then the record is committed; a
-    correction runs the script over the reports of the correction too; a report named
-    `review_whole.md` and one named `planner-report.md` are read, while `01-author-handoff.md`,
-    `slice-1-findings.md`, `notes.txt` and `gate.log` are not; a report with no section lists
-    nothing, and the script exits with 0 when no other report lists an item;
-  - violates: a record is committed without the script having been run on it; the orchestrator
-    stops after a run that listed items; it appends an item in other words, or leaves it out
-    because it looks small; an item that two reports give stands once in the remarks; a `.md` file
-    of `reports/` whose name holds neither word is left unread, or a handoff or a file of findings
-    is read as a report; the script ends with exit code 2 at a report that has no section.
+- **Verification:** tests: that the script changes and removes no line but a `none` that the first
+  remark replaces, that a second run changes nothing, that an item two reports give is added for each,
+  that a report it cannot read leaves the record as it was, that a report without the section gives no
+  item, which files of `reports/` it reads, and that it writes nothing where the call does not ask for
+  it. An agent compares a cycle and its record with the part no test holds:
+  - complies: a stage works after the request opened and its report gives one item; the orchestrator
+    runs the script before the record is committed again; a correction runs the script over the reports
+    of the correction too;
+  - violates: a record is committed without the script having been run on it; the orchestrator rewords
+    or removes an item the script added, because it looks small or is no remark.
 - **Origin:** none
 
-*Rationale:* the orchestrator copies an item when it has a report in front of it, and in the cycles
-examined when this was settled items were still missing from the remarks, from two causes: a stage
-that works after the request has opened, which no step of the cycle told the orchestrator to copy,
-and an item standing beside lines that read `none`, which a reading that stops at `none` passes
-over. A comparison made by a script reads every report to its end every time, and a cycle with
+*Rationale:* where the orchestrator copied the items by hand, items were missing from the remarks
+from two causes: a stage that works after the request has opened, and an item standing beside lines
+that read `none`, which a reading that stops at `none` passes over. In about 36 of 55 cycles of
+the-way and 57 of 80 cycles of one product, the first run of the script that compared the remarks with
+the reports found items missing; the count is the product's own, and its record is not open to a
+reader of this repository. A script that finds a missing item can add it as well, so no one copies by
+hand. A comparison made by a script reads every report to its end every time, and a cycle with
 dozens of reports is where a reader's care already failed. The nightly review of cycles makes its
 cases from the record alone, so an item that is not in the record never reaches the human who
 improves the process. The price is a script with tests, a longer end of every cycle, a section the
 script must recognise in the two forms reports give it, and a literal reading of "other than
-`none`": a line that reads `none found` enters the remarks, so the review gets more noise. A report
+`none`": a line that reads `none found`, or one that is no item at all, enters the remarks, so the
+review gets more noise. A report
 is told by its name lacking the two words that mark the files the cycle names otherwise, a handoff
 and a file of findings, so a report under any other name is read and none is passed over unseen; the
 price is that a handoff or findings file written under a name without those words is read as a
@@ -8864,7 +8884,9 @@ which is where a missing section is caught.
 *Rejected:* an exit code of 2 where no report is read — it does not catch the case where some of
 the reports are read and others are not, and it goes against the rule of the cycle that exit 2
 means no listing was made; a line in the listing that marks a file not read — it looks like an item
-to append to the remarks; the orchestrator appends items to the remarks right after each report, a
+of the remarks; a way out for a line that the orchestrator holds to be no item, the case named in the
+orchestrator's own remark and in the request — reading for every cycle and about 4 KB of text on a
+rare case; the orchestrator appends items to the remarks right after each report, a
 correction included — a few sentences in the skill, but it does not close the gaps for items standing beside
 `none` lines, which arose while the orchestrator had the report in front of it; a pass of the
 orchestrator through all reports before every archive, skipping only a section that reads `none`
@@ -8874,57 +8896,12 @@ the section, as WAY-344 gives — it would stop the record of every cycle whose 
 without the section, and of a cycle whose stage report returns `questions`; no exception at all,
 with WAY-344 unchanged — a reviewer who compares the script with WAY-344 would take it for a breach.
 
-### WAY-295 — What does the cycle do with a listing of the remarks check that it holds wrong?
-
-Where the orchestrator of a cycle holds a listing of the remarks check of WAY-294 to be an error of
-the script, with evidence it can name, the record is archived all the same and the script is not
-changed in that cycle: the orchestrator enters the case in the record's process remarks as a case of
-the script, not as an item of its stage, and names it in the request's section for the human's
-decisions. In that case the repeated run of WAY-294 does not hold the archive back.
-
-A listing of the script that checks the record's item *Review rounds*,
-`task-cycle/record_form_check.py`, which the orchestrator holds to be an error of that script with
-evidence it can name, takes the same way: the record is archived all the same, that script is not
-changed in that cycle, and the orchestrator enters the case in the record's process remarks as a
-case of the script and names it in the request's section for the human's decisions.
-
-- **Scope:** task-cycle
-- **Based on:** none
-- **Relations:** narrows WAY-294
-- **Verification:** an agent compares a cycle and its request with the decision:
-  - complies: the script lists a line of a report that is no item, the orchestrator names the
-    passage of the report that shows it, the record is archived, the process remarks hold the case
-    as a case of the script, and the request's section for the human's decisions names it; the
-    script that checks the item *Review rounds* lists a sub-item that is in its form, the
-    orchestrator names what shows it, the record is archived, and the process remarks and the request
-    hold the case as a case of that script;
-  - violates: the orchestrator changes the script in the same cycle; it holds the archive back until
-    the script stops listing; it appends the listed line as an item of its stage to silence the
-    script; it leaves the case out of the request; it holds a listing wrong with no evidence it can
-    name; the orchestrator changes the script that checks the item *Review rounds* in the same cycle,
-    or holds the archive back until that script stops listing.
-- **Origin:** none
-
-*Rationale:* a script that does not stop listing leaves the orchestrator either stuck or judging the
-listing wrong itself, with a quiet return to the reading by a model that the script replaced. A case
-named in the record and in the request reaches both readers: the nightly review of cycles, which
-reads the record, and the human, who reads the request and decides by merging. The script is not
-changed in the cycle that meets the case, so a cycle never loosens the check that judges it. The
-price is that a real item the orchestrator wrongly holds wrong reaches the remarks only as a case of
-the script, and the review does not see it as an item of its stage. The check of the record's item
-*Review rounds* stands beside the remarks check before the same commits and leaves the orchestrator
-in the same place where it lists wrongly, so it takes the same way out, and no cycle loosens either
-of the two checks that judge its record.
-*Rejected:* no separate rule — the orchestrator gets stuck because the script does not stop listing,
-or holds the listing wrong itself and quietly returns to reading by a model; the item the script
-points at goes into the remarks as an item of its stage whatever the orchestrator judges — the
-source of the decision keeps no reason beside it.
-
 ### WAY-300 — When does a request tell the human that the foundation waits for a review?
 
 At the end of every task cycle the orchestrator counts the merges to the main branch since the last
 review tag, and from the threshold of the reminder script on, the description of each request the
-cycle writes says, in its part for the human who merges, that the foundation waits for a review.
+cycle writes says, in its part for the human who merges, that the foundation waits for a review, save
+where an open line of that review stands in the product's backlog.
 The reminder blocks nothing, the threshold is one number for every product, which no product sets
 for itself, and a repository with no review tag counts from the start of its history.
 
@@ -8933,8 +8910,8 @@ of this repository — a line whose name holds the name of the skill `review-fou
 of the repository, which is the same in every cycle, open as the rules of the task place say
 (WAY-107). Where no such line stands, or the backlog cannot be read, the sentence asks the human to
 add the task of the review and gives what its name holds, the number of merges, the tag of the last
-review and the skill that starts the review; where the line stands, the sentence points to it and
-does not urge. The cycle adds and changes no line of the backlog (WAY-140).
+review and the skill that starts the review; where the line stands, the description says nothing of a
+review. The cycle adds and changes no line of the backlog (WAY-140).
 
 - **Scope:** task-cycle, foundation-review
 - **Based on:** none
@@ -8948,23 +8925,25 @@ does not urge. The cycle adds and changes no line of the backlog (WAY-140).
     ends *How to merge* with a reminder that asks the human to add the task, names what its name
     holds, the number of merges, the tag and the skill, and the request merges like any other; the
     same cycle with an open line whose name holds `review-foundation` and the repository's name
-    ends *How to merge* with a sentence that points to that line and does not ask; where the
+    says nothing of a review; where the
     backlog cannot be read, the sentence says so and asks as it does for a missing line; a cycle in
     a repository with no review tag and a count below the threshold writes nothing about a review;
   - violates: the reminder stops the merge or fails a check of the gate; a product sets a number of
     its own; the count starts at the merge of the review's own change; the reminder is written
-    only in the first request after the number is reached; the sentence urges while an open line
-    of the review stands; the cycle adds or changes a line of the backlog.
+    only in the first request after the number is reached; the description speaks of a review while an
+    open line of the review stands; the cycle adds or changes a line of the backlog.
 - **Origin:** none
 
 *Rationale:* the end of the cycle is the point every product passes, and the request is where the
 human already reads before a merge, so the reminder asks the human for no habit of their own and
 needs no memory or ritual that a product may lack. A reminder that stops nothing is read, where a
 failing check would stop changes that have nothing to do with it. A reminder that repeats its ask
-while the human has the review planned is scrolled past, so the cycle reads the backlog and stops
-asking where the line stands; the human adds the line because each product keeps its backlog where
-it chooses and the cycle only reads it (WAY-140, WAY-161), and a name that holds the skill and the
-repository is a mark that can be written in any backlog with no identifier for the-way to issue.
+while the human has the review planned is scrolled past, and so is a sentence that only points to the
+planned task: in one product it stood in 41 requests with no review made meanwhile, a count of the
+product's own whose record is not open to a reader of this repository. So the cycle reads the backlog
+and says nothing where the line stands; the human adds the line because each product keeps its
+backlog where it chooses and the cycle only reads it (WAY-140, WAY-161), and a name that holds the
+skill and the repository is a mark that can be written in any backlog with no identifier for the-way to issue.
 Weak points taken: everyone with access to the repository sees the tag; the sentence asks until a
 human adds the line; a backlog the cycle cannot read leaves it asking for a line that may stand
 there; and a line that holds the mark but is no review of the foundation silences it. The number is
@@ -8987,7 +8966,8 @@ setup adding the line — another user of the-way keeps a sentence that can be s
 identifier the-way computes for the review's line, in the field of identifier — a task that belongs
 to no plan has no identifier from the-way, it works only in a task place with identifiers, and each
 later review needs a new one, since the old stays on a done line; no reading of the backlog, the sentence always asking for the
-task "if there is none" — the reminder never goes quiet while the review is planned; the number in
+task "if there is none" — the reminder never goes quiet while the review is planned; the reminder
+written less often — the source of the decision keeps no reason beside it; the number in
 the sentence of this decision, repeated in the code — the entry keeps a single number and each
 change of the threshold becomes a change of a decision, against the gain of the rhythm and the
 rejected numbers standing in one place of the log.
@@ -13069,7 +13049,7 @@ gets remarks that the author could cheaply avoid.
 | WAY-157 | withdrawn: how the orchestrator waits for an agent is a step of the task-cycle skill and binds no other work | none |
 | WAY-158 | its rule, the answer to "Who reads the full diff of a task-cycle change or slice?", stands in `task-cycle/skill/SKILL.md` | none |
 | WAY-159 | its rule, the answer to "When does the task-cycle orchestrator rely on focused-check evidence?", stands in `task-cycle/skill/SKILL.md` | none |
-| WAY-163 | its rule, the answer to "What does the cycle run before it opens a request its code review blocked?", stands in `task-cycle/skill/blocked_finding.md` | none |
+| WAY-163 | its rule, the answer to "What does the cycle run before it opens a request its code review blocked?", stands in `task-cycle/skill/blocked_stop.md` | none |
 | WAY-169 | its rule, the answer to "What happens to a reference of guidelines when the entry it names changes?", stands in `product-guidelines/template.md` | none |
 | WAY-170 | its rule, the answer to "What checks the form of a product's guidelines?", stands in `product-guidelines/template.md` | none |
 | WAY-171 | its rule, the answer to "What form does a file of a product's guidelines take?", stands in `product-guidelines/template.md` | none |
@@ -13137,6 +13117,7 @@ gets remarks that the author could cheaply avoid.
 | WAY-290 | its rule, the answer to "How is the form of a request's description checked?", stands in `task-cycle/skill/request_template.md` | none |
 | WAY-291 | its rule, the answer to "What does the cycle do with an error of the form check that it holds wrong?", stands in `task-cycle/skill/request_template.md` | none |
 | WAY-292 | its rule, that the collapsed block of the description of a request of an English task holds `none`, is a paragraph of WAY-288 | WAY-288 |
+| WAY-295 | withdrawn: the script of WAY-294 adds everything it takes for an item, so the cycle holds no listing of it wrong, and the check of the form of *Review rounds* is gone | WAY-294 |
 | WAY-296 | its rule, the answer to "In what form does the cycle record hold its process remarks?", stands in `task-cycle/record_template.md` | none |
 | WAY-298 | its rule, the answer to "How does a cycle on the-way itself start from the current rules?", stands in `task-cycle/skill/SKILL.md` | none |
 | WAY-299 | its rule, the answer to "How does a product keep the code of its parts within the dependencies its part map allows?", stands in `elements/part-map/template.md` | none |
@@ -13180,7 +13161,7 @@ gets remarks that the author could cheaply avoid.
 | WAY-354 | its rule, the answer to "What does a review of the foundation do with a decision that describes a transitional state?", stands in `foundation-review/proposals.md` | none |
 | WAY-356 | its rule, the answer to "Where is a defect found after a merge recorded, and in what form?", stands in `project-level/task/template.md` | none |
 | WAY-357 | its rule, the answer to "Where does the cycle record the cause of a correction after the request opened?", stands in `task-cycle/record_template.md` | none |
-| WAY-358 | its rule, what causes the line of a correction gives, is a part of the question that WAY-357 answered, and both stand in `task-cycle/record_template.md` | WAY-357 |
+| WAY-358 | its rule, what causes the line of a correction gives, is a part of the question that WAY-357 answered, and stands in `task-cycle/skill/correction.md` | WAY-357 |
 | WAY-359 | its rule, the answer to "How does the template of the register of problems record a defect found at the request or after the merge?", stands in `process-audit/problem_register.md` | none |
 | WAY-362 | its rule, the answer to "What does the review of the whole change ask about the structure of the code a change leaves, and from which numbers?", stands in `task-cycle/review/whole_change.md` | none |
 | WAY-366 | its rule, the answer to "Do the directories of a product's tests run at the same time, and how does a product keep them from it?", stands in `gate/run_tests.py` | none |

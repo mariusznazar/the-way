@@ -44,7 +44,7 @@ with the evidence and stop.
    Read the product's `AGENTS.md`, verify that the pinned the-way checkout matches the product's
    gitlink, and follow the product's git and test rules. Where the task moves the pin to a commit
    it names, move it now, before anything else of the cycle (WAY-34): create the task branch and
-   record its base and the checks failing on it as step 4 gives, clone the-way at that commit into
+   record its base as step 4 gives, clone the-way at that commit into
    `.runs/pin/` of the worktree, run the installer from that clone as `installation/README.md`
    gives, and commit the gitlink with everything the installer rewrote, and the removal
    `installation/README.md` asks for, as the task branch's first commit; then delete the clone, as
@@ -54,8 +54,9 @@ with the evidence and stop.
    directory their agent works in, so each handoff has the agent work from the worktree's root and
    names its stage's method by its path in the worktree's `.the-way`. Run the product's gate on that
    commit on your own system, as step 10 gives its local run, through `task-cycle/gate_times.py`, at
-   once, since no request stands yet and CI cannot stand for it; a check that fails there
-   and is not among the checks failing on the base is work the task carries, made under the new pin:
+   once, since no request stands yet and CI cannot stand for it. Where that run is red, run its
+   failing checks on the base state, as step 10 gives. A check that passes on the base state is work
+   the task carries, made under the new pin:
    step 4's judgment counts those checks, and steps 8 and 9 hand them on with the task and check
    their coverage as they check its items. Every reset of the task branch to its base stops at that
    commit. The review of the whole change checks that commit: it holds only the gitlink, at
@@ -87,12 +88,10 @@ foundation settles for screenshots ("Working copies" below), and the registry of
 no content of the cycle; reading
 outside it stays with the agent (WAY-140). A remark about the-way,
 the user's agent instructions or another repository goes into the record's process remarks, never
-into the request. For each stage report, copy every item under **Searches not found or unclear**
-that is not `none` word for word into those remarks, with the stage name and full report path; keep
-repeated items separate (WAY-260). The remarks stand in the one form `task-cycle/record_template.md`
-gives, and before every commit that adds the record, "The record before it is committed"
-below compares them with the reports (WAY-294) and cleans and checks the copy it commits (WAY-308,
-WAY-309, WAY-316). The account of its request is the cycle's own: in the task's line in the backlog
+into the request. The remarks stand in the one form `task-cycle/record_template.md` gives. Before
+every commit that adds the record, "The record before it is committed" below has a script add to them
+what the stage reports give under **Searches not found or unclear** (WAY-260, WAY-294), and cleans and checks the copy it commits (WAY-308, WAY-309, WAY-316). The
+account of its request is the cycle's own: in the task's line in the backlog
 the product names (WAY-107), found as `project-level/backlog_place.md` gives, the cycle may add the
 request link and set the task's state.
 
@@ -158,44 +157,9 @@ request link and set the task's state.
    Create a task branch from the current target branch under the product's git rules, in an
    isolated worktree where its instructions and tools allow; only a correction after review reuses
    a branch. Never overwrite another worker's changes or let two writing agents edit one worktree at
-   once. Record the base commit and the checks already failing on it. First check in git whether the
-   base is a merge commit whose tree of files is identical to the tree of the head of the branch it
-   merged: `git rev-parse <base>^{tree}` and `git rev-parse <base>^2^{tree}` print the same
-   identifier; a base with no second parent is no such commit. If it is, do not run the
-   gate on the base. The final gate of the earlier cycle ran on the files the base now holds, so a
-   run on the base would repeat it and add a full run of the gate to the wait of every cycle. Take
-   the list of the tests failing before the change from the final gate of the
-   cycle of the merged branch, also where that gate was red, from the record of that cycle in the
-   history of git: the merged branch's own copy of its cycle record,
-   `docs/task-cycles/<merged-task-slug>/cycle.md`, where `<merged-task-slug>` is the slug of the
-   merged branch's task and not this cycle's, which that branch added to its history and removed
-   again, holds the final gate's result in its *Verification*. Find the copy with `git log
-   --diff-filter=A --name-only --format=%h <base>^1..<base>^2 -- docs/task-cycles`; where the branch
-   added the copy more than once, the last copy is the one. Where that *Verification* says that
-   the final gate ran in CI, the copy holds no result of it, since the run on the last head comes
-   after the copy (step 12): take the list from the *Checks* of the merged request's description,
-   which step 12 gave the CI result and, for a red run, the tests that failed, reading the request
-   at the address in the copy's *Request URL and status* through the host's tool; a green run gives
-   an empty list. Write the list into *Verification* of
-   this cycle's record with the commit and the file it was taken from, or the request it was taken
-   from. If the base is no such commit, or the merged branch holds no copy of a cycle record with
-   the result of its final gate and no request whose *Checks* gives it, run the checks on the base
-   as follows. Run those checks on the base alone: finish them before
-   anything changes a tracked file of the worktree, or run them in a separate checkout of the base
-   commit in `.runs/base/` of the worktree, deleted when they end, as "Working copies" below gives.
-   The gate's run on the base is a local run, since no request stands yet, and goes as step 10 gives
-   its local run: it goes through
-   `task-cycle/gate_times.py` from that checkout, with
-   `--output ../task-cycles/<task-slug>/gate_times.md`, which reaches the worktree's record
-   directory from a checkout directly under its `.runs/`. In a product that checkout is made as
-   "Working copies" below gives for a checkout that runs checks, so that they fail on the base and
-   not for a missing `.the-way` or dependency. Where
-   the cycle took the list and did not run the gate on the base, and its final gate (step 10, or
-   the CI run of step 12) fails on a test outside the list, run the failing tests on the base in such a checkout to tell a fault
-   of the change from a fault already there, and write the result into *Verification*; the run
-   serves that diagnosis only and never makes a gate run pass (WAY-243). Keep a frozen copy of the
+   once. Record the base commit. Keep a frozen copy of the
    task document with its original path and its approval date or source commit. Where step 2 moved
-   the pin, the branch, its base and those checks already stand.
+   the pin, the branch and its base already stand.
 5. Keep the name `<task-slug>` that step 2 gave the task. Create the ignored record
    `.runs/task-cycles/<task-slug>/cycle.md` in the task's worktree from
    `task-cycle/record_template.md` of the pinned the-way and fill it as its sections give, the
@@ -328,18 +292,7 @@ requirement for every input, quotes that requirement and says what it tried, as
 `task-cycle/change/SKILL.md` (section 2) gives, answer it only from the task, the spec, a decision or
 the sentence of an invariant, quoting the passage that settles it in the answer and in the record;
 the smallest reversible reading never answers it. Where none of the four settles it, the code
-cannot proceed without the human: open a blocked draft request that holds the question under
-*Needed from you*, as sub-step 4 of step 9 gives the stop of a slice that failed twice — the gate on
-your own system, `task-cycle/cycle_stages.py` and `task-cycle/cycle_measures.py` with the models of
-the record's rows set from `stages.md` as step 12 gives, the record's copy and its commits, the description, the draft marked `blocked` and no wait for CI — with these
-differences. The branch is not reset, so the agent's commits stand in the request, and no attempt is
-discarded, so *Discarded attempt* stays as it was. The record's copy reads, in *Request URL and
-status*, the wording `task-cycle/skill/blocked_finding.md` gives. The description takes the variant
-for a question about a test of `task-cycle/skill/request_template.md`. The stages that have not
-run on this code — of the review of the whole change, the return step and the reconciliation with
-the target branch — are named in the request as not run. Where the question comes in a correction,
-the request is already open: it returns to a draft marked `blocked`, and its description is
-rewritten as the template's variant for a question about a test gives.
+cannot proceed without the human: read `task-cycle/skill/blocked_stop.md` and stop the cycle by it.
 
 `blocked` is for a missing fact or
 permission, for a question the foundation step leaves to the human, and for the question of a move
@@ -348,10 +301,8 @@ permission where a source gives it and resume the agent; for a slice's executor 
 help, step 9 gives one retry and then its stop; otherwise open the blocked draft request, the
 question or the missing fact or permission in its section for the human's decisions, as step 13
 gives. The question of a move, which is neither a fact nor a permission, gets no retry of its own,
-since WAY-365 stops the work for the human where no part can be split off: where no source settles
-it, open the blocked draft request at once, as the paragraph
-above gives for a question about a test, the branch not reset and the description in the variant of
-the template for the question of a move.
+since WAY-365 stops the work for the human where no part can be split off. Where no source settles
+it, read `task-cycle/skill/blocked_stop.md` and stop the cycle by it at once.
 
 Advance on the short return, the record, the paths and the commits; do not load a stage agent's
 sources, full report or diff again merely to go on (WAY-148). Read the sources and the relevant
@@ -388,8 +339,8 @@ The handoff gives the directory as `.runs/<name>/`, where `<name>` is the agent'
 where the cycle dispatches that stage more than once, a counter, such as `author`, `planner`,
 `executor-3`, `review-whole` and `review-whole-2`. No two agents of one cycle share a name, a
 resumed agent keeps its own, and `task-cycles` and `worktrees` are never a name. Your own copies
-stand the same way: the clone of step 2 in `.runs/pin/` and the checkout of the base of step 4 in
-`.runs/base/`, each removed when its use ends. The report of every agent holds the line on its
+stand the same way: the clone of step 2 in `.runs/pin/` and the checkout of the base state of step 10
+in `.runs/base/`, each removed when its use ends. The report of every agent holds the line on its
 working copies, and you read it when the agent returns, as you read its **Unread material**. A
 remainder that a report names, or that your own removal leaves, stops nothing: write it into the
 record's item *Working copies left*, and into the description under *Cost* and *Checks* as
@@ -427,21 +378,18 @@ An agent that meets an open design choice while it makes the change or a fix ret
 with a report and no code: the choice, where it shows, the ways open and what it found (WAY-135). A
 choice of how to make what the task and the foundation settle is none; the agent makes it and names
 it, and you enter it in the questions table. Check that the report holds no code and keep it.
-Record the attempt's last commit — a historical name, not a link to follow — and the files it
+Record the attempt's last commit and the files it
 changed, then discard the attempt, its foundation entries included, by resetting the task branch to
 the recorded base — to the commit that moved the pin where step 2 moved it. Record the discard
 under *Discarded attempt* with the reason `open design choice`, as `task-cycle/record_template.md`
-gives it, a sub-item of its own where the cycle discarded an attempt before, that attempt rewritten as a
-sub-item too, as the template gives it (WAY-405), and continue at
-step 6; after the spec's review, step 7 chooses the route again.
+gives it (WAY-405), and continue at step 6; after the spec's review, step 7 chooses the route again.
 
 A one-author change that proves too large returns `returned` with where the size lies. Keep the
 report, record the attempt's last commit and files, discard the whole attempt and its foundation
 entries by resetting the branch to its base — to the commit that moved the pin where step 2 moved
 it — and dispatch the planner at step 8 with the frozen task, any reviewed spec and the report
 (WAY-136). Record it under *Discarded attempt* with the reason `size`, as
-`task-cycle/record_template.md` gives it, a sub-item of its own where the cycle discarded an attempt
-before, that attempt rewritten as a sub-item too, as the template gives it (WAY-405).
+`task-cycle/record_template.md` gives it (WAY-405).
 
 A slice that proves too large for its executor returns the same way. Record its last commit and
 files, reset the branch to the slice's base and have the planner split that slice; the slices
@@ -543,19 +491,8 @@ cannot choose a model, dispatch as it allows and record that the class was not a
         gives (WAY-410). The question of a move where no part can be split off (WAY-365), returned
         with `blocked`, calls for no retry either; an executor that returns it and also reports a
         failing check of its slice gets the retry above (WAY-229).
-        An executor of the strongest class that fails, or a retry that fails, stops the cycle:
-        record its last commit and reset the branch to the slice's base, run the gate on the
-        change on your own system as step 10 gives its local run (at once, since no return step
-        runs and the request is blocked), run
-        `task-cycle/cycle_stages.py`, and beside it `task-cycle/cycle_measures.py` naming the same
-        sessions, set the models of the record's rows from `stages.md` as step 12 gives, prepare
-        the record's copy as
-        "The record before it is committed" gives and commit it and its removal as step 12 gives,
-        then write the description by
-        `task-cycle/skill/request_template.md` as step 13 gives, in its variant for a slice failed
-        twice, linking the record by the SHA of the commit that adds it, and open the request from
-        it as a draft marked `blocked`, with no wait for CI (the code is unfinished: *Checks* says
-        that the result of a run stands on the request's page and was not waited for, WAY-160);
+        An executor of the strongest class that fails, or a retry that fails, stops the cycle: read
+        `task-cycle/skill/blocked_stop.md` and follow it;
      5. where the slice's *Risk* names a trust boundary or an operation that cannot be undone,
         dispatch a fresh reviewer with `review-change` on that range and the slice's number, with
         the executor's selection; for slice 1 the handoff names the plan's *Foundation entries* as
@@ -597,28 +534,36 @@ cannot choose a model, dispatch as it allows and record that the class was not a
     step 12's merge with the target branch; take step 11 on the reviewed change, and step 12 waits
     for the run. Where no CI runs on the request, run the gate yourself on the reviewed change. The
     same local run is made where step 12 finds that CI gives no result within 30 minutes, for a
-    request left blocked for unfinished code (step 9.4 and "The end of a code review"), for the run
-    on the commit that moved the pin (step 2) and for the run on the base (step 4), none of which
+    request left blocked for unfinished code (`task-cycle/skill/blocked_stop.md`) and for the run
+    on the commit that moved the pin (step 2), none of which
     has a CI run to stand for it. A local run goes through the script of the pinned the-way:
     `python -B task-cycle/gate_times.py --output .runs/task-cycles/<task-slug>/gate_times.md -- <the
     product's declared gate command>`, the command after `--` given as the product's rules declare
     it (the-way's is `python -B gate/run_tests.py`; in a product the script's path starts with
     `.the-way/`). Every run of the gate on your own system goes this way: the run on the commit that
-    moved the pin (step 2), the run on the base where step 4 requires it, this run, and the reruns of
-    steps 9 and 12 that this step governs. A time that a script reads from the run cannot be copied
+    moved the pin (step 2), this run, and the runs of step 12 and of a stop in a blocked request that
+    this step governs. A time that a script reads from the run cannot be copied
     wrongly, and a change to the script shows in the files, where a change to an agent's habit leaves
     no trace. Where CI is the final gate, write into the record's *Verification* now, before the
     copy of step 12 is made, a row that says that the final gate is the CI run on the request's last
     head, that the cycle has no local time of it, and that its result stands in *Checks* of the
-    request's description and not in the copy, so that step 4 of a later cycle finds where to read
-    it and the audit tells this cycle from one whose measuring script failed; a local run that step
-    12 makes in place of a CI run that gave no result is recorded in the original record alone, and
-    its time reaches no copy. The gate's output passes through unchanged. The script's exit code is
+    request's description and not in the copy, so that the audit tells this cycle from one whose
+    measuring script failed. The gate's output passes through unchanged. The script's exit code is
     the gate's, and the orchestrator records it with the command as before; an exit code 2 that
     comes with an `Error: gate_times.py:` line on stderr is the script's own failure, not the
     gate's, and the orchestrator does as step 12 gives for a measuring script. Record its
     command, exit code and the failures it names under *Verification*, with each check that failed or
-    did not run by name; an unrun check is unchecked, never passed. Start a local run once step 11's
+    did not run by name; an unrun check is unchecked, never passed.
+    Where the gate is red, on your own system or in CI, run the checks that failed - tests, the
+    linter and any other check of the gate - and no others on the base state. That tells a fault of
+    the change from a fault already there. The base state is the last commit of the target branch
+    that the task branch already holds, `git merge-base HEAD origin/<target branch>`: before the merge
+    of step 12 the commit the cycle started from, after it the commit merged last. Run the checks in a
+    separate checkout of that commit in `.runs/base/` of the worktree, made and deleted as "Working
+    copies" above gives, and write the result into *Verification*. The run only diagnoses, and it
+    turns no red result green (WAY-160). The cycle does not fix a check that fails there too; the
+    request names it in *Checks*.
+    Start a local run once step 11's
     return step and any review of it are done, on the tree they leave: the return step needs no
     result of the gate, so one run covers both, and the CI run on the head that step 12 pushes starts
     after it as well. Where the gate then fails and its fix changes code, the return step
@@ -696,8 +641,8 @@ goes into the list of findings outside the task's scope in the request's lower p
 report's words and its place, once where the list holds it already, and step 13 judges it like any
 unfixed finding (WAY-420, WAY-289).
 
-When a blocking finding remains after the review of its fix — in any of these reviews, a slice's
-included — read `task-cycle/skill/blocked_finding.md` and follow it.
+When a blocking finding remains after the review of its fix, in any of these reviews, a slice's
+included, read `task-cycle/skill/blocked_stop.md` and follow it.
 
 ## Long checks
 
@@ -714,7 +659,8 @@ human with a way to shorten it (WAY-421); where no run is long, the description 
 
 ## Request and handoff
 
-12. A request that a remaining blocking finding blocks follows "The end of a code review" instead.
+12. A cycle that stops in a blocked request by `task-cycle/skill/blocked_stop.md` follows that file
+    instead.
     Otherwise fetch, and where the log of the remote target branch holds a number that a new
     decision of the task branch bears, renumber the task's decisions first, as "The renumbering of
     the task's decisions" below gives (WAY-403). Then merge the remote target branch into the task
@@ -743,18 +689,15 @@ human with a way to shorten it (WAY-421); where no run is long, the description 
     runs the script, the model each agent actually worked on: in the rows of *Events*, in the rows of *Slices*, and under *Author*, the
     model the row names is the one the table gives for that agent's stage, never the name asked
     for, and where the two differ the row gives both, as `asked for <model>, worked on <model>`
-    (WAY-229); where the file stays missing, the rows keep the model asked for, marked so. Run the
-    process remarks check and the check of the form of the rounds on
-    the record as "The process remarks check" gives, before the description is written, so that a
-    listing you hold wrong reaches the description. Write and check the description by
-    `task-cycle/skill/request_template.md` as step 13 gives, and open the request from it as a draft by the pull or merge request route the
+    (WAY-229); where the file stays missing, the rows keep the model asked for, marked so.
+    Write and check the description by `task-cycle/skill/request_template.md` as step 13 gives, and open the request from it as a draft by the pull or merge request route the
     user already chose. Write its URL into the record, then take "The record before it is
     committed" below: it copies the whole record directory to `docs/task-cycles/<task-slug>/` on
     the task branch and cleans and checks the copy. Commit it, commit its removal immediately after
     and push, so that the request's changed files show only the change and the target branch never
     holds the record. Never force-push: a rejected push is investigated. Put the link to the
     record, by the SHA of the commit that adds it, never by branch name, into the description, and
-    in the same edit fill in under *Checks* the runs of the four checks on the copy; check it again
+    in the same edit fill in under *Checks* the runs of the three checks on the record; check it again
     by the template's checks, which include the check of private paths, and edit the request with
     it. Where CI runs on the request, which is open for review or waits only for human actions in
     the cycle, its run on the head you pushed last is the final gate (step 10): wait for it, as the
@@ -774,7 +717,8 @@ human with a way to shorten it (WAY-421); where no run is long, the description 
     gate ran in CI and where its result stands, and the result's row only for the runs before its
     own head: the run on the head that removes the copy comes after it, and no pair of commits is
     repeated to bring that row in. A red
-    result is a failed gate, handled as step 10 gives: its failures are fixed, the fix reviewed as
+    result is a failed gate, handled as step 10 gives: the failures that the base state does not show
+    are fixed, the fix reviewed as
     "The end of a code review" gives, the record's pair of commits repeated with the reports of the
     fix, and the wait repeated on the new head, in which no gate runs on your own system, save a
     check outside the task's scope that passes when run again, which step 10 leaves to WAY-261: the
@@ -786,7 +730,8 @@ human with a way to shorten it (WAY-421); where no run is long, the description 
     and write into *Checks* that the gate ran on your own system and that CI did not answer; where a
     check that started has not ended, CI did answer, so write in place of the latter that CI gave no
     result in 30 minutes and how long each such check had run, in the same words wherever the
-    description speaks of that run, its item of *For you to decide* among them (WAY-160). The cycle
+    description speaks of that run, its item of *For you to decide* among them (WAY-160). Record that
+    local run in the original record alone; its time reaches no copy. The cycle
     never stops for the host, and a red local run is handled as a red CI result is. Mark the
     request ready for review unless the description's first line reads `blocked` or `draft`; a
     request waiting for human actions in the cycle stays a draft marked `blocked`. Do not merge.
@@ -804,12 +749,12 @@ human with a way to shorten it (WAY-421); where no run is long, the description 
     repository the request merges into is the last segment of the address of its remote `origin`,
     without `.git`, or, where it has no such remote, the name of the directory its main checkout
     stands in; it is the same in every cycle and in every worktree, whatever the `## Backlog`
-    section names. The description's *How to merge* then carries the reminder as
-    `task-cycle/skill/request_template.md` gives it, in the form that result asks for: to add the
-    task of the review where no such line stands or the backlog cannot be read, to point to the line
-    where it stands. The cycle adds and changes no line of the backlog (WAY-140); the reminder
-    blocks nothing, and every request the cycle writes or rewrites gets it while the count stands
-    (WAY-300). Where the last line reads `reminder: no`, the
+    section names. Where no such line stands, or
+    the backlog cannot be read, the description's *How to merge* carries the reminder as
+    `task-cycle/skill/request_template.md` gives it. Where the line stands, the description says
+    nothing about a review of the foundation. The cycle adds and changes no line of the backlog
+    (WAY-140); the reminder blocks nothing, and every request the cycle writes or rewrites gets it
+    while the count and the backlog ask for it (WAY-300). Where the last line reads `reminder: no`, the
     description says nothing about a review of the foundation. Record the output under
     *Verification*.
     Where a run of the cycle so far is long ("Long checks"), read `task-cycle/skill/long_checks.md`
@@ -821,8 +766,9 @@ human with a way to shorten it (WAY-421); where no run is long, the description 
     `task-cycle/private_paths_check.py`, and correct it until both checks pass, as the template
     gives, and publish it from that file (WAY-309). Recover the task's parts from its
     frozen task and changed files through the part map when preparing the request, and keep that
-    classification as evidence with the check, not as a separate record of the selected parts
-    (WAY-261). Never present partial work as complete.
+    classification as evidence with the check, not as a separate record of the selected parts. A check
+    that failed and passed when run again, and whose file belongs to another part, stands beside the
+    findings outside the task's scope (WAY-261). Never present partial work as complete.
 14. Before reporting completion, confirm that the record lists every dispatch, choice, check, fix,
     review round and skipped stage, every remainder of a working copy that a report names and every
     directory of an earlier task that the script of step 4 kept. The
@@ -869,81 +815,36 @@ merge:
 
 ## The process remarks check
 
-Before every commit that adds the record, "The record before it is committed" below has this check
-and the check of the form of the rounds, which follows it, run twice: on the original in `.runs/`,
-and again on the cleaned copy. Run, from the worktree's root (in a product, the path starts with
-`.the-way/`), the-way's script (WAY-294):
+The script adds to the process remarks each item other than `none` that a report gives under
+**Searches not found or unclear** and that the remarks lack. It adds the item word for word, with the
+path of the report (WAY-294). The reports are the files of the record's `reports/` whose name holds
+neither `handoff` nor `findings`. Run it from the worktree's root (in a product, the path starts with
+`.the-way/`):
 
 ```
-python -B task-cycle/remarks_check.py .runs/task-cycles/<task-slug>
+python -B task-cycle/remarks_check.py --apply .runs/task-cycles/<task-slug>
 ```
 
-The copy is given in the place of the original, `docs/task-cycles/<task-slug>`, and is read the
-same way.
+It prints how many items it added and from which reports. It judges no content: leave each item it
+adds as it stands. Exit 2 means that nothing was added: fix the call, or the file the message names,
+and run it again.
 
-It reads the **Searches not found or unclear** section of every report in the record's `reports/`,
-a file whose name holds neither `handoff` nor `findings`, in either of the forms the reports give
-it, and lists each item other than `none` that the record's process remarks do not hold word for
-word, with the path of its report. It only lists, and it
-judges no content. On the original, exit 1 lists each item as `<report path>: <item>`:
-
-1. Append each listed item to the process remarks word for word, as a sub-item in the form
-   `task-cycle/record_template.md` gives, with the stage name from the Events and the full report
-   path; never in other words, never with the item left out for being trivial, and with a repeated
-   item as a sub-item of its own for each report that gives it.
-2. Run the script again, and go on until it exits 0 and lists nothing.
-3. Record the last run, its command and exit code, with the number of runs, under *Verification*.
-
-Exit 2 is no listing: fix the call, or the file that could not be read.
-
-**The check of the form of the rounds.** Run beside it, on the same directories, the-way's script
-that reads the record's item *Review rounds* as the count of the audit reads it (WAY-404, WAY-337):
-
-```
-python -B task-cycle/record_form_check.py .runs/task-cycles/<task-slug>
-```
-
-The copy is given in the place of the original, as above. It reads `cycle.md` alone and checks no
-other item. Exit 1 lists each reason as `<path of cycle.md>: <reason>`: the item is missing, reads
-neither `none` nor a sub-item for each round, holds text beside its sub-items, holds a sub-item in
-none of the forms of `task-cycle/record_template.md` or names a findings file twice, or a sub-item
-of the form `findings` carries no mark of a contradiction (a spec round needs none). Correct the
-item in `cycle.md` by the template's form of *Review rounds*, never by writing the round in other
-words than the record's own events give, and run the script again until it exits 0; the copy, which
-step 3 of "The record before it is committed" rewrites from the original, is corrected the same way.
-Record the last run, its command and exit code, with the number of runs, under *Verification*. Exit 2
-is no listing: fix the call, or the record that holds no `cycle.md`.
-
-**A listing you hold wrong.** Where you hold a listed line of the remarks check, or a reason the
-check of the form of the rounds lists, to be an error of the script, with evidence you can name —
-the line is text of the report that is no item, say, or the reason names a sub-item that is in its
-form — the script is not changed in this cycle and the archive is not held back (WAY-295):
-
-1. Do not append the listed line as an item of its stage, and do not rewrite the item *Review
-   rounds* to silence the listing.
-2. Enter the case in the process remarks as a sub-item of your own: the script, the line it listed,
-   and why you hold it wrong. It is a matter of the-way's script, not of the product.
-3. Commit the record as usual. In the request's description, the group *You accept by merging* of
-   *For you to decide* gets one item naming what the script listed, in plain words, and why the
-   cycle holds it wrong, and *Checks* names the check with its command, its exit code and its
-   listed line, as `task-cycle/skill/request_template.md` gives.
+Without `--apply` the script writes no file. It lists each missing item as `<report path>: <item>`
+and ends with exit code 1. Run it so on the cleaned copy, `docs/task-cycles/<task-slug>`.
 
 ## The record before it is committed
 
 The record's copy stays in the repository's history, and the repository may be read by anyone.
-Before every commit that adds the record to `docs/task-cycles/<task-slug>/` — step 12, its
-repetition in a correction (`correction.md`), the stop of a slice failed twice at step 9 sub-step 4,
-the blocked request of a question about a test or of a move that no source settles (the paragraphs
-on a question about a test and on `blocked`) and the blocked requests of `blocked_finding.md` and `reserved_return.md`
-— the copy is cleaned of
+Before every commit that adds the record to `docs/task-cycles/<task-slug>/`, in step 12, in its
+repetition in a correction (`correction.md`) and in each stop of `blocked_stop.md`, the copy is
+cleaned of
 what only its author may see and checked, in every repository, public or private (WAY-308, WAY-309),
 and checked for image files, which no copy holds (WAY-316). The original in `.runs/` is never
 cleaned; each commit adds a fresh copy of it, cleaned again. The steps stand in this order, run from
 the worktree's root (in a product, the path starts with `.the-way/`):
 
-1. Run the process remarks check on the original, as "The process remarks check" gives, until it
-   lists nothing, and then the check of the form of the rounds, until it exits 0. The remarks check
-   runs on the original first, because the original holds the words the reports
+1. Run the process remarks check with `--apply` on the original, as "The process remarks check"
+   gives. It runs on the original first, because the original holds the words the reports
    gave: each item reaches the remarks once, before any word is changed, and the cleaning below
    meets it in both places.
 2. Remove an earlier copy, by its path written out in full, then copy the whole record directory
@@ -1002,17 +903,15 @@ the worktree's root (in a product, the path starts with `.the-way/`):
    original in `.runs/` is never changed, rewrite every mention of it in the copy, by step 3's one
    rewriting, as words that say what the screenshot showed and where it lies, and run the check
    again until it exits 0. Exit 2 is no listing: fix the call.
-6. Run the process remarks check and the check of the form of the rounds on the cleaned copy. The
-   remarks check lists nothing when step 3 was one rewriting. An item it lists has different words
+6. Run the process remarks check without `--apply` on the cleaned copy. It lists nothing when step 3
+   was one rewriting. An item it lists has different words
    in a report and in the remarks of the copy: make the two read the same in the copy, and append
    no second sub-item for it, since step 1 has the remarks hold it already (WAY-309 gives this run
-   its place beside WAY-294). A reason the check of the form lists has the item *Review rounds* of
-   the copy read otherwise than the original's: make the copy's item read as the original's. After
-   any correction of the copy, run the checks of steps 4 and 5 and these two checks again until all
-   four exit 0.
-7. Record the last run of each of the four checks on the copy, its command and exit code, with the
-   number of runs, under *Verification* of the original record; the description names them under
-   *Checks*.
+   its place beside WAY-294). After any correction of the copy, run the checks of steps 4 and 5 and
+   this check again until all three exit 0.
+7. Record the run of step 1 and the last run of each of the three checks on the copy, its command
+   and exit code, with the number of runs, under *Verification* of the original record; the
+   description names them under *Checks*.
 
 Then commit the copy. Commit messages are not checked (WAY-308).
 

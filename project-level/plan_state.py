@@ -33,7 +33,7 @@ PR_LINK = re.compile(
     r"(?:[?#][^\s<>\[\]()`\"']*)?"
 )
 # The wording of the field `Request URL and status` in a record committed before its request exists
-# (task-cycle/skill/reserved_return.md, blocked_finding.md): the whole line, nothing else.
+# (task-cycle/skill/blocked_stop.md): the whole line, nothing else.
 BLOCKED_DRAFT = "- Request URL and status: blocked draft, opened on this commit"
 
 

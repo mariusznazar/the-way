@@ -401,7 +401,7 @@ Where {merge-onto} exists, no commit of a change against {fork-point} adds a fil
 
 ## blocked-request-wording
 
-The wording that `project-level/plan_state.py` takes for the field *Request URL and status* of a record committed before its request exists stands, word for word and in backticks, in `task-cycle/skill/reserved_return.md` and in `task-cycle/skill/blocked_finding.md`.
+The wording that `project-level/plan_state.py` takes for the field *Request URL and status* of a record committed before its request exists stands, word for word and in backticks, in `task-cycle/skill/blocked_stop.md`.
 
 - **Method:** test
 - **Rests on:** none

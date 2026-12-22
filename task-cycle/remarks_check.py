@@ -1,9 +1,10 @@
 """The items the stage reports of a task cycle give under **Searches not found or unclear** that the
-cycle record's process remarks do not hold (WAY-260).
+cycle record's process remarks do not hold (WAY-260). With `--apply` the script adds them there
+(WAY-294).
 
 Usage:
 
-    python -B task-cycle/remarks_check.py RECORD
+    python -B task-cycle/remarks_check.py [--apply] RECORD
 
 In a product, the path starts with `.the-way/`. RECORD is the cycle-record directory,
 `.runs/task-cycles/<task-slug>/` or its committed copy under `docs/task-cycles/`: it holds
@@ -38,20 +39,35 @@ them: a list item, a heading or a paragraph that begins with `Process remark`,
 as that review cuts them. An item is in the remarks when its words, with each run of whitespace
 taken as one space, stand in them word for word and in the same case. An item that two
 reports give stands once for each report that gives it: the remarks hold it as many times as the
-reports do, since repeated items are kept apart.
+reports do, since repeated items are kept apart. Words that stand only inside a longer item of the
+reports count for that longer item. The opening words of the item `Process remarks on the-way` and a
+`none` that is all it holds count for no item. A remark that names its report, as `reports/<file>.md: <item>`,
+counts for that report first.
 
-Each item the remarks do not hold is printed on stdout as `<report path>: <item>`, the item as one
-line, in the order of the reports and of the items in each; then a last line, `checked: ...`.
-Exit code: 0 when nothing is listed; 1 with the items listed; 2 with `Error: <message>` on stderr
-when the argument is wrong or `cycle.md` or a report cannot be read as UTF-8. The script reads the
-record and nothing else, runs nothing and writes no file. A record with no `reports/` directory has
-no reports and lists nothing.
+Without `--apply` the script writes no file. It prints each item the remarks do not hold on stdout
+as `<report path>: <item>`, the item as one line, in the order of the reports and of the items in
+each. A last line follows, `checked: ...`.
+
+With `--apply` the script adds each of these items to `cycle.md`, as the sub-item
+`- reports/<file>.md: <item>` after the last line of the item `Process remarks on the-way`. It
+changes and removes no other line. The one exception is a `none` that is all the item holds, which
+goes when the first remark comes. The script prints `added: <report path>: <number>` for each report
+whose items it added, then the last line, with the number of all it added. A second run on the same
+record adds nothing and leaves the file as it is.
+
+Exit code: 0 when nothing is listed, and with `--apply` once the items stand in the record; 1 with
+the items listed; 2 with `Error: <message>` on stderr when the argument is wrong, when `cycle.md` or
+a report cannot be read as UTF-8, or when `--apply` has an item to add and `cycle.md` does not hold
+the list item `Process remarks on the-way` exactly once or cannot be written. With exit code 2
+`cycle.md` stays as it was. The script reads the record and nothing else and runs nothing. A record
+with no `reports/` directory has no reports and lists nothing.
 
 Standard library only.
 """
 
 from __future__ import annotations
 
+import os
 import re
 import sys
 from collections import Counter
@@ -86,6 +102,10 @@ BOLD_START = re.compile(r"[ \t]{0,3}\*\*")
 DIGEST_MARKER = re.compile(r"^(?:[-*]|\d+\.)\s+")
 DIGEST_HEADING = re.compile(r"^(#{1,6})\s")
 BLOCK_SEPARATOR = "\x00"
+# The item of the record that takes the remarks, in the form `task-cycle/record_template.md` gives.
+ENTRY = re.compile(
+    r"(?P<lead>(?P<indent>[ \t]*)[-*][ \t]+Process remarks on the-way[ \t]*:?)(?P<rest>.*)", re.I
+)
 
 
 class RemarksCheckError(Exception):
@@ -333,6 +353,92 @@ def remark_blocks(text: str) -> list[str]:
     return blocks
 
 
+def held_remarks(block: str) -> str:
+    """The text of a block in which the items are looked for. The opening words of the item
+    `Process remarks on the-way` and a `none` that is all it holds are no remark."""
+    first, _, rest = block.partition("\n")
+    entry = ENTRY.fullmatch(first)
+    if not entry:
+        return block
+    held = f"{entry.group('rest')}\n{rest}".strip()
+    marker = MARKER.fullmatch(held)
+    return "" if reads_none(marker.group("text") if marker else held) else held
+
+
+def missing_items(given: list[tuple[str, str]], remarks: str) -> list[bool]:
+    """Whether the remarks lack each pair of a report's name and an item, in the order given."""
+    places: dict[str, list[int]] = {}
+    for index, (_, item) in enumerate(given):
+        places.setdefault(item, []).append(index)
+    missing = [False] * len(given)
+    # The longest first, each remark found taken out, so that an item whose words stand inside a
+    # longer one is not taken for held.
+    for item in sorted(places, key=len, reverse=True):
+        unnamed = []
+        for index in places[item]:
+            name = f"reports/{given[index][0]}"
+            named = next(
+                (form for form in (f"{name}: {item}", f"{name}`: {item}") if form in remarks), ""
+            )
+            if named:
+                remarks = remarks.replace(named, BLOCK_SEPARATOR, 1)
+            else:
+                unnamed.append(index)
+        for index in unnamed:
+            missing[index] = item not in remarks
+            remarks = remarks.replace(item, BLOCK_SEPARATOR, 1)
+    return missing
+
+
+def with_remarks(text: str, added: list[tuple[str, str]], where: str) -> str:
+    """The record's text with each pair of a report's name and an item added as a sub-item under
+    the item `Process remarks on the-way`."""
+    lines = re.findall(r"[^\r\n]*(?:\r\n|\r|\n)|[^\r\n]+", text)
+    entries = [index for index, line in enumerate(lines) if ENTRY.fullmatch(line.rstrip("\r\n"))]
+    if len(entries) != 1:
+        raise RemarksCheckError(
+            f"{where} holds the list item `Process remarks on the-way` {len(entries)} times; "
+            "it takes the remarks where it stands once"
+        )
+    start = entries[0]
+    body = lines[start].rstrip("\r\n")
+    ending = lines[start][len(body) :] or "\n"
+    entry = ENTRY.fullmatch(body)
+    indent = entry.group("indent")
+    end = last = start + 1
+    while end < len(lines):
+        line = lines[end]
+        if line.strip():
+            if len(line) - len(line.lstrip(" \t")) <= len(indent):
+                break
+            last = end + 1
+        end += 1
+    held = [index for index in range(start + 1, last) if lines[index].strip()]
+    if not held and reads_none(entry.group("rest")):
+        lines[start] = entry.group("lead") + ending
+    elif len(held) == 1 and not entry.group("rest").strip():
+        marker = MARKER.fullmatch(lines[held[0]].rstrip("\r\n"))
+        if marker and reads_none(marker.group("text")):
+            del lines[held[0]]
+            last -= 1
+    if not lines[last - 1].endswith(("\r", "\n")):
+        lines[last - 1] += ending
+    lines[last:last] = [f"{indent}  - reports/{name}: {item}{ending}" for name, item in added]
+    return "".join(lines)
+
+
+def write(path: Path, text: str) -> None:
+    """The text put in the place of the file whole, so that a failed write leaves the file as it was:
+    the record is the cycle's only log."""
+    draft = path.with_name(path.name + ".new")
+    try:
+        draft.write_bytes(text.encode("utf-8"))
+        os.replace(draft, path)
+    except OSError as error:
+        draft.unlink(missing_ok=True)
+        raise RemarksCheckError(f"cannot write {display(path)}: {display(error)}") from error
+
+
 @dataclass
 class Result:
     listed: list[tuple[Path, str]] = field(default_factory=list)
@@ -356,7 +462,7 @@ def check(record: Path) -> Result:
         raise RemarksCheckError(
             f"{display(record)} holds no cycle.md; give the cycle-record directory"
         )
-    remarks = collapse(BLOCK_SEPARATOR.join(remark_blocks(read(cycle))))
+    remarks = collapse(BLOCK_SEPARATOR.join(map(held_remarks, remark_blocks(read(cycle)))))
     result = Result()
     reports_dir = record / "reports"
     names = (
@@ -364,32 +470,54 @@ def check(record: Path) -> Result:
         if reports_dir.is_dir()
         else []
     )
-    held: dict[str, int] = {}
-    seen: Counter[str] = Counter()
+    given = []
     for name in names:
-        path = reports_dir / name
         result.reports += 1
-        for item in section_items(read(path)):
-            result.items += 1
-            if item not in held:
-                held[item] = remarks.count(item)
-            seen[item] += 1
-            if seen[item] > held[item]:
-                result.listed.append((path, item))
+        given += [(name, item) for item in section_items(read(reports_dir / name))]
+    result.items = len(given)
+    result.listed = [
+        (reports_dir / name, item)
+        for (name, item), missing in zip(given, missing_items(given, remarks), strict=True)
+        if missing
+    ]
     return result
+
+
+def apply(record: Path, result: Result) -> None:
+    """The items `result` lists, added to the process remarks of the record's `cycle.md`."""
+    cycle = record / "cycle.md"
+    try:
+        text = cycle.read_bytes().decode("utf-8")
+    except (OSError, UnicodeDecodeError) as error:
+        raise RemarksCheckError(
+            f"cannot read {display(cycle)} as UTF-8: {display(error)}"
+        ) from error
+    added = [(path.name, item) for path, item in result.listed]
+    write(cycle, with_remarks(text, added, display(cycle)))
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = Parser(RemarksCheckError, description=__doc__.split("\n\n")[0])
     parser.add_argument("record", type=Path, metavar="RECORD")
+    parser.add_argument("--apply", action="store_true", help="add the items to the process remarks")
     try:
         args = parser.parse_args(argv)
         result = check(args.record)
+        if args.apply and result.listed:
+            apply(args.record, result)
     except RemarksCheckError as error:
         print(f"Error: {error}", file=sys.stderr)
         return 2
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
+    if args.apply:
+        for path, number in Counter(path for path, _ in result.listed).items():
+            sys.stdout.write(f"added: {display(path.as_posix())}: {number}\n")
+        sys.stdout.write(
+            f"checked: {result.reports} reports, {result.items} items other than none, "
+            f"{len(result.listed)} added to the process remarks\n"
+        )
+        return 0
     for path, item in result.listed:
         sys.stdout.write(f"{display(path.as_posix())}: {display(item)}\n")
     sys.stdout.write(

@@ -33,45 +33,25 @@ Discard the attempt as "Design and execution choice" gives for an open design ch
 foundation entries and the slices already made with it: the report kept, its last commit and files
 recorded, the task branch reset to the recorded base — to the commit that moved the pin where step 2
 moved it. Record the discard under *Discarded attempt* with the reason `reserved choice`, as
-`task-cycle/record_template.md` gives it, a sub-item of its own where the cycle discarded an attempt
-before, that attempt rewritten as a sub-item too, as the template gives it (WAY-405), and the choice
-under *Reserved choice*, and do not continue at step 6.
+`task-cycle/record_template.md` gives it (WAY-405), and the choice under *Reserved choice*, and do not
+continue at step 6.
 
 A choice you find at step 4 has no agent report and leaves nothing to discard: the record holds it
-under *Reserved choice*, and the rest of steps 4 and 5 sets up the branch, its base, the checks
-failing on it and the record.
+under *Reserved choice*, and the rest of steps 4 and 5 sets up the branch, its base and the record.
 
 ## Open the request
 
-From here nothing else of the cycle runs: no spec, plan, review, return step or reconciliation with
-the target branch, and nothing is merged from the target branch. The gate does not run either: the
-tree equals the base, whose failing checks step 4 recorded, or the commit that moved the pin, whose
-gate step 2 ran.
+Follow the steps of `task-cycle/skill/blocked_stop.md`, with these differences:
 
-The order differs from step 12's in one point: the request opens on the commit that adds the record,
-before the commit that removes it. It therefore never rests on a host accepting a request with no
-changed files, and the branch still ends with only the pair of step 12.
-
-1. Set the record's status to `blocked` and run `task-cycle/cycle_stages.py`, and beside it
-   `task-cycle/cycle_measures.py`, as step 12 gives, and set the models of the record's rows from
-   `stages.md` as step 12 gives.
-2. Prepare the copy of the record directory as "The record before it is committed" of
-   `implement-task` gives, commit it as step 12 gives and push that commit. The request does not
-   exist yet, so *Request URL and status* in the copy reads, word for word and alone on its line,
-   `blocked draft, opened on this commit`, the wording `project-level/plan_state.py` recognises to
-   report the task as blocked.
-3. Write the description as step 13 gives, in its variant for a reserved choice, linking the record
-   by the SHA of that commit, and check it.
-4. Open the request from it as a draft on that commit, marked `blocked`, while the record is its
-   changed files.
-5. Commit the removal of the copy and push it. A host that closes the request when its diff empties
-   changes nothing: the closed request keeps its description and its link.
-
-The cycle does not wait for CI on this request, whose code is unfinished (WAY-160): where CI runs
-on it, *Checks* says that the result of the run stands on the request's page and was not waited for;
-no gate runs on your own system either, as the first paragraph of this section gives.
-
-Keep the worktree, take step 14 and end the cycle with the status `blocked`.
+- The attempt is already discarded, as above, and no spec or plan is written either.
+- Step 2 falls away: no gate runs, and none stands for the final gate. The tree equals the base, or
+  the commit that moved the pin, whose gate step 2 of `implement-task` ran.
+- The request opens on the commit that adds the record, before the commit that removes it. Commit the
+  copy and push that commit, write and check the description, and open the draft while the record is
+  its changed files. Then commit the removal of the copy and push it. The request therefore never
+  rests on a host accepting a request with no changed files, and the branch still ends with only the
+  pair of step 12. A host that closes the request when its diff empties changes nothing: the closed
+  request keeps its description and its link.
 
 ## What the request states
 
