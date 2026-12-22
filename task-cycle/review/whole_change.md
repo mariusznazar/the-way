@@ -33,6 +33,11 @@ of the script starting with `.the-way/`); a warning in that run is a finding of 
 a comparison with the base: Important, within the task's scope, since the product keeps that check
 at no warning.
 
+Check the parts of binding sentences that section 2 of `SKILL.md` gives over the whole range, also
+where the return step wrote nothing and so no review of its commits runs. List under **Parts neither
+checked nor named:** of your report each part for which you found no invariant, no test and no
+mention that it is unchecked, and write `none` where you found none.
+
 For each slice whose section takes a walk over from an earlier slice, check in its executor's
 report that it walked through the requirements left to it, each with a case and its verdict or the
 reason it stayed unchecked (WAY-406); a requirement left to it with neither is a finding, since the

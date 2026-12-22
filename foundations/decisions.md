@@ -810,13 +810,16 @@ each approved decision for the human to read.
 ### WAY-12 — How is a decision checked?
 
 A decision names in *Verification* the invariants derived from it, by the identifiers of their
-entries, where such invariants exist, and the tests that hold its sentences, by a clause that gives
-the parts of the sentences they hold in words and no path, no test name and no number. A test that
-holds a sentence of a decision carries beside it a line `decision:` that gives the number of the
-decision and the start of that sentence, and the decision keeps its rationale and its rejected
-options whole. A decision may also carry a pair of examples — a change that complies and one that
-violates — only for the part of its sentences that no invariant and no test checks, with which an
-agent compares a change with that part; the violating example is a change whose code goes against
+entries, where such invariants exist, and in a few words the part of its binding sentences that no
+invariant and no test checks, and it does not describe what its tests check. A test that holds a
+sentence of a decision carries beside it a line `decision:` that gives the number of the decision
+and the start of that sentence, and by that line the test is found. The decision keeps its rationale
+and its rejected options whole.
+
+A pair of examples - a change that complies and one that violates - stands in a decision only for a
+part that no invariant and no test checks, and an agent compares a change with that part by the pair.
+The decision carries one where the boundary of such a part is unclear, and, where no invariant and no
+test holds the decision, also where the boundary is clear. The violating example is a change whose code goes against
 the decision while its entry stays as it is, never one that replaces the decision together with its
 code.
 
@@ -835,22 +838,23 @@ list stops no change.
 - **Scope:** decisions, invariants
 - **Based on:** llm-decision-violation-detection
 - **Relations:** none
-- **Verification:** tests: that a line `decision:` of a test names a decision of the log and quotes
-  the start of one of its binding sentences; which decisions the check counts as held; the error
-  for a decision a change adds or alters that nothing holds, and the list of any other; the error
-  for an invariant whose *Derives from* names a decision that does not name it, where a change
-  adds or alters either entry as a whole, with the identifier and the decision in its message, and
-  the list of any other. An agent compares a change with the part no invariant and no test holds:
+- **Verification:** No invariant and no test checks what *Verification* holds beside the invariants,
+  that each test holding a sentence carries its line, that the rationale and the rejected options
+  stay whole, or what a pair of examples is for and how it reads. An agent compares a change with
+  that part:
   - complies: a decision on the product's direction carries a complying and a violating example
     and names no invariant; a decision with a derived invariant names it after `invariants:`; a
-    decision whose sentence a test holds is named at that test by a line `decision:`, names such
-    tests by a clause with no path and keeps a pair of examples only for the part of its sentences
-    that no test holds, its rationale and rejected options staying whole;
+    decision whose sentence a test holds in part is named at that test by a line `decision:`, does
+    not describe what the test checks, names in a sentence the part that no test checks and carries
+    a pair for that part where its boundary is unclear, its rationale and rejected options staying
+    whole; a decision that no invariant and no test holds says so once for the whole of it and
+    carries a pair;
   - violates: a decision names an invariant whose *Derives from* names another decision; a
     decision asks for a human's assessment recorded in its entry; the violating example of a
     decision is a change that takes an option the decision did not take and rewrites the decision
-    in the same request; a decision names a test that holds its sentence by the test's file or
-    name; a decision whose sentence a test holds loses its rationale and its rejected options
+    in the same request; a decision says in *Verification* what its test checks, or names the test
+    by its file or name; a new decision that no invariant and no test holds states that and carries
+    no pair; a decision whose sentence a test holds loses its rationale and its rejected options
     together with its pair of examples.
 - **Origin:** none
 
@@ -859,16 +863,20 @@ often cannot be. Agents judge explicit, code-readable decisions well and deploym
 organisation-dependent ones poorly, a finding this decision takes across publishers (WAY-85), so a
 pair of examples marks the line where it helps, and the human who accepts a change sees the rest. A
 sentence of a decision that a test holds is checked on every commit as an invariant is, and its link
-to the decision stands once, at the test, so the decision names such tests only in words and keeps
-no second copy of the link that breaks when a file moves. Where a test holds a sentence the pair of
-examples says nothing more, but the reasoning and the rejected options stay, since a test cannot
-say why. A decision that nothing holds is a rule nobody can tell is followed, so a change that adds
-or alters one holds it before it merges, while the older ones are listed and wait, because a gate
-that stopped every change until each of them was held would stop all work. The same holds for the
-link from a decision to its invariants, which is written at both ends: the end that is not checked
-goes missing, and whoever changes the decision then cannot see the rules and tests that stand on
-it. A change that adds or alters either entry is the moment the reader looks at the link, so the
-error stands there, with the line to add in the message, and the older gaps wait in the list.
+to the decision stands once, at the test, so the decision keeps no second copy of the link that
+breaks when a file moves, and no account of what the test checks, which goes stale when the test
+changes. What no invariant and no test checks is named, because a reader would otherwise take it for
+checked, and a few words name it; a pair of examples at every such part would add much text for
+little, so it stands where the words of the decision leave the boundary open. Where a test holds a
+sentence the pair of examples says nothing more, but the reasoning and the rejected options stay,
+since a test cannot say why. A decision that nothing holds is a rule nobody can tell is followed, so
+a change that adds or alters one holds it before it merges, while the older ones are listed and
+wait, because a gate that stopped every change until each of them was held would stop all work. The
+same holds for the link from a decision to its invariants, which is written at both ends: the end
+that is not checked goes missing, and whoever changes the decision then cannot see the rules and
+tests that stand on it. A change that adds or alters either entry is the moment the reader looks at
+the link, so the error stands there, with the line to add in the message, and the older gaps wait in
+the list.
 *Rejected:* a rule in code as the only check — decisions that cannot be written as a rule go
 unchecked; a level of verification named in every decision, a human's assessment among the levels
 — the level adds nothing to the invariants named and the examples given, and every change already
@@ -877,7 +885,11 @@ altogether — the variants tried and rejected are lost; an error for every deci
 holds — no change to a product passes until all the older ones are brought up; only a list, with
 no stop — decisions that nothing holds keep arriving and the list grows; an error only where the
 *Derives from* of the invariant or the *Verification* of the decision changes — it leaves the gap
-where someone changes the decision and should see what stands on it.
+where someone changes the decision and should see what stands on it; the part that nothing checks
+named in words and always with a pair of examples - a pair for each such part, so the log gives back
+much of what dropping the descriptions of tests gains; a pair alone, with the part not named - which
+part of a sentence an example concerns has to be guessed, so nobody can tell whether each part is
+checked or named; for dropping the description of what the tests check, unknown.
 
 ### WAY-18 — How is a product's decision log kept?
 
@@ -2005,8 +2017,8 @@ checks it was left as it was. The listing stops no change.
 - **Scope:** invariants, task-cycle, agent-instructions
 - **Based on:** impossiblebench-test-modification
 - **Relations:** derives from WAY-01
-- **Verification:** tests: which invariants the check lists for a reworded sentence, and that the
-  listing stops no change. An agent compares a change with the part no test holds:
+- **Verification:** No invariant and no test checks who may change an invariant test, or what a
+  request names. An agent compares a change with that part:
   - complies: an implementer whose code an invariant test stops fixes the code, or, where the test
     reads its sentence wrongly, fixes the test and names it in the request; a change that adds,
     drops or alters a test that holds a sentence of a decision by a line `decision:`, or alters its
@@ -8516,46 +8528,63 @@ in the 83 task cycles of the process's author (his own record, not open to a rea
 repository), but the first case passes the review
 unseen.
 
-### WAY-419 — How does a reviewer grade a finding that a change leaves a part of a binding sentence held by neither a test nor a pair of examples?
+### WAY-419 — How does a reviewer grade a finding on a part of a binding sentence that a change writes, alters or leaves without its check?
 
-A reviewer grades as Important a finding that a change leaves a part of a binding sentence with
-neither a test nor a pair of examples, where the base of the change or its foundation step gave that
-part one of them, whatever the form of the entry: no later review can see that part broken. In this
-area this decision prevails over WAY-364, so that such a finding is no departure from the form of
-the entry's template, though the template leaves a pair of examples optional.
+A reviewer grades as Important a finding that a part of a binding sentence that a change writes or
+alters has no invariant, no test and no mention in the decision's *Verification* that it is
+unchecked, where a rewording and a move into a new decision alter a sentence, and a part whose
+invariant the change takes away counts as altered. The reviewer grades as Important, too, a finding
+that the change leaves with no invariant, no test and no pair of examples a part to which the base
+of the change or its foundation step gave a test or a pair, also where *Verification* names that
+part as unchecked: no later review can see that part broken. Both grades hold whatever the form of
+the entry, and in this area this decision prevails over WAY-364, so that such a finding is no
+departure from the form of the entry's template.
 
 - **Scope:** task-cycle
 - **Based on:** none
 - **Relations:** narrows WAY-364
-- **Verification:** an agent compares a review finding with the decision:
-  - complies: a reviewer of the return step finds that the step removed the whole pair of examples
+- **Verification:** No invariant and no test checks any part of this decision. An agent compares a
+  review finding with it:
+  - complies: a reviewer finds that a change moved a sentence into a new decision, and that one part
+    of it has no invariant, no test and no mention that it is unchecked, and grades the finding
+    Important; a part that the change wrote and *Verification* names as unchecked gives no finding;
+    a reviewer of the return step finds that the step removed the whole pair of examples
     of a decision while no test holds one part of the sentence that the pair held, and grades the
     finding Important; a reviewer finds that a change deleted the test that held a part of a
-    sentence and put neither a test nor a pair in its place, and grades it Important too; a pair
-    whose part a test of the change now holds by a line `decision:` is removed and the reviewer
-    reports nothing; a part that neither the base nor the foundation step held by a test or a pair
-    gives no such finding;
-  - violates: a reviewer grades as Minor a finding that a pair was removed with no test in its
-    place, because a pair of examples is optional or because the finding is about the form of the
+    sentence and put neither an invariant, a test nor a pair in its place, and grades it Important
+    too; a pair whose part a test of the change now holds by a line `decision:` is removed and the
+    reviewer reports nothing; a part that the change neither writes, alters nor strips of an
+    invariant, and that neither the base nor the foundation step held by a test or a pair, gives no
+    such finding;
+  - violates: a reviewer passes a part whose test the change deleted because *Verification* now
+    names it as unchecked; a reviewer grades as Minor a finding that a pair was removed with no test
+    in its place, because a pair of examples is optional or because the finding is about the form of the
     entry; a reviewer grades such a finding Important only where it also cites a sentence a reader
     would read wrongly.
 - **Origin:** none
 
-*Rationale:* a part of a binding sentence that a test or a pair of examples holds is checked at
-every later change — the test on every commit, the pair in every review that compares a change with
-the decision. Once both are gone, any change can break that part with every test green, and no
-review has anything to compare it with, so the finding is no matter of form, which WAY-364 grades
-Minor, but the loss of the only check of that part; graded Minor, it passes the review and, in the
-reviews after the review of the whole change, goes to the request's list and is not repaired
-(WAY-161, WAY-162). The blocking finding leads to a fix that chooses the test or the pair itself,
-and the pair stays optional where nothing held the part before. The price: a round of fixes for a
-lost pair whose part the reviewer judges held by nothing while a test it did not see holds it.
+*Rationale:* a decision says nothing of what its tests check, so a part that no invariant and no
+test checks and that *Verification* does not name reads as checked, and a part that a change writes
+is the one its author and reviewer have open. A part of a binding sentence that a test or a pair of
+examples holds is checked at every later change — the test on every commit, the pair in every review
+that compares a change with the decision. Once both are gone, any change can break that part with
+every test green, and no review has anything to compare it with, so the finding is no matter of
+form, which WAY-364 grades Minor, but the loss of the only check of that part; graded Minor, it
+passes the review and, in the reviews after the review of the whole change, goes to the request's
+list and is not repaired (WAY-161, WAY-162). The blocking finding leads to a fix that chooses the
+test or the pair itself, and a pair stays with the writer's judgment where nothing held the part
+before. The price: a round of fixes for a lost pair whose part the reviewer judges held by nothing
+while a test it did not see holds it, and sentences that no change touches stay silent about a part
+that nothing checks.
 *Rejected:* a duty to keep the pair in the return step and in the template of a decision — the
 template would then say both that a pair is optional and that one is kept, and a pair carried for
 now until a test of a later slice holds its sentence would stay for good without the human's
 acceptance, while a blocking finding leads all the same to a fix that chooses a test or a pair
 itself; a check by a script — which part of a sentence a test holds is a judgment of the content
-of the test and the sentence.
+of the test and the sentence; a blocking grade only for the loss of a test or a pair - new sentences
+with no test pass unnoticed, and the description of the tests at which such a gap was caught is
+gone; every part of a decision checked at each change of it - a task pays for old gaps in sentences
+it does not touch.
 
 ## The request and the human
 

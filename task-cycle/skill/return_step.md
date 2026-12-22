@@ -20,8 +20,15 @@ missed; and a choice that binds after the merge (WAY-36). A row and a choice go 
 questions of the decisions template give it (WAY-11, WAY-134), where the log is one such place;
 where the place is another, no entry is written.
 Where a decision the change writes carries a pair of examples and a test holds part of its sentence,
-it removes that part from the pair, names that test by the clause `tests:` of the decision's
-*Verification*, and leaves a pair only for a part no test holds. Where the task or its spec
+it removes that part from the pair and from the part *Verification* names as unchecked, and leaves a
+pair only for a part no test holds. Where a decision whose *Verification* still describes its tests
+is one the change touches, as "Verification" of `elements/decisions/template.md` gives, it removes
+the description as that section gives.
+
+It checks each part of each binding sentence that the change writes or alters, a rewording and a
+move into a new decision included, and each part whose invariant the change took away. For each it
+finds the invariant or the test that holds the part, or names the part as unchecked in the
+decision's *Verification* (WAY-419). Where the task or its spec
 explicitly excludes an entry for a choice, that exclusion prevails over the rule for a choice that
 binds after the merge: the choice stays a row of the questions table. It writes an invariant only
 for a rule the task, a decision or the human sets, never for behaviour merely because no invariant
@@ -31,4 +38,6 @@ request are no foundation entries. A term used against its entry takes the use c
 entry.
 
 The report of the step names the place each settlement it writes went to, as the record's
-*Return step* gives it.
+*Return step* gives it. Under **Parts and their checks:** it gives, beside each part it checked as
+above, the invariant or the test that holds it, or that it is unchecked, or `none` where the change
+has no such part. This list stands in the report alone, never in a decision.
