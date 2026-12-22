@@ -37,6 +37,7 @@ the human (WAY-114), and the writer keeps in its report the added pair word for 
 description to quote under the entry. Naming in *Verification* a part that no invariant and no test
 checks does not make an entry `the cycle's` either; an entry that no row and no projected entry
 carries, and that the change alters only in this and in dropping the clause `tests:`, takes no mark.
+Such a change alters no meaning of the entry, which is what a human accepts (WAY-114).
 Where the change took a test from such a part,
 that is a loss of its check, which WAY-419 grades, and the request shows the changed test as it
 shows every changed test. Where the cycle has a plan, the report also gives beside

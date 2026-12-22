@@ -839,16 +839,15 @@ list stops no change.
 - **Based on:** llm-decision-violation-detection
 - **Relations:** none
 - **Verification:** No invariant and no test checks what *Verification* holds beside the invariants,
-  that each test holding a sentence carries its line, that the rationale and the rejected options
-  stay whole, or what a pair of examples is for and how it reads. An agent compares a change with
-  that part:
+  that an invariant named there derives from the decision, that each test holding a sentence carries
+  its line, that the rationale and the rejected options stay whole, or what a pair of examples is for
+  and how it reads. An agent compares a change with that part:
   - complies: a decision on the product's direction carries a complying and a violating example
-    and names no invariant; a decision with a derived invariant names it after `invariants:`; a
-    decision whose sentence a test holds in part is named at that test by a line `decision:`, does
-    not describe what the test checks, names in a sentence the part that no test checks and carries
-    a pair for that part where its boundary is unclear, its rationale and rejected options staying
-    whole; a decision that no invariant and no test holds says so once for the whole of it and
-    carries a pair;
+    and names no invariant; a decision whose sentence a test holds in part is named at that test by
+    a line `decision:`, does not describe what the test checks, names in a sentence the part that no
+    test checks and carries a pair for that part where its boundary is unclear, its rationale and
+    rejected options staying whole; a decision that no invariant and no test holds says so once for
+    the whole of it and carries a pair;
   - violates: a decision names an invariant whose *Derives from* names another decision; a
     decision asks for a human's assessment recorded in its entry; the violating example of a
     decision is a change that takes an option the decision did not take and rewrites the decision
@@ -887,7 +886,7 @@ no stop — decisions that nothing holds keep arriving and the list grows; an er
 *Derives from* of the invariant or the *Verification* of the decision changes — it leaves the gap
 where someone changes the decision and should see what stands on it; the part that nothing checks
 named in words and always with a pair of examples - a pair for each such part, so the log gives back
-much of what dropping the descriptions of tests gains; a pair alone, with the part not named - which
+part of what dropping the descriptions of tests gains; a pair alone, with the part not named - which
 part of a sentence an example concerns has to be guessed, so nobody can tell whether each part is
 checked or named; for dropping the description of what the tests check, unknown.
 
