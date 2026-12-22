@@ -1923,6 +1923,7 @@ class FoundationCheckTest(unittest.TestCase):
         return product
 
     def test_new_decision_that_nothing_holds_is_an_error(self):
+        # decision: WAY-12 "The decision carries one where the boundary"
         # decision: WAY-12 "The check of the foundation reports as an error"
         product = self.on_topic(DECISIONS + "\n" + self.decision(self.NOTHING))
         self.assertFails(product.check(), self.NOT_HELD, "1 error")
@@ -1939,6 +1940,7 @@ class FoundationCheckTest(unittest.TestCase):
         self.assertEqual(self.lines(product.check()), ["0 errors"])
 
     def test_new_decision_held_by_a_line_decision_passes(self):
+        # decision: WAY-12 "A test that holds a sentence of a decision carries beside it a line"
         # decision: WAY-12 "A decision is held when its"
         product = self.on_topic(
             DECISIONS + "\n" + self.decision(self.NOTHING), tests__test_store_dot_py=self.STORE_TEST
@@ -2481,6 +2483,7 @@ class FoundationCheckTest(unittest.TestCase):
         return product
 
     def test_invariant_added_that_its_decision_does_not_name_is_an_error(self):
+        # decision: WAY-12 "A decision names in *Verification* the invariants derived from it"
         # decision: WAY-12 "The check of the foundation reports as an error an invariant whose"
         product = self.derived(self.with_new_rule())
         self.assertEqual(self.lines(product.check(), 1), [self.ERROR_LINE, "1 error"])

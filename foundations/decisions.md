@@ -840,21 +840,21 @@ list stops no change.
 - **Relations:** none
 - **Verification:** No invariant and no test checks what *Verification* holds beside the invariants,
   that an invariant named there derives from the decision, that each test holding a sentence carries
-  its line, that the rationale and the rejected options stay whole, or what a pair of examples is for
-  and how it reads. An agent compares a change with that part:
+  its line, that the rationale and the rejected options stay whole, or what a pair of examples is for,
+  where the boundary of a part asks for one and how it reads. An agent compares a change with that
+  part:
   - complies: a decision on the product's direction carries a complying and a violating example
     and names no invariant; a decision whose sentence a test holds in part is named at that test by
     a line `decision:`, does not describe what the test checks, names in a sentence the part that no
     test checks and carries a pair for that part where its boundary is unclear, its rationale and
     rejected options staying whole; a decision that no invariant and no test holds says so once for
-    the whole of it and carries a pair;
+    the whole of it;
   - violates: a decision names an invariant whose *Derives from* names another decision; a
     decision asks for a human's assessment recorded in its entry; the violating example of a
     decision is a change that takes an option the decision did not take and rewrites the decision
     in the same request; a decision says in *Verification* what its test checks, or names the test
-    by its file or name; a new decision that no invariant and no test holds states that and carries
-    no pair; a decision whose sentence a test holds loses its rationale and its rejected options
-    together with its pair of examples.
+    by its file or name; a decision whose sentence a test holds loses its rationale and its rejected
+    options together with its pair of examples.
 - **Origin:** none
 
 *Rationale:* a test checks an invariant on every commit; a decision about direction or trade-offs
