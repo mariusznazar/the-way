@@ -40,3 +40,5 @@ tests report a copy in `.claude/agents/` that differs from its definition.
 
 - Before you change the-way's code, read `guidelines/coding.md`.
 - Before you write or change a test, read `guidelines/testing.md`.
+- Before you write or change a text of the-way, a comment, the description of a request or a commit
+  message included, read `guidelines/prose.md`.

@@ -178,7 +178,8 @@ of the cycle's agent type definitions that make those types available
 to sessions on it and the script that generates them, and for the hooks and the configuration of
 agents' tools and of CI that direct them, and for the guidelines of the-way's own code that those
 instructions point to, and for the tests of the rules every script of the-way keeps: the language it
-is written in, the version of Python it runs on and the modules it imports.
+is written in, the version of Python it runs on and the modules it imports. It also answers for the
+guidelines of writing the-way's text, to which those instructions point.
 
 - **Files:** /AGENTS.md
   /CLAUDE.md

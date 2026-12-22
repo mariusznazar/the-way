@@ -106,8 +106,8 @@ with the commit the branch left the main branch from.
 - `relation-model/` — computes a short fingerprint of a text, with which a project plan notices that
   the project definition it was written from has changed.
 - `gate/` — the one command that runs every test of the-way.
-- `guidelines/` — the coding and testing guidelines of the-way's own code: the rules, each with the
-  decision or the invariant that holds it, and, for each kind of file, the exemplar to copy.
+- `guidelines/` - the guidelines of the-way's own code, tests and prose: the rules, each with the
+  decision or the invariant that holds it, and, for each kind of code, the exemplar to copy.
 - `ruff.toml`, `requirements-quality.in` and `requirements-quality.txt` — the settings of the linter
   and the formatter of the-way's Python code and the version it is installed at; see "Installing the
   linter" below.
