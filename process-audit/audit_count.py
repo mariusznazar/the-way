@@ -223,9 +223,10 @@ keys, and then the directories, each directory keeping its one row: no median jo
 products, which check other directories (WAY-339). A total's fall is set against the same
 repository's total, of the side before in a comparison and of the previous version of the series in
 the rows per version, `unknown`, with its reason, where that has no run compared. The count reads
-these measures and shows them with a median and a comparison for each version, because the numbers
-lie in the records of cycles, which the session of the audit does not open, and a comparison of
-before and after made by hand cannot say that a change to the process worked. A series of the
+these measures and shows them with a median and a comparison for each version. The numbers lie in
+the records of cycles, and the session of the audit opens those only for what an activity of the
+cycle gave (WAY-435). A comparison of before and after made by hand cannot say that a change to the
+process worked. A series of the
 mechanism measures of `mechanism_measures.md` begins at a version whose
 `task-cycle/cycle_measures.py` differs from the previous version's, and a series of the gate times
 of `gate_times.md` at one whose `task-cycle/gate_times.py` or `gate/run_tests.py` differs, by the

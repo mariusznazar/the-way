@@ -1,6 +1,6 @@
 ---
 name: audit-process
-description: Use when the weekly audit of the process has to be led with the human — the weekly task of the backlog starts it, or the human asks for it — reading the latest result of the counting command, putting before the human what came back after a fix, what still waits and what each version of the process shows, and writing the audit's result into the user's place outside every repository.
+description: Use when the weekly audit of the process has to be led with the human - the weekly task of the backlog starts it, or the human asks for it - reading the latest result of the counting command and the records of the cycles, putting before the human what came back after a fix, what still waits, what each version of the process with a new cycle shows and which activities of the cycle could be removed, and writing the audit's result into the user's place outside every repository.
 ---
 
 # Audit the process
@@ -8,8 +8,9 @@ description: Use when the weekly audit of the process has to be led with the hum
 Leads the weekly audit of the process with a human, in one session of its own, apart from any
 weekly review. A session of its own keeps the audit from sharing the time and the subject of the
 weekly review, and a count made on the night before leaves its result ready when the session begins.
-It reads the latest result of the counting command, `audit_count.py` beside this file, puts before
-the human the matters to weigh, and writes down what the human decided to weigh, what the human
+It reads the latest result of the counting command, `audit_count.py` beside this file, and the
+records of the cycles. It puts before the human the matters to weigh, among them the activities of
+the cycle that could be removed. It writes down what the human decided to weigh, what the human
 decided to change and what the human set aside. It changes nothing in any repository; in the
 register of problems it changes nothing but the list of classes, which it widens on the human's yes
 (step 3). A matter the human takes into work becomes a task through the human's own backlog, not
@@ -150,7 +151,13 @@ waiting count to. Its exit code says:
   template's form, and the session changes nothing in it but a class on the human's yes. Ask the
   human as in step 1, or what to correct, and run again once it is.
 
-Then read `count-latest.md` whole.
+Then list the headings of `count-latest.md`. For each matter of step 3 read only the sections that
+its point names.
+
+A cycle is new where the *Cycles* of the earlier count lacks its *Record*. The earlier count is the
+one that the newest note of an earlier day rests on. An issue is newly fixed where the *Fixed issues*
+of the earlier count lacks it. Where there is no earlier note, every cycle is new and every fixed
+issue newly fixed.
 
 ## 3. Put the matters before the human
 
@@ -160,27 +167,30 @@ issues*, *Cost of an occurrence by issue* and *Unknown values*. *Mechanism measu
 cycle's values of how its agents use context and the prompt cache, and *Gate runs* each run of the
 product's gate with its times; both are read from the cycles' records. *Measure versions* gives
 their medians per version of the process and whether each falls against the version before, series
-by series. Read the newest
-earlier note `audit-<YYYY-MM-DD>.md`, if there is one, only to see which matters the human weighed,
-decided on a step or set aside; say so beside a matter that comes again.
+by series. Read the newest earlier note `audit-<YYYY-MM-DD>.md`, if there is one, to see which
+matters the human weighed, decided on a step or set aside. Say so beside a matter that comes again.
+Point 5 reads every earlier note.
 
 Take the matters one at a time, in this order, and wait for the human's word on each before the
-next. Show each as the rows of the count quoted word for word with the header row of their table,
-then what follows from them and what does not, then the question that the rows shown answer. Before
-the question, name from the rows what they show as broken or out of date and a step can change — a
-repository on an old version of the process, a count that did not succeed, an issue with no task —
-and put each such thing as a question of decision, as "How a skill asks" gives it (WAY-113). When
-every matter that will carry a recommendation is prepared, and before you show the first, send them
-all to one fresh critic in the background, as `critique` gives it for a set: each recommended step
-with the rows it rests on, and this skill's rules on what a recommendation rests on — not the task a
-step may join. Check at the source each claim of the critic that would change a recommendation, give
-each recommendation as it stands after that, and say beside it in one sentence what the critique
-changed. A recommendation takes no reason from the critic that this skill forbids it to rest on. The
-recommendation rests on what the rows show as broken, never on how often the issue came back, how
-long it has waited or the level of the cost of an occurrence; the rules of working on those two
-stand as they are. Where the rows show nothing to change, say so in one sentence; the question that
-the rows answer is then a question of assessment, open and with no recommendation. A matter ends in
-one of three outcomes: the human weighs it further, decides on a step, or sets it aside.
+next. Show each matter of points 1-4 as the rows of the count quoted word for word with the header
+row of their table, then what follows from them and what does not, then the question that the rows
+shown answer. Point 5 says how to show an activity. Before the question, name from the rows what
+they show as broken or out of date and a step can change — a repository on an old version of the
+process, a count that did not succeed, an issue with no task — and put each such thing as a question
+of decision, as "How a skill asks" gives it (WAY-113). When every matter that will carry a
+recommendation is prepared, and before you show the first, send them all to one fresh critic in the
+background, as `critique` gives it for a set. Give the critic each recommended step with the rows or
+the lines of the records it rests on, and this skill's rules on what a recommendation rests on. Do
+not give it the task a step may join. Check at the source each claim of the critic that would change
+a recommendation, give each recommendation as it stands after that, and say beside it in one
+sentence what the critique changed. A recommendation takes no reason from the critic that this skill
+forbids it to rest on. In points 1-4 the recommendation rests on what the rows show as broken, never
+on how often the issue came back, how long it has waited or the level of the cost of an occurrence;
+the rules of working on those two stand as they are. In point 5 it rests on the runs of the activity
+that gave nothing or a false alarm. Where the rows show nothing to change, say so in one sentence;
+the question that the rows answer is then a question of assessment, open and with no recommendation.
+A matter ends in one of three outcomes: the human weighs it further, decides on a step, or sets it
+aside.
 
 1. **What the count could not read.** The *Repositories* table: any repository read `no`, a shallow
    clone whose history may lack cycles, a repository the human expected that is missing. Then the
@@ -234,10 +244,13 @@ one of three outcomes: the human weighs it further, decides on a step, or sets i
    its problems and its *Days waiting*. Add the issues of *Dropped issues* once,
    as the count gives them, with no waiting. Beside each issue, open or dropped, quote its row of
    *Cost of an occurrence by issue* with the header row of that table.
-4. **What each version of the process shows.** For each series of *Process versions*, one at a time,
-   with the line that says why it begins where it does. Show first the image of the series and,
-   where it has one, the comparison before and after a fix, as the matter the human weighs, and
-   the rows per version after them (WAY-339, WAY-417):
+4. **What each version of the process shows.** Read and show only the series of *Process versions*
+   and *Measure versions* that got a new cycle: those with a row for the version that is the cycle's
+   *Process pin*. Name the other series in one sentence (WAY-436). Take the series of *Process
+   versions* one at a time, with the line that says why it begins where it does. Read and show three
+   parts of each, in this order: the image of the series, the comparison before and after a fix for
+   each newly fixed issue that has one, and the rows of the versions that the new cycles ran on. In
+   the count these parts stand as follows (WAY-339, WAY-417):
    - *The image* of a series is what its kind carries over all the cycles of the series. A series
      of the cost gives, in a row for each repository that has cycles in the series, the
      repository's cycles, those with a known cost and their median cost at constant prices: the
@@ -296,13 +309,13 @@ one of three outcomes: the human weighs it further, decides on a step, or sets i
    second `reason: ` followed by a backtick), which a record written before those marks stood in the
    template does wherever it holds such a sub-item or such a text. Quote
    the cycles of a version from *Cost*, with their share of the cost in fix rounds, where the human
-   wants them. Name together, in one matter, the series whose rows give nothing but `unknown`
+   wants them. Name together, in one matter, the shown series whose rows give nothing but `unknown`
    (for Q1, a series whose every version reads `yes 0 · no 0 · unknown n`), and the cycles in *No
    version*, with the reasons *Unknown values* gives.
-   The series of *Measure versions* follow in the same matter, the mechanism measures and the gate
-   times each apart, one series at a time, each with the line that says why it begins where it
-   does. Each opens with an image, as above: for the mechanism measures, in rows for each
-   repository that has cycles in the series, the number of the repository's cycles that give a
+   The series of *Measure versions* with a new cycle follow in the same matter, the mechanism
+   measures and the gate times each apart, one series at a time, each with the line that says why it
+   begins where it does. Each opens with an image, as above: for the mechanism measures, in rows for
+   each repository that has cycles in the series, the number of the repository's cycles that give a
    value of each measure and their median, since the audit shows these measures apart for each
    repository as it shows the cost (WAY-339); and for the gate times the runs compared and the runs
    not compared, each with its number and median, for the total of each repository whose runs the
@@ -328,10 +341,10 @@ one of three outcomes: the human weighs it further, decides on a step, or sets i
    is set against the same repository's total of the previous version of the series, and is
    `unknown`, with its reason, where that version has none. The image holds no *Falls*. The three
    tables of a series of the mechanism measures start with the column *Repository*. For each
-   series, quote its image, its comparison where it has one and the rows of its table, each with
-   the table's header row, in that order; then what follows from them and what does not; then one
-   open question for the human that the rows answer, with a recommendation only where the rows
-   show something broken that a step can change, as above. The gate times of runs not compared
+   series shown, quote the three parts named at the start of this point, each with its table's header
+   row, in that order. Say then what follows from them and what does not. Ask then one open question
+   that the rows answer, with a recommendation only where the rows show something broken that a step
+   can change, as above. The gate times of runs not compared
    (those with another gate beside them or an unknown count, those that failed and those whose exit
    code is unknown) are shown apart as the count shows them, in the image and in the rows alike,
    and are never compared (WAY-350). A repository none of whose cycles on a version gives a value
@@ -339,6 +352,49 @@ one of three outcomes: the human weighs it further, decides on a step, or sets i
    the measure; name such rows together, with the reason *Unknown values* gives, and quote none of
    them one by one. A measure is material and never a priority, as the rules of working say of the
    other numbers.
+5. **Which activities of the cycle could be removed.** An activity is one thing that the-way tells
+   agents to do in every task cycle, or in every one where its condition holds. Its description in
+   the instructions belongs to it, and so does its script where it has one. Propose at most three
+   activities for removal (WAY-435). "None" is a full result and asks the human nothing.
+   - *What an activity gave.* Read it from the records of the cycles in git history: the file
+     `docs/task-cycles/<Folder>/cycle.md` at the last copy that *Cycles* names. Read only the fields
+     where the activity leaves its result, such as *Strongest class*, *Review rounds*, *Slices*,
+     *Verification*, *Return step* and *Process remarks on the-way*. A run whose result the record
+     does not give is not counted. A false alarm is a report of the activity that the record or the
+     register of problems shows to be unfounded. Name beside each number the cycles it comes from.
+     Give the remarks you read no class, weight or cost of an occurrence (WAY-330).
+   - *Which activity to propose.* A candidate is an activity that ran in the new cycles and gave
+     nothing or mostly false alarms there. Read then its window, the last 30 runs, in earlier cycles
+     too where their version of the-way had the activity. The number 30 is a starting value, assumed
+     and not measured. Propose the candidate only where each of these holds:
+     - The window is full, and in it the activity gave nothing or mostly false alarms. An older find
+       does not rule the candidate out.
+     - The return of the error that the activity guards against would show elsewhere: in another
+       check, in a review, in the register or to the human. An activity proposed at the same audit is
+       no such place, nor is one whose removal the human has accepted. Take the error from the
+       decision or from the history of the change that added the activity. An error that would return
+       silently, or that you cannot establish, rules the candidate out.
+     - The human has neither accepted its removal nor kept it at an earlier audit. One that the human
+       kept comes back only where it has changed since, has begun to give false alarms, or the human's
+       reason no longer holds.
+
+     Where more than three candidates pass, propose those with the largest description in the
+     instructions. Of the rest say only "n more fit".
+   - *What came of earlier answers.* Before the proposals, read every earlier note for the activities
+     that the human kept or accepted for removal. For each accepted one, check in the instructions
+     whether it is gone. Check in the register whether its error came back in the cycles whose version
+     of the-way lacks the activity. Tell the human both.
+   - *How to show an activity.* Give each an item of its own, and call it an activity, never a
+     mechanism. Say how many times it ran and what came of it, once for the new cycles and once for
+     the window, and name any older find. Quote the lines of the records that show this. Quote a
+     repeated line once, with its cycles. Give the size of the description in KB and of the script in
+     lines. Name the error, the place where it would show and what it would cost there, and the
+     decision that requires the activity, where one does. End with a question of decision, to remove
+     or to keep, that "yes" or "no" answers (WAY-113).
+   - *What the audit cannot judge.* End the matter with one sentence that names the activities that
+     gave nothing and still dropped out. The reason is that their error would return silently, that it
+     cannot be established, or that their window is not full. The sentence is information, neither a
+     proposal nor a question.
 
 **A class the list lacks.** Where a row refused for its class, or the human's own reading of a
 problem, shows a problem that no class of the register's *Classes* fits, the list widens; the
@@ -365,12 +421,16 @@ directory beside the counts. Where a note of that day exists, read it and go on 
 holds. Show the human its text first, and write it on the human's yes. It holds:
 
 - the count it rests on, by its file name, and the repositories it read;
-- *Weighed*: each matter the human weighs further — the issue's name, or the series and the version's
-  commit — with the rows quoted as they were shown and the human's words about it;
+- *Weighed*: each matter the human weighs further - the issue's name, the series and the version's
+  commit, or the activity - with the rows or lines quoted as they were shown and the human's words
+  about it;
 - *Decided*: each matter at which the human decided on a step — the question of decision as it was
   put, the way the human chose and the human's words about it; the step is the human's to take,
   through the backlog, as a matter taken into work is;
-- *Set aside*: each matter the human set aside, with the human's reason as said;
+- for an activity the human decided to remove, also the file that describes it and the error it
+  guarded against;
+- *Set aside*: each matter the human set aside, an activity the human keeps included, with the
+  human's reason as said, where the human gave one;
 - *Not reached*: the matters not yet put before the human, where the session ended early;
 - *Classes added*: each class the session added to the register, with its name, meaning and date;
 - the corrections of the register the human named.
