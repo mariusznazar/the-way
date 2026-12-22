@@ -62,10 +62,10 @@ identifier to each line where the row's entry stands. That holds for both blocks
 the handoff, from that step's report, which gives each entry its row in the plan, and a line with no
 entry gets `no entry`. The script itself ends a line of the second block with the identifier that
 begins the row's cell *Entry*, where one does, and prints a warning for each line of either block
-that has nothing after its words, naming the line and what to write there. A reference to a row of
-the plan's *Foundation entries* that the plan does not hold gives no line and stops nothing: the
-script prints a warning that names the plan and the row, which you see in its output as you dispatch
-the handoff.
+that counts for a row the section names and has nothing after its words but dashes, naming the line
+and what to write there. A reference to a row of the plan's *Foundation entries* that the plan does
+not hold gives no line and stops nothing: the script prints a warning that names the plan and the
+row, which you see in its output as you dispatch the handoff.
 
 The handoff of a slice lists no failing test: its executor measures each test that fails for it on
 its slice's base (`task-cycle/change/slice.md`). Where a report shows a test failing on the base

@@ -7143,12 +7143,12 @@ what stands after the words.
   an error where a number of a row of *Settlements to record* that the section names after the word
   `row`, or a row of *Foundation entries* that it names, has no line with the words of that row,
   prints the lines missing, writes them into the blocks with its switch `--fix` and names in each
-  line its table; that it warns of a line with nothing after its words, naming what to write there,
-  with no change of the exit code, and takes what stands there for no part of the check; that a
-  number whose word `row` or `rows` stands right after the name of a table of the plan, with or
-  without a comma between, is by itself no number of *Settlements to record*, and that where the
-  section so names a row of *Foundation entries*, a number which the cell *From* of that row gives
-  is one. For the rest, an agent compares the slice's handoff with the decision:
+  line its table; that it warns of a line of a named row with nothing after its words, naming what
+  to write there, with no change of the exit code, and takes what stands there for no part of the
+  check; that a number whose word `row` or `rows` stands right after the name of a table of the
+  plan, with or without a comma between, is by itself no number of *Settlements to record*, and that
+  where the section so names a row of *Foundation entries*, a number which the cell *From* of that
+  row gives is one. For the rest, an agent compares the slice's handoff with the decision:
   - complies: before it sends a handoff whose section names row 11 of *Foundation entries*, the
     orchestrator writes after that line the identifier that the report of the foundation step gives
     for the row, or `no entry` where the row gives none, and leaves the section as the plan wrote
