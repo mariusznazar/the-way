@@ -13,15 +13,15 @@ up its process, its version and its backlog.
 On the main branch, this repository holds `foundations/` with the entries of the-way itself, a
 directory for each part of the process other than `repository`, which the part map of the-way names
 with its files, the files that configure the whole repository, which its part map gives to the
-`repository` part (WAY-44), the root agent instruction files, the project skill entry points under
+`repository` part, the root agent instruction files, the project skill entry points under
 `.claude/skills/` and `.agents/skills/`, the copies of the cycle's agent type definitions under
 `.claude/agents/`, the CI configuration under `.github/workflows/` and the directory `guidelines/`
-with the guidelines of the-way's own code and tests, which the map gives to `agent-instructions`
-(WAY-44, WAY-167), a `README.md` that describes the repository and a `LICENSE` that gives the
-terms on which others may use the-way. A directory reaches the main branch only once it holds what
-its part requires: an element its template and rules, examples or a pointer to entries of the-way
-that serve as its examples, and a skill that writes its entries; any other directory what the
-sentence of its part in the part map names. The entries in `foundations/` are checked by
+with the guidelines of the-way's own code, tests and prose, which the map gives to
+`agent-instructions` (WAY-44, WAY-167), a `README.md` that describes the repository and a `LICENSE`
+that gives the terms on which others may use the-way. A directory reaches the main branch only once
+it holds what its part requires: an element its template and rules, examples or a pointer to entries
+of the-way that serve as its examples, and a skill that writes its entries; any other directory what
+the sentence of its part in the part map names. The entries in `foundations/` are checked by
 `elements/common/foundation_check.py`.
 
 - **Scope:** decisions, invariants, glossary, part-map, environment-facts, elements-common,
@@ -45,8 +45,8 @@ sentence of its part in the part map names. The entries in `foundations/` are ch
     the script that generates them stands with its test in `agent-instructions/`; the copies of
     the cycle's agent type definitions under `.claude/agents/` stand there too, generated from the
     definitions in `task-cycle/`; the CI configuration stands under `.github/workflows/` as files of
-    `agent-instructions`, and so do the guidelines of the-way's own code and tests, which stand in
-    `guidelines/`; the principles,
+    `agent-instructions`, and so do the guidelines of the-way's own code, tests and prose, which
+    stand in `guidelines/`; the principles,
     the loading account, the skill and the check script of instruction files stand together in
     `instruction-files/`; the template of guidelines and the template and the skill of the
     styleguide discipline stand together in `product-guidelines/`; the skill of the review of a
@@ -69,9 +69,9 @@ product's screens built on a meaning nobody approved, guidelines telling agents 
 not those of instruction files; the review of a product's foundation answers neither the question
 of a task cycle nor that of an element, so its skill stands apart from both; the audit of the process
 over many cycles answers neither of those questions either, so its template, command and skill stand
-in a directory of their own. The guidelines of the-way's own code and tests direct whoever
-carries out its tasks, as its instruction files do, so they stand in the directory where a product
-keeps its guidelines (WAY-167) and belong to the part that holds those files.
+in a directory of their own. The guidelines of the-way's own code, tests and prose direct whoever
+carries out its tasks, as its instruction files do. So they stand in the directory where a product
+keeps its guidelines and belong to the part that holds those files (WAY-167).
 *Rejected:* material merged as soon as it is written — a store from the first day; an element whose
 only tool is a skill — the form holds only while someone remembers to run it; one `tools/` directory
 for everything shared — it matches no part and grows into a store; one set of template, skill and
@@ -82,7 +82,8 @@ principles of instruction files folded into this repository's own agent instruct
 answers for the-way's own instructions, and its failures differ; the templates of guidelines under
 `elements/` — guidelines are no element of the foundation (WAY-04); the same folded into
 `instruction-files/` — that part answers for instruction files of any repository, and its failures
-differ.
+differ. For the guidelines of prose: the rules of writing whole in the root instruction file - they
+load into every session, even when nobody writes a text (WAY-128).
 
 ### WAY-27 — Where may this repository point for its reasoning?
 
@@ -12799,6 +12800,144 @@ clears very slowly; every comment of a file a change alters — a small change g
 lines unrelated to the task, and the review reads mostly text of others; the exemplars met only when
 touched, the guidelines saying that they do not yet meet the rule — every new script copies the old
 style until then; a decision departing from the sentence on exemplars — no honest reason.
+
+## The-way's own prose
+
+How the text of the-way is written: the rules, the texts and sentences they reach and how they are
+kept.
+
+### WAY-430 — Where do the rules of writing the-way's text stand, and whom do they bind?
+
+The rules of writing the-way's text stand in `guidelines/prose.md`. These rules bind the-way alone
+and no product.
+
+- **Scope:** decisions, part-map, relation-model, invariants, glossary, environment-facts,
+  elements-common, project-level, task-cycle, foundation-review, process-audit, gate, repository,
+  agent-instructions, instruction-files, installation, product-guidelines
+- **Based on:** none
+- **Relations:** derives from WAY-167
+- **Verification:** an agent compares a change with the decision:
+  - complies: a change adds a rule of writing to `guidelines/prose.md`, and nothing that a product
+    takes from the-way names that file;
+  - violates: a template or a skill that a product takes tells the agents of the product to follow
+    these rules.
+- **Origin:** none
+
+*Rationale:* agents write the text of the-way, and its author and the agents of products read it. A
+product may write in another language, and it did not ask for these rules. The price: the comments in
+a product's code improve only indirectly.
+*Rejected:* the rules in the part of the process that products take, binding their text too - a
+product may write in another language and gets a rule it did not ask for; the rules whole in the root
+instruction file - they load into every session, even when nobody writes a text (WAY-128).
+
+### WAY-431 — Which texts of the-way do its rules of writing reach?
+
+The rules of writing reach every text an agent writes into the repository of the-way, comments,
+descriptions of scripts and the messages that scripts print included. They reach the description of a
+request with its title and the commit messages as well. They do not reach quotations, the records of
+a cycle, or a form that a script reads or a template imposes.
+
+- **Scope:** decisions, part-map, relation-model, invariants, glossary, environment-facts,
+  elements-common, project-level, task-cycle, foundation-review, process-audit, gate, repository,
+  agent-instructions, instruction-files, installation, product-guidelines
+- **Based on:** none
+- **Relations:** derives from WAY-430
+- **Verification:** an agent compares a change with the decision:
+  - complies: a new decision keeps the dash that its template puts in the heading, while the commit
+    message of the change follows the rules;
+  - violates: a new comment of a script breaks a rule of writing, or a change rewrites a quotation
+    to fit the rules.
+- **Origin:** none
+
+*Rationale:* people and agents read a comment and the description of a request as they read the
+files. A form that a script reads breaks when its characters change. A quotation that is changed is
+no longer a quotation.
+*Rejected:* Markdown files alone - cheaper to review, but it leaves out the descriptions of requests,
+which the author of the-way reads, and the comments.
+
+### WAY-432 — Which sentences of a text do the rules of writing bind?
+
+The rules of writing bind each sentence that a change writes or alters. The rest of its paragraph
+stays as it is, and so does the text that no change touches.
+
+- **Scope:** decisions, part-map, relation-model, invariants, glossary, environment-facts,
+  elements-common, project-level, task-cycle, foundation-review, process-audit, gate, repository,
+  agent-instructions, instruction-files, installation, product-guidelines
+- **Based on:** none
+- **Relations:** derives from WAY-430
+- **Verification:** an agent compares a change with the decision:
+  - complies: a change alters one sentence of a long paragraph and brings that sentence alone to the
+    rules;
+  - violates: the change rewrites the whole paragraph, or replaces the dashes of a file to which it
+    only adds a line.
+- **Origin:** none
+
+*Rationale:* a wider rewrite gives a larger diff and can change the meaning of a text that the task
+did not concern. The price: one paragraph may hold dashes beside hyphens, and old text clears slowly.
+*Rejected:* the whole paragraph or list item that a change touches - larger diffs and a risk of
+changing the meaning of text that the task did not concern; replacing the dashes that the repository
+already holds - no cost to the product known.
+
+### WAY-433 — By which rules is the text of the-way written?
+
+The text of the-way names the concrete thing as its source names it, and makes up no name. A name
+that a text gives to a verdict, a category or a group is no ordinary description in the sentences
+around it. A sentence states an action with a verb rather than with a noun.
+
+A text uses no rhetorical effect. It has a hyphen where an em dash or an en dash would stand. One
+sentence carries one thought.
+
+The identifier of a decision stands once, at the end of the passage that the decision carries. The
+limits on the sentences of a foundation entry prevail over the rule of one thought in a sentence.
+
+- **Scope:** decisions, part-map, relation-model, invariants, glossary, environment-facts,
+  elements-common, project-level, task-cycle, foundation-review, process-audit, gate, repository,
+  agent-instructions, instruction-files, installation, product-guidelines
+- **Based on:** none
+- **Relations:** derives from WAY-430 · derives from WAY-100
+- **Verification:** an agent compares a change with the decision:
+  - complies: a new sentence of a skill names the file that a step writes; a binding sentence of a
+    decision keeps two thoughts where a split would pass the limit of sentences;
+  - violates: a new paragraph puts the same identifier behind each of its clauses.
+- **Origin:** none
+
+*Rationale:* five of the rules are taken from private rules of writing: the notes of the author of
+the-way on his own style, and rules for agents that write Polish text to an issue tracker and a wiki.
+Those five are the concrete thing in place of a general word, a given name kept out of ordinary
+description, a verb in place of a noun, no rhetorical effect and a hyphen in place of a dash. Both
+sources give what to write instead of a fault. The rules for agents say that readers take a dash for
+a sign of text an AI wrote. Neither source is open to a reader of this repository. The other two rules
+are the-way's own. An audit of one product's code read long sentences with an identifier behind
+every clause, in the-way's text, as the model its agents' comments follow. That is an inference from
+reading and no measurement, and the record of the audit is not open to a reader of this repository.
+*Rejected:* the five taken rules alone - long sentences with an identifier behind every clause stay;
+a source's rule against Polish verbs of place and motion copied from English - it concerns Polish;
+a source's rule that only a person performs a human action in a sentence - in the-way a skill, a
+cycle and a script do perform actions; a source's ban on stock phrases - their English
+counterparts "worth noting" and "crucial" occurred nowhere in the-way's text when it was searched.
+
+### WAY-434 — How are the rules of writing the-way's text kept?
+
+The review of each change compares its new and altered sentences with the rules of writing. Before
+the author hands a change over, the author runs a ready command that lists the added lines with an em
+dash or an en dash, and judges each line. No test and no script checks the rules.
+
+- **Scope:** decisions, part-map, relation-model, invariants, glossary, environment-facts,
+  elements-common, project-level, task-cycle, foundation-review, process-audit, gate, repository,
+  agent-instructions, instruction-files, installation, product-guidelines
+- **Based on:** none
+- **Relations:** derives from WAY-430 · derives from WAY-10
+- **Verification:** an agent compares a change with the decision:
+  - complies: the author runs the command, keeps the dash of a decision heading and replaces a dash
+    in a new comment;
+  - violates: a change adds a test that fails on a dash, or a script with a list of allowed dashes.
+- **Origin:** none
+
+*Rationale:* most of the rules ask for a judgement of meaning, which a review gives. Agents write a
+dash by habit, and a command that costs little lets the author find it before the review does.
+*Rejected:* a test in the gate - someone has to keep a list of forms and quotations, and a false
+alarm blocks a merge; the review alone, with no command - agents write dashes by habit, so the review
+gets remarks that the author could cheaply avoid.
 
 ## Withdrawn identifiers
 
