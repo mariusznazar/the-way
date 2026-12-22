@@ -7131,9 +7131,10 @@ block names its table before the number.
 Before the orchestrator sends such a handoff it runs on it a script of the-way that ends with an
 error where a number has no line with the words of its row, or a named row of *Foundation entries*
 no line with the words of its cell *Entry*, prints the lines missing and, with its switch `--fix`,
-writes them into the blocks itself. The script warns of each line of either block after whose words
-nothing stands, saying to write there the identifier of the entry or `no entry`; a warning changes
-no exit code, and the script does not check what stands after the words.
+writes them into the blocks itself. The script warns of each line of either block that counts for a
+row the section names and after whose words nothing but dashes stands, saying to write there the
+identifier of the entry or `no entry`; a warning changes no exit code, and the script does not check
+what stands after the words.
 
 - **Scope:** task-cycle
 - **Based on:** none
