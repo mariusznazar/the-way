@@ -1833,8 +1833,8 @@ carry a recommendation is prepared, one critic reads them all, before the first 
   - complies: one fresh critic receives a finished set and its sources, reports evidence for each
     concern, and the author verifies it before presenting corrected proposals and open questions;
     the audit of the process, once every matter that will carry a recommendation is prepared, sends
-    all its recommendations with the rows they rest on to one fresh critic before it shows the
-    first;
+    all its recommendations with the rows or the lines of the records they rest on to one fresh
+    critic before it shows the first;
   - violates: one critic is run per row of a set, the author silently changes a human settlement,
     two critics are run on one set, or the merge of a change to the foundation waits for a
     critique of its diff; the audit of the process shows its first recommendation before one critic
