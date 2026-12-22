@@ -1,21 +1,21 @@
-"""The rows of the task's *Settlements to record* that a slice's handoff names, and the lines that
-carry them (WAY-148, WAY-344).
+"""The rows of the task's *Settlements to record* and of the plan's *Foundation entries* that a
+slice's handoff names, and the lines that carry them (WAY-429, WAY-344).
 
 Usage, from the root of the repository:
 
     python -B task-cycle/handoff_rows_check.py HANDOFF TASK PLAN [--fix]
 
 HANDOFF is the handoff of a slice's executor or of a slice's reviewer. A copied section runs from a
-line that opens with `### Slice ` to the line before the first of these: the block's marker line,
-the next heading of level 1 to 3, the end of the file. A handoff that carries the sections of
-several slices, as the handoff of a reviewer of a group of slices does, holds one such section for
-each line that opens with `### Slice `, and each is read with the block under it. TASK is the
-frozen task; its table under the heading `## Settlements to record` gives each row by the number of
-its cell `#` and the text of its cell *Settlement*, the columns found by their names. PLAN is the
-plan of the cycle's record; of its table under the heading `## Foundation entries` the script reads
-the column `From`, found by its name, and row <n> of that table is its <n>-th row under its header.
-In either table a pipe written with a backslash before it, `\\|`, is text of its cell, read as
-`|`, and divides no cells.
+line that opens with `### Slice ` to the line before the first of these: a block's marker line, the
+next heading of level 1 to 3, the end of the file. A handoff that carries the sections of several
+slices, as the handoff of a reviewer of a group of slices does, holds one such section for each line
+that opens with `### Slice `, and each is read with the blocks under it. TASK is the frozen task; its
+table under the heading `## Settlements to record` gives each row by the number of its cell `#` and
+the text of its cell *Settlement*, the columns found by their names. PLAN is the plan of the cycle's
+record; of its table under the heading `## Foundation entries` the script reads the columns `Entry`
+and `From`, found by their names, and row <n> of that table is its <n>-th row under its header. In
+either table a pipe written with a backslash before it, `\\|`, is text of its cell, read as `|`, and
+divides no cells.
 
 A row number is every number in the copied section that stands after the word `row` or `rows`, in
 any case of its letters, save as the next paragraph gives: the first number after the word and each
@@ -26,33 +26,46 @@ counts only where the task's table holds a row with that number.
 A number after `row` or `rows` that follows the name of another table of the plan, `Foundation
 entries`, `Coverage` or `Choices`, written with these capitals, plain or marked with `*`, and broken
 over lines or not, with or without a comma between, names a row of that table, and so does each
-number joined to it as above. After `Coverage` or `Choices` it does not count. After `Foundation entries`
-it counts as the rows of *Settlements to record* that the cell `From` of that row of the plan's
-table names, read by the rule of the paragraph above, a number there that follows the name of a
-table of the plan counting as none, and as no row where the cell names none. A row that the plan's
-table does not hold counts as no row and changes no exit code; for each such number the script
-prints on stdout, above whatever else it prints, a line
+number joined to it as above. After `Coverage` or `Choices` it does not count. After `Foundation
+entries` it names that row of the plan's table, which the second block carries, and counts as the
+rows of *Settlements to record* that the cell `From` of that row names, read by the rule of the
+paragraph above, a number there that follows the name of a table of the plan counting as none. A row
+that the plan's table does not hold counts as no row and changes no exit code; for each such number
+the script prints on stdout, above whatever else it prints, a line
 `Warning: PLAN holds no row <n> in the table under `## Foundation entries``.
 
-The block stands right under the copied section: the marker line
-`Rows of the task's *Settlements to record* that the section above names:` and under it one list
-item for each number, `- row <n> — <the text of that row's cell Settlement>`, with ` — <identifier>`
-after the words where the entry stands. The block ends at the first line under the marker that is
-neither a list item, indented or not, nor blank, so text written under it is no part of it. A line
-counts for row <n> where its text after `- row <n> — ` begins with the cell's words, every run of
+Two blocks stand under the copied section, each a marker line and under it one list item for each
+row. The first, for the rows of *Settlements to record*:
+`Rows of the task's *Settlements to record* that the section above names:` and
+`- Settlements to record, row <n> — <the text of that row's cell Settlement>`. The second, for the
+rows of the plan's table that the section names, whatever their cells `From` hold:
+`Rows of the plan's *Foundation entries* that the section above names:` and
+`- Foundation entries, row <n> — <the text of that row's cell Entry>`. After the words of either
+line stands ` — <identifier>` of the entry, or ` — no entry`. In the second block the script ends a
+line it writes with ` — <identifier>` where the cell `Entry` begins with the identifier of a
+decision, capitals and digits, a hyphen and digits, such as `WAY-148`, also after an ordinal `1.` or
+`(1)`. A block ends at the first line under its marker that is neither a list item, indented or not,
+nor blank, so text written under it is no part of it. A line counts for a row where it opens as
+above with the row's table and number and its text then begins with the cell's words, every run of
 whitespace taken as one space; what follows them is not checked, so the script never checks an
 identifier.
 
-Exit code: 0 where every number has its line, and after --fix once the lines are written; 1 where
-one or more lack it, printing on stdout the marker line where the section lacks it and each missing
-line, ready to paste, each section that lacks lines under a line `Under "<its opening line>":`
-where the handoff holds more than one; 2 with `Error: <message>` on stderr for a call that is
-wrong, a file that cannot be read as UTF-8, a handoff with no copied section, a task without the
-heading, the table or one of its two columns, and a plan without the heading, the table or the
-column `From`, whether or not a section refers to the plan's table, the message naming the file and
-the field. With --fix the script writes, in each section, the marker line where it lacks it and the
-missing lines after the last list item of the block, in the order of their numbers, and changes
-nothing else of the file; without --fix it writes nothing.
+For each line of a block that counts for a row the section names and has nothing after its words but
+spaces and dashes, also once --fix has written it, the script prints on stdout, above the other
+output save the warnings of the paragraph above, a line `Warning: HANDOFF line <l>: ...` that names
+the table and the row and says to write the identifier of the entry or `no entry`. It changes no
+exit code.
+
+Exit code: 0 where every named row has its line, and after --fix once the lines are written; 1 where
+one or more lack it, printing on stdout each missing marker line and line, ready to paste, each
+section that lacks lines under a line `Under "<its opening line>":` where the handoff holds more
+than one; 2 with `Error: <message>` on stderr for a call that is wrong, a file that cannot be read
+as UTF-8, a handoff with no copied section, a task without the heading, the table or one of its two
+columns, and a plan without the heading, the table or one of the columns `Entry` and `From`, whether
+or not a section refers to the plan's table, the message naming the file and the field. With --fix
+the script writes, in each section, each marker line it lacks and the missing lines after the last
+list item of their block, in the order of their numbers, a second block it lacks under the first,
+and changes nothing else of the file; without --fix it writes nothing.
 Its output is UTF-8.
 
 Standard library only.
@@ -65,15 +78,21 @@ import sys
 from collections.abc import Iterator
 from itertools import chain
 from pathlib import Path
+from typing import NamedTuple
 
 MARKER = "Rows of the task's *Settlements to record* that the section above names:"
+ENTRIES_MARKER = "Rows of the plan's *Foundation entries* that the section above names:"
 SLICE_OPENING = "### Slice "
 TASK_HEADING = "## Settlements to record"
 NUMBER_COLUMN = "#"
 TEXT_COLUMN = "Settlement"
 PLAN_HEADING = "## Foundation entries"
 SOURCE_COLUMN = "From"
+ENTRY_COLUMN = "Entry"
+TASK_TABLE = "Settlements to record"
 ENTRIES_TABLE = "Foundation entries"
+# In the order in which the blocks are written.
+MARKERS = {TASK_TABLE: MARKER, ENTRIES_TABLE: ENTRIES_MARKER}
 TABLE_NAMES = r"Foundation\s+entries|Coverage|Choices"
 DELIMITER_ROW = re.compile(r"[\s|:-]*-[\s|:-]*")
 HEADING = re.compile(r"#{1,3} ")
@@ -85,13 +104,32 @@ ROW_NAMES = re.compile(
 )
 NUMBER = re.compile(NUMBER_TEXT)
 CELL_NUMBER = re.compile(r"\d+")
-BLOCK_LINE = re.compile(r"- row (\d+) — (.*)")
+BLOCK_LINE = re.compile(
+    rf"- (?P<table>{'|'.join(MARKERS)}), row (?P<number>\d+) —(?: (?P<rest>.*))?"
+)
+LEADING_DECISION = re.compile(r"(?:(?:\d+\.|\(\d+\))\s*)?(?P<id>[A-Z][A-Z0-9]*-[0-9]+)(?![\w-])")
 OUTER_PIPES = re.compile(r"^\|+|(?<!\\)\|+$")
 CELL_DIVIDER = re.compile(r"(?<!\\)\|")
 
 
 class CheckError(Exception):
     """A call that is wrong, or a file the check cannot read as it reads it."""
+
+
+class Row(NamedTuple):
+    """What the line of a named row holds: the words that make it count, and what the script adds
+    after them when it writes the line."""
+
+    words: str
+    suffix: str
+
+
+class Named(NamedTuple):
+    """The rows that a copied section names, by table and number, and the numbers of the rows of the
+    plan's table of entries that it names and the plan lacks."""
+
+    rows: dict[str, dict[int, Row]]
+    lacked: set[int]
 
 
 def read_text(path: Path) -> str:
@@ -162,21 +200,32 @@ def settlements(task: str, name: str) -> dict[int, str]:
     return table
 
 
-def entry_sources(plan: str, name: str) -> list[str]:
-    """The cell `From` of each row under the header of the table under the plan's heading, in the
-    order of the rows."""
-    rows = table_under(plan, name, PLAN_HEADING, (SOURCE_COLUMN,))
-    source_at = cells(rows[0]).index(SOURCE_COLUMN)
+def entry_cells(plan: str, name: str) -> list[tuple[str, str]]:
+    """The cells `Entry` and `From` of each row under the header of the table under the plan's
+    heading, in the order of the rows."""
+    rows = table_under(plan, name, PLAN_HEADING, (ENTRY_COLUMN, SOURCE_COLUMN))
+    header = cells(rows[0])
+    entry_at, source_at = header.index(ENTRY_COLUMN), header.index(SOURCE_COLUMN)
     below = rows[1:]
     if below and DELIMITER_ROW.fullmatch(below[0]):
         below = below[1:]
-    return ["".join(cells(row)[source_at : source_at + 1]) for row in below]
+    return [
+        ("".join(values[entry_at : entry_at + 1]), "".join(values[source_at : source_at + 1]))
+        for values in map(cells, below)
+    ]
+
+
+def entry_row(cell: str) -> Row:
+    """The line of a row of the plan's table of entries whose cell `Entry` is that."""
+    words = normal(cell)
+    found = LEADING_DECISION.match(words)
+    return Row(words, f" — {found['id']}" if found else "")
 
 
 def section_end(lines: list[str], start: int) -> int:
     """The index of the line that ends the copied section opened at `start`."""
     for index in range(start + 1, len(lines)):
-        if lines[index].strip() == MARKER or HEADING.match(lines[index]):
+        if lines[index].strip() in MARKERS.values() or HEADING.match(lines[index]):
             return index
     return len(lines)
 
@@ -219,37 +268,69 @@ def own_rows(text: str, table: dict[int, str]) -> set[int]:
     return named
 
 
-def entry_rows(
-    section: str, sources: list[str], table: dict[int, str]
-) -> tuple[set[int], set[int]]:
-    """For the rows of the plan's table of entries that the section names: the rows of the task's
-    table that their cells `From` name, and the numbers of the rows that the plan's table lacks."""
-    named: set[int] = set()
+def named_in(section: str, entries: list[tuple[str, str]], table: dict[int, str]) -> Named:
+    """The rows that a copied section names, itself or through the cells `From` of the rows of the
+    plan's table of entries that it names."""
+    settlements_named = own_rows(section, table)
+    entries_named: set[int] = set()
     lacked: set[int] = set()
     for plan_table, spans in row_references(section):
         if plan_table != ENTRIES_TABLE:
             continue
         for number in chain.from_iterable(spans):
-            if 1 <= number <= len(sources):
-                named |= own_rows(sources[number - 1], table)
+            if 1 <= number <= len(entries):
+                entries_named.add(number)
+                settlements_named |= own_rows(entries[number - 1][1], table)
             else:
                 lacked.add(number)
-    return named, lacked
+    rows = {
+        TASK_TABLE: {number: Row(table[number], "") for number in sorted(settlements_named)},
+        ENTRIES_TABLE: {n: entry_row(entries[n - 1][0]) for n in sorted(entries_named)},
+    }
+    return Named(rows, lacked)
 
 
-def covers(line: str, number: int, words: str) -> bool:
-    """Whether a line of the block is the line of a row: its number and its words at the start."""
-    found = BLOCK_LINE.fullmatch(normal(line))
-    return found is not None and int(found.group(1)) == number and found.group(2).startswith(words)
+def blocks_under(lines: list[str], end: int) -> dict[str, int]:
+    """The index of each marker line of the blocks that stand from `end`, the end of a copied
+    section, by the table of its block."""
+    tables = {marker: table for table, marker in MARKERS.items()}
+    found: dict[str, int] = {}
+    at = end
+    while at < len(lines) and (table := tables.get(lines[at].strip())) and table not in found:
+        found[table] = at
+        at = block_end(lines, at + 1)
+    return found
 
 
-def missing_lines(named: list[int], table: dict[int, str], block: list[str]) -> list[str]:
-    """The lines to write for the named rows that the block holds no line for."""
-    lines = []
-    for number in named:
-        if not any(covers(line, number, table[number]) for line in block):
-            lines.append(f"- row {number} — {table[number]}")
-    return lines
+def counted(lines: list[str], marker: int, table: str, rows: dict[int, Row]) -> Iterator[tuple]:
+    """The index, row number and text after the words of each line of a block that counts for a
+    named row."""
+    for index in range(marker + 1, block_end(lines, marker + 1)):
+        found = BLOCK_LINE.fullmatch(normal(lines[index]))
+        if found is None or found["table"] != table:
+            continue
+        number, rest = int(found["number"]), found["rest"] or ""
+        if number in rows and rest.startswith(rows[number].words):
+            yield index, number, rest[len(rows[number].words) :]
+
+
+def missing_lines(lines: list[str], start: int, named: Named) -> dict[str, list[str]]:
+    """The lines to write under the copied section opened at `start`, by the table of their block,
+    a table with none left out."""
+    blocks = blocks_under(lines, section_end(lines, start))
+    missing: dict[str, list[str]] = {}
+    for table, rows in named.rows.items():
+        held = set()
+        if table in blocks:
+            held = {number for _, number, _ in counted(lines, blocks[table], table, rows)}
+        added = [
+            f"- {table}, row {number} — {row.words}{row.suffix}"
+            for number, row in rows.items()
+            if number not in held
+        ]
+        if added:
+            missing[table] = added
+    return missing
 
 
 def last_filled(lines: list[str], first: int, stop: int) -> int:
@@ -258,44 +339,52 @@ def last_filled(lines: list[str], first: int, stop: int) -> int:
     return filled[-1] if filled else first - 1
 
 
-def with_missing(
-    lines: list[str], start: int, end: int, marker: int | None, added: list[str], eol: str
-) -> list[str]:
-    """The lines with the missing ones written: under the copied section, with the marker where the
-    handoff lacks it, else at the end of the block."""
-    if marker is None:
-        at = last_filled(lines, start, end) + 1
-        new = [eol, MARKER + eol] + [line + eol for line in added]
+def with_missing(lines: list[str], start: int, table: str, added: list[str], eol: str) -> list[str]:
+    """The lines with those of a table's block written: at the end of that block where the handoff
+    holds it, else with its marker under the first block or the copied section."""
+    end = section_end(lines, start)
+    blocks = blocks_under(lines, end)
+    new = [line + eol for line in added]
+    if table in blocks:
+        first, stop = blocks[table] + 1, block_end(lines, blocks[table] + 1)
     else:
-        at = last_filled(lines, marker + 1, block_end(lines, marker + 1)) + 1
-        new = [line + eol for line in added]
+        new = [eol, MARKERS[table] + eol, *new]
+        if table == ENTRIES_TABLE and TASK_TABLE in blocks:
+            first, stop = blocks[TASK_TABLE] + 1, block_end(lines, blocks[TASK_TABLE] + 1)
+        else:
+            first, stop = start, end
+    at = last_filled(lines, first, stop) + 1
     return lines[:at] + new + lines[at:]
 
 
-def section_lacks(
-    lines: list[str], start: int, end: int, table: dict[int, str], sources: list[str]
-) -> tuple[int | None, list[str], set[int]]:
-    """The index of the marker line under a copied section, none where it lacks it, the lines that
-    the section's block lacks, and the rows of the plan's table of entries that the section names and
-    the plan lacks."""
-    marker = end if end < len(lines) and lines[end].strip() == MARKER else None
-    section = "\n".join(lines[start:end])
-    through_entries, lacked = entry_rows(section, sources, table)
-    named = sorted(own_rows(section, table) | through_entries)
-    block = [] if marker is None else lines[marker + 1 : block_end(lines, marker + 1)]
-    return marker, missing_lines(named, table, block), lacked
-
-
-def printed(lines: list[str], lacking: list[tuple[int, int | None, list[str]]]) -> str:
-    """What the run prints for the sections that lack lines: each section's marker line where it
-    lacks it and its missing lines, a line naming the section above them where there are several."""
+def printed(lines: list[str], lacking: list[tuple[int, dict[str, list[str]]]]) -> str:
+    """What the run prints for the sections that lack lines: each missing marker line and line, a
+    line naming the section above them where there are several."""
     several = len([line for line in lines if line.startswith(SLICE_OPENING)]) > 1
     out: list[str] = []
-    for start, marker, added in lacking:
+    for start, missing in lacking:
+        blocks = blocks_under(lines, section_end(lines, start))
         if several:
             out.append(f'Under "{lines[start].strip()}":')
-        out += ([MARKER] if marker is None else []) + added
+        for table, added in missing.items():
+            out += ([] if table in blocks else [MARKERS[table]]) + added
     return "\n".join(out) + "\n"
+
+
+def unidentified(handoff: Path, lines: list[str], named: list[Named]) -> str:
+    """The warning for each line of a block that has nothing after its words, `named` holding the
+    rows of each copied section in their order."""
+    out = []
+    for (start, end), section in zip(copied_sections(lines, str(handoff)), named, strict=True):
+        for table, marker in blocks_under(lines, end).items():
+            for index, number, after in counted(lines, marker, table, section.rows[table]):
+                if not after.strip(" —"):
+                    out.append(
+                        f"Warning: {handoff} line {index + 1}: nothing follows the words of "
+                        f"`{table}, row {number}`; write after them ` — <identifier of the entry>`, "
+                        "or ` — no entry` where the row gives none or it does not stand yet\n"
+                    )
+    return "".join(out)
 
 
 def warnings(plan: Path, lacked: set[int]) -> str:
@@ -315,32 +404,36 @@ def main(argv: list[str] | None = None) -> int:
     try:
         handoff_path, task_path, plan_path, fix = arguments_of(arguments)
         table = settlements(read_text(task_path), str(task_path))
-        sources = entry_sources(read_text(plan_path), str(plan_path))
+        entries = entry_cells(read_text(plan_path), str(plan_path))
         raw = read_text(handoff_path)
-        bom = "﻿" if raw.startswith("﻿") else ""
+        bom = "\ufeff" if raw.startswith("\ufeff") else ""
         eol = "\r" if "\r\n" in raw else ""
         lines = raw[len(bom) :].split("\n")
         sections = copied_sections(lines, str(handoff_path))
-        found = [
-            (start, end, *section_lacks(lines, start, end, table, sources))
-            for start, end in sections
+        named = [named_in("\n".join(lines[start:end]), entries, table) for start, end in sections]
+        lacking = [
+            (start, missing)
+            for (start, _), section in zip(sections, named, strict=True)
+            if (missing := missing_lines(lines, start, section))
         ]
-        sys.stdout.write(warnings(plan_path, set().union(*(lacked for *_, lacked in found))))
-        lacking = [(start, end, marker, added) for start, end, marker, added, _ in found if added]
-        if lacking and fix:
-            for start, end, marker, added in reversed(lacking):
-                lines = with_missing(lines, start, end, marker, added, eol)
-            handoff_path.write_bytes((bom + "\n".join(lines)).encode("utf-8"))
-            total = sum(len(added) for _, _, _, added in lacking)
-            print(f"wrote {total} missing line(s) to {handoff_path}")
-            return 0
+        if fix:
+            for start, missing in reversed(lacking):
+                for name, added in missing.items():
+                    lines = with_missing(lines, start, name, added, eol)
+            if lacking:
+                handoff_path.write_bytes((bom + "\n".join(lines)).encode("utf-8"))
+        sys.stdout.write(warnings(plan_path, set().union(*(section.lacked for section in named))))
+        sys.stdout.write(unidentified(handoff_path, lines, named))
     except (CheckError, OSError) as error:
         print(f"Error: {error}", file=sys.stderr)
         return 2
     if not lacking:
         return 0
-    shown = [(start, marker, added) for start, _, marker, added in lacking]
-    sys.stdout.write(printed(lines, shown))
+    if fix:
+        total = sum(len(added) for _, missing in lacking for added in missing.values())
+        print(f"wrote {total} missing line(s) to {handoff_path}")
+        return 0
+    sys.stdout.write(printed(lines, lacking))
     return 1
 
 
