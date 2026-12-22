@@ -513,6 +513,7 @@ class CommandTest(unittest.TestCase):
         )
 
     def test_a_report_without_the_section_gives_no_item_and_exit_zero(self) -> None:
+        # decision: WAY-294 "It adds everything it takes for an item, once for each report that gives it"
         record = self.record(
             cycle_with("none"),
             {"02-author-report.md": "# Report\n\n## Checks\n\n- `python -B x.py` exit 0\n"},
@@ -642,6 +643,7 @@ class CommandTest(unittest.TestCase):
         self.assertEqual(run_main([record])[0], 0)
 
     def test_every_md_file_whose_name_holds_neither_handoff_nor_findings_is_read(self) -> None:
+        # decision: WAY-294 "The stage reports are the `.md` files of the cycle's `reports/` directory"
         record = self.record(
             cycle_with("none"),
             {
@@ -715,13 +717,192 @@ class CommandTest(unittest.TestCase):
         self.assertEqual(sorted(path.name for path in self.root.rglob("*")), before)
 
 
+class ApplyTest(unittest.TestCase):
+    """`--apply` on records written for the tests. The expected text of `cycle.md` is written out
+    whole; the form of an added line is the one `record_template.md` gives, and the exit codes are
+    those of the description at the head of the script."""
+
+    # A record with lines around the remarks that a rewriting could lose: a wrapped remark, a line
+    # with spaces at its end, a blank line inside the item and an item after it.
+    BEFORE = (
+        "# Cycle record\n\n- Status: running  \n- Process remarks on the-way:\n"
+        "  - `make-change`, reports/01-author-report.md: item one\n    that wraps\n\n"
+        "  - the orchestrator: a remark of its own\n"
+    )
+
+    def setUp(self) -> None:
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.root = Path(self.directory.name)
+
+    def record(self, cycle: str, reports: dict[str, str]) -> Path:
+        # Written as bytes, so that the line ends stand as the test gives them on every system.
+        record = write_record(self.root, None, reports)
+        (record / "cycle.md").write_bytes(cycle.encode("utf-8"))
+        return record
+
+    def cycle_of(self, record: Path) -> str:
+        return (record / "cycle.md").read_bytes().decode("utf-8")
+
+    def test_missing_items_are_added_after_the_lines_that_stand(self) -> None:
+        # decision: WAY-294 "The script only adds: it changes and removes no line"
+        # decision: WAY-260 "The-way's script adds every such item"
+        after_the_item = "\n## Next\n\n- outside\n"
+        record = self.record(
+            self.BEFORE + after_the_item,
+            {
+                "01-author-report.md": section("item one that wraps", "item two"),
+                "02-review-report.md": section("none", "item three", "item four"),
+            },
+        )
+        code, out, err = run_main(["--apply", str(record)])
+        self.assertEqual((code, err), (0, ""))
+        self.assertEqual(
+            self.cycle_of(record),
+            self.BEFORE
+            + "  - reports/01-author-report.md: item two\n"
+            + "  - reports/02-review-report.md: item three\n"
+            + "  - reports/02-review-report.md: item four\n"
+            + after_the_item,
+        )
+        self.assertEqual(
+            out.splitlines(),
+            [
+                f"added: {record.as_posix()}/reports/01-author-report.md: 1",
+                f"added: {record.as_posix()}/reports/02-review-report.md: 2",
+                "checked: 2 reports, 4 items other than none, 3 added to the process remarks",
+            ],
+        )
+
+    def test_a_second_run_changes_nothing(self) -> None:
+        # decision: WAY-294 "The script only adds: it changes and removes no line"
+        # Two reports give one item, one item stands inside another, and one spans several lines.
+        record = self.record(
+            "- Process remarks on the-way: none\n",
+            {
+                "01-report.md": section("the route", "the route to the host", "a\n  b\n  - c"),
+                "02-report.md": section("the route"),
+            },
+        )
+        self.assertEqual(run_main(["--apply", str(record)])[0], 0)
+        first = self.cycle_of(record)
+        code, out, _ = run_main(["--apply", str(record)])
+        self.assertEqual(code, 0)
+        self.assertEqual(self.cycle_of(record), first)
+        self.assertEqual(
+            out, "checked: 2 reports, 4 items other than none, 0 added to the process remarks\n"
+        )
+        self.assertEqual(run_main([str(record)])[0], 0)
+
+    def test_none_goes_when_the_first_remark_comes(self) -> None:
+        for none in (": none\n", ": `none`\n", ":\n  - none\n", ":\n"):
+            with self.subTest(none=none), tempfile.TemporaryDirectory() as directory:
+                self.root = Path(directory)
+                record = self.record(
+                    f"- Process remarks on the-way{none}", {"01-report.md": section("the route")}
+                )
+                self.assertEqual(run_main(["--apply", str(record)])[0], 0)
+                self.assertEqual(
+                    self.cycle_of(record),
+                    "- Process remarks on the-way:\n  - reports/01-report.md: the route\n",
+                )
+
+    def test_none_stays_where_no_remark_comes(self) -> None:
+        cycle = "- Process remarks on the-way: none\n"
+        record = self.record(cycle, {"01-report.md": section("none")})
+        self.assertEqual(run_main(["--apply", str(record)])[0], 0)
+        self.assertEqual(self.cycle_of(record), cycle)
+
+    def test_none_stays_in_an_item_that_holds_more(self) -> None:
+        for held in (
+            ":\n  - the orchestrator: none of the scripts failed\n",
+            ": none\n  - the orchestrator: a remark of its own\n",
+            ":\n  - none\n  - the orchestrator: a remark of its own\n",
+        ):
+            with self.subTest(held=held), tempfile.TemporaryDirectory() as directory:
+                self.root = Path(directory)
+                cycle = f"- Process remarks on the-way{held}"
+                record = self.record(cycle, {"01-report.md": section("the route")})
+                self.assertEqual(run_main(["--apply", str(record)])[0], 0)
+                self.assertEqual(
+                    self.cycle_of(record), cycle + "  - reports/01-report.md: the route\n"
+                )
+
+    def test_an_item_two_reports_give_is_added_for_the_report_the_remarks_do_not_name(self) -> None:
+        # decision: WAY-294 "It adds everything it takes for an item, once for each report that gives it"
+        # The report that came later sorts first; the remark that stands belongs to the other one.
+        cycle = "- Process remarks on the-way:\n  - reports/author-report.md: the route\n"
+        record = self.record(
+            cycle,
+            {"author-report.md": section("the route"), "agent-report.md": section("the route")},
+        )
+        run_main(["--apply", str(record)])
+        self.assertEqual(self.cycle_of(record), cycle + "  - reports/agent-report.md: the route\n")
+
+    def test_an_item_whose_words_stand_only_in_a_longer_item_is_added(self) -> None:
+        cycle = "- Process remarks on the-way:\n  - reports/01-report.md: the route to the host\n"
+        record = self.record(
+            cycle,
+            {
+                "01-report.md": section("the route to the host"),
+                "02-report.md": section("the route"),
+            },
+        )
+        run_main(["--apply", str(record)])
+        self.assertEqual(self.cycle_of(record), cycle + "  - reports/02-report.md: the route\n")
+
+    def test_the_line_ends_and_the_byte_order_mark_stay(self) -> None:
+        cycle = "\ufeff- Status: running\r\n- Process remarks on the-way:\r\n  - the last line"
+        record = self.record(cycle, {"01-report.md": section("zażółć")})
+        self.assertEqual(run_main(["--apply", str(record)])[0], 0)
+        self.assertEqual(self.cycle_of(record), cycle + "\r\n  - reports/01-report.md: zażółć\r\n")
+
+    def test_a_report_that_cannot_be_read_leaves_the_record_as_it_was(self) -> None:
+        # decision: WAY-294 "The script only adds: it changes and removes no line"
+        record = self.record(self.BEFORE, {"01-report.md": section("the route")})
+        (record / "reports" / "02-report.md").write_bytes("zażółć".encode("cp1250"))
+        code, out, err = run_main(["--apply", str(record)])
+        self.assertEqual((code, out), (2, ""))
+        self.assertIn("02-report.md", err)
+        self.assertEqual(self.cycle_of(record), self.BEFORE)
+
+    def test_a_record_without_the_item_for_the_remarks_ends_with_exit_two_naming_it(self) -> None:
+        # WAY-344: a field the script needs and does not find is named, never guessed.
+        entry = "- Process remarks on the-way: none\n"
+        for cycle in ("# Record\n\n- Remarks: none\n", entry + entry):
+            with self.subTest(cycle=cycle), tempfile.TemporaryDirectory() as directory:
+                self.root = Path(directory)
+                record = self.record(cycle, {"01-report.md": section("the route")})
+                code, out, err = run_main(["--apply", str(record)])
+                self.assertEqual((code, out), (2, ""))
+                self.assertIn("cycle.md", err)
+                self.assertIn("Process remarks on the-way", err)
+                self.assertEqual(self.cycle_of(record), cycle)
+
+    def test_without_apply_the_record_stays_as_it_was(self) -> None:
+        # decision: WAY-294 "It writes only where the call asks for it"
+        record = self.record(self.BEFORE, {"01-report.md": section("the route")})
+        self.assertEqual(run_main([str(record)])[0], 1)
+        self.assertEqual(self.cycle_of(record), self.BEFORE)
+        self.assertEqual(sorted(path.name for path in record.iterdir()), ["cycle.md", "reports"])
+
+    def test_the_item_of_the_template_takes_a_remark(self) -> None:
+        text = TEMPLATE.read_text(encoding="utf-8")
+        opening = text[text.index("- Process remarks on the-way:") :].split("<", 1)[0]
+        record = self.record(opening + "none\n", {"01-report.md": section("the route")})
+        self.assertEqual(run_main(["--apply", str(record)])[0], 0)
+        self.assertEqual(
+            self.cycle_of(record), opening.rstrip() + "\n  - reports/01-report.md: the route\n"
+        )
+
+
 class TemplateTest(unittest.TestCase):
     def test_the_templates_remarks_block_is_one_the_script_cuts_and_reads(self) -> None:
         text = TEMPLATE.read_text(encoding="utf-8")
         tail = text[text.index("- Process remarks on the-way:") :]
         blocks = remarks_check.remark_blocks(tail)
         self.assertEqual(len(blocks), 1)
-        entry = "`stage`, `path/report.md`: Unclear: a thing"
+        entry = "reports/author-report.md: Unclear: a thing"
         filled = tail.split("\n", 1)[0] + "\n  - " + entry + "\n"
         self.assertIn(entry, remarks_check.remark_blocks(filled)[0])
 

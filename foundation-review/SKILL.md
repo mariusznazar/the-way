@@ -99,8 +99,8 @@ Then mark it:
   `git push origin <name>` on the human's yes: everyone with access to the repository sees a pushed
   tag, and only a human removes it.
 - Where an open line of this review stands in the backlog, tell the human to mark it done as the
-  rules of the task place give it (WAY-107): an open line makes the next reminder point to it
-  instead of asking for a new one.
+  rules of the task place give it (WAY-107): a line left open keeps the next requests
+  silent when another review is due.
 
 Where the human ends the session before every decision is made, put no tag: the data file keeps
 the decisions made, and the next run resumes from it (step 1). The next reminder counts from the

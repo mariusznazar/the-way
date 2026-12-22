@@ -1,9 +1,8 @@
 # The description of a request
 
 Read by the orchestrator of `implement-task` wherever it writes or rewrites a request's
-description — step 13, a slice failed twice at step 9.4, a question about a test or of a move that
-no source settles, `blocked_finding.md`, `reserved_return.md` and `correction.md` — and by the agent leading a change to the-way that `agent-instructions/README.md`
-sends here. Every request of a cycle, blocked, reserved or corrected, has this one skeleton
+description, in step 13, `blocked_stop.md`, `reserved_return.md` and `correction.md`, and by the
+agent leading a change to the-way that `agent-instructions/README.md` sends here. Every request of a cycle, blocked, reserved or corrected, has this one skeleton
 (WAY-287). The skeleton puts the same thing in the same place in every request, so the human finds
 it without reading the rest.
 
@@ -45,7 +44,7 @@ it without reading the rest.
 6. Publish the file that passed, with `gh pr create --body-file` or `gh pr edit --body-file`, or the
    host's equivalent. Each later edit of the description — the record's link by its SHA, a
    correction — is checked again by both checks before it is published. The edit that adds the
-   record's link also fills in *Checks* with the runs of the four checks on the copy of the record,
+   record's link also fills in *Checks* with the runs of the three checks on the record and its copy,
    which did not exist when the description was first written. Record the last run of
    each, command and exit code, with the number of runs, in the record's *Request handoff*
    (*Description*). Make each later edit as an edit of the part that changes, not a rewrite of the
@@ -111,7 +110,7 @@ only where no group has an item does the section read `none` alone, with no grou
 
 ## How to merge
 
-<the merge that keeps the commits, and why; a line for each long check that an open task speeds up; the reminder of a review of the foundation, in the form the backlog asks for, where the count asks for it>
+<the merge that keeps the commits, and why; a line for each long check that an open task speeds up; the reminder of a review of the foundation, where the count asks for it and the backlog holds no open line of the review>
 
 <details>
 <summary><"In your language", in the task document's language></summary>
@@ -215,8 +214,9 @@ findings, 3)", never a file name or an identifier. The groups:
 
 **The kinds of items.** Each kind has a number, and other files name a kind by that number, such as
 "item 8 of the template". The number of a kind is not the number of an item in a description, which
-runs from 1 in the description. A kind stands in the group below, and the items of a group come in
-the order of their kinds.
+runs from 1 in the description. The records of corrections name a kind by its number too, so a
+number stays with its kind, and 10 names none today. A kind stands in the group below, and the items of a
+group come in the order of their kinds.
 
 *Needed from you*
 
@@ -240,8 +240,8 @@ the order of their kinds.
 - **4.** *Skipped steps and unrun checks*, from the record's *Verification*, Events and *Return
   step*: a stage the cycle skill requires for this change that did not run or was skipped — the
   return step, a review, the reconciliation with the target branch, a slice not made, the gate; a
-  check of the final gate run that failed or did not run, save one that fails on the base too — by
-  the run on the base or by the list step 4 took from the earlier cycle — which stays in *Checks*; a
+  check of the final gate run that failed or did not run, save one that fails on the base state too
+  (`SKILL.md`, step 10), which stays in *Checks*; a
   check the change needed that an author reports as not done — a screenshot unchecked, a
   missing state check, a missing own-work check (WAY-164), or a walk through the running product
   not performed or a case of it left unchecked, each with its reason (WAY-406). Where the foundation
@@ -252,9 +252,9 @@ the order of their kinds.
   in this request" runs the step or the check that was left out. Where the check an author reports
   as not done is one the human can do by hand, the item carries the steps for it that "What an item
   carries" gives as its fifth part. A check command that an agent stopped unfinished after 30
-  minutes (WAY-255) is one of these unrun checks. An item for a check of CI that had started and
-  gave no result says, in the words *Checks* uses, that CI gave no result in 30 minutes and how long
-  the check had run, whether or not that is long, and never that CI did not answer (WAY-160). Where
+  minutes (WAY-255) is one of these unrun checks. An item for a run of CI that gave no result (step 12
+  of `SKILL.md`) says that CI did not answer. For a check that had started it says instead that CI
+  gave no result in 30 minutes and how long the check had run, whether or not that is long. Where
   such a command, or a check of CI that had
   started and gave no result, is long (`SKILL.md`, "Long checks"), its item carries what
   `task-cycle/skill/long_checks.md` gives for a check that did not run, and no item 18 and no line
@@ -351,11 +351,6 @@ the order of their kinds.
   now says, and that the test that checks it was left as it was. Each test that holds a sentence of
   a decision by a line `decision:`, where the change adds, drops or alters the test or its line, is
   named as a changed invariant test is (WAY-03).
-- **10.** *A listing of the remarks check or of the check of the form of the rounds held wrong*,
-  where the cycle holds an item the remarks check listed, or a reason `task-cycle/record_form_check.py`
-  listed, to be an error of the script (WAY-295): in plain words what the script listed and why the
-  cycle holds it wrong. The script is not changed in the cycle, and the archive is written; the case
-  also stands in the record's process remarks, as `SKILL.md` ("The process remarks check") gives.
 - **11.** *Additions to a product's logging scope*: the author finds them in the diff of the change
   to the product's logging-scope rule (WAY-274); each item the change adds to the list of what the
   product logs, in plain words — what it is and which log line carries it. A change that adds
@@ -493,23 +488,22 @@ carries one line for that check, as `task-cycle/skill/long_checks.md` gives, bef
 review where one stands (WAY-421). The line is no item of *For you to decide*, as it asks for no yes
 to the merge, and it repeats in the block like the rest of *How to merge*.
 
-Where the count of `SKILL.md` step 13 reads `reminder: yes`, *How to merge* ends with the reminder
-(WAY-300), in plain words, in the form that the cycle's reading of the backlog asks for. Both forms
-say that the foundation has waited for a review through the number of merges the script gives since
-the tag of the last review, or since the start of the history where the script gives no tag; that
-the review is the skill `the-way-review-foundation`, started in a session in this repository; and
-that nothing in this request waits for it.
+Where the count of `SKILL.md` step 13 reads `reminder: yes` and the backlog holds no open line of the
+review of this repository, or the cycle could not read the backlog, *How to merge* ends with the
+reminder (WAY-300), in plain words. It says:
 
-- Where no open line of the review of this repository stands in the backlog, or the cycle could not
-  read the backlog, the reminder asks the human to add the task of the review to it, and says what
-  the task's name holds — the name of the skill `review-foundation` and the name of the repository,
-  taken as `SKILL.md` step 13 gives it, as in "Review of the foundation of <repository>
-  (`review-foundation`)" — and, where the backlog could not be read, that it could not be read.
-- Where the line stands, the reminder points to it by its name and neither asks for it nor urges.
+- that the foundation has waited for a review through the number of merges the script gives since
+  the tag of the last review, or since the start of the history where the script gives no tag;
+- that the review is the skill `the-way-review-foundation`, started in a session in this repository;
+- that nothing in this request waits for it;
+- that the human is asked to add the task of the review to the backlog, and what the task's name
+  holds: the name of the skill `review-foundation` and the name of the repository, taken as `SKILL.md`
+  step 13 gives it, as in "Review of the foundation of <repository> (`review-foundation`)";
+- where the backlog could not be read, that it could not be read.
 
 The reminder is no item of *For you to decide*, as it asks for no yes to the merge, and it repeats
-in the block like the rest of *How to merge*. Where the count reads `reminder: no`, nothing is
-written about a review of the foundation.
+in the block like the rest of *How to merge*. Where the line stands, or the count reads
+`reminder: no`, nothing is written about a review of the foundation.
 
 ## The lower part
 
@@ -518,16 +512,15 @@ findings among them, and where the cycle reverted it, its commits and the revert
 
 **Checks.** The gate's command and exit code — where the final gate is the CI run on the last head,
 that run, said to be the final gate, and no command of the cycle's own — and, where the gate ran on
-the cycle's own system because CI gave no result within 30 minutes of the push, one sentence that CI
+the cycle's own system because CI gave no result (step 12 of `SKILL.md`), one sentence that CI
 did not answer and the gate ran on the cycle's own system (where a check that started had not ended,
 the sentence says, in place of CI not answering, that CI gave no result in 30 minutes and how long
 each such check had run), with that run's command and exit code; each check that failed or did not
 run by name, and
 for a check that failed and passed when run again the number of cycle runs in which it failed and
-passed and its rerun's result (WAY-160, WAY-261); where the cycle ran no gate on the base, the list
-of failing tests it took from the earlier cycle's final gate with the commit and the file it was
-taken from, or, where that gate ran in CI, the request it was taken from, and the result of the run of the failing tests on the base where step 4 of
-`task-cycle/skill/SKILL.md` gave that run; what each own-work check showed (WAY-164); where CI runs
+passed and its rerun's result (WAY-160, WAY-261); where the gate was red, the result of the run of
+its failing checks on the base state, with each check that fails there too, which the cycle does not
+fix (step 10 of `SKILL.md`); what each own-work check showed (WAY-164); where CI runs
 on the request, its run on the last head, with the link to the run and each check by name, its
 conclusion and its time from its start to its end and, for a red run, the tests that failed, a run
 that did not report named as a check that did not run (step 12 of `SKILL.md`, WAY-160), and in a
@@ -536,9 +529,8 @@ and was not waited for; the user-interface states and the screenshot evidence, a
 screenshot unchecked for no settled way or the failure of a settled one included; the form check's
 last run; the check of private paths' last run on the description and its last run on the copy of
 the record, each with its command and exit code (WAY-309); the image check's last run on the copy of
-the record, with its command and exit code (WAY-316); the remarks check's last run and the last run
-of the check of the form of the rounds, each on the original and on the copy, and where either
-listed an item the cycle holds wrong, its command, exit code and listed line (WAY-295); each working
+the record, with its command and exit code (WAY-316); the remarks check's last run
+on the original and on the copy (WAY-294); each working
 copy an agent could not remove, with its agent and its path from the repository's root; each
 directory of an earlier task that the script of step 4 of `SKILL.md` left standing, with its name,
 its branch and its reason, and no absolute path; each long run of a check (`SKILL.md`, "Long
@@ -598,9 +590,9 @@ reads `none` under its heading.
 
 | Variant | First line | *For you to decide* | Lower part |
 |---|---|---|---|
-| A blocking finding remains (`blocked_finding.md`, WAY-162) | `**State: blocked** — a review finding remained after its one fix` | in *Needed from you*, each remaining finding in plain words, with "Fix it as the finding says, or keep the code despite it?"; what has not run on that code — the return step, the reconciliation, the slices not made | **Blocking findings left**: each with its place, reason and what the fix tried; *Cost* the cost so far with the rounds; *Checks* naming what has not run |
+| A blocking finding remains (`blocked_stop.md`, WAY-162) | `**State: blocked** — a review finding remained after its one fix` | in *Needed from you*, each remaining finding in plain words, with "Fix it as the finding says, or keep the code despite it?"; what has not run on that code — the return step, the reconciliation, the slices not made | **Blocking findings left**: each with its place, reason and what the fix tried; *Cost* the cost so far with the rounds; *Checks* naming what has not run |
 | A slice failed twice (step 9.4) | `**State: blocked** — a slice failed with two agents` | in *Needed from you*, what failed, in plain words, and what the cycle needs to go on; the stages not run — the review of the whole change, the return step, the reconciliation | **Route**: both failures with the classes tried, each slice made that no review judged |
-| A reserved choice (`reserved_return.md`, WAY-269) | `**State: blocked** — the cycle met a technology choice only you make` | in *Needed from you*, the choice, by what the product needs it for; the ways seen, marked as not researched, with no recommendation; what happens next: close the request, and refinement takes the choice as its note | *Technical changes* `none`; *Foundation entries* `none`; *Checks*: the checks failing on the base, from its run or from the list step 4 took, and each stage not run with why, the gate among them; **Route**: where it showed (stage, task item), the limb of the rule, what was searched, the discarded attempt and its report; *How to merge*: do not merge, close |
+| A reserved choice (`reserved_return.md`, WAY-269) | `**State: blocked** — the cycle met a technology choice only you make` | in *Needed from you*, the choice, by what the product needs it for; the ways seen, marked as not researched, with no recommendation; what happens next: close the request, and refinement takes the choice as its note | *Technical changes* `none`; *Foundation entries* `none`; *Checks*: each stage not run with why, the gate among them; **Route**: where it showed (stage, task item), the limb of the rule, what was searched, the discarded attempt and its report; *How to merge*: do not merge, close |
 | Human actions in the cycle (WAY-140) | `**State: blocked** — waits for your actions outside the repository` | in *Needed from you*, each action as the task names it; each found effect, for the human to place | as an ordinary request |
 | A question from the foundation step | `**State: blocked** — needs your answer` | in *Needed from you*, the question as kind 2 gives it | as an ordinary request |
 | A question about a test that no source settles (`SKILL.md`, "A question about a test is answered otherwise", WAY-410) | `**State: blocked** — a test contradicts the requirement, or no general code passes it, and neither the task, the spec, the decisions nor the invariants settle which holds` | in *Needed from you*, the question of the agent, in plain words: what the test expects, the sentence of the requirement it contradicts or, where the agent saw no contradiction, the requirement it could not meet by general code, and what the agent tried; the ways open — for a contradiction, the requirement stands and the test changes, or the test stands and the requirement changes; for a test that no general code passes, the requirement is read another way, or the test changes — each with its cost; the agent's recommendation with its weak point; the stages not run — the review of the whole change, the return step, the reconciliation, the slices not made | **Route**: where it showed (stage, slice), the test's name and place, the agent's report and its commits, which no review has judged; *Technical changes*: the code made so far; *Checks*: the gate's run on the cycle's own system and each stage not run with why; *How to merge*: do not merge, answer the question |
@@ -609,5 +601,4 @@ reads `none` under its heading.
 | A correction (`correction.md`) | the state after the correction, with what started it in the why, named from the sources of the pairs that item 17 gives: "corrected for your remarks" only where a remark started it, "corrected for your answer to an item" where an answer did, "refreshed from the target branch at your request" where only that did, and with two sources each in its words | the items as they stand after the correction, each in its group, its new choices included, and the pairs of the correction as item 17 in *You accept by merging*; a remark is no item, since it binds; what a correction left unfixed or undone, whether it ran on an answer to item 8, 4, 9, 14 or 16, carries only "Make a task of it?" | *Course of the cycle*: each correction with the link to its remarks and its reset base; *Cost* across all sessions |
 | A correction met a reserved choice | `**State: blocked**`, as for a reserved choice | as for a reserved choice | *Foundation entries* as in the request's previous description |
 | A form error held wrong (above) | `**State: draft** — the form check reports an error the cycle holds wrong`; a request blocked for another cause stays `blocked` and gains only the item | in *You accept by merging*, item 15: the reported error in plain words and why the cycle holds it wrong | *Checks*: the form check's command, exit code and reported line |
-| A remarks listing, or a listing of the check of the form of the rounds, held wrong (`SKILL.md`, "The process remarks check", WAY-295) | unchanged: the state the request has for its other causes | in *You accept by merging*, the listing as item 10 | *Checks*: the command, exit code and listed line of the remarks check or of `task-cycle/record_form_check.py`, whichever listed |
 | A draft for another reason | `**State: draft** — <reason>` | the reason as an item of the group it belongs to, such as a skipped step (item 4) in *Fix or let through*, written as "What an item carries" gives | as an ordinary request |

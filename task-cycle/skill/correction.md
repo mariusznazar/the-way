@@ -48,9 +48,7 @@ agent of the correction, and the one of its review, name the file of the remarks
 findings file, so that the audit ties their turns to the round (WAY-337); the review ends as "The
 end of a code review" gives. A new open design choice, a reserved choice or an oversized attempt follows the
 recovery "Design and execution choice" gives, with its reset base recorded and its reason written
-under *Discarded attempt* as `task-cycle/record_template.md` gives it, a sub-item beside the earlier
-ones where the cycle already discarded an attempt, the earlier attempt rewritten as a sub-item too, as the
-template gives it (WAY-405). Repeat only what the
+under *Discarded attempt* as `task-cycle/record_template.md` gives it (WAY-405). Repeat only what the
 remarks touch — the return step included — run the gate on the corrected tree on your own system
 as step 10 gives its local run, where CI does not run on the request and so is not its final gate,
 and repeat the record's pair of commits from step 12, preparing the copy before it as `implement-task`
@@ -78,23 +76,15 @@ correction in one sentence as the item of kind 17 in *You accept by merging* (WA
 as the template gives, and edit the request's description from it.
 
 Where CI runs on the request and the correction leaves its code finished, its run on the head you
-pushed last is the final gate: wait for it, as step 12 of `implement-task` gives, once the record's
-pair of commits is pushed, for at most 30 minutes from the push, and where it gives no result in
-that time run the gate on your own system and say so in *Checks*, as that step gives. Read the time
-of each of its checks as that step gives, and write its result into *Checks*, with what a long check
-adds ("Long checks" of `implement-task`), in a further edit of the description, which the template's
-checks, the check of private paths included, pass before it is published (WAY-309), and into
-*Verification* of the original record. A red result is a failed gate, handled as step 10 gives: a
-fix and its review, the record's pair of commits again and the wait again on the new head, save a
-check outside the task's scope that passes when run again, which WAY-261 governs (WAY-160). A
-request the correction leaves
-blocked for a reserved choice, a remaining blocking finding, a question about a test or the
-question of a move is not waited for: its description
-says that the result of the run stands on the request's page and was not waited for.
+pushed last is the final gate (WAY-160). Once the record's pair of commits is pushed, follow step 12
+of `implement-task` for it: the wait, a run that gives no result, the time of each check, a red
+result, and the result written into *Checks* and into *Verification* of the original record. A
+request the correction leaves blocked is not waited for, as `task-cycle/skill/blocked_stop.md` gives,
+which also says what a stop changes where the request is already open.
 
 Before the record's copy is prepared, add the correction's line to the record's item *Corrections
-after the request opened*, as `task-cycle/record_template.md` gives it: the file of the remarks and
-each pair `<source> · <kind>` of the correction once. Take the source from what
+after the request opened*, in the form `task-cycle/record_template.md` gives: the file of the remarks
+and each pair `<source> · <kind>` of the correction once. Read the source from what
 started the correction: `item <n>` for the human's answer to an item of the request's *For you to
 decide*, `<n>` being the number of that item's kind in `request_template.md`, as in item 8
 below, never the number the item had in the description; `remark` for a remark of the human
@@ -103,7 +93,10 @@ at the human's request. Judge each kind by one test against the documents: `defe
 correction changes was required by the approved task document or by the foundation, or is a
 regression, which is the test of `project-level/task/template.md` for a task that fixes a defect;
 `not-required` where it was not required; `none` only with `target-branch`. A correction that has
-several sources gives each pair once.
+several sources gives each pair once. The pair keeps apart who raised a correction and what was
+wrong. So `remark · defect` counts a defect that the review of the change let through, and
+`item · defect` one that the cycle saw and left. The nightly review of cycles reads the cause in the
+record, so the title of the commit that adds a copy of the record holds none.
 
 An answer to the item of the request's *For you to decide* on unfixed findings (item 8 of
 `request_template.md`) that asks for the fix makes the findings it names the remarks the correction
