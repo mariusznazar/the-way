@@ -1,6 +1,6 @@
 ---
 name: audit-process
-description: Use when the weekly audit of the process has to be led with the human - the weekly task of the backlog starts it, or the human asks for it - reading the latest result of the counting command and the records of the cycles, putting before the human what came back after a fix, what still waits, what each version of the process with a new cycle shows and which activities of the cycle could be removed, and writing the audit's result into the user's place outside every repository.
+description: Use when the weekly audit of the process has to be led with the human - the weekly task of the backlog starts it, or the human asks for it - reading the latest result of the counting command and the records of the cycles, putting before the human what came back after a fix, what still waits, what is new in the versions of the process and which activities of the cycle could be removed, and writing the audit's result into the user's place outside every repository.
 ---
 
 # Audit the process
@@ -154,10 +154,11 @@ waiting count to. Its exit code says:
 Then list the headings of `count-latest.md`. For each matter of step 3 read only the sections that
 its point names.
 
-A cycle is new where the *Cycles* of the earlier count lacks its *Record*. The earlier count is the
-one that the newest note of an earlier day rests on. An issue is newly fixed where the *Fixed issues*
-of the earlier count lacks it. Where there is no earlier note, every cycle is new and every fixed
-issue newly fixed.
+A cycle, or a comparison before and after a fix, is new where the earlier count lacks it. The earlier
+count is the one that the newest note of an earlier day rests on. Look for a cycle by its *Record*.
+Look for a comparison by its *Issue* and its *Fix* in the series of the same kind that begins at the
+same version, and by its *Repository* too where the tables of both counts have that column. Where
+there is no earlier note, every cycle and every comparison is new.
 
 ## 3. Put the matters before the human
 
@@ -245,12 +246,13 @@ weighs it further, decides on a step, or sets it aside.
    as the count gives them, with no waiting. Beside each issue, open or dropped, quote its row of
    *Cost of an occurrence by issue* with the header row of that table.
 4. **What each version of the process shows.** Read and show only the series of *Process versions*
-   and *Measure versions* that got a new cycle: those with a row for the version that is the cycle's
-   *Process pin*. Name the other series in one sentence (WAY-436). Take the series of *Process
-   versions* one at a time, with the line that says why it begins where it does. Read and show three
-   parts of each, in this order: the image of the series, the comparison before and after a fix for
-   each newly fixed issue that has one, and the rows of the versions that the new cycles ran on. In
-   the count these parts stand as follows (WAY-339, WAY-417):
+   and *Measure versions* that hold a new cycle or a new comparison. A series holds a cycle where it
+   has a row for the version that is the cycle's *Process pin*. Find the comparisons of every series
+   by a search of both counts for the rows whose *Side* is `before`. Name the other series in one
+   sentence (WAY-436). Take the series of *Process versions* one at a time, with the line that says
+   why it begins where it does. Read and show three parts of each, in this order: the image of the
+   series, its new comparisons, and the rows of the versions that the new cycles ran on. In the count
+   these parts stand as follows (WAY-339, WAY-417):
    - *The image* of a series is what its kind carries over all the cycles of the series. A series
      of the cost gives, in a row for each repository that has cycles in the series, the
      repository's cycles, those with a known cost and their median cost at constant prices: the
@@ -312,7 +314,7 @@ weighs it further, decides on a step, or sets it aside.
    wants them. Name together, in one matter, the shown series whose rows give nothing but `unknown`
    (for Q1, a series whose every version reads `yes 0 · no 0 · unknown n`), and the cycles in *No
    version*, with the reasons *Unknown values* gives.
-   The series of *Measure versions* with a new cycle follow in the same matter, the mechanism
+   The shown series of *Measure versions* follow in the same matter, the mechanism
    measures and the gate times each apart, one series at a time, each with the line that says why it
    begins where it does. Each opens with an image, as above: for the mechanism measures, in rows for
    each repository that has cycles in the series, the number of the repository's cycles that give a
