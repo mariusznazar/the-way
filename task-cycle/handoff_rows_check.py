@@ -45,10 +45,11 @@ line stands ` — <identifier>` of the entry, or ` — no entry`. In the second 
 line it writes with ` — <identifier>` where the cell `Entry` begins with the identifier of a
 decision, capitals and digits, a hyphen and digits, such as `WAY-148`, also after an ordinal `1.` or
 `(1)`. A block ends at the first line under its marker that is neither a list item, indented or not,
-nor blank, so text written under it is no part of it. A line counts for a row where it opens as
-above with the row's table and number and its text then begins with the cell's words, every run of
-whitespace taken as one space; what follows them is not checked, so the script never checks an
-identifier.
+nor blank, so text written under it is no part of it; the marker line of the other block is read
+wherever it stands before the next heading of level 1 to 3, text between the two included. A line
+counts for a row where it opens as above with the row's table and number and its text then begins
+with the cell's words, every run of whitespace taken as one space; what follows them is not checked,
+so the script never checks an identifier.
 
 For each line of a block that counts for a row the section names and has nothing after its words but
 spaces and dashes, also once --fix has written it, the script prints on stdout, above the other
@@ -291,14 +292,15 @@ def named_in(section: str, entries: list[tuple[str, str]], table: dict[int, str]
 
 
 def blocks_under(lines: list[str], end: int) -> dict[str, int]:
-    """The index of each marker line of the blocks that stand from `end`, the end of a copied
-    section, by the table of its block."""
+    """The index of the first marker line of each block from `end`, the end of a copied section,
+    to the next heading, by the table of its block."""
     tables = {marker: table for table, marker in MARKERS.items()}
     found: dict[str, int] = {}
-    at = end
-    while at < len(lines) and (table := tables.get(lines[at].strip())) and table not in found:
-        found[table] = at
-        at = block_end(lines, at + 1)
+    for at in range(end, len(lines)):
+        if HEADING.match(lines[at]):
+            break
+        if table := tables.get(lines[at].strip()):
+            found.setdefault(table, at)
     return found
 
 
@@ -378,7 +380,7 @@ def unidentified(handoff: Path, lines: list[str], named: list[Named]) -> str:
     for (start, end), section in zip(copied_sections(lines, str(handoff)), named, strict=True):
         for table, marker in blocks_under(lines, end).items():
             for index, number, after in counted(lines, marker, table, section.rows[table]):
-                if not after.strip(" —"):
+                if not after.strip(" -–—"):
                     out.append(
                         f"Warning: {handoff} line {index + 1}: nothing follows the words of "
                         f"`{table}, row {number}`; write after them ` — <identifier of the entry>`, "

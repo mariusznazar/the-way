@@ -763,6 +763,52 @@ class CommandTest(unittest.TestCase):
         self.assertTrue(err.startswith("Error: ") and "plan.md" in err, err)
         self.assertIn("`Entry`", err)
 
+    def test_a_line_that_ends_in_a_dash_of_any_kind_after_its_words_is_warned_of(self) -> None:
+        # The head of the script: nothing after the words but spaces and dashes.
+        goal = "- **Goal:** Foundation entries, row 1.\n"
+        first = f"\n{MARKER}\n- Settlements to record, row 3 — Third settlement — with an em dash."
+        for tail in (" -", " –", " —", " ---"):
+            with self.subTest(tail=tail):
+                block = f"{first} — D-7\n\n{ENTRIES_MARKER}\n{ENTRY_ONE}{tail}\n"
+                code, out, err = self.check(handoff(goal, block))
+                self.assertEqual((code, err), (0, ""))
+                self.assertEqual(len(out.splitlines()), 1, out)
+                self.assertIn("Foundation entries, row 1", out)
+
+    def test_a_block_that_stands_after_text_under_the_other_block_is_still_read(self) -> None:
+        # The head of the script: a marker line is read wherever it stands before the next heading.
+        goal = "- **Goal:** Foundation entries, row 1.\n"
+        first = (
+            f"\n{MARKER}\n"
+            "- Settlements to record, row 3 — Third settlement — with an em dash. — D-7\n"
+        )
+        second = f"\n{ENTRIES_MARKER}\n{ENTRY_ONE} — no entry\n"
+        for blocks in (first + "Current ranges.\n" + second, second + "Current ranges.\n" + first):
+            with self.subTest(blocks=blocks):
+                text = handoff(goal, blocks)
+                self.assertEqual(self.check(text, "--fix"), (0, "", ""))
+                self.assertEqual((self.root / "handoff.md").read_bytes(), text.encode("utf-8"))
+
+    def test_a_line_that_names_the_other_table_under_a_marker_counts_for_no_row(self) -> None:
+        # decision: WAY-429 "Where that section names a row of the plan's"
+        goal = "- **Goal:** Foundation entries, row 1.\n"
+        first = f"\n{MARKER}\n- Settlements to record, row 3 — Third settlement — with an em dash."
+        block = f"{first} — D-7\n\n{ENTRIES_MARKER}\n- Settlements to record, row 1 — 1. A new decision\n"
+        code, out, err = self.check(handoff(goal, block))
+        self.assertEqual((code, err), (1, ""))
+        self.assertEqual(out, ENTRY_ONE + "\n")
+
+    def test_a_cell_entry_that_opens_with_a_longer_name_gives_no_identifier(self) -> None:
+        # The head of the script: capitals and digits, a hyphen and digits, and no more of a name.
+        for cell in ("D-416-x the slot", "D-416a the slot"):
+            with self.subTest(cell=cell):
+                self.write(
+                    "plan.md", f"## Foundation entries\n\n| Entry | From |\n|-|-|\n| {cell} | |\n"
+                )
+                code, out, err = self.check(handoff("- **Read:** Foundation entries, row 1.\n"))
+                self.assertEqual((code, err), (1, ""))
+                self.assertEqual(out, f"{ENTRIES_MARKER}\n- Foundation entries, row 1 — {cell}\n")
+
     def test_a_wrong_call_exits_two(self) -> None:
         handoff_file = str(self.write("handoff.md", handoff("- **Goal:** x.\n")))
         task_file, plan_file = str(self.task), str(self.plan)

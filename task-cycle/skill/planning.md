@@ -52,19 +52,20 @@ Where the copied section names a row of the task's *Settlements to record* by it
 names it — or names a row of the plan's *Foundation entries*, give beside it the words of each such
 row, and beside those words the identifier of the entry the foundation step wrote for the row, where
 that entry stands. Before you dispatch a handoff of a slice's executor or of a slice's reviewer,
-run, from the worktree's root (in a product, the path starts with `.the-way/`), `python -B
-task-cycle/handoff_rows_check.py HANDOFF TASK PLAN` on it, with HANDOFF the handoff, TASK the frozen
-task of the record and PLAN the record's plan, and with `--fix` where it reports missing lines; the
-script writes the rows' words under the copied section, in one block for the rows of *Settlements to
-record* and one for the rows of *Foundation entries*, and you add only the identifier to each line
-where the row's entry stands. That holds for both blocks: a line of a row of *Foundation entries*
-whose entry the foundation step has written gets its identifier before you send the handoff, from
-that step's report, which gives each entry its row in the plan, and a line with no entry gets `no
-entry`. The script itself ends a line of the second block with the identifier that begins the row's
-cell *Entry*, where one does, and prints a warning for each line of either block that has nothing
-after its words, naming the line and what to write there. A reference to a row of the plan's
-*Foundation entries* that the plan does not hold gives no line and stops nothing: the script prints
-a warning that names the plan and the row, which you see in its output as you dispatch the handoff.
+run, from the worktree's root (in a product, the path starts with `.the-way/`),
+`python -B task-cycle/handoff_rows_check.py HANDOFF TASK PLAN` on it, with HANDOFF the handoff, TASK
+the frozen task of the record and PLAN the record's plan, and with `--fix` where it reports missing
+lines; the script writes the rows' words under the copied section, in one block for the rows of
+*Settlements to record* and one for the rows of *Foundation entries*, and you add only the
+identifier to each line where the row's entry stands. That holds for both blocks: a line of a row of
+*Foundation entries* whose entry the foundation step has written gets its identifier before you send
+the handoff, from that step's report, which gives each entry its row in the plan, and a line with no
+entry gets `no entry`. The script itself ends a line of the second block with the identifier that
+begins the row's cell *Entry*, where one does, and prints a warning for each line of either block
+that has nothing after its words, naming the line and what to write there. A reference to a row of
+the plan's *Foundation entries* that the plan does not hold gives no line and stops nothing: the
+script prints a warning that names the plan and the row, which you see in its output as you dispatch
+the handoff.
 
 The handoff of a slice lists no failing test: its executor measures each test that fails for it on
 its slice's base (`task-cycle/change/slice.md`). Where a report shows a test failing on the base
