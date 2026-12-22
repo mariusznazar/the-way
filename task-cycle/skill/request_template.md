@@ -537,7 +537,8 @@ its branch and its reason, and no absolute path; each long run of a check (`SKIL
 checks"), as `task-cycle/skill/long_checks.md` gives its evidence.
 
 **Foundation entries.** Each foundation entry the change writes or changes, by its identifier and
-one English sentence of its meaning, marked `row <n>`, `projected` or `the cycle's`; under an entry
+one English sentence of its meaning, marked `row <n>`, `projected` or `the cycle's`, save an entry
+that takes no mark, as `task-cycle/skill/foundation_step.md` gives; under an entry
 marked `the cycle's` because of an added pair of examples, the pair word for word, the *complies*
 and the *violates* sentence each as the entry holds it (WAY-12, WAY-114); each topical
 section of the decision log that the change opens, with its heading and its one sentence (WAY-18);

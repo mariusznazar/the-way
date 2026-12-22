@@ -72,6 +72,11 @@ scope are yours.
 - Against the foundation: the decisions and invariants of the touched parts, and the foundation
   entries the change itself writes or changes — do they say what the code does? A changed
   invariant test is named in your report.
+- Where the range alters binding sentences of a decision, a rewording and a move into a new decision
+  included, or takes an invariant away from one, check each part of them for an invariant, a test or
+  a mention in *Verification* that it is unchecked (WAY-419). Open the test that the author's report
+  gives for the part and see that it holds the part; the report's word is no evidence. Where no
+  report lists it, find the test by its line `decision:` and open it.
 - Against the guidelines: compare a change of code with each rule of the guidelines you read that
   has no invariant and that the change reaches (WAY-168).
 - Where the change writes or changes a product's guidelines, compare them with
@@ -164,9 +169,12 @@ agrees with the code, is Minor unless it cites a sentence a reader would read wr
 departure; with such a sentence it is graded as any other finding. A finding that the entry's
 content does not agree with the code stays Important, as the paragraph on WAY-263 above gives
 (WAY-364).
-A finding that a change leaves a part of a binding sentence with neither a test nor a pair of
-examples, where the base or the foundation step gave that part one, is Important whatever form
-the entry takes: no later review can see that part broken (WAY-419).
+A finding that a part of a binding sentence that the change writes or alters, or whose invariant it
+takes away, has no invariant, no test and no mention in *Verification* that it is unchecked is
+Important. So is a finding that the change leaves with no invariant, no test and no pair of examples
+a part that the base or the foundation step gave a test or a pair: naming it unchecked is not
+enough, since no later review can see that part broken. Both hold whatever form the entry takes
+(WAY-419).
 
 A finding blocks when you grade it Critical or Important and it lies within the task (WAY-161).
 List under **Declined to judge** each behaviour you considered and set aside as outside the task,
@@ -199,6 +207,9 @@ Write the full report to the dispatch's report path. Its first line is `PASS <he
 - for the review of a fix, each finding of the findings file as fixed or remains, and kept or
   withdrawn where contested; for a correction, each remark as made or not;
 - **Declined to judge**;
+- in the review of the whole change, **Parts neither checked nor named:** each part that section 2
+  has you check and for which you found no invariant, no test and no mention that it is unchecked,
+  or `none` (WAY-419);
 - each check you ran, as its command and exit code or, for a manual check, its method and what it
   showed; each check you could not run, with the reason;
 - for each check command that ran longer than 15 minutes, or that you stopped unfinished after 30

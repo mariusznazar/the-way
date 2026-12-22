@@ -1624,6 +1624,7 @@ class FoundationCheckTest(unittest.TestCase):
         self.assertPasses(self.decision_test('decision: ABC-01 "A game is saved to one file"'))
 
     def test_decision_line_quoting_no_sentence_fails(self):
+        # decision: WAY-12 "A test that holds a sentence of a decision carries beside it a line"
         self.assertFails(
             self.decision_test('decision: ABC-01 "A game is stored in a cloud"'),
             "tests/test_decision.py:2: the quotation stands in no binding sentence of `ABC-01`",
@@ -1631,6 +1632,7 @@ class FoundationCheckTest(unittest.TestCase):
         )
 
     def test_decision_line_quoting_only_rationale_fails(self):
+        # decision: WAY-12 "A test that holds a sentence of a decision carries beside it a line"
         self.assertFails(
             self.decision_test('decision: ABC-01 "one file is easy to copy"'),
             "tests/test_decision.py:2: the quotation stands in no binding sentence of `ABC-01`",
@@ -1638,6 +1640,7 @@ class FoundationCheckTest(unittest.TestCase):
         )
 
     def test_decision_line_quoting_inside_a_sentence_fails(self):
+        # decision: WAY-12 "A test that holds a sentence of a decision carries beside it a line"
         self.assertFails(
             self.decision_test('decision: ABC-01 "game is saved to one file"'),
             "tests/test_decision.py:2: the quotation does not begin a sentence of `ABC-01`",
@@ -1645,6 +1648,7 @@ class FoundationCheckTest(unittest.TestCase):
         )
 
     def test_a_full_stop_inside_a_quoted_string_ends_no_sentence(self):
+        # decision: WAY-12 "A test that holds a sentence of a decision carries beside it a line"
         # Each entry has a real sentence after a string that holds a full stop and a space, in the
         # straight, the curly or the low-and-curly (opening U+201E) quotation marks; "Next game is
         # ready" follows the full stop inside the string, and "A save shows" follows the one that
@@ -1690,6 +1694,7 @@ class FoundationCheckTest(unittest.TestCase):
         )
 
     def test_decision_line_without_quotation_fails(self):
+        # decision: WAY-12 "A test that holds a sentence of a decision carries beside it a line"
         self.assertFails(
             self.decision_test("decision: ABC-01"),
             "tests/test_decision.py:2: `decision:` gives no quotation of the sentence",
@@ -1704,6 +1709,7 @@ class FoundationCheckTest(unittest.TestCase):
         )
 
     def test_decision_line_naming_no_decision_fails(self):
+        # decision: WAY-12 "A test that holds a sentence of a decision carries beside it a line"
         self.assertFails(
             self.decision_test('decision: ABC-07 "A game is saved to one file"'),
             "tests/test_decision.py:2: `ABC-07` names no decision of the log",
@@ -1721,6 +1727,7 @@ class FoundationCheckTest(unittest.TestCase):
         )
 
     def test_decision_line_without_number_fails(self):
+        # decision: WAY-12 "A test that holds a sentence of a decision carries beside it a line"
         self.assertFails(
             self.decision_test('decision: "A game is saved to one file"'),
             "tests/test_decision.py:2: `decision:` gives no decision number as the log writes it",
@@ -1916,6 +1923,7 @@ class FoundationCheckTest(unittest.TestCase):
         return product
 
     def test_new_decision_that_nothing_holds_is_an_error(self):
+        # decision: WAY-12 "The decision carries one where the boundary"
         # decision: WAY-12 "The check of the foundation reports as an error"
         product = self.on_topic(DECISIONS + "\n" + self.decision(self.NOTHING))
         self.assertFails(product.check(), self.NOT_HELD, "1 error")
@@ -1932,6 +1940,7 @@ class FoundationCheckTest(unittest.TestCase):
         self.assertEqual(self.lines(product.check()), ["0 errors"])
 
     def test_new_decision_held_by_a_line_decision_passes(self):
+        # decision: WAY-12 "A test that holds a sentence of a decision carries beside it a line"
         # decision: WAY-12 "A decision is held when its"
         product = self.on_topic(
             DECISIONS + "\n" + self.decision(self.NOTHING), tests__test_store_dot_py=self.STORE_TEST
@@ -2474,6 +2483,7 @@ class FoundationCheckTest(unittest.TestCase):
         return product
 
     def test_invariant_added_that_its_decision_does_not_name_is_an_error(self):
+        # decision: WAY-12 "A decision names in *Verification* the invariants derived from it"
         # decision: WAY-12 "The check of the foundation reports as an error an invariant whose"
         product = self.derived(self.with_new_rule())
         self.assertEqual(self.lines(product.check(), 1), [self.ERROR_LINE, "1 error"])

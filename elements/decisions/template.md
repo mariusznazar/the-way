@@ -39,8 +39,8 @@ the entry sets apart, one paragraph for each such part>
 - **Scope:** <parts from the part map>
 - **Based on:** <environment facts by identifier and sources quoted, joined by ` · `> | TODO — <what is missing, with its source> | none
 - **Relations:** derives from WAY-x · narrows WAY-y | TODO — <the decision, and where it is expected> | none
-- **Verification:** invariants: <identifier> · <identifier>. tests: <the parts of the sentences they
-  hold, in words>. An agent compares a change with the part no invariant and no test holds:
+- **Verification:** invariants: <identifier> · <identifier>. No invariant and no test checks <the
+  part, in a few words>. An agent compares a change with that part:
   - complies: <…>
   - violates: <…>
 - **Origin:** <where the full reasoning lives> | recovered from the code at <place> | none
@@ -140,7 +140,7 @@ A field stays in the template only while someone or something reads it (WAY-05).
 | Scope | finding the decisions for a change (WAY-21); the index of a selection of decisions, which gives it beside each (WAY-150); `foundation_check.py`, which reports a part the map does not hold |
 | Based on | the author of a change to a fact or a source, searching for what rests on it (WAY-33); `foundation_check.py`, which reports a fact the foundation does not hold |
 | Relations | an agent meeting two decisions that collide (WAY-25); the author's search of the foundation (WAY-33) |
-| Verification | its invariants: whoever looks for the checks of the decision, and `foundation_check.py`, which reports an invariant the foundation does not hold, and an invariant whose *Derives from* names the decision while this field does not name it, as an error where a change adds or alters either entry and as a listed line otherwise (WAY-12); its clause `tests:`: an agent comparing a change with the decision, who learns which parts of the sentences a test holds, while the script does not read the clause (WAY-12); its pair of examples, for the part no invariant and no test holds: an agent comparing a change with the decision (WAY-12) |
+| Verification | its invariants: whoever looks for the checks of the decision, and `foundation_check.py`, which reports an invariant the foundation does not hold, and an invariant whose *Derives from* names the decision while this field does not name it, as an error where a change adds or alters either entry and as a listed line otherwise (WAY-12); its words for the part no invariant and no test checks: an agent comparing a change with the decision, who learns which part no gate run checks, and a reviewer, who looks there for a part that has no check (WAY-419), while the script does not read them (WAY-12); its pair of examples, for such a part: an agent comparing a change with the decision (WAY-12) |
 | Origin | whoever wants to change the decision and needs the full reasoning (WAY-29) |
 | Rationale | the agent in a borderline case; a human considering a change |
 | Rejected | the agent proposing an option already weighed, who says what has changed since; the search of the foundation (WAY-33) |
@@ -231,8 +231,8 @@ A field stays in the template only while someone or something reads it (WAY-05).
 - A test holds a decision's sentence by a line `decision:` ("Verification"); a sentence so held gets
   no invariant derived from the decision, and an invariant stays for a rule with no choice behind it
   and for a rule on which several decisions stand (WAY-22). A decision names in *Verification* the
-  invariants derived from it and, by the clause `tests:`, the tests that hold its sentences
-  (WAY-12).
+  invariants derived from it and the part of its sentences that no invariant and no test checks,
+  and describes no test (WAY-12).
 
 ## Changing a decision
 
@@ -314,30 +314,47 @@ A field stays in the template only while someone or something reads it (WAY-05).
   spaces and line breaks is replaced by a single space. The line stands at the test that holds the
   sentence; each test that holds a part of the sentences carries a line of its own, and a test that
   holds sentences of several decisions carries one line for each (WAY-02).
-- *Verification* names the tests that hold the sentences of the decision by the clause
-  `tests: <the parts of the sentences they hold, in words>`, with no path, no test name and no
-  number: the lines `decision:` find the tests, so the clause is no second copy of the link, and
-  the script does not read it (WAY-12, WAY-18).
-- A pair of examples is optional: `complies:` a change that keeps the decision and `violates:` one
-  that breaks it, for an agent comparing a change with the part of the sentences that no invariant
-  and no test checks (WAY-12). A decision whose sentence a test holds in whole carries no pair; one
-  whose test holds part of it carries a pair only for the part no test holds. The violating example
-  is code that goes against the decision while its entry stays as it is, never a change that
-  replaces the decision together with its code (WAY-12).
+- *Verification* names in an ordinary sentence, with no label of its own, the part of the binding
+  sentences that no invariant and no test checks, in a few words (WAY-12). Where they check no
+  part of the decision, one statement says so for the whole of it and lists no parts. A test counts
+  only by its line `decision:`: a part whose test has no such line reads as unchecked until the
+  author of the line adds it.
+- *Verification* says nothing of what a test checks and gives no test's path, name or number: the
+  lines `decision:` find the tests (WAY-12, WAY-18).
+- An entry may still hold a description of its tests, the clause `tests:` of the earlier form. The
+  description is no evidence that a test exists. It stays until a change touches the entry's binding
+  sentences, its *Verification*, or a test that holds a sentence of it: what the test checks or its
+  line `decision:`. A move or a new name of the test's file is no such touch. An entry that no
+  change touches so keeps it, with no term.
+- The change that touches the entry removes the description and keeps the rest of the field. Its
+  writer first opens the tests of the decision and compares them with the description. A part that
+  the description names and no test checks moves to the unchecked part.
+- A pair of examples, `complies:` a change that keeps the decision and `violates:` one that breaks
+  it, stands only for a part that no invariant and no test checks, for an agent comparing a change
+  with that part (WAY-12). The writer adds one where the boundary of such a part is unclear. A
+  decision that neither a test nor an invariant holds carries a pair also where its boundary is
+  clear. A pair the entry holds is not removed only because the boundary is clear.
+- A decision whose sentence a test holds in whole carries no pair; one whose test holds part of it
+  carries a pair only for the part no test holds. The violating example is code that goes against
+  the decision while its entry stays as it is, never a change that replaces the decision together
+  with its code (WAY-12).
 - A decision whose sentence a test holds keeps its *Rationale* and *Rejected* whole: a test cannot
   say why, and the pair of examples is all that goes (WAY-12).
-- With none of these, *Verification* is `none`. Each part stands alone:
+- With no invariant to name and no unchecked part, *Verification* is `none`. It means "no
+  invariants and no unchecked part", not "nothing holds the decision": tests with their lines
+  `decision:` may hold all of it. Each part of the field stands alone:
 
 ```markdown
 - **Verification:** invariants: <identifier> · <identifier>.
 ```
 
 ```markdown
-- **Verification:** tests: <the parts of the sentences they hold, in words>.
+- **Verification:** No invariant and no test checks <the part, in a few words>.
 ```
 
 ```markdown
-- **Verification:** an agent compares a change with the decision:
+- **Verification:** No invariant and no test checks any part of this decision. An agent compares a
+  change with it:
   - complies: <…>
   - violates: <…>
 ```
