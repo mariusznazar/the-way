@@ -400,6 +400,9 @@ def relation_problem(path, relation_text, parents, plan_path, task, frozen_copy)
     if not named:
         return None
     plan, name, item = named
+    # A description in the short form names no plan, so the source and the frozen task tell it.
+    if item is None and plan_file(plan) is None and name == task.name:
+        return None
     related_plan = source_path(plan, parents[0]) if parents else plan
     if names_plan(plan, parents, plan_path) and name == task.name:
         return None
@@ -461,8 +464,13 @@ def names_problem(path, frozen_text, relation_text, plan_path, task):
         return "unresolved", path + ": the plan cannot be established from the frozen task"
     supplied = os.path.normcase(os.path.basename(plan_path))
     named = relation_names(relation_text)
-    if named and (plan_file(named[0]) != supplied or named[1] != task.name):
-        return "foreign", path + ": Task relation names plan " + named[0] + " " + named[1]
+    if named:
+        related = plan_file(named[0])
+        if named[1] != task.name or related not in (None, supplied):
+            return "foreign", path + ": Task relation names plan " + named[0] + " " + named[1]
+        # A description contradicts no plan, so it leaves a doubt and never a conflict.
+        if related is None and membership[2] == task.name:
+            return "unresolved", path + ": the plan cannot be established from the Task relation"
     if member_plan != supplied or membership[2] != task.name:
         return (
             "foreign",

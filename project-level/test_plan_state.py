@@ -1119,6 +1119,41 @@ class Command(unittest.TestCase):
         self.assertNotIn(" -> done", output)
         self.assertNotIn("conflict", output)
 
+    def test_relation_that_only_describes_the_plan_is_unchecked_not_a_conflict(self):
+        # Break caught: a Task relation whose plan is no plan file is compared as if it named
+        # another plan, and the conflict stops every proposal for the task.
+        # decision: WAY-153 "Where more than one record of a snapshot matches a task"
+        record = self.repo / "docs/task-cycles/reports/record.md"
+        for relation, membership in (
+            ("plan item: the plan in the backlog — reports", "plan.md — reports"),
+            ("plan item: the plan in the backlog — reports", "other-plan.md — reports"),
+            ("plan item: plan.md (handed over 2026-10-02) — reports", "plan.md — reports"),
+            (
+                "plan item — the plan in the backlog (handed over 2026-10-02), item 1 reports",
+                "plan.md — reports",
+            ),
+        ):
+            with self.subTest(relation=relation, membership=membership):
+                self.cycle(record, source="the task document", relation=membership)
+                self.set_line(record, "Task relation", relation)
+                self.commit_cycles()
+                output = self.run_reader()
+                self.assertIn("plan cannot be established from the Task relation", output)
+                self.assertNotIn("conflict", output)
+                self.assertNotIn(" -> done", output)
+
+    def test_described_plan_leaves_the_proof_of_an_anchored_record_standing(self):
+        # Break caught: a record anchored by its absolute source turns into a conflict because the
+        # `plan item:` form of its relation describes the plan; the source and the copy tell it.
+        record = self.repo / "docs/task-cycles/reports/record.md"
+        self.cycle(record)
+        self.set_line(record, "Task relation", "plan item: the plan in the backlog — reports")
+        self.commit_cycles()
+        self.state("in cycle")
+        output = self.run_reader()
+        self.assertIn("propose 1 reports: in cycle -> done", output)
+        self.assertNotIn("conflict", output)
+
     def test_two_records_in_one_snapshot_are_unchecked_and_one_in_another_still_confirms(self):
         # Break caught: one of two matching records is chosen, or the doubt about one commit
         # takes away the proof another commit gives; successive versions of one record stay one.

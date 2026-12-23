@@ -90,9 +90,12 @@ warning.
    section, found as `project-level/backlog_place.md` gives. The human names the note of the next
    project. Where that note exists, add a section about the task to it; create a file in the place
    for projects only where no such note exists. Where a section about this task already stands in
-   the note, complete it and add no second one. In an approved definition the section goes before
-   `## Approval record`, under a `###` heading, since `project-level/readiness_check.py` allows
-   neither another `##` heading nor more lines in the approval record.
+   the note, complete it and add no second one. In an approved definition the section goes at the
+   end of `## Inputs and constraints`, which stands before `## Approval record`, under a `###`
+   heading. `project-level/readiness_check.py` allows neither another `##` heading nor more lines in
+   the approval record, and before a new approval no other `###` heading under
+   `## Projected foundation changes`. The section holds no `TODO`, which that check takes as a
+   finding there: say in words what is not yet known.
 2. **A task of its own.** Create the task document in the task place, in the state `refining`, in
    the full layout of `project-level/task/template.md`, with `Project relation: source only:`
    followed by the definition. The task's line in the task place stays where it already stands, and
