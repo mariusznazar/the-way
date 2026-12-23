@@ -202,18 +202,15 @@ pinned the-way; the agent reads each whole, and the `SKILL.md` of an element, at
 `task-cycle/skill/foundation_step.md` gives, when it writes an entry of that element. For a review,
 it gives the range to review and the author's report. For a fix, it
 gives the findings file, which you write in the reviewer's words from the review's blocking
-findings, each with the reviewer's mark of contradiction with the settlements, and, after them, the
+findings, and, after them, the
 Minor findings of the review of the whole change within the task ("The end of a code review"); the
 fix's range runs from the reviewed head, and the review of the fix also gets the fix report. The
-sub-item of the round in the record's *Review rounds* says whether the round had a contradiction, as
-`task-cycle/record_template.md` gives it: `yes` where any blocking finding of the round, one the
-review of the fix found new included, carries the mark `Contradiction: yes`, `no` where none does
-(WAY-404). The message that dispatches or resumes the agent of a fix, and the
+message that dispatches or resumes the agent of a fix, and the
 one of the review of that fix, names the findings file by its path in `reports/`, as
 `reports/<file>.md`, besides the handoff that names it, as do the message of a correction after
 the human's remarks and the one of its review, which name the file of the remarks,
 `reports/correction-<n>-remarks.md`, and no other message does: the audit of the process ties a turn
-to its fix round by that path (WAY-337). No handoff tells an agent to run
+to its fix round by that path (WAY-438). No handoff tells an agent to run
 the product's gate; its run is yours or CI's (step 10, WAY-160).
 
 In Claude Code, dispatch each stage agent as an agent of one of the pinned the-way's two types:
@@ -381,15 +378,15 @@ it, and you enter it in the questions table. Check that the report holds no code
 Record the attempt's last commit and the files it
 changed, then discard the attempt, its foundation entries included, by resetting the task branch to
 the recorded base — to the commit that moved the pin where step 2 moved it. Record the discard
-under *Discarded attempt* with the reason `open design choice`, as `task-cycle/record_template.md`
-gives it (WAY-405), and continue at step 6; after the spec's review, step 7 chooses the route again.
+and its reason, an open design choice, under *Discarded attempt* as `task-cycle/record_template.md`
+gives it, and continue at step 6; after the spec's review, step 7 chooses the route again.
 
 A one-author change that proves too large returns `returned` with where the size lies. Keep the
 report, record the attempt's last commit and files, discard the whole attempt and its foundation
 entries by resetting the branch to its base — to the commit that moved the pin where step 2 moved
 it — and dispatch the planner at step 8 with the frozen task, any reviewed spec and the report
-(WAY-136). Record it under *Discarded attempt* with the reason `size`, as
-`task-cycle/record_template.md` gives it (WAY-405).
+(WAY-136). Record it and its reason, the size, under *Discarded attempt* as
+`task-cycle/record_template.md` gives it.
 
 A slice that proves too large for its executor returns the same way. Record its last commit and
 files, reset the branch to the slice's base and have the planner split that slice; the slices
@@ -551,12 +548,11 @@ cannot choose a model, dispatch as it allows and record that the class was not a
     no trace. Where CI is the final gate, write into the record's *Verification* now, before the
     copy of step 12 is made, a row that says that the final gate is the CI run on the request's last
     head, that the cycle has no local time of it, and that its result stands in *Checks* of the
-    request's description and not in the copy, so that the audit tells this cycle from one whose
-    measuring script failed. The gate's output passes through unchanged. The script's exit code is
-    the gate's, and the orchestrator records it with the command as before; an exit code 2 that
-    comes with an `Error: gate_times.py:` line on stderr is the script's own failure, not the
-    gate's, and the orchestrator does as step 12 gives for a measuring script. Record its
-    command, exit code and the failures it names under *Verification*, with each check that failed or
+    request's description and not in the copy. The gate's output passes through unchanged. The
+    script's exit code is the gate's, and the orchestrator records it with the command as before; an
+    exit code 2 that comes with an `Error: gate_times.py:` line on stderr is the script's own
+    failure, not the gate's, and the orchestrator does as step 12 gives for a measuring script.
+    Record its command, exit code and the failures it names under *Verification*, with each check that failed or
     did not run by name; an unrun check is unchecked, never passed.
     Where the gate is red, on your own system or in CI, run the checks that failed - tests, the
     linter and any other check of the gate - and no others on the base state. That tells a fault of

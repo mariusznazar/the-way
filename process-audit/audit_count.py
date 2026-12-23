@@ -85,31 +85,59 @@ ones noted, and its values are read from the last copy, the most complete. For e
   no stage has any, a table of the older form with no row, or such a table written twice, gives the
   cost `unknown`, never zero; a row of the orchestrator with no token usage, time it worked with no
   response of a model, costs nothing;
-- *Fix rounds*: the number of findings files the record's item `Review rounds` names, `0` where it
-  reads `none`. A fix round is the fix of a review's findings and the review of that fix; the
-  orchestrator gives both the findings file, by its path in `reports/`, and the item names each
-  round by that path: one sub-item for each round under the item, opening with the word `findings`
-  and the path between backticks (`task-cycle/record_template.md`). The round of the review of a
-  spec, the fix of a spec whose review failed and the review of that fix, is a fix round too: its
-  sub-item opens with the word `spec` and the path of the spec's findings file between backticks,
-  with no mark of a contradiction, and that file is counted (WAY-404). A
-  sub-item of a review that passed
-  with no fix opens with the word `review` and holds the path of its report and the result `PASS`:
-  it is no fix round, and it is not counted (WAY-337);
-- the share of the cost spent in fix rounds (WAY-337): the cost of the subagent turns whose cell
-  *Files named* in that section of `stages.md` names a findings file of a round the record names,
-  each turn counted once, over the cycle's cost. It is `0.0%` only where the item reads `none` and
-  no subagent turn was given a findings file, told by the word `findings` in its name as the check
-  of process remarks tells one (WAY-294). It is `unknown`, with the reason, where the item is
-  missing, doubled or names a round otherwise than by its findings file, where `stages.md` has no
-  column *Files named* (an earlier form of the section), where `stages.md` is of the older form,
-  whose table of tokens by model gives no turns (the number of fix rounds is still read from the
-  record's item, as for the newer form), where a cell of it is not a list of files of `reports/`,
-  where the rows of one turn disagree in their stage or their files, where a subagent turn's cell
-  reads `unknown`, since that turn may serve a round, where a findings file the record names is
-  named by fewer than two subagent turns, the fix and the review of that fix, or where a turn was
-  given a findings file the record does not name: a wrong figure is worse than `unknown`. The cost
-  is still given.
+- *Fix rounds*: the number of rounds the record's item `Review rounds` names, `0` where it
+  reads `none`. A fix round is the fix of a review's findings, the fix of a red gate on the
+  author's machine or of a red CI, the fix of a spec whose review failed or a correction after the
+  human's remarks, each with its review. The item holds one sub-item for each round, opening with
+  the word `findings` and, between backticks, the path in `reports/` of the file that the fix and
+  its review are given, which for a correction is the file of the human's remarks
+  (`task-cycle/record_template.md`); the sub-item of the round of a spec's review opens with the
+  word `spec` and the path of the spec's findings file (WAY-337). A sub-item of a review that
+  passed with no fix opens with the word `review` and holds the path of its report and the result
+  `PASS`: it is no fix round, and it is not counted (WAY-337);
+- the two shares of the cost spent in fix rounds (WAY-337), in fixes after a review and in
+  corrections after the human's remarks: the cost of the subagent turns that serve a round the
+  record names, each turn counted once, over the cycle's cost. A turn serves a round (WAY-438)
+  where its cell *Files named* in that section of `stages.md` names a findings file of the round,
+  which is the file its sub-item opens with or a findings file that only the sub-item's text names,
+  or the file of the human's remarks that its sub-item opens with. Where fewer than two turns
+  point to a round, a turn also serves it whose handoff, a file of `reports/` with `handoff` in
+  its name that the cell names, names a file of the round with `findings` in its name or the file
+  of the human's remarks that its sub-item opens with; a file of another name that the sub-item
+  opens with counts in no handoff. Where exactly one turn then points to the round, also each
+  later turn whose cell names a report that the sub-item's text gives and no findings file and no
+  remarks of the human. A handoff that cannot be read in the copy names no file, and the reason of
+  a round that lacks a turn says that it could not be read. The second share holds the turns of
+  the rounds whose sub-item opens with `reports/correction-<n>-remarks.md`, a turn that serves
+  rounds of both kinds included; the first holds every other turn of a round, so the two split the
+  cost of the fix rounds. A share is `0.0%` only where the record says that the cycle had no round
+  of its kind. The first share alone is `unknown` where the record names a round that does not
+  open with such a file and every turn of those rounds also serves a correction, and so is counted
+  in the second. Both are `unknown`, with the reason, where the item is missing, doubled or holds
+  a sub-item in none of these forms, where `stages.md` has no column *Files named* (an
+  earlier form of the section), where `stages.md` is of the older form, whose table of tokens by
+  model gives no turns (the number of fix rounds is still read from the record's item, as for the
+  newer form), where a cell of it is not a list of files of `reports/`, where the rows of one turn
+  disagree in their stage or their files, where a subagent turn's cell reads `unknown`, since that
+  turn may serve a round, where a round the record names is served by fewer than two subagent
+  turns, the fix and the review of that fix, or where a turn was given a findings file the record
+  does not name: a wrong figure is worse than `unknown`. The share after the human's remarks alone
+  is `unknown` where the copy holds a file `reports/correction-<n>-remarks.md` that no sub-item of
+  a round opens with, unless the item *Corrections after the request opened* gives the correction
+  as `target-branch · none` alone. The cost is still given;
+- whether that cost is incomplete (WAY-337): the copy holds a file
+  `reports/correction-<n>-remarks.md`, each checked apart, that no subagent turn names in its
+  cell *Files named* or in its handoff file, a correction given as `target-branch · none` alone
+  not counting. The amount then reads `<amount> (incomplete)`, the value `Complete cost` of
+  *Unknown values* gives the reason with the file, and both shares are `unknown` with the same
+  reason, before any tie of turns to rounds is judged. Nothing is marked where the files the
+  turns were given are not all known: the older form, no column *Files named*, a cell that
+  reads `unknown` or cannot be read, a cell of 20 files, the most the stage report keeps of a
+  message, or a handoff file that a turn names and the copy does not give. A cycle whose cost is
+  withdrawn, because it changed the script that measures it, has no mark. An amount so marked
+  enters no median of the cost, no Q3 and neither side of a comparison before and after a fix, and
+  the column *Cycles left out, cost incomplete* beside each median cost counts the cycles left
+  out, `0` where none was (WAY-337).
 
 The process versions (WAY-339): each cycle is grouped by the version of the-way its
 *Process pin* resolves to, the full commit that `git rev-parse --disambiguate` names in the
@@ -128,7 +156,7 @@ consecutive versions between which neither of these changes:
   the two files of the script that measures the cost, and no other script
   (`git diff --quiet`; exit 1, or any other failure, counts as changed).
 
-A series of the count of remarks, in which the answers Q1 and Q2 are compared, ends wherever a
+A series of the count of remarks, in which the answer Q2 is compared, ends wherever a
 series of the cost ends, and also at either of these changes:
 
 - the register's list of classes: a date of *Added* or *Withdrawn* on or between the days of the
@@ -149,51 +177,22 @@ series that ends there.
 Each series gives, before its rows per version, an image of all its cycles and, where a fixed issue
 of the register has cycles on both sides of its fix inside the series, a comparison before and after
 that fix (WAY-339, WAY-417). The image of a series of the cost: for each repository that has cycles
-in the series, one row with its cycles, those with a known cost and the median cost of those, the
+in the series, one row with its cycles, those with a known cost that is not incomplete, the median
+cost of those and the cycles left out as incomplete, the
 repositories in the order of their keys, since no median joins the cycles of two products (WAY-339);
-of a series of the count of remarks: its cycles, Q1, the plans read and Q2. An image sets no two
+of a series of the count of remarks: its cycles, the plans read and Q2. An image sets no two
 groups against each other, so it has no Q3. The comparison gives each side, the cycles on the
 versions that lack the fix and those on the versions that hold it, as the image gives it, and Q3
 beside the side after for the cost; in a series of the cost it gives, for each issue, a pair of rows
 for each repository that has cycles on both sides of the fix inside the series, each side the
 repository's own cycles, and no pair for a repository with cycles on one side only. Then the rows
 per version: per version of a series of the cost, for each repository that has cycles on it, the
-median cost at constant prices of its cycles with a known cost, and the answer Q3 set against the
+median cost at constant prices of its cycles with a known cost that is not incomplete, the number
+left out as incomplete and the answer Q3 set against the
 same repository's row of the previous version of the series, `unknown`, with its reason in
 *Unknown values*, where that version has no cycle of the repository or a median is not known; per
-version of a series of the count of remarks, the answers Q1 and Q2. Q2 and Q3
-are `yes`, `no` or `unknown`. Q1 of a group of cycles, a version, a series or a side of a
-comparison, is the number of its cycles that answer yes, the number that answer no and the number
-that answer unknown (`yes n · no n · unknown n`), never one word taken from them (WAY-417); a cycle
-answers for itself, as follows. A cycle's own answer to Q1, a contradiction with the product's
-settlements that came out only after code was written: from two marks of the cycle's record, never
-from the words of a reviewer's remarks or from the text of an item (WAY-404, WAY-405). It is yes
-where a sub-item of *Review rounds* opens with the path of its findings file and
-`, contradiction yes`, or the
-item *Discarded attempt* opens with `reason: ` and the marker `open design choice` in backticks, or
-any of its sub-items does, where a cycle that discarded more than one attempt writes one sub-item for each
-(the markers are `open design choice`, `reserved choice` and `size`, and only the start of the item,
-or of the first line of each sub-item, is read; the sub-items are read only
-as a list: nothing stands
-beside the colon, the first line under the item is a sub-item at the indent
-of the others and no plain
-line stands at that indent or less; any other lines under the item are the details of one attempt,
-read for a second `reason: ` followed by a backtick alone, whatever word stands there; a line at
-the left margin ends the item). It is no where
-every sub-item of *Review rounds* gives its mark, `contradiction no`, or is the form of a review that
-passed with no fix or the round of a spec, which has no mark and is left out of Q1 (WAY-404), and
-*Discarded attempt* reads `none` or opens with the marker
-`reserved choice` or `size` (each of its sub-items does, where it holds
-several). Each yes stands over
-the unknown that the other item gives, but the mark of a sub-item is read only where *Review rounds*
-is held once and in its form (no sub-item in none of its forms, no findings file named twice, nothing
-beside its colon), and the marker only where *Discarded attempt* is held once. It is unknown,
-with the one reason `the sub-item of a round does not say whether there was a contradiction` for a
-round of any record, older or newer, where a sub-item of a code review's round carries no mark; with its own reason where *Discarded attempt* opens with no marker and does
-not read `none`, where its lines are no sub-items at one indent alone or text stands beside its
-colon and the whole text, which does not read `none`, holds a second `reason: ` followed by a
-backtick or opens with no marker, where it is missing or doubled, or where *Review rounds* is
-missing, doubled or in none of its forms. Q2, more than one third of the slices of the plans came
+version of a series of the count of remarks, the answer Q2. Q2 and Q3
+are `yes`, `no` or `unknown`. Q2, more than one third of the slices of the plans came
 back too large: from the item
 *Plan* (`none` on the one-author route leaves the cycle out; otherwise the figure written just
 before the word `slices`, as in `8 slices`, and where there is none or more than one, unknown) and
@@ -206,47 +205,32 @@ previous version of the same series, yes where lower, unknown where there is non
 before and after a fix, the
 median of the repository's side after against that of its side before, with the same answers.
 
-The measure versions (WAY-339, WAY-350): the same versions, in their own series, one kind of
-series for each instrument. As the series above, each opens with an image of all its cycles, which
-has no *Falls*, and has under it, for each fixed issue of the register with cycles on both sides of
-its fix, a comparison before and after it, with *Falls* beside the side after (for the mechanism
-measures, for each repository with cycles on both sides, where a cycle of either side gives a value
-of any measure; for the gate times, where runs compared stand on both sides of the total of at least
-one repository); the rows per version follow. The mechanism measures stand apart for each
+The measure versions (WAY-339): the same versions, in their own series, one kind of series for the
+mechanism measures. As the series above, each opens with an image of all its cycles, which has no
+*Falls*, and has under it, for each fixed issue of the register with cycles on both sides of its
+fix, a comparison before and after it, with *Falls* beside the side after, for each repository with
+cycles on both sides, where a cycle of either side gives a value of any measure; the rows per
+version follow. The mechanism measures stand apart for each
 repository, as the cost does, since no median joins the cycles of two products (WAY-339): their
 tables start with the repository, a comparison sets a repository's side after against its own side
 before, and in the rows per version a repository's fall is set against its own row of the previous
 version of the series, `unknown`, with its reason, where that version has no cycle of it or no
-value. The total time of the run stands once for each repository whose runs the series holds,
-named `Total time of the run (<repository>)`, the totals first, in the order of the repositories'
-keys, and then the directories, each directory keeping its one row: no median joins the runs of two
-products, which check other directories (WAY-339). A total's fall is set against the same
-repository's total, of the side before in a comparison and of the previous version of the series in
-the rows per version, `unknown`, with its reason, where that has no run compared. The count reads
-these measures and shows them with a median and a comparison for each version. The numbers lie in
-the records of cycles, and the session of the audit opens those only for what an activity of the
-cycle gave (WAY-435). A comparison of before and after made by hand cannot say that a change to the
-process worked. A series of the
-mechanism measures of `mechanism_measures.md` begins at a version whose
-`task-cycle/cycle_measures.py` differs from the previous version's, and a series of the gate times
-of `gate_times.md` at one whose `task-cycle/gate_times.py` or `gate/run_tests.py` differs, by the
-same test as the series of the cost (`git diff --quiet`; exit 1, or any failure,
-counts as changed). No other change splits them: not the price list, a date of the register's list
-of classes, a change under `task-cycle/change`, `task-cycle/plan`, `task-cycle/review` or
-`task-cycle/spec`, nor one of `task-cycle/agent-types/the-way-stage.md`,
+value. The count reads these measures and shows them with a median and a comparison for each
+version. The numbers lie in the records of cycles, and the session of the audit opens those only for
+what an activity of the cycle gave (WAY-435). A comparison of before and after made by hand cannot
+say that a change to the process worked. A series of the mechanism measures of
+`mechanism_measures.md` begins at a version whose `task-cycle/cycle_measures.py` differs from the
+previous version's, by the same test as the series of the cost (`git diff --quiet`; exit 1, or any
+failure, counts as changed). No other change splits them: not the price list, a date of the
+register's list of classes, a change under `task-cycle/change`, `task-cycle/plan`,
+`task-cycle/review` or `task-cycle/spec`, nor one of `task-cycle/agent-types/the-way-stage.md`,
 `task-cycle/cycle_stages.py` or `task-cycle/stage_transcripts.py`, and neither script splits a
-series of the cost. The section
-*Measure versions* gives, for each version of a series, each repository and each cycle-level
-measure, the number of cycles that give a value, their median (the rule of the median of the cost)
-and whether it falls against the previous version of the series, and for the gate times the total of
-the run of each repository and each directory any run of the version has: the median and *Falls*
-take only the runs that passed (exit code 0) during which no other gate run was going, and the runs
-not compared, those with another gate, with an unknown count, that failed or whose exit code is
-unknown, are counted and their median shown apart, never compared (WAY-350). A version in which no
-run passed alone, and a repository none of whose cycles on a version gives a value, have no
-comparison; such a repository, and a version no run of which gives a time, have one row, with `—`
-for the measure, and a value in *Unknown values*. The values are kept as `Decimal` and a median that
-is a half is written with its decimal.
+series of the cost. The section *Measure versions* gives, for each version of a series, each
+repository and each cycle-level measure, the number of cycles that give a value, their median (the
+rule of the median of the cost) and whether it falls against the previous version of the series. A
+repository none of whose cycles on a version gives a value has no comparison, and has one row, with
+`—` for the measure, and a value in *Unknown values*. The values are kept as `Decimal` and a median
+that is a half is written with its decimal.
 
 A value a record or a `stages.md` does not give — an earlier form, a missing, doubled or malformed
 line, a file that is no regular file, too large or not UTF-8 — is `unknown`, never zero, and the
@@ -281,37 +265,24 @@ that tool wrote as `unknown`, with the reason that the cycle changed the tool th
 its other values as they stand, under the version it ran on (WAY-339). The tools are those that
 start the series of what they measure: `task-cycle/cycle_stages.py` and the module
 `task-cycle/stage_transcripts.py` that it imports for the times, the cost and the
-share of the cost in fix rounds, read from `stages.md`; `task-cycle/cycle_measures.py` for
-`mechanism_measures.md`; `task-cycle/gate_times.py` and `gate/run_tests.py` for `gate_times.md`. The
-cycle changed a tool where its files differ between the version it ran on and the commit of the last
-copy of its record in the-way's own history (`git diff --quiet`; exit 1, or any other failure,
-counts as changed). Only a cycle of `the-way` is read so: the change of a cycle of another
-repository lies in that repository, which holds none of these tools. A copy that holds no such file
-is of an earlier form and a cycle whose version does not resolve has none to compare, so neither is
-put in doubt. The file of a changed tool is not read for the cycle, so no field of it is missing,
-and the number of fix rounds, which the record gives, stands.
+shares of the cost in fix rounds, read from `stages.md`; `task-cycle/cycle_measures.py` for
+`mechanism_measures.md`. The cycle changed a tool where its files differ between the version it
+ran on and the commit of the last copy of its record in the-way's own history (`git diff --quiet`;
+exit 1, or any other failure, counts as changed). Only a cycle of `the-way` is read so: the change
+of a cycle of another repository lies in that repository, which holds none of these tools. A copy
+that holds no such file is of an earlier form and a cycle whose version does not resolve has none
+to compare, so neither is put in doubt. The file of a changed tool is not read for the cycle, so
+no field of it is missing, and the number of fix rounds, which the record gives, stands.
 
-The two other files of a copy are read in the form their scripts write, `mechanism_measures.md` by
-`task-cycle/cycle_measures.py` (WAY-339) and `gate_times.md` by `task-cycle/gate_times.py`.
-A copy that holds neither is of an earlier cycle or of one whose script failed, and a copy
-with no `gate_times.md` may also be of a cycle whose final gate ran in CI (WAY-160), and the
-record's *Verification* says which: their values are `unknown`, with that reason, and no error. A
-`gate_times.md` of zero bytes, as a run of the gate stopped before it wrote a row leaves it, is
-read as a copy with none: the values of its runs are `unknown`, with the reason that the file is
-empty, and no error; one that holds any byte, white space alone included, is read from its table
-(WAY-416). `mechanism_measures.md` is read by the cycle-level lines it opens with, each
-by its label; a label it lacks is a missing field, and then every value of the file is `unknown`. A
+The file of a copy that the count reads for the mechanism measures, `mechanism_measures.md`, is
+read in the form its script writes, `task-cycle/cycle_measures.py` (WAY-339). A copy that lacks it
+is of an earlier cycle or of one whose script failed: its values are `unknown`, with that reason,
+and no error. Beside `cycle.md`, `stages.md` and that file the audit reads of a copy the handoffs
+of its `reports/` alone, where a round lacks a turn (WAY-438), and no `gate_times.md`, whatever it
+holds (WAY-350). `mechanism_measures.md` is read by the cycle-level lines it opens with, each by
+its label; a label it lacks is a missing field, and then every value of the file is `unknown`. A
 label written twice, a value that is not what its label gives and a value `unknown` are `unknown`
-with a reason, and the count goes on. `gate_times.md` is read from its table of runs: the table
-itself and each of its columns `Started (UTC)`, `Exit code`, `Total seconds`, `Other gate runs at
-the same time`, `Directory` and `Directory seconds` are fields, and a file lacking one gives no
-runs and is a missing field. A row of the table is a run, its consecutive rows of the same four
-first cells being the directories of that run; a row of the wrong number of cells is a run of its
-own with every value `unknown`, and a cell of the form its column does not give is `unknown` with a
-reason. At most 500 runs of a file, 50 directories of a run and 200 characters of a directory are
-read, and a row after a line that is no row of the table is not read; each says so in *Unknown
-values*. Both are under the check of WAY-344, since their reading is new, and they end the run
-with exit 1 and an `Error:` line that names the file and the field (WAY-416), as `stages.md` does.
+with a reason, and the count goes on.
 
 The register of problems is read as untrusted input, in the form `process-audit/problem_register.md`
 gives: five tables, *Classes*, *Weights*, *Costs of an occurrence*, *Issues* and *Problems*, found
@@ -364,16 +335,16 @@ rows and the problems of a cycle it names) in the register, and the cycles' valu
 the cycles' records in the history of git. The values about an issue or a version are made by the
 count from the register and from those copies, and have no list of their own. A section *Cost*, a
 table of one row per cycle with its price list's date (the series the cost belongs to), its cost in
-USD, its number of fix rounds and the share of the cost in them. A section *Mechanism measures*, a
-table of one row per cycle with its measures, and a section *Gate runs*, a table of one row per run
-of its gate times; the section *Measure versions* gives them per version. The sections *Problems by
-cycle*, *Fixed
+USD, its number of fix rounds and the two shares of the cost in them. A section *Mechanism
+measures*, a
+table of one row per cycle with its measures; the section *Measure versions* gives them per version.
+The sections *Problems by cycle*, *Fixed
 issues*, *Open issues*, *Dropped issues* and *Cost of an occurrence by issue* give the register's
 counts, and sit before *Unknown values*. On stdout it names the two files and the counts.
 
 Exit code: 0 with the result written; 1 with the result written but a repository that could not be
-read, a table of the register refused as a whole, or a field missing in a `stages.md`, a
-`mechanism_measures.md` or a `gate_times.md`, named in the
+read, a table of the register refused as a whole, or a field missing in a `stages.md` or a
+`mechanism_measures.md`, named in the
 result and in an `Error:` line on stderr, which for a table of levels of the register names the
 level it lacks or writes twice; 2 with `Error: <message>` on stderr and nothing written,
 when an argument is wrong, the locations file, the price list, the register or a key it needs is
@@ -413,7 +384,6 @@ from stage_pricing import (  # noqa: E402  the price of a stage's rows, in the d
     Prices,
 )
 from record_reading import (  # noqa: E402  the reading of a cycle's record, in the directory of this file
-    GATE_FILE,
     MEASURES_FILE,
     RECORDS,
     WRITE_1H_COLUMN,
@@ -422,6 +392,7 @@ from record_reading import (  # noqa: E402  the reading of a cycle's record, in 
     Read,
     add_cost,
     guarded_optional,
+    handoff_reader,
     has_line,
     header_fields,
     missing_line,
@@ -429,8 +400,8 @@ from record_reading import (  # noqa: E402  the reading of a cycle's record, in 
     process_pin,
     process_questions,
     read_file,
-    read_gate,
     read_measures,
+    remarks_files,
     remarks_count,
     stages_time,
     tree_entries,
@@ -693,6 +664,7 @@ def read_prices(name: str) -> Prices:
 def fill(cycle: Cycle, git: Git, commit: str, folder: bytes, own: bool, prices: Prices) -> None:
     """Read the values of a cycle from the copy its commit holds."""
     prefix = RECORDS.encode("ascii") + folder + b"/"
+    entries: dict = {}
     try:
         entries = tree_entries(git, commit)
         record, record_reason = read_file(git, entries, prefix + b"cycle.md")
@@ -701,13 +673,9 @@ def fill(cycle: Cycle, git: Git, commit: str, folder: bytes, own: bool, prices: 
         reason = f"git could not read the copy: {display(error)}"
         record = stages = None
         record_reason = stages_reason = reason
-        measures = gate = (None, reason)
+        measures = (None, reason)
     else:
-        # Each of the two optional files stands in a `try` of its own: a git failure on one leaves
-        # the files that were read.
-        measures, gate = (
-            guarded_optional(git, entries, prefix, name) for name in (MEASURES_FILE, GATE_FILE)
-        )
+        measures = guarded_optional(git, entries, prefix, MEASURES_FILE)
     record_lines = record_fenced = None
     if record is None:
         cycle.unknown += [("Process pin", record_reason), ("Remarks", record_reason)]
@@ -723,17 +691,12 @@ def fill(cycle: Cycle, git: Git, commit: str, folder: bytes, own: bool, prices: 
     process_questions(cycle, record_lines, record_fenced, record_reason)
     cycle.held = {
         name
-        for name, text in (
-            (STAGES_FILE, stages),
-            (MEASURES_FILE, measures[0]),
-            (GATE_FILE, gate[0]),
-        )
+        for name, text in ((STAGES_FILE, stages), (MEASURES_FILE, measures[0]))
         if text is not None
     }
-    # The two files after the record's own values, so that the rows of *Unknown values* of a
-    # cycle keep their order.
+    # The file after the record's own values, so that the rows of *Unknown values* of a cycle keep
+    # their order.
     read_measures(cycle, *measures)
-    read_gate(cycle, *gate)
     if stages is None:
         cycle.unknown += [(name, stages_reason) for name in STAGES_VALUES]
         return
@@ -755,7 +718,18 @@ def fill(cycle: Cycle, git: Git, commit: str, folder: bytes, own: bool, prices: 
         reason = missing_line(cycle, WAITING_LINE)
     if reason:
         cycle.unknown.append((WAITING_NAME, reason))
-    add_cost(cycle, record_lines, record_fenced, record_reason, lines, fenced, prices)
+    handoff_names = handoff_reader(git, entries, prefix)
+    add_cost(
+        cycle,
+        record_lines,
+        record_fenced,
+        record_reason,
+        lines,
+        fenced,
+        prices,
+        handoff_names,
+        remarks_files(entries, prefix),
+    )
 
 
 def read_repository(key: str, path: Path, prices: Prices) -> Read:
@@ -886,7 +860,7 @@ def main(argv: list[str] | None = None) -> int:
         for cycle in read.cycles
         for name in cycle.missing
     ]
-    # The fields of mechanism_measures.md and gate_times.md are named the same way.
+    # The fields of mechanism_measures.md are named the same way.
     lacking += [
         (read, cycle, missing_reason(name, file))
         for read in reads

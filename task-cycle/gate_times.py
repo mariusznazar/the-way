@@ -1,6 +1,5 @@
 """Runs the product's gate for the task cycle, relays its output, and appends the times of the run to
-the cycle's record (WAY-350), so that no time is copied by hand and the audit reads a file of one
-form.
+the cycle's record (WAY-350), so that no time is copied by hand and the file keeps one form.
 
 Usage, from the root of the repository:
 
@@ -26,12 +25,12 @@ that follow it up to the summary line, since the nested run's first directory th
 text. A block that holds an earlier summary line takes the first `Ran` line after the last of them.
 
 The numbers of a `Ran` line and of a summary line are ASCII digits, at most nine before a point and
-nine after it; a line with others is no such line. At most 50 directories are listed, the number the
-audit reads; a last row says how many more there are (`… <n> more directories not listed`, with `—`
-for the seconds), so that no cut is read as a time. A directory cell is cut at 200 characters, ending
-in `…`. Memory stays bounded whatever the output holds: the script keeps the first 100 lines `== `,
-the last 100 summary lines that stand after one, and the last 100 different places of lines that
-hold `== ` after text, each place once.
+nine after it; a line with others is no such line. At most 50 directories are listed; a last row says
+how many more there are (`… <n> more directories not listed`, with `—` for the seconds), so that no
+cut is read as a time. A directory cell is cut at 200 characters, ending in `…`. Memory stays
+bounded whatever the output holds: the script keeps the first 100 lines `== `, the last 100 summary
+lines that stand after one, and the last 100 different places of lines that hold `== ` after text,
+each place once.
 
 The runs at the same time: each run makes an empty file in the registry (default
 `~/.the-way/gate_runs`) named `<start ms>_running_<token>.run` and renames it on its end to
@@ -78,8 +77,8 @@ RUNNING_LIMIT_MS = 6 * HOUR_MS
 CLOCK_SLACK_MS = 60 * 1000  # clocks differ; a time this far ahead is not yet impossible
 CHUNK = 65536
 LINE_LIMIT = 1 << 20  # longer lines are cut before they are read for times, to bound memory
-MAX_DIRECTORIES = 50  # the audit lists no more directories of a run
-DIRECTORY_CAP = 200  # the audit keeps no more characters of a directory
+MAX_DIRECTORIES = 50  # bounds the rows one run adds, whatever its output holds
+DIRECTORY_CAP = 200  # a directory cell keeps no more characters, so that a row stays short
 PIECES_KEPT = 2 * MAX_DIRECTORIES  # room to drop nested runs' lines and still list the maximum
 SUMMARIES_KEPT = 100
 UNKNOWN = "unknown"

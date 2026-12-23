@@ -2,11 +2,12 @@
 
 The values of a `Cycle` read from the copy of a record that a commit holds: the record `cycle.md`
 (its *Process pin*, its process remarks and the items the questions of a process version read),
-`stages.md` (the times, the cost and the share of the fix rounds), `mechanism_measures.md` and
-`gate_times.md` (WAY-337, WAY-339, WAY-350), as `process-audit/audit_count.py` counts them; the
-classes the reading fills (`Cycle`, `GateRun`, `Read`). The git it runs to read only, the error of the
-command and the cells of a table stand in `audit_shared.py`. A record and each file of a copy are
-untrusted input (WAY-48). It is imported, never run, and runs nothing when imported. Standard
+`stages.md` (the times, the cost and the two shares of the fix rounds), the handoffs of `reports/`
+that tie a turn to its round (WAY-438) and `mechanism_measures.md` (WAY-337, WAY-339), as
+`process-audit/audit_count.py` counts them; the classes the reading fills (`Cycle` and `Read`). The
+git it runs to read only, the error of the command and the cells of a table stand in
+`audit_shared.py`. A record and each file of a copy are untrusted input (WAY-48). It is imported,
+never run, and runs nothing when imported. Standard
 library only.
 """
 
@@ -14,6 +15,7 @@ from __future__ import annotations
 
 import re
 import sys
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from decimal import Decimal
 from pathlib import Path
@@ -34,16 +36,21 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "elements" / "co
 from command_line import display  # noqa: E402
 import remarks_check  # noqa: E402  the cutting of a record's lines, shared with its check
 from record_items import (  # noqa: E402  the reading of the items of a record
-    ITEM_DISCARDED,
+    FixRound,
+    files_in,
     header_field,
+    is_findings_file,
+    is_handoff_file,
+    is_remarks_file,
     is_report_file,
     item_count_reason,
     item_texts,
     item_words,
-    read_contradiction,
     reads_none_first,
+    refresh_only_remarks,
     review_rounds,
 )
+from stage_transcripts import MAX_FILES_NAMED  # noqa: E402  the files a cell keeps at most
 
 RECORDS = "docs/task-cycles/"
 # A commit as a record writes it: 7 to 40 hexadecimal characters, a digit among them, so that an
@@ -91,13 +98,19 @@ OLDER_NEEDED = ("Input", "Cached input", "Output")
 FIELD_SECTION = f"section {SECTION_TITLE}"
 FIELD_SECTION_TABLE = f"table of the section {SECTION_TITLE}"
 FIELD_OLDER_TABLE = f"table with the first cell {MODEL_COLUMN}"
+# The values of the two shares, as *Unknown values* names them.
+REVIEW_SHARE = "Share after a review"
+REMARKS_SHARE = "Share after the human's remarks"
+# The value of *Unknown values* that says why a cost lacks a whole correction.
+COMPLETE_COST = "Complete cost"
+REVIEW_ALL_AFTER_REMARKS = (
+    "every turn of the rounds after a review also serves a correction, and is counted after the "
+    "human's remarks"
+)
 OLDER_NO_TURNS = (
     "`stages.md` is of the older form, whose table of tokens by model gives no turns, "
     "so no round is tied to the turns that served it"
 )
-# A findings file is told by the word in its name, as the check of process remarks tells it
-# (WAY-294); used only to find a turn given a findings file the record does not name.
-FINDINGS_WORD = "findings"
 # A token count longer than this is not a count of tokens: no model's input comes near it.
 TOKEN_DIGITS = 15
 # A cost at or above this many dollars is not given: a crafted count would otherwise overrun the
@@ -110,21 +123,13 @@ SLICES_WORD = re.compile(r"slices", re.I)
 # The count of slices written just before the word, as `8 slices`: a figure standing alone, no
 # letter or digit before it, so `F1a` and `F1–F4` give none. Every repetition is bounded.
 SLICES_COUNT = re.compile(r"(?<![A-Za-z0-9])([0-9]{1,6})[ \t]{1,8}slices(?![A-Za-z0-9])", re.I)
-# The two files of a cycle's record that the count reads (WAY-339), each written by its
-# script: `mechanism_measures.md` by task-cycle/cycle_measures.py, `gate_times.md` by
-# task-cycle/gate_times.py. A copy that holds neither is of an earlier cycle or of one whose script
-# failed; the causes are named in ABSENCE_CAUSES below.
+# The file of a cycle's record that the count reads for the mechanism measures (WAY-339):
+# `mechanism_measures.md`, written by task-cycle/cycle_measures.py. A copy that lacks it is
+# of an earlier cycle or of one whose script failed; the cause is named in ABSENCE_CAUSES below.
 MEASURES_FILE = "mechanism_measures.md"
-GATE_FILE = "gate_times.md"
-# The causes of a copy's lacking the file of a script. `gate_times.md` is written only by a gate
-# run on the cycle's own system, so a cycle whose final gate ran in CI may hold none (WAY-160).
 ABSENCE_CAUSES = {
     MEASURES_FILE: "an earlier cycle, or a script that failed",
-    GATE_FILE: "an earlier cycle, a final gate that ran in CI, or a script that failed",
 }
-# Why a `gate_times.md` of zero bytes gives no runs: a run of the gate stopped before it wrote a
-# row leaves such a file in the record (WAY-416).
-EMPTY_GATE_REASON = f"`{GATE_FILE}` of the copy is empty: a run stopped before it wrote a row"
 MEASURE_LABELS = (
     "Calls in all",
     "Calls of the orchestrator",
@@ -145,41 +150,9 @@ MEASURE_LABELS = (
 SHARE_LABEL = "Share of the context in calls above 200000 tokens"
 MEASURE_WHOLE = re.compile(r"[0-9]{1,15}")
 MEASURE_SHARE = re.compile(r"([0-9]{1,3}\.[0-9])%")
-GATE_COLUMNS = [
-    "Started (UTC)",
-    "Exit code",
-    "Total seconds",
-    "Other gate runs at the same time",
-    "Directory",
-    "Directory seconds",
-]
-GATE_RUN_COLUMNS = GATE_COLUMNS[:4]
-GATE_TABLE_FIELD = "table of the runs"
-GATE_STARTED = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{3}")
-GATE_CODE = re.compile(r"[0-9]{1,10}")
-GATE_TOTAL = re.compile(r"[0-9]{1,9}\.[0-9]{3}")
-GATE_OTHERS = re.compile(r"[0-9]{1,6}")
-GATE_SECONDS = re.compile(r"[0-9]{1,9}(?:\.[0-9]{1,9})?")
-# The runs and the directories of one run read from `gate_times.md`, the rest not read and said so.
-MAX_RUNS = 500
-MAX_DIRECTORIES = 50
-GATE_NONE = "—"
-DIRECTORY_SEPARATOR = " · "
 
 
 # Reading a cycle
-
-
-@dataclass
-class GateRun:
-    """A run of `gate_times.md` as numbers, for the medians of a version: the count of other gate
-    runs at the same time, the total seconds, the seconds of each directory and the exit code, each
-    None where the file gives it as unknown or in a form that is not its column's."""
-
-    others: int | None
-    total: Decimal | None
-    directories: list[tuple[str, Decimal | None]] = field(default_factory=list)
-    code: int | None = None  # the exit code of the run, None where the file gives it as unknown
 
 
 @dataclass
@@ -197,12 +170,14 @@ class Cycle:
     working: int | None = None
     waiting: int | None = None
     cost: Decimal | None = None
+    # Whether the cost lacks a whole correction: it is then only the least the cycle cost
+    # (WAY-337).
+    incomplete: bool = False
     rounds: int | None = None
-    share: Decimal | None = None
-    # The questions of the process version: Q1 as yes, no or unknown; the plan's slices, and the
-    # slices returned too large, each None where unknown; and whether the plan is left out (the
-    # one-author route).
-    contradiction: str | None = None
+    share_after_review: Decimal | None = None
+    share_after_remarks: Decimal | None = None
+    # The questions of the process version: the plan's slices, and the slices returned too large,
+    # each None where unknown; and whether the plan is left out (the one-author route).
     plan_left_out: bool = False
     planned: int | None = None
     too_large: int | None = None
@@ -213,15 +188,12 @@ class Cycle:
     # The values of `mechanism_measures.md` by label, each as the file writes it; a label not here
     # is unknown.
     measures: dict[str, str] = field(default_factory=dict)
-    # The runs of `gate_times.md`, each as the cells after the repository and the record.
-    gate_runs: list[list[str]] = field(default_factory=list)
-    # The same runs as numbers, one for each of `gate_runs`, in the same order (WAY-350).
-    gate_timed: list[GateRun] = field(default_factory=list)
-    # The fields of the two files that the copy lacks, as (file, field), for the `Error:` line.
+    # The fields of `mechanism_measures.md` that the copy lacks, as (file, field), for the
+    # `Error:` line.
     missing_in: list[tuple[str, str]] = field(default_factory=list)
-    # The files of the copy that held a text to read (`stages.md`, `mechanism_measures.md`,
-    # `gate_times.md`), an empty text included: a copy that holds no such file is of an earlier
-    # form and is not put in doubt by a change of the tool that would write it.
+    # The files of the copy that held a text to read (`stages.md` and `mechanism_measures.md`), an
+    # empty text included: a copy that holds no such file is of an earlier form and is not put in
+    # doubt by a change of the tool that would write it.
     held: set[str] = field(default_factory=set)
 
 
@@ -605,11 +577,8 @@ def process_questions(
     """Read the questions of a process version from the cycle's record; a value that cannot be
     read is `unknown` with its reason, and the record missing makes all of them unknown."""
     if lines is None or fenced is None:
-        cycle.unknown += [(ITEM_DISCARDED, reason), (ITEM_PLAN, reason), (ITEM_TOO_LARGE, reason)]
+        cycle.unknown += [(ITEM_PLAN, reason), (ITEM_TOO_LARGE, reason)]
         return
-    cycle.contradiction, why = read_contradiction(lines, fenced)
-    if why:
-        cycle.unknown.append((ITEM_DISCARDED, why))
     cycle.plan_left_out, cycle.planned, why = read_plan(lines, fenced)
     if cycle.plan_left_out:
         return
@@ -629,6 +598,20 @@ def missing_reason(name: str, file: str = "stages.md") -> str:
     return f"the file `{file}` of the copy lacks the field `{name}`"
 
 
+def unknown_shares(cycle: Cycle, reason: str) -> None:
+    cycle.unknown += [(REVIEW_SHARE, reason), (REMARKS_SHARE, reason)]
+
+
+def remarks_files(entries: dict, prefix: bytes) -> list[str]:
+    """The files of the human's remarks that the copy holds, as `reports/<name>`, sorted."""
+    names = (
+        path[len(prefix) :].decode("ascii", "replace")
+        for path in entries
+        if path.startswith(prefix)
+    )
+    return sorted(name for name in names if is_remarks_file(name))
+
+
 def add_cost(
     cycle: Cycle,
     record_lines: list[str] | None,
@@ -637,75 +620,221 @@ def add_cost(
     stages_lines: list[str],
     stages_fenced: list[bool],
     prices: Prices,
+    handoff_names: Callable[[str], frozenset[str] | None],
+    copy_remarks: list[str],
 ) -> None:
-    """The cycle's cost at the list's prices and the share of its fix rounds in it; a value that
-    cannot be given is `unknown` with its reason, never zero. A field the form of `stages.md` needs
-    and the file lacks is also put on the cycle's `missing`, for the `Error:` line (WAY-416)."""
+    """The cycle's cost at the list's prices and the two shares of its fix rounds in it; a value
+    that cannot be given is `unknown` with its reason, never zero. A field the form of `stages.md`
+    needs and the file lacks is also put on the cycle's `missing`, for the `Error:` line (WAY-416).
+    `handoff_names` gives the files of `reports/` that a handoff of the copy names, and
+    `copy_remarks` the files of the human's remarks that the copy holds. A cost that lacks a
+    whole correction is marked and gives no share, whatever the tie of turns to rounds."""
     table = stage_table(stages_lines, stages_fenced)
     if table.rows is None:
         if table.missing:
             for name in table.missing:
                 cycle.missing.append(name)
-                cycle.unknown += [
-                    ("Cost", missing_reason(name)),
-                    ("Fix rounds share", missing_reason(name)),
-                ]
+                cycle.unknown.append(("Cost", missing_reason(name)))
+                unknown_shares(cycle, missing_reason(name))
         else:
-            cycle.unknown += [("Cost", table.reason), ("Fix rounds share", table.reason)]
+            cycle.unknown.append(("Cost", table.reason))
+            unknown_shares(cycle, table.reason)
         return
     costs, reason = (priced_older if table.older else priced)(table.rows, prices)
     if costs is None:
-        cycle.unknown += [("Cost", reason), ("Fix rounds share", reason)]
+        cycle.unknown.append(("Cost", reason))
+        unknown_shares(cycle, reason)
         return
     total = sum(costs, Decimal(0))
     if total >= COST_CEILING:
-        cycle.unknown += [
-            ("Cost", "the cost is at or above the command's limit of 10^18 USD"),
-            ("Fix rounds share", "the cost is at or above the command's limit"),
-        ]
+        cycle.unknown.append(("Cost", "the cost is at or above the command's limit of 10^18 USD"))
+        unknown_shares(cycle, "the cost is at or above the command's limit")
         return
     cycle.cost = total
+    unseen = []
+    if table.named:
+        refreshed = frozenset()
+        if record_lines is not None:
+            refreshed = refresh_only_remarks(record_lines, record_fenced)
+        wanted = [path for path in copy_remarks if path not in refreshed]
+        unseen = unseen_corrections(table.rows, costs, wanted, handoff_names)
+    if unseen:
+        mark_incomplete(cycle, unseen)
+        rounds, reason = None, record_reason
+        if record_lines is not None:
+            rounds, reason = review_rounds(record_lines, record_fenced)
+        if rounds is None:
+            # The reason of the shares is the missing correction, so the number needs its own.
+            cycle.unknown.append(("Fix rounds", reason))
+        else:
+            cycle.rounds = len(rounds)
+        return
     if table.older:
-        # The table of tokens by model ties no round to the turns that served it: the share is
+        # The table of tokens by model ties no round to the turns that served it: the shares are
         # unknown, but the number of rounds stands in the record.
-        cycle.unknown.append(("Fix rounds share", OLDER_NO_TURNS))
+        unknown_shares(cycle, OLDER_NO_TURNS)
     if record_lines is None:
-        cycle.unknown.append(("Fix rounds share", record_reason))
+        unknown_shares(cycle, record_reason)
         return
-    findings, reason = review_rounds(record_lines, record_fenced)
-    if findings is None:
-        cycle.unknown.append(("Fix rounds share", reason))
+    rounds, reason = review_rounds(record_lines, record_fenced)
+    if rounds is None:
+        unknown_shares(cycle, reason)
         return
-    cycle.rounds = len(findings)
+    cycle.rounds = len(rounds)
     if table.older:
         return
-    reason = fix_rounds_share(table.rows, costs, total, table.named, findings, cycle)
-    if reason:
-        cycle.unknown.append(("Fix rounds share", reason))
+    shares, reason = fix_rounds_shares(table.rows, costs, total, table.named, rounds, handoff_names)
+    if shares is None:
+        unknown_shares(cycle, reason)
+        return
+    cycle.share_after_review, cycle.share_after_remarks = shares
+    if cycle.share_after_review is None:
+        cycle.unknown.append((REVIEW_SHARE, REVIEW_ALL_AFTER_REMARKS))
+    opened = {entry.path for entry in rounds} | refresh_only_remarks(record_lines, record_fenced)
+    unnamed = [path for path in copy_remarks if path not in opened]
+    if unnamed:
+        cycle.share_after_remarks = None
+        cycle.unknown.append(
+            (
+                REMARKS_SHARE,
+                f"the copy holds {first_of(unnamed)}, with which no sub-item of the item "
+                "`Review rounds` opens: the record of the cycle and the report of its stages "
+                "do not agree",
+            )
+        )
 
 
-def fix_rounds_share(
+def first_of(paths: list[str]) -> str:
+    """The first of `paths` in a reason, with the number of the others."""
+    more = f" and {len(paths) - 1} more" if len(paths) > 1 else ""
+    return f"`{paths[0]}`{more}"
+
+
+def mark_incomplete(cycle: Cycle, unseen: list[str]) -> None:
+    """Mark the cost as lacking the corrections of the remarks `unseen`: both shares would
+    be divided by too small an amount."""
+    reason = (
+        f"the copy holds {first_of(unseen)}, which no message and no handoff file of a "
+        "subagent turn in `stages.md` names: the cost lacks that correction"
+    )
+    cycle.incomplete = True
+    cycle.unknown.append((COMPLETE_COST, reason))
+    unknown_shares(cycle, reason)
+
+
+def unseen_corrections(
+    rows: list[StageTokens],
+    costs: list[Decimal],
+    remarks: list[str],
+    handoff_names: Callable[[str], frozenset[str] | None],
+) -> list[str]:
+    """The files of `remarks` that no subagent turn was given, by its message or by its
+    handoff file (WAY-337). None of them where the files the turns were given are not all
+    known: nobody then established that a correction is missing. A turn with as many files
+    as the stage report keeps may have been given more."""
+    if not remarks:
+        return []
+    turns, _ = subagent_turns(rows, costs)
+    if turns is None or any(files is None or len(files) >= MAX_FILES_NAMED for files, _ in turns):
+        return []
+    given = frozenset().union(*(files for files, _ in turns))
+    unseen = set(remarks) - given
+    for path in sorted(filter(is_handoff_file, given)):
+        if not unseen:
+            break
+        named = handoff_names(path)
+        if named is None:
+            return []
+        unseen.difference_update(named)
+    return sorted(unseen)
+
+
+def fix_rounds_shares(
     rows: list[StageTokens],
     costs: list[Decimal],
     total: Decimal,
     named: bool,
-    findings: list[str],
-    cycle: Cycle,
-) -> str | None:
-    """Set the share of the cost spent in the fix rounds whose findings files the record names:
-    the cost of the subagent turns given one of those files, each turn once, over the cycle's
-    cost (WAY-337). Returns the reason where it cannot be given."""
+    rounds: list[FixRound],
+    handoff_names: Callable[[str], frozenset[str]],
+) -> tuple[tuple[Decimal | None, Decimal] | None, str | None]:
+    """The shares of the cost spent in the fix rounds the record names, first after a review and
+    second after the human's remarks: the cost of the subagent turns that serve a round (WAY-438),
+    each turn once, over the cycle's cost, a turn of both kinds in the second (WAY-337). None with
+    the reason where they cannot be given. The first alone is None where the record names a round
+    after a review and each turn of such rounds is counted in the second, since `0.0%` says that
+    the cycle had no such round."""
     if not named:
-        return f"`stages.md` has no column `{FILES_COLUMN}`: an earlier form"
+        return None, f"`stages.md` has no column `{FILES_COLUMN}`: an earlier form"
     if total == 0:
-        return "the stages hold no tokens"
+        return None, "the stages hold no tokens"
+    turns, reason = subagent_turns(rows, costs)
+    if turns is None:
+        return None, reason
+    findings = frozenset().union(*(entry.findings for entry in rounds))
+    extra = {
+        path
+        for files, _ in turns
+        if files is not None
+        for path in files
+        if is_findings_file(path) and path not in findings
+    }
+    if extra:
+        return None, (
+            f"{len(extra)} findings file(s) the subagent turns were given are not named by "
+            f"the item `Review rounds`, which names {len(rounds)}: the record and "
+            "`stages.md` do not agree"
+        )
+    unread = sum(files is None for files, _ in turns)
+    if unread:
+        # Such a turn may be a fix or the review of a fix: neither `none` nor a share without it
+        # can be told.
+        return None, (
+            f"the message of {unread} subagent turn(s) could not be read, so whether they "
+            "serve a fix round is not known"
+        )
+    unread_handoffs = []
+
+    def noting(path: str) -> frozenset[str] | None:
+        named = handoff_names(path)
+        if named is None:
+            unread_handoffs.append(path)
+        return named
+
+    serving, after_remarks, pointing = tied_turns([files for files, _ in turns], rounds, noting)
+    for entry, found in zip(rounds, pointing):
+        if len(found) < 2:
+            unread_note = ""
+            if unread_handoffs:
+                unread_note = (
+                    f"; the handoff file {first_of(sorted(unread_handoffs))} could not be read"
+                )
+            return None, (
+                f"the round that opens with `{entry.path}` in the item `Review rounds` "
+                f"is tied to {len(found)} subagent turn(s), and a round has a fix and the "
+                f"review of that fix{unread_note}"
+            )
+    review, remarks = (
+        sum((turns[index][1] for index in kind), Decimal(0)) / total * 100
+        for kind in (serving - after_remarks, after_remarks)
+    )
+    reviewed = any(not is_remarks_file(entry.path) for entry in rounds)
+    if reviewed and serving <= after_remarks:
+        review = None
+    return (review, remarks), None
+
+
+def subagent_turns(
+    rows: list[StageTokens], costs: list[Decimal]
+) -> tuple[list[tuple[frozenset[str] | None, Decimal]] | None, str | None]:
+    """The turns of subagents in their order, each as the files it was given and its cost, or
+    None with the reason where the rows do not tell them."""
     turns: dict[str, tuple[frozenset[str] | None, Decimal]] = {}
     names: dict[str, str] = {}
     for row, cost in zip(rows, costs):
         if is_orchestrator_row(row.name):
             continue
         if not row.files_read:
-            return (
+            return None, (
                 f"the cell `{FILES_COLUMN}` of stage `{row.name[:TEXT_CAP]}` is not a list of "
                 "files of `reports/`"
             )
@@ -714,7 +843,7 @@ def fix_rounds_share(
             # not tell which of them the turn was given.
             files, spent = turns[row.number]
             if names[row.number] != row.name or files != row.files:
-                return (
+                return None, (
                     f"the rows of stage number {row.number[:TEXT_CAP]} disagree in their stage "
                     f"or in their cell `{FILES_COLUMN}`"
                 )
@@ -722,38 +851,134 @@ def fix_rounds_share(
         else:
             turns[row.number] = (row.files, cost)
             names[row.number] = row.name
-    given = [files for files, _ in turns.values() if files is not None]
-    unread = len(turns) - len(given)
-    extra = sorted(
-        {path for files in given for path in files if FINDINGS_WORD in path.rsplit("/", 1)[-1]}
-        - set(findings)
+    return list(turns.values()), None
+
+
+# The ties of turns to rounds (WAY-438). Each keeps at most two turns of a round or of a file,
+# since a round needs no more, so that no crafted record or stage report makes the count of each
+# round's turns grow with the product of the two.
+
+
+def tied_turns(
+    turns: list[frozenset[str]],
+    rounds: list[FixRound],
+    handoff_names: Callable[[str], frozenset[str]],
+) -> tuple[set[int], set[int], list[set[int]]]:
+    """The turns that serve a fix round, as their places in `turns`, the files each turn was
+    given; those of them that serve a correction after the human's remarks; and for each round up
+    to two of its turns."""
+    by_file: dict[str, list[int]] = {}
+    for index, files in enumerate(turns):
+        for path in files:
+            add_turn(by_file, path, index)
+    pointing = [two_turns(by_file, entry.findings) for entry in rounds]
+    findings = frozenset().union(*(entry.findings for entry in rounds))
+    remarks = frozenset().union(
+        *(entry.findings for entry in rounds if is_remarks_file(entry.path))
     )
-    if extra:
-        return (
-            f"{len(extra)} findings file(s) the subagent turns were given are not named by "
-            f"the item `Review rounds`, which names {len(findings)}: the record and "
-            "`stages.md` do not agree"
-        )
-    if unread:
-        # Such a turn may be a fix or the review of a fix: neither `none` nor a share without it
-        # can be told.
-        return (
-            f"the message of {unread} subagent turn(s) could not be read, so whether they "
-            "serve a fix round is not known"
-        )
-    for path in findings:
-        count = sum(1 for files in given if path in files)
-        if count < 2:
-            return (
-                f"the findings file `{path}` that the item `Review rounds` names is named by "
-                f"{count} subagent turn(s), and a round has a fix and the review of that fix"
-            )
-    spent = sum(
-        (cost for files, cost in turns.values() if files is not None and files & set(findings)),
-        Decimal(0),
-    )
-    cycle.share = spent / total * 100
-    return None
+    serving = {index for index, files in enumerate(turns) if not files.isdisjoint(findings)}
+    after_remarks = {index for index, files in enumerate(turns) if not files.isdisjoint(remarks)}
+    for tied, tied_after_remarks in (
+        tie_by_handoff(turns, rounds, pointing, remarks, handoff_names),
+        tie_by_report(turns, rounds, pointing),
+    ):
+        serving |= tied
+        after_remarks |= tied_after_remarks
+    return serving, after_remarks, pointing
+
+
+def add_turn(by_file: dict[str, list[int]], path: str, index: int) -> None:
+    found = by_file.setdefault(path, [])
+    if len(found) < 2 and index not in found:
+        found.append(index)
+
+
+def two_turns(by_file: dict[str, list[int]], files: frozenset[str]) -> set[int]:
+    found: set[int] = set()
+    for path in files:
+        found.update(by_file.get(path, ()))
+        if len(found) >= 2:
+            break
+    return found
+
+
+def tie_by_handoff(
+    turns: list[frozenset[str]],
+    rounds: list[FixRound],
+    pointing: list[set[int]],
+    remarks: frozenset[str],
+    handoff_names: Callable[[str], frozenset[str]],
+) -> tuple[set[int], set[int]]:
+    """The turns whose handoff names a findings file or the human's remarks of a round that fewer
+    than two turns point to, and those of them whose handoff names one of `remarks`; adds them to
+    that round's `pointing`. A round may open with another file, such as the report of the review
+    that raised its findings, whose handoff names it as the file to write: that review is no part
+    of the round. Each handoff is read once, and none where no round lacks a turn."""
+    lacking = [(entry, found) for entry, found in zip(rounds, pointing) if len(found) < 2]
+    wanted = {
+        path
+        for entry, _ in lacking
+        for path in entry.findings
+        if is_findings_file(path) or is_remarks_file(path)
+    }
+    if not wanted:
+        return set(), set()
+    given: dict[str, list[int]] = {}
+    for index, files in enumerate(turns):
+        for path in filter(is_handoff_file, files):
+            given.setdefault(path, []).append(index)
+    tied: set[int] = set()
+    tied_after_remarks: set[int] = set()
+    by_file: dict[str, list[int]] = {}
+    for handoff, indexes in given.items():
+        named = (handoff_names(handoff) or frozenset()) & wanted
+        if not named:
+            continue
+        tied.update(indexes)
+        if not named.isdisjoint(remarks):
+            tied_after_remarks.update(indexes)
+        for path in named:
+            for index in indexes[:2]:
+                add_turn(by_file, path, index)
+    for entry, found in lacking:
+        found |= two_turns(by_file, entry.findings)
+    return tied, tied_after_remarks
+
+
+def tie_by_report(
+    turns: list[frozenset[str]], rounds: list[FixRound], pointing: list[set[int]]
+) -> tuple[set[int], set[int]]:
+    """The turns that, later than the one turn of a round, name a report of that round's text and
+    no findings file and no remarks of the human, and those of them whose round is a correction
+    after the human's remarks; adds one of them to that round's `pointing`."""
+    single = [
+        (entry, found, min(found)) for entry, found in zip(rounds, pointing) if len(found) == 1
+    ]
+    earliest: dict[str, int] = {}
+    earliest_after_remarks: dict[str, int] = {}
+    for entry, _, first in single:
+        for path in entry.reports:
+            earliest[path] = min(first, earliest.get(path, first))
+            if is_remarks_file(entry.path):
+                earliest_after_remarks[path] = min(first, earliest_after_remarks.get(path, first))
+    tied: set[int] = set()
+    tied_after_remarks: set[int] = set()
+    latest: dict[str, int] = {}
+    for index, files in enumerate(turns):
+        if any(is_findings_file(path) or is_remarks_file(path) for path in files):
+            continue
+        for path in files:
+            if path in earliest:
+                latest[path] = index
+                if earliest[path] < index:
+                    tied.add(index)
+                if earliest_after_remarks.get(path, index) < index:
+                    tied_after_remarks.add(index)
+    for entry, found, first in single:
+        last = max((latest[path] for path in entry.reports if path in latest), default=first)
+        if last > first:
+            found.add(last)
+    return tied, tied_after_remarks
 
 
 def tree_entries(git: Git, commit: str) -> dict[bytes, tuple[bytes, bytes, str, str]]:
@@ -786,25 +1011,35 @@ def read_file(git: Git, entries: dict, path: bytes) -> tuple[str | None, str | N
         return None, f"`{name}` of the copy is not UTF-8"
 
 
+def handoff_reader(
+    git: Git, entries: dict, prefix: bytes
+) -> Callable[[str], frozenset[str] | None]:
+    """What gives the files of `reports/` that the handoff `path` of the copy names, or None
+    where it cannot be read, a failure of git included. Nothing it gave is kept, since a
+    crafted copy may hold any number of large handoffs (WAY-48)."""
+
+    def names(path: str) -> frozenset[str] | None:
+        try:
+            text, _ = read_file(git, entries, prefix + path.encode("ascii"))
+        except GitError, ValueError, UnicodeError:
+            return None
+        return None if text is None else files_in(text)
+
+    return names
+
+
 def read_optional(
     git: Git, entries: dict, prefix: bytes, name: str
 ) -> tuple[str | None, str | None]:
     """The text of a file of the copy that an earlier form lacks, or None with the reason: the
-    copy may be of an earlier cycle or of one whose script failed, and for `gate_times.md` of one
-    whose final gate ran in CI. A `gate_times.md` of zero bytes is given as the text "" together
-    with a reason: the copy holds the file, so a change of its tool is still told, and there is
-    nothing in it to read."""
+    copy may be of an earlier cycle or of one whose script failed."""
     path = prefix + name.encode("ascii")
     if path not in entries:
         return None, (
             f"the copy holds no `{name}`: {ABSENCE_CAUSES[name]} "
             "(the record's *Verification* says which)"
         )
-    text, reason = read_file(git, entries, path)
-    # The size git gives, not the text: a file of the byte order mark alone decodes to no text too.
-    if name == GATE_FILE and text is not None and entries[path][3] == "0":
-        return text, EMPTY_GATE_REASON
-    return text, reason
+    return read_file(git, entries, path)
 
 
 def guarded_optional(
@@ -862,205 +1097,3 @@ def read_measures(cycle: Cycle, text: str | None, reason: str | None) -> None:
             cycle.unknown.append(
                 (label, f"`{MEASURES_FILE}` gives it in a form that is not what its label gives")
             )
-
-
-def gate_value(
-    reasons: list[tuple[str, str]], column: str, value: str, pattern: re.Pattern, why: str
-) -> str:
-    """A cell of a run in `gate_times.md` as written where it has the form of its column, else
-    `unknown` with the reason kept in `reasons` under the value `Gate runs: <column>`."""
-    if pattern.fullmatch(value):
-        return value
-    reasons.append(
-        (f"Gate runs: {column}", f"`{GATE_FILE}` gives it as unknown" if value == UNKNOWN else why)
-    )
-    return UNKNOWN
-
-
-def gate_header(cycle: Cycle, lines: list[str], fenced: list[bool]) -> tuple[int, list[str]] | None:
-    """The index of the header row of the table of `gate_times.md` and its cells, or None where
-    the file lacks the table or one of its six columns: each is a missing field (WAY-416), put on
-    the cycle for the `Error:` line, and the runs are not read."""
-    header = next(
-        (
-            index
-            for index, (line, inside) in enumerate(zip(lines, fenced))
-            if not inside and line.startswith("|")
-        ),
-        None,
-    )
-    if header is None:
-        cycle.missing_in.append((GATE_FILE, GATE_TABLE_FIELD))
-        cycle.unknown.append(("Gate runs", missing_reason(GATE_TABLE_FIELD, GATE_FILE)))
-        return None
-    names = table_cells(lines[header])
-    absent = [name for name in GATE_COLUMNS if name not in names]
-    for name in absent:
-        field_name = f"column {name} of the table"
-        cycle.missing_in.append((GATE_FILE, field_name))
-        cycle.unknown.append(("Gate runs", missing_reason(field_name, GATE_FILE)))
-    if absent:
-        return None
-    return header, names
-
-
-def gate_table_runs(
-    lines: list[str],
-    fenced: list[bool],
-    header: int,
-    names: list[str],
-    reasons: list[tuple[str, str]],
-) -> list[tuple[list[str] | None, list[tuple[str, str]]]]:
-    """The runs of the table under its header row, each as its four run cells, or None for a row
-    of the wrong number of cells, and its directories as (name, seconds). The runs and the
-    directories beyond the limits, and the rows after a line that is no row of the table, are not
-    read, and the reason of each is added to `reasons`."""
-    at = {name: names.index(name) for name in GATE_COLUMNS}
-    runs: list[tuple[list[str] | None, list[tuple[str, str]]]] = []
-    last: list[str] | None = None
-    cut_directories = False
-    table_end = len(lines)
-    for index in range(header + 1, len(lines)):
-        if fenced[index] or not lines[index].startswith("|"):
-            table_end = index
-            break
-        cells = table_cells(lines[index])
-        if is_separator(cells):
-            continue
-        # A row of the wrong number of cells is a run of its own, and the limit counts it too.
-        wide = len(cells) != len(names)
-        key = None if wide else [cells[at[name]] for name in GATE_RUN_COLUMNS]
-        if wide or last is None or key != last:
-            if len(runs) >= MAX_RUNS:
-                reasons.append(
-                    (
-                        "Gate runs",
-                        f"`{GATE_FILE}` holds more than {MAX_RUNS} runs: the rest are not read",
-                    )
-                )
-                break
-            if wide:
-                reasons.append(
-                    (
-                        "Gate runs",
-                        f"a row of the table in `{GATE_FILE}` has "
-                        f"{len(cells)} cells, not {len(names)}",
-                    )
-                )
-                runs.append((None, []))
-                last = None
-                continue
-            runs.append((key, []))
-            last = key
-        directory, seconds = cells[at["Directory"]], cells[at["Directory seconds"]]
-        if directory == GATE_NONE and seconds == GATE_NONE:
-            continue
-        directories = runs[-1][1]
-        if len(directories) >= MAX_DIRECTORIES:
-            cut_directories = True
-            continue
-        directories.append((directory, seconds))
-    if any(
-        not fenced[index] and lines[index].startswith("|") for index in range(table_end, len(lines))
-    ):
-        reasons.append(
-            (
-                "Gate runs",
-                f"`{GATE_FILE}` holds a row after a line that is not a row of "
-                "the table: the rows after it are not read",
-            )
-        )
-    if cut_directories:
-        reasons.append(
-            (
-                "Gate runs: Directories",
-                f"a run in `{GATE_FILE}` lists more than "
-                f"{MAX_DIRECTORIES} directories: the rest are "
-                "not listed",
-            )
-        )
-    return runs
-
-
-def add_gate_run(
-    cycle: Cycle,
-    key: list[str] | None,
-    directories: list[tuple[str, str]],
-    reasons: list[tuple[str, str]],
-) -> None:
-    """Add one run of the table to the cycle, as the cells of the table of runs and as the numbers
-    for the medians of a version (WAY-350). A cell of the wrong form is `unknown`, with its reason
-    added to `reasons`; a row of the wrong number of cells (`key` None) gives a run with every
-    value unknown."""
-    if key is None:
-        cycle.gate_runs.append([UNKNOWN] * 5)
-        cycle.gate_timed.append(GateRun(None, None))
-        return
-    started, code, total, others = [
-        gate_value(reasons, column, value, pattern, why)
-        for column, value, pattern, why in zip(
-            GATE_RUN_COLUMNS,
-            key,
-            (GATE_STARTED, GATE_CODE, GATE_TOTAL, GATE_OTHERS),
-            (
-                "a start is not written YYYY-MM-DD HH:MM:SS.mmm",
-                "an exit code is not a whole number",
-                "a total is not written as seconds to three decimals",
-                "a count of other gate runs is not a whole number",
-            ),
-        )
-    ]
-    listed = []
-    # The numbers of the run: a directory written twice in it counts once, at its first time.
-    timed = GateRun(
-        None if others == UNKNOWN else int(others),
-        None if total == UNKNOWN else Decimal(total),
-        code=None if code == UNKNOWN else int(code),
-    )
-    named: set[str] = set()
-    for name, seconds in directories:
-        seconds = gate_value(
-            reasons,
-            "Directory seconds",
-            seconds,
-            GATE_SECONDS,
-            "the seconds of a directory are not a number",
-        )
-        listed.append(f"{name[:TEXT_CAP]} " + (seconds if seconds == UNKNOWN else seconds + " s"))
-        if name[:TEXT_CAP] in named:
-            reasons.append(
-                (
-                    "Gate runs: Directories",
-                    f"a run in `{GATE_FILE}` lists a directory twice: only its first "
-                    "time is counted in the medians",
-                )
-            )
-            continue
-        named.add(name[:TEXT_CAP])
-        timed.directories.append(
-            (name[:TEXT_CAP], None if seconds == UNKNOWN else Decimal(seconds))
-        )
-    cycle.gate_runs.append(
-        [started, code, total, others, DIRECTORY_SEPARATOR.join(listed) or GATE_NONE]
-    )
-    cycle.gate_timed.append(timed)
-
-
-def read_gate(cycle: Cycle, text: str | None, reason: str | None) -> None:
-    """Read the runs of `gate_times.md` from its table. A `reason` says why there is nothing to
-    read: the copy holds no such file, it cannot be read, or it is empty, and no field is missing
-    then. A table lacking one of its six columns, or lacking the table, is a missing field, and the
-    runs are not read; a row of the wrong number of cells is a run of its own with unknown values;
-    the runs and the directories beyond the limits are not read, and the reason is given."""
-    if reason is not None:
-        cycle.unknown.append(("Gate runs", reason))
-        return
-    lines = remarks_check.split_lines(text)
-    fenced = remarks_check.fenced_flags(lines)
-    found = gate_header(cycle, lines, fenced)
-    if found is None:
-        return
-    reasons: list[tuple[str, str]] = []
-    for key, directories in gate_table_runs(lines, fenced, *found, reasons):
-        add_gate_run(cycle, key, directories, reasons)
-    cycle.unknown.extend(dict.fromkeys(reasons))

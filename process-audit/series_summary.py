@@ -1,33 +1,29 @@
 """The figures of a group of cycles, and the image of a series of them.
 
 The figures that depend on the cycles of a group alone, as `process-audit/version_analysis.py` and
-the image of a series both need them (WAY-339, WAY-350, WAY-417): the median (`median_of`,
-`median_text`, `money`), the values of a mechanism measure over a group (`measure_values`, each the
-number `measure_number` gives), the times of the runs of the gate (`gate_groups`, `gate_values`),
-Q1 as the numbers of the cycles that answer each way (`q1_text`) and Q2 as the sums of the slices
-of the plans (`plan_sums`). The image of a series is
-made of those figures over all the cycles of the series, as the cells of its table: `cost_image`,
-`count_image`, `mechanism_image` and `gate_image`, each taking the list of cycles of one series of
-its kind. An image sets no two groups against each other, so it carries no answer Q3 and no fall.
-The image of a series of the cost has a row for each repository that has cycles in the series, and
-that of the mechanism measures a row for each such repository and each measure, the repositories in
-the order of their keys (`by_repository`), since no median joins the cycles of two products
-(WAY-339); the image of a series of the gate times has the measure "Total time of the run" once for
-each repository whose runs the series holds, named with its key (`total_measure`), before the
-directories, for the same reason. The cycles it reads are those of `record_reading.py`; it reads no
-file and runs no command. It is imported, never run, and runs nothing when imported. Standard
-library only.
+the image of a series both need them (WAY-339, WAY-417): the median (`median_of`, `median_text`,
+`money`), the values of a mechanism measure over a group (`measure_values`, each the number
+`measure_number` gives) and Q2 as the sums of the slices of the plans (`plan_sums`). The image of a
+series is made of those figures
+over all the cycles of the series, as the cells of its table: `cost_image`, `count_image` and
+`mechanism_image`, each taking the list of cycles of one series of its kind. An image sets no two
+groups against each other, so it carries no answer Q3 and no fall. The image of a series of the
+cost has a row for each repository that has cycles in the series, and that of the mechanism
+measures a row for each such repository and each measure, the repositories in the order of their
+keys (`by_repository`), since no median joins the cycles of two products (WAY-339). The cycles it
+reads are those of `record_reading.py`; it reads no file and runs no command. It is imported, never
+run, and runs nothing when imported. Standard library only. A cost that is incomplete enters no
+median of the cost, and each row of the cost gives the number of cycles left out beside its median
+(WAY-337).
 
 The comparison before and after a fix is made of the same figures for two groups of cycles, those on
 the versions that lack a fix and those on the versions that hold it, both of one series (WAY-339,
-WAY-417): `cost_comparison`, `count_comparison`, `mechanism_comparison` and `gate_comparison`, each
-taking the issue, its fix and the two lists of cycles, and giving the rows of a pair for each issue
-or each measure, with the answer Q3 or the fall where the kind has one, and the unknown answers with
-their reasons; the comparisons of the cost and of the mechanism measures give the pairs for each
-repository with cycles on both sides, set against that repository's own side before, and none for
-one with cycles on one side only; the comparison of the gate times gives the total of each
-repository that has a run on either side, its fall set against the same repository's total of the
-side before. Which cycles stand on which side is no business of this module:
+WAY-417): `cost_comparison`, `count_comparison` and `mechanism_comparison`, each taking the issue,
+its fix and the two lists of cycles, and giving the rows of a pair for each issue or each measure,
+with the answer Q3 or the fall where the kind has one, and the unknown answers with their reasons;
+the comparisons of the cost and of the mechanism measures give the pairs for each repository with
+cycles on both sides, set against that repository's own side before, and none for one with cycles
+on one side only. Which cycles stand on which side is no business of this module:
 `version_analysis.py` decides it from the history of git.
 """
 
@@ -40,15 +36,6 @@ from record_reading import MEASURE_LABELS, SHARE_LABEL, Cycle
 from stage_pricing import UNKNOWN
 
 MONEY = Decimal("0.000001")
-# The measures of a gate time are the total of the run, once for each repository whose runs are
-# held, and each directory the runs printed (WAY-339, WAY-350).
-TOTAL_MEASURE = "Total time of the run"
-DIRECTORY_MEASURE = "Directory: "
-
-
-def total_measure(repository: str) -> str:
-    """The label of the total time of the run of one repository: `Total time of the run (<key>)`."""
-    return f"{TOTAL_MEASURE} ({repository})"
 
 
 def median_of(costs: list[Decimal]) -> Decimal | None:
@@ -84,51 +71,6 @@ def measure_values(cycles: list[Cycle], label: str) -> list[Decimal]:
     return [
         measure_number(label, cycle.measures[label]) for cycle in cycles if label in cycle.measures
     ]
-
-
-GateTimes = dict[str, tuple[list[Decimal], list[Decimal]]]
-
-
-def gate_groups(cycles: list[Cycle]) -> tuple[GateTimes, GateTimes]:
-    """The times of the runs of a group of cycles as (totals, directories): the totals by the key of
-    each repository that has a run in the group, and the directories by their measure, each with
-    the values of the runs that passed with no other gate and apart those of the runs not
-    compared: with another gate, with an unknown count, that failed or whose exit code is unknown;
-    a run that does not give the time adds to neither (WAY-350). A repository whose runs give no
-    total still has its total, with no value."""
-    totals: GateTimes = {}
-    directories: GateTimes = {}
-    for cycle in cycles:
-        for run in cycle.gate_timed:
-            side = 0 if run.others == 0 and run.code == 0 else 1
-            lists = totals.setdefault(cycle.repository, ([], []))
-            if run.total is not None:
-                lists[side].append(run.total)
-            for name, seconds in run.directories:
-                lists = directories.setdefault(DIRECTORY_MEASURE + name, ([], []))
-                if seconds is not None:
-                    lists[side].append(seconds)
-    return totals, directories
-
-
-def gate_values(cycles: list[Cycle]) -> GateTimes:
-    """The times of the runs of a group of cycles, by measure: the total of each repository that
-    has a run in the group first, in the order of the keys, and then each directory that any run
-    has, by name. The total of the run stands apart for each repository, since runs of two
-    products check other directories and no median joins them (WAY-339); each measure holds the
-    values `gate_groups` gives."""
-    totals, directories = gate_groups(cycles)
-    found = {total_measure(key): totals[key] for key in sorted(totals)}
-    return found | {name: directories[name] for name in sorted(directories)}
-
-
-def q1_text(cycles: list[Cycle]) -> str:
-    """Q1 of a group of cycles: the number of its cycles whose own answer is `yes`, the number
-    whose answer is `no` and the number whose answer is unknown, never one word taken from them
-    (WAY-417)."""
-    yes = sum(1 for cycle in cycles if cycle.contradiction == "yes")
-    no = sum(1 for cycle in cycles if cycle.contradiction == "no")
-    return f"yes {yes} · no {no} · unknown {len(cycles) - yes - no}"
 
 
 @dataclass
@@ -185,31 +127,37 @@ def by_repository(cycles: list[Cycle]) -> dict[str, list[Cycle]]:
     return dict(sorted(found.items()))
 
 
-def known_costs(cycles: list[Cycle]) -> list[Decimal]:
-    """The costs of the cycles that have one."""
-    return [cycle.cost for cycle in cycles if cycle.cost is not None]
+def whole_costs(cycles: list[Cycle]) -> list[Decimal]:
+    """The costs that enter a median: each that is known and not incomplete (WAY-337, WAY-417)."""
+    return [cycle.cost for cycle in cycles if cycle.cost is not None and not cycle.incomplete]
+
+
+def left_out(cycles: list[Cycle]) -> int:
+    """The number of the cycles whose cost a median leaves out as incomplete."""
+    return sum(cycle.incomplete for cycle in cycles)
 
 
 def cost_image(cycles: list[Cycle]) -> list[list[str]]:
     """The image of a series of the cost: for each repository that has cycles in it, its key, its
-    cycles, those with a known cost, and the median cost of those, the rows in the order of the
-    keys. The cost of two repositories is never joined into one median (WAY-339)."""
+    cycles, those with a known cost that is not incomplete, the median cost of those and the number
+    of cycles it leaves out as incomplete, the rows in the order of the keys. The cost of two
+    repositories is never joined into one median (WAY-339)."""
     rows = []
     for key, mine in by_repository(cycles).items():
-        costs = known_costs(mine)
-        rows.append([key, str(len(mine)), str(len(costs)), money(median_of(costs))])
+        costs = whole_costs(mine)
+        median = money(median_of(costs))
+        rows.append([key, str(len(mine)), str(len(costs)), median, str(left_out(mine))])
     return rows
 
 
 def count_image(cycles: list[Cycle]) -> list[list[str]]:
-    """The image of a series of the count of remarks: its cycles, Q1 as the numbers of the cycles
-    that answer each way, *Plans read*, the sums of the slices planned and returned too large over
-    the plans that are read, and the answer Q2 those sums give. One row."""
+    """The image of a series of the count of remarks: its cycles, *Plans read*, the sums of the
+    slices planned and returned too large over the plans that are read, and the answer Q2 those
+    sums give. One row."""
     sums = plan_sums(cycles)
     return [
         [
             str(len(cycles)),
-            q1_text(cycles),
             sums.plans_read,
             str(sums.planned),
             str(sums.too_large),
@@ -230,23 +178,6 @@ def mechanism_image(cycles: list[Cycle]) -> list[list[str]]:
             median = median_text(median_of(values), "%" if label == SHARE_LABEL else "")
             rows.append([key, label, str(len(values)), median])
     return rows
-
-
-def gate_image(cycles: list[Cycle]) -> list[list[str]]:
-    """The image of a series of the gate times: for the total of each repository that has a run and
-    for each directory any run has, the runs compared (passed with no other gate beside them) with
-    their number and median, and the runs not compared with their number and median, apart
-    (WAY-339, WAY-350)."""
-    return [
-        [
-            name,
-            str(len(compared)),
-            median_text(median_of(compared)),
-            str(len(apart)),
-            median_text(median_of(apart)),
-        ]
-        for name, (compared, apart) in gate_values(cycles).items()
-    ]
 
 
 # The comparison before and after a fix: the rows of a pair for each issue, or each measure of it,
@@ -305,7 +236,7 @@ def cost_comparison(name: str, fix: str, before: list[Cycle], after: list[Cycle]
     result = Comparison()
     for key in sorted(sides[0].keys() & sides[1].keys()):
         cycles = [side[key] for side in sides]
-        medians = [median_of(known_costs(each)) for each in cycles]
+        medians = [median_of(whole_costs(each)) for each in cycles]
         answer, why = falls_between(medians[0], medians[1], "the cost")
         if why:
             value = f"cost falls after the fix of issue `{name}`, repository {key}"
@@ -317,8 +248,8 @@ def cost_comparison(name: str, fix: str, before: list[Cycle], after: list[Cycle]
 
 def count_comparison(name: str, fix: str, before: list[Cycle], after: list[Cycle]) -> Comparison:
     """The comparison of the count of remarks for a fix: the pair of rows of the issue, where
-    cycles stand on both sides, each side as the image of a series of the count gives it, Q1 as the
-    numbers of its cycles and the sums of Q2. It has no answer of its own, only the two sides."""
+    cycles stand on both sides, each side as the image of a series of the count gives it, with the
+    sums of Q2. It has no answer of its own, only the two sides."""
     if not before or not after:
         return Comparison()
     return Comparison(
@@ -355,47 +286,4 @@ def mechanism_comparison(
                 for each, median in zip(values, medians)
             ]
             result.rows += [[key, *row] for row in side_rows(name, fix, [label], cells, answer)]
-    return result
-
-
-def gate_comparison(name: str, fix: str, before: list[Cycle], after: list[Cycle]) -> Comparison:
-    """The comparison of the gate times for a fix: where runs compared stand on both sides of the
-    total of at least one repository, for the total of each repository that has a run on either
-    side, in the order of the keys, and then each directory that any run of either side has, the
-    pair of rows of the issue with the runs compared and not compared of each side, as the image of
-    a series of the gate times gives them, and the fall beside the side after: `yes` where the
-    median of its runs compared is lower. The fall of a repository's total is set against the same
-    repository's total of the side before, `unknown` where that side has no run compared
-    (WAY-339, WAY-350)."""
-    sides = [gate_groups(before), gate_groups(after)]
-    totals, directories = [[side[kind] for side in sides] for kind in (0, 1)]
-    both = totals[0].keys() & totals[1].keys()
-    if not any(totals[0][key][0] and totals[1][key][0] for key in both):
-        return Comparison()
-    result = Comparison()
-    shown = [
-        (total_measure(key), [side.get(key, ([], [])) for side in totals])
-        for key in sorted(totals[0].keys() | totals[1].keys())
-    ]
-    shown += [
-        (measure, [side.get(measure, ([], [])) for side in directories])
-        for measure in sorted(directories[0].keys() | directories[1].keys())
-    ]
-    for measure, runs in shown:
-        medians = [median_of(compared) for compared, _ in runs]
-        answer, why = falls_between(medians[0], medians[1], "the runs compared")
-        if why:
-            result.unknown.append(
-                (f"Gate time falls after the fix of issue `{name}`: {measure}", why)
-            )
-        cells = [
-            [
-                str(len(compared)),
-                median_text(median_of(compared)),
-                str(len(apart)),
-                median_text(median_of(apart)),
-            ]
-            for compared, apart in runs
-        ]
-        result.rows += side_rows(name, fix, [measure], cells, answer)
     return result

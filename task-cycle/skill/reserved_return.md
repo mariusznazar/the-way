@@ -32,8 +32,8 @@ finding stands, and the review of the fix judges it.
 Discard the attempt as "Design and execution choice" gives for an open design choice (WAY-135), its
 foundation entries and the slices already made with it: the report kept, its last commit and files
 recorded, the task branch reset to the recorded base — to the commit that moved the pin where step 2
-moved it. Record the discard under *Discarded attempt* with the reason `reserved choice`, as
-`task-cycle/record_template.md` gives it (WAY-405), and the choice under *Reserved choice*, and do not
+moved it. Record the discard and its reason, the reserved choice, under *Discarded attempt* as
+`task-cycle/record_template.md` gives it, and the choice under *Reserved choice*, and do not
 continue at step 6.
 
 A choice you find at step 4 has no agent report and leaves nothing to discard: the record holds it

@@ -4,21 +4,18 @@ The version of the-way each cycle ran on and the series the versions are cut int
 WAY-350): whether the checkout of the-way holds a commit (`Ancestry`), the register's problems
 counted against the cycles (`analyse`), the versions, their series and the boundaries between them,
 the row of each version in its series (`process_versions`, `measure_versions`) and the values of a
-cycle that changed the tool that wrote them (`note_changed_tools`), as `process-audit/audit_count.py`
-counts them. The row of a version holds its medians, its answer Q1 as the numbers of its cycles that
-answer yes, no and unknown, its answer Q2 from the sums of its slices and its answer Q3 or its fall
-against the previous version of its series; in a series of the cost and in one of the mechanism
-measures the rows of a version stand for each repository that has cycles on it, its Q3 or its fall
-set against the same repository's row of the previous version, and in a series of the gate times the
-measure "Total time of the run" stands once for each repository whose runs the version holds, its
-fall set against the same repository's total of the previous version (WAY-339). Each series holds
-besides the image of all its cycles,
-which `process-audit/series_summary.py` makes (WAY-417), and the comparison before and after each
-fixed issue of the register, between the cycles on the versions that lack its fix and those on the
-versions that hold it, which `Ancestry.holds` decides and never a date (WAY-339). It holds the paths of the scripts whose
-change starts a series. The cycles it reads are those of `record_reading.py` and the register that
-of `problem_register.py`; no file outside the product is read here, and git runs only to read. It is
-imported, never run, and runs nothing when imported. Standard library only.
+cycle that changed the tool that wrote them (`note_changed_tools`), as
+`process-audit/audit_count.py` counts them. The row of a version holds its medians, its answer Q2
+from the sums of its slices and its answer Q3 or its fall against the previous version of its
+series; in a series of the cost and in one of the mechanism measures the rows of a version stand for
+each repository that has cycles on it, its Q3 or its fall set against the same repository's row of
+the previous version (WAY-339). Each series holds besides the image of all its cycles, which
+`process-audit/series_summary.py` makes (WAY-417), and the comparison before and after each fixed
+issue of the register, between the cycles on the versions that lack its fix and those on the
+versions that hold it, which `Ancestry.holds` decides and never a date (WAY-339). It holds the paths
+of the scripts whose change starts a series. The cycles it reads are those of `record_reading.py`
+and the register that of `problem_register.py`; no file outside the product is read here, and git
+runs only to read. It is imported, never run, and runs nothing when imported. Standard library only.
 """
 
 from __future__ import annotations
@@ -45,10 +42,11 @@ from problem_register import (
 )
 from audit_shared import THE_WAY, Git, GitError
 from record_reading import (
-    ABSENCE_CAUSES,
-    GATE_FILE,
+    COMPLETE_COST,
     MEASURE_LABELS,
     MEASURES_FILE,
+    REMARKS_SHARE,
+    REVIEW_SHARE,
     SHARE_LABEL,
     Cycle,
     Read,
@@ -60,10 +58,7 @@ from series_summary import (
     cost_image,
     count_comparison,
     count_image,
-    gate_comparison,
-    gate_image,
-    gate_values,
-    known_costs,
+    left_out,
     mechanism_comparison,
     mechanism_image,
     measure_values,
@@ -71,7 +66,7 @@ from series_summary import (
     median_text,
     money,
     plan_sums,
-    q1_text,
+    whole_costs,
 )
 from stage_pricing import TEXT_CAP, UNKNOWN, Prices
 
@@ -104,26 +99,19 @@ ROW_NUMBER = re.compile(r"^row [0-9]+ of ")
 ISSUE_VALUE = re.compile(r"^(the fix|waiting) of issue `.*`$")
 FIX_ISSUE = re.compile(r" after the fix of issue `[^`]*`")
 VERSION_SUFFIX = re.compile(r"\bversion \S+$")
-# The instruments that start a series of the measures they give (WAY-339): a change of the one
-# starts a series of the mechanism measures, a change of one of the gate's scripts a series of the
-# gate times, and nothing else does. The test runner of the gate is one of them: its output gives
-# the time of each directory. The measures of a gate time are the total and each directory (WAY-350).
+# The script whose change starts a series of the mechanism measures, and nothing else does (WAY-339).
 MEASURES_SCRIPT = "task-cycle/cycle_measures.py"
-GATE_SCRIPT = "task-cycle/gate_times.py"
-GATE_TEST_RUNNER = "gate/run_tests.py"
-GATE_SCRIPTS = (GATE_SCRIPT, GATE_TEST_RUNNER)
-# The three groups of tools that write the files of a cycle's copy, each as the file and the paths
-# of the tools that wrote it: the paths are those that start the series of what they measure
-# (COST_SCRIPTS, MEASURES_SCRIPT and GATE_SCRIPTS above), not a second list. A cycle of the-way
-# whose own change changes one of them gives the values of that file as unknown (WAY-339).
+# The two groups of tools that write the files of a cycle's copy, each as the file and the paths of
+# the tools that wrote it: the paths are those that start the series of what they measure
+# (COST_SCRIPTS and MEASURES_SCRIPT above), not a second list. A cycle of the-way whose own change
+# changes one of them gives the values of that file as unknown (WAY-339).
 STAGES_FILE = "stages.md"
 WORKING_NAME = "Working time without waiting for tools"
 WAITING_NAME = "Waiting for tools"
-STAGES_VALUES = (WORKING_NAME, WAITING_NAME, "Cost", "Fix rounds share")
+STAGES_VALUES = (WORKING_NAME, WAITING_NAME, "Cost", REVIEW_SHARE, REMARKS_SHARE)
 TOOL_GROUPS = (
     (STAGES_FILE, COST_SCRIPTS),
     (MEASURES_FILE, (MEASURES_SCRIPT,)),
-    (GATE_FILE, GATE_SCRIPTS),
 )
 
 
@@ -616,8 +604,8 @@ class Series:
 @dataclass
 class Versions:
     # The two kinds of series of the process versions (WAY-339): the series of the cost, the
-    # median cost and Q3 are compared in; and the series of the count of remarks, Q1 and Q2 are
-    # compared in, which ends wherever a series of the cost ends and at more changes.
+    # median cost and Q3 are compared in; and the series of the count of remarks, Q2 is compared
+    # in, which ends wherever a series of the cost ends and at more changes.
     cost: list[Series] = field(default_factory=list)
     count: list[Series] = field(default_factory=list)
     no_version: list[Cycle] = field(default_factory=list)
@@ -625,7 +613,7 @@ class Versions:
     # Every version, in the order of their dates: the series of the measures are made of them.
     ordered: list[Version] = field(default_factory=list)
     # Each fixed issue of the register with its fix commit, in the order of the register: the
-    # series of the four kinds are compared before and after each (WAY-339).
+    # series of the three kinds are compared before and after each (WAY-339).
     fixes: list[tuple[str, str]] = field(default_factory=list)
 
 
@@ -665,19 +653,18 @@ def withdraw_values(cycle: Cycle, file: str, reason: str) -> None:
     read for this cycle. The number of fix rounds stands, since the record gives it, not the
     script."""
     if file == STAGES_FILE:
-        cycle.working = cycle.waiting = cycle.cost = cycle.share = None
+        cycle.working = cycle.waiting = cycle.cost = None
+        cycle.share_after_review = cycle.share_after_remarks = None
+        # There is no amount left to mark as incomplete.
+        cycle.incomplete = False
+        cycle.unknown = [pair for pair in cycle.unknown if pair[0] != COMPLETE_COST]
         names = STAGES_VALUES
         cycle.missing = []
-    elif file == MEASURES_FILE:
+    else:
         cycle.measures = {}
         names = ("Mechanism measures",)
         cycle.unknown = [pair for pair in cycle.unknown if pair[0] not in MEASURE_LABELS]
         cycle.missing_in = [pair for pair in cycle.missing_in if pair[0] != MEASURES_FILE]
-    else:
-        cycle.gate_runs, cycle.gate_timed = [], []
-        names = ("Gate runs",)
-        cycle.unknown = [pair for pair in cycle.unknown if not pair[0].startswith("Gate runs")]
-        cycle.missing_in = [pair for pair in cycle.missing_in if pair[0] != GATE_FILE]
     cycle.unknown = [pair for pair in cycle.unknown if pair[0] not in names]
     cycle.unknown += [(name, reason) for name in names]
 
@@ -768,16 +755,14 @@ def instrument_series(
 
 @dataclass
 class MeasureVersions:
-    """The series of the mechanism measures and of the gate times, each with its rows, and the
-    answers of *Falls* that are unknown as (repository, record, value, why)."""
+    """The series of the mechanism measures, each with its rows, and the answers of *Falls* that are
+    unknown as (repository, record, value, why)."""
 
     mechanism: list[Series] = field(default_factory=list)
-    gate: list[Series] = field(default_factory=list)
     unknown: list[tuple[str, str, str, str]] = field(default_factory=list)
 
 
-# The measure cell of the one row that stands where there is no value: for a repository on a version
-# in a series of the mechanism measures, for a version in a series of the gate times.
+# The measure cell of the one row that stands where a repository on a version has no value.
 NO_MEASURE = "—"
 
 
@@ -883,61 +868,6 @@ def repository_measure_rows(
     return medians
 
 
-def gate_rows(block: Series, unknown: list[tuple[str, str, str, str]]) -> None:
-    """The rows of a series of the gate times: for each version and each measure, the median of the
-    runs that passed with no other gate and whether it falls, and the runs not compared apart,
-    never compared (WAY-350). The measures are the total of each repository whose runs the version
-    holds, in the order of the keys, and then each directory; the fall of a repository's total is
-    set against the same repository's total of the previous version, `unknown` where that version
-    has none (WAY-339). A version no run of which gives a time has one row and one line of
-    reason. The image of the series is the same over all its cycles, with no fall."""
-    block.image = gate_image(block.cycles())
-    previous: dict[str, Decimal | None] = {}
-    for index, version in enumerate(block.versions):
-        medians: dict[str, Decimal | None] = {}
-        values = gate_values(version.cycles)
-        if all(not alone and not apart for alone, apart in values.values()):
-            block.rows.append([version.commit, NO_MEASURE, "0", UNKNOWN, UNKNOWN, "0", UNKNOWN])
-            unknown.append(
-                (
-                    THE_WAY,
-                    NONE,
-                    f"Gate times of version {version.commit}",
-                    "no run of this version gives a time: its copies hold no "
-                    f"`{GATE_FILE}` ({ABSENCE_CAUSES[GATE_FILE]}; the "
-                    "record's *Verification* says which) or give none",
-                )
-            )
-            previous = {}
-            continue
-        for name, (alone, apart) in values.items():
-            median = median_of(alone)
-            medians[name] = median
-            falls = falls_answer(
-                version,
-                index == 0,
-                median,
-                previous.get(name),
-                "run",
-                " that passed with no other gate",
-                "this time",
-                unknown,
-                f"Gate time falls: {name}",
-            )
-            block.rows.append(
-                [
-                    version.commit,
-                    name,
-                    str(len(alone)),
-                    median_text(median),
-                    falls,
-                    str(len(apart)),
-                    median_text(median_of(apart)),
-                ]
-            )
-        previous = medians
-
-
 def fix_sides(
     block: Series,
     name: str,
@@ -984,17 +914,13 @@ def compare_series(
 
 
 def measure_versions(versions: Versions, ancestry: Ancestry) -> MeasureVersions:
-    """Group the versions into the series of each instrument and give the medians and the
-    comparison of each version within its own series (WAY-339, WAY-350)."""
+    """Group the versions into the series of the mechanism measures and give the medians and the
+    comparison of each version within its own series (WAY-339)."""
     result = MeasureVersions()
     result.mechanism = instrument_series(versions.ordered, ancestry, (MEASURES_SCRIPT,))
-    result.gate = instrument_series(versions.ordered, ancestry, GATE_SCRIPTS)
     for block in result.mechanism:
         mechanism_rows(block, result.unknown)
         compare_series(block, versions.fixes, ancestry, mechanism_comparison, result.unknown)
-    for block in result.gate:
-        gate_rows(block, result.unknown)
-        compare_series(block, versions.fixes, ancestry, gate_comparison, result.unknown)
     return result
 
 
@@ -1049,10 +975,9 @@ def process_versions(
 
 
 def count_rows(block: Series, unknown: list[tuple[str, str, str, str]]) -> None:
-    """The rows of a series of the count of remarks: for each version its Q1, the numbers of its
-    cycles that answer yes, no and unknown, and its answer Q2 with the reason in `unknown` where it
-    is not known; and the image of the series, the same over all its cycles. No number of the cost
-    stands in them."""
+    """The rows of a series of the count of remarks: for each version its cycles, *Plans read* and
+    its answer Q2 with the reason in `unknown` where it is not known; and the image of the series,
+    the same over all its cycles. No number of the cost stands in them."""
     block.image = count_image(block.cycles())
     for version in block.versions:
         sums = plan_sums(version.cycles)
@@ -1063,7 +988,6 @@ def count_rows(block: Series, unknown: list[tuple[str, str, str, str]]) -> None:
                 version.commit,
                 version.day,
                 str(len(version.cycles)),
-                q1_text(version.cycles),
                 sums.plans_read,
                 sums.answer,
             ]
@@ -1091,15 +1015,15 @@ def cost_falls(
 def cost_rows(block: Series, unknown: list[tuple[str, str, str, str]]) -> None:
     """The rows of a series of the cost: for each version a row for each repository that has cycles
     on it, in the order of the keys, with the median cost of the repository's cycles with a known
-    cost and Q3, whether it is lower than the same repository's on the previous version of the
-    series; and the image of the series, the median of each repository over all its cycles with no
-    Q3 (WAY-339)."""
+    cost that is not incomplete, the number left out as incomplete and Q3, whether the median is
+    lower than the same repository's on the previous version of the series; and the image of the
+    series, the median of each repository over all its cycles with no Q3 (WAY-339)."""
     block.image = cost_image(block.cycles())
     previous: dict[str, Decimal | None] | None = None
     for version in block.versions:
         medians: dict[str, Decimal | None] = {}
         for key, mine in by_repository(version.cycles).items():
-            costs = known_costs(mine)
+            costs = whole_costs(mine)
             median = medians[key] = median_of(costs)
             answer3, why3 = cost_falls(previous, key, median)
             if why3:
@@ -1113,6 +1037,7 @@ def cost_rows(block: Series, unknown: list[tuple[str, str, str, str]]) -> None:
                     str(len(mine)),
                     str(len(costs)),
                     money(median),
+                    str(left_out(mine)),
                     answer3,
                 ]
             )

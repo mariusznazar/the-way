@@ -54,7 +54,7 @@ These hold at every step.
   two kinds of series. A series of the cost, which holds the median cost and the answer Q3, begins
   at a new price list or at a change of `task-cycle/cycle_stages.py` or of the module
   `task-cycle/stage_transcripts.py` that it imports, the two files of the script that measures the
-  cost, and at no other change. A series of the count of remarks, which holds the answers Q1 and Q2,
+  cost, and at no other change. A series of the count of remarks, which holds the answer Q2,
   begins wherever a series of the cost begins, and also at a date of *Added* or *Withdrawn* in the
   register's list of classes, and at any change of the files of the-way under `task-cycle/change`,
   `task-cycle/plan`, `task-cycle/review` and `task-cycle/spec`, and of
@@ -65,15 +65,12 @@ These hold at every step.
   works only for a fix outside those files and dates, while for the cost it works widely, since its
   series begins only at a new price list or a change of the script that measures the cost. The
   mechanism measures (the numbers of how each cycle's agents use context and the prompt cache, from
-  the cycle's `mechanism_measures.md`) and the gate times (the time of each run of the product's
-  gate, from `gate_times.md`) have series of their own (WAY-350): a new series of the mechanism
-  measures begins only at a change of `task-cycle/cycle_measures.py`, and a new series of the gate
-  times only at a change of `task-cycle/gate_times.py` or of `gate/run_tests.py`, the test runner
-  whose output gives the time of each directory (WAY-339). The reason of a new series names the
+  the cycle's `mechanism_measures.md`) have series of their own: a new series of those begins only
+  at a change of `task-cycle/cycle_measures.py` (WAY-339). The reason of a new series names the
   file or files that changed. A change of the instructions of the cycle, of the reviewer or of the
-  author starts none of the mechanism measures or the gate times, and neither does a new price list.
+  author starts no series of the mechanism measures, and neither does a new price list.
   Set no number of one series beside a number of another, no number of the cost beside a number of
-  the count of remarks, no number of the measures or the gate times beside a number of the cost, and
+  the count of remarks, no number of the measures beside a number of the cost, and
   no week's count beside the week before; a version of the process is judged by the cycles that ran
   on it.
 - **No frozen earlier tasks are replayed on an old and a new version**. Where the human asks for
@@ -138,12 +135,9 @@ waiting count to. Its exit code says:
   refused as a whole, or a cycle's copy lacks a field its files need. The `Error:` lines on stderr
   and the result's sections *Repositories* and *Unknown values* name which. A copy's missing field
   gives one `Error:` line that names the repository, the cycle's folder, the file of the copy
-  (`stages.md`, `mechanism_measures.md` or `gate_times.md`) and the field it lacks; *Unknown values*
+  (`stages.md` or `mechanism_measures.md`) and the field it lacks; *Unknown values*
   names the same file and field beside the values it leaves unknown. Put it before the human at
-  step 3 as the first matter. A `gate_times.md` of zero bytes, as a run of the gate stopped before
-  it wrote a row leaves it, lacks no field: it gives no `Error:` line and does not make the exit
-  code `1`, and *Unknown values* says beside the runs of its gate that the file is empty; one that
-  holds any byte, white space alone included, and no table is a missing field;
+  step 3 as the first matter;
 - `2`: an `Error:` line on stderr and nothing written; the line names the file, key or
   argument that is missing or wrong, never a path. A register that lacks a heading, a table or a
   column the count needs, such as a register kept in an earlier form of the template, ends here with
@@ -162,13 +156,13 @@ there is no earlier note, every cycle and every comparison is new.
 
 ## 3. Put the matters before the human
 
-The count has the sections *Repositories*, *Cycles*, *Cost*, *Mechanism measures*, *Gate runs*,
+The count has the sections *Repositories*, *Cycles*, *Cost*, *Mechanism measures*,
 *Process versions*, *Measure versions*, *Problems by cycle*, *Fixed issues*, *Open issues*, *Dropped
 issues*, *Cost of an occurrence by issue* and *Unknown values*. *Mechanism measures* gives each
-cycle's values of how its agents use context and the prompt cache, and *Gate runs* each run of the
-product's gate with its times; both are read from the cycles' records. *Measure versions* gives
-their medians per version of the process and whether each falls against the version before, series
-by series. Read the newest earlier note `audit-<YYYY-MM-DD>.md`, if there is one, to see which
+cycle's values of how its agents use context and the prompt cache, read from the cycles' records.
+*Measure versions* gives their medians per version of the process and whether each falls against the
+version before, series by series.
+Read the newest earlier note `audit-<YYYY-MM-DD>.md`, if there is one, to see which
 matters the human weighed, decided on a step or set aside. Say so beside a matter that comes again.
 Point 5 reads every earlier note.
 
@@ -207,34 +201,51 @@ weighs it further, decides on a step, or sets it aside.
    lacks, below. The user's own tool corrects any other refused row in the register. An archive of
    earlier cycles gives `unknown` often: a record with no item *Process remarks on the-way* gives no
    remarks, and a record that lacks another line or item the count reads of it (the line `Process pin`
-   or `Target branch and base`, the item *Discarded attempt*, *Review rounds*, *Plan* or *Slices
+   or `Target branch and base`, the item *Review rounds*, *Plan* or *Slices
    returned too large*) gives `unknown` for the values that need it, with a reason that names it and
    no `Error:` line (WAY-416); a `stages.md` with neither of its two time lines gives no times, and no error, as an
    earlier form does; a `stages.md` with neither the section of tokens by model nor the earlier
    form's table of tokens by model gives no cost, and an earlier form with that table gives the cost
    from it. The forms of `stages.md` the count reads, each with what it lacks (WAY-416):
    (a) the older table of tokens by model, with no detailed section: its cost is given, its cache
-   writes priced as input (an approximation), and the share of the cost in fix rounds `unknown`,
+   writes priced as input (an approximation), and the two shares of the cost in fix rounds `unknown`,
    since that table gives no turns;
    (b) the detailed section without the two time lines: the times `unknown`, no error;
-   (c) the detailed section without the column *Files named*: the share of the cost in fix rounds
+   (c) the detailed section without the column *Files named*: the two shares of the cost in fix rounds
    `unknown`, no error;
    (d) the detailed section without the two columns of the cache writes: its cost is given, the
    writes priced as input (an approximation), and no value `unknown` for that reason;
    (e) the newer form, with all of them.
    A file with one of the two time lines and not the other, or with one of the two columns of the
    cache writes and not the other, is not a form but a missing field: the run ends with exit 1 and
-   an `Error:` line that names the field. The share of the cost in fix rounds is `unknown` where the
-   record's *Review rounds* is not in the form `task-cycle/record_template.md` gives (the round of a
-   spec's review, a sub-item opening with `spec`, is in that form and its findings file counts in the
-   share as any fix round's does, WAY-404), and in forms
-   (a) and (c), which have no column *Files named*. A copy with no `mechanism_measures.md` or
-   `gate_times.md` is an earlier cycle or one whose measuring script failed, and a copy with no
-   `gate_times.md` is also a cycle whose final gate ran in CI, which no script of the cycle timed;
-   the record's *Verification* says which. A `gate_times.md` of zero bytes is read as a copy with
-   none, with the reason that the file is empty: a run of the gate stopped before it wrote a row.
-   That is the state of those records, and no defect of the count. The gate times compare only the
-   runs on the cycle's own system, which a cycle with its final gate in CI has fewer of or none.
+   an `Error:` line that names the field. *Cost* gives two shares of each cycle's cost, in fixes
+   after a review and in corrections after the human's remarks (WAY-337). A turn of an agent serves
+   a fix round (WAY-438) where its message names a findings file of the round or the file of the
+   human's remarks that opens its sub-item; where fewer than two turns point to a round, also where
+   the turn's handoff file names a file of the round with `findings` in its name or the file of the
+   human's remarks that opens its sub-item; where exactly one turn then points to it, also a later
+   turn whose message names a report given in the text of the round and neither a findings file nor
+   the human's remarks. A round whose sub-item opens with `reports/correction-<n>-remarks.md` counts
+   after the human's remarks, and so does a turn that serves rounds of both kinds; every other turn
+   of a round counts after a review. The share after a review is `unknown` where the record names a
+   round that counts after a review and no turn is left to count in it, each also serving a
+   correction. The share after the human's remarks is `unknown` also where the copy of a record
+   holds such a file of remarks that no sub-item of a round opens with, unless the correction is
+   given as `target-branch · none` alone: the record of the cycle and the report of its stages do
+   not agree. Both shares are `unknown` where the record's *Review rounds* is not in the form
+   `task-cycle/record_template.md` gives (the round of a spec's review, a sub-item opening with
+   `spec`, is in that form and its findings file counts in the shares as any fix round's does,
+   WAY-337), and in forms (a) and (c), which have no column *Files named*. *Cost* marks an amount
+   `(incomplete)` where the copy of a record holds a file `reports/correction-<n>-remarks.md` that
+   no turn of its stage report names, in its message or its handoff file: the cycle cost at least
+   that much, and the value `Complete cost` of *Unknown values* names the file. Say so beside the
+   amount wherever you quote it. Such an amount enters no median of the cost, no Q3 and no
+   comparison before and after a fix (WAY-337): *Cycles with a known cost* counts the costs of the
+   median alone, and the column *Cycles left out, cost incomplete* beside each median counts the
+   cycles left out, `0` where none was. Where it is above `0`, say how many cycles the median does
+   not cover. A copy with no `mechanism_measures.md` is an earlier cycle or one whose measuring
+   script failed; the record's *Verification* says which. That is the state of those records, and no
+   defect of the count.
 2. **What came back after a fix.** Each issue of *Fixed issues*: its problems in the cycles whose
    *Process pin* holds the fix, apart from those in the cycles whose pin lacks it, and the columns for
    a pin that is unknown or a cycle that is not read. Beside each, quote its row of *Cost of an
@@ -255,10 +266,11 @@ weighs it further, decides on a step, or sets it aside.
    these parts stand as follows (WAY-339, WAY-417):
    - *The image* of a series is what its kind carries over all the cycles of the series. A series
      of the cost gives, in a row for each repository that has cycles in the series, the
-     repository's cycles, those with a known cost and their median cost at constant prices: the
+     repository's cycles, those with a known cost, their median cost at constant prices and the
+     column *Cycles left out, cost incomplete*: the
      audit shows the cost apart for each repository, since the cycles of two products cost so
      differently that a median over both lies between them and moves with one cycle (WAY-339). A
-     series of the count of remarks gives, in one row, its cycles, Q1, *Plans read*, the slices
+     series of the count of remarks gives, in one row, its cycles, *Plans read*, the slices
      planned and returned too large and Q2. An image sets no two groups against each other, so it
      holds no Q3 and no fall.
    - *The comparison before and after a fix* stands under the image, for each issue of *Fixed
@@ -275,83 +287,43 @@ weighs it further, decides on a step, or sets it aside.
      its own. A change of the process with no fixed issue in the register gets no comparison, and
      the audit holds none for it.
    - *The rows per version* come last: a series of the cost shows, for each version, a row for
-     each repository that has cycles on it, with its median cost at constant prices and its answer
+     each repository that has cycles on it, with its median cost at constant prices, the column
+     *Cycles left out, cost incomplete* and its answer
      Q3, set against the row of the same repository of the previous version of its series, and
      `unknown`, with its reason in *Unknown values*, where that version has no cycle of the
-     repository or a median is not known; a series of the count of remarks shows Q1 and Q2 of each
+     repository or a median is not known; a series of the count of remarks shows Q2 of each
      version. The three tables of a series of the cost start with the column *Repository*.
 
    A number of one kind of series is never set beside a number of the other. The answers are these
-   (WAY-417). Q1 of a group of cycles — a version, a whole series, one side of a comparison — is
-   the number of its cycles that answer `yes`, the number that answer `no` and the number that
-   answer `unknown`, as `yes n · no n · unknown n`; a cycle that did not answer is counted as
-   `unknown` and never read as `no`, and no word is taken from the three numbers. Q2 of a group is
+   (WAY-417). Q2 of a group of cycles - a version, a whole series, one side of a comparison - is
    the answer, `yes`, `no` or `unknown`, that the sum of the slices planned and the sum of the
    slices returned too large over the cycles whose plans are read give; the image of a series and
    each side of a comparison show the two sums beside it, and the row of a version shows the
    number of plans read with the answer. Q3 is `yes`, `no` or `unknown` and, with the fall of a
-   mechanism measure or of a gate time, stands only where two groups meet: a version against the
-   previous version of its series, the cycles after a fix against the cycles before it. Q1 asks whether a contradiction with the settlements came out only
-   after the code was written, and the count reads each cycle's own answer from two marks of the
-   cycle's record, never from the text of a reviewer's remarks: `yes` where a sub-item of *Review
-   rounds*, held once and in its form, says `contradiction yes` or *Discarded attempt*, held once,
-   gives the reason `open design choice` (in any of its sub-items, where it holds one for each
-   discarded attempt); each `yes` stands over the `unknown` that the other item gives, but a *Review
-   rounds* that is not read (doubled, with a sub-item in none of its forms, with a findings file
-   named twice or with text beside its colon) gives no `yes` of its own, nor does a doubled
-   *Discarded attempt*;
-   `no` where every sub-item of *Review rounds* says `contradiction no`, is
-   a review that passed with
-   no fix, or is the round of a spec's review, which has no mark and is left out of Q1 (WAY-404),
-   and *Discarded attempt* reads `none` or gives only the reasons `reserved choice` and
-   `size`; `unknown` otherwise: where a sub-item of a code review's round carries no
-   mark, where *Review rounds* is
-   missing, doubled or in none of its forms, or where *Discarded attempt* is missing, doubled or gives no
-   reason (a text or a sub-item with no reason at its start, or a text of one attempt that holds a
-   second `reason: ` followed by a backtick), which a record written before those marks stood in the
-   template does wherever it holds such a sub-item or such a text. Quote
-   the cycles of a version from *Cost*, with their share of the cost in fix rounds, where the human
-   wants them. Name together, in one matter, the shown series whose rows give nothing but `unknown`
-   (for Q1, a series whose every version reads `yes 0 · no 0 · unknown n`), and the cycles in *No
-   version*, with the reasons *Unknown values* gives.
-   The shown series of *Measure versions* follow in the same matter, the mechanism
-   measures and the gate times each apart, one series at a time, each with the line that says why it
-   begins where it does. Each opens with an image, as above: for the mechanism measures, in rows for
-   each repository that has cycles in the series, the number of the repository's cycles that give a
-   value of each measure and their median, since the audit shows these measures apart for each
-   repository as it shows the cost (WAY-339); and for the gate times the runs compared and the runs
-   not compared, each with its number and median, for the total of each repository whose runs the
-   series holds, named
-   `Total time of the run (<repository>)`, and for each directory any run has: the audit shows the
-   total apart for each repository, since the runs of two products check other directories and no
-   median joins them (WAY-339). The totals stand first, in the order of the repositories' keys, and
-   the directories after them, each directory keeping its one row. An image of the gate times of a
-   series that holds no run has no row, only the header, and the rows per version, with the reason
-   in *Unknown values*, say that no run gave a time. Under it stands,
-   where the series has one, the comparison before and after a fix, a pair of rows for each measure
-   with *Falls* beside the side after, `yes` where its median is lower than that of the side
-   before; for the mechanism measures a repository has its pairs, each side its own cycles, where
-   it has cycles on both sides of the fix and a cycle of either side gives a value of any measure,
-   and none where it has cycles on one side only; for the gate times the comparison stands where
-   runs compared stand on both sides of the total of at least one repository, each side taking
-   only the runs compared for its fall; the fall of a repository's total is set against the same
-   repository's total of the side before, and is `unknown`, with its reason in *Unknown values*,
-   where that side has no run compared. In the rows per version the mechanism measures stand for
-   each repository that has cycles on the version, a repository's fall set against its own row of
-   the previous version of the series, and `unknown`, with its reason, where that version has no
-   cycle of the repository or no value of the measure; the fall of a repository's total of the gate
-   is set against the same repository's total of the previous version of the series, and is
-   `unknown`, with its reason, where that version has none. The image holds no *Falls*. The three
-   tables of a series of the mechanism measures start with the column *Repository*. For each
-   series shown, quote the three parts named at the start of this point, each with its table's header
-   row, in that order. Say then what follows from them and what does not. Ask then one open question
-   that the rows answer, with a recommendation only where the rows show something broken that a step
-   can change, as above. The gate times of runs not compared
-   (those with another gate beside them or an unknown count, those that failed and those whose exit
-   code is unknown) are shown apart as the count shows them, in the image and in the rows alike,
-   and are never compared (WAY-350). A repository none of whose cycles on a version gives a value
-   of the mechanism measures, and a version no run of which gives a time, has one row with `—` for
-   the measure; name such rows together, with the reason *Unknown values* gives, and quote none of
+   mechanism measure, stands only where two groups meet: a version against the previous version
+   of its series, the cycles after a fix against the cycles before it. Quote the cycles of a
+   version from *Cost*, with their two shares of the cost in fix rounds, where the human wants them.
+   Name together, in one matter, the shown series whose rows give nothing but `unknown`, and the
+   cycles in *No version*, with the reasons *Unknown values* gives.
+   The shown series of *Measure versions* follow in the same matter, one series at a time, each
+   with the line that says why it begins where it does. Each opens with an image, as above: in
+   rows for each repository that has cycles in the series, the number of the repository's cycles
+   that give a value of each measure and their median, since the audit shows these measures apart
+   for each repository as it shows the cost (WAY-339). Under it stands, where the series has one,
+   the comparison before and after a fix, a pair of rows for each measure with *Falls* beside the
+   side after, `yes` where its median is lower than that of the side before; a repository has its
+   pairs, each side its own cycles, where it has cycles on both sides of the fix and a cycle of
+   either side gives a value of any measure, and none where it has cycles on one side only. In the
+   rows per version the measures stand for each repository that has cycles on the version, a
+   repository's fall set against its own row of the previous version of the series, and `unknown`,
+   with its reason, where that version has no cycle of the repository or no value of the measure.
+   The image holds no *Falls*. The three tables of a series of the mechanism measures start with
+   the column *Repository*. For each series shown, quote the three parts named at the start of
+   this point, each with its table's header row, in that order. Say then what follows from them
+   and what does not. Ask then one open question that the rows answer, with a recommendation only
+   where the rows show something broken that a step can change, as above. A repository none of
+   whose cycles on a version gives a value of the mechanism measures has one row with `—` for the
+   measure; name such rows together, with the reason *Unknown values* gives, and quote none of
    them one by one. A measure is material and never a priority, as the rules of working say of the
    other numbers.
 5. **Which activities of the cycle could be removed.** An activity is one thing that the-way tells
@@ -360,8 +332,9 @@ weighs it further, decides on a step, or sets it aside.
    activities for removal (WAY-435). "None" is a full result and asks the human nothing.
    - *What an activity gave.* Read it from the records of the cycles in git history: the file
      `docs/task-cycles/<Folder>/cycle.md` at the last copy that *Cycles* names. Read only the fields
-     where the activity leaves its result, such as *Strongest class*, *Review rounds*, *Slices*,
-     *Verification*, *Return step* and *Process remarks on the-way*. A run whose result the record
+     where the activity leaves its result, such as *Strongest class*, *Review rounds*,
+     *Discarded attempt*, *Slices*, *Verification*, *Return step* and *Process remarks on the-way*,
+     each as plain text. A run whose result the record
      does not give is not counted. A false alarm is a report of the activity that the record or the
      register of problems shows to be unfounded. Name beside each number the cycles it comes from.
      Give the remarks you read no class, weight or cost of an occurrence (WAY-330).
@@ -408,7 +381,7 @@ human's yes, add the row `| <name> | <meaning> | <YYYY-MM-DD> | none |` to *Clas
 that the key `problem_register` names, which lies in the user's place and never in a repository,
 and change nothing else of it. Adding a class gives no problem a class (WAY-330): a problem's class
 in *Problems* stays the user's tool's to write. The date starts a new series of the count of remarks,
-and of neither the cost nor any mechanism measure or gate time (WAY-339), and the next count reads
+and of neither the cost nor any mechanism measure (WAY-339), and the next count reads
 the class; offer to run the count
 again as step 2 gives. Where the human says no, or names a class the list already holds, the
 problem's row is a correction for the user's tool.

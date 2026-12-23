@@ -1,10 +1,9 @@
 """Test of the invariant audit-series-script-paths: each path of a script whose history
 `process-audit/audit_count.py` reads through `process-audit/version_analysis.py`, which it
-imports, to start a new series of the cost of cycles, of the measures of how a cycle's agents use
-context and the prompt cache or of the gate times, is a file git tracks — the script that measures
-the cost, `task-cycle/cycle_stages.py` with the module `task-cycle/stage_transcripts.py` that it
-imports, the script that counts those measures, the script that records the gate times and the
-test runner of the gate.
+imports, to start a new series of the cost of cycles or of the measures of how a cycle's agents use
+context and the prompt cache, is a file git tracks - the script that measures the cost,
+`task-cycle/cycle_stages.py` with the module `task-cycle/stage_transcripts.py` that it imports, and
+the script that counts those measures.
 
 The reader holds those paths in `version_analysis.py`, which is imported: it is a file of this
 part. The writing side is the repository itself, read through git, never imported.
@@ -24,8 +23,6 @@ sys.path.insert(0, str(HERE))
 
 from version_analysis import (  # noqa: E402
     COST_SCRIPTS,
-    GATE_SCRIPT,
-    GATE_TEST_RUNNER,
     MEASURES_SCRIPT,
     TOOL_GROUPS,
 )
@@ -51,12 +48,7 @@ class AuditSeriesScriptPaths(unittest.TestCase):
         # `stage_transcripts.py` it imports, since the reading of the transcripts moved out of
         # `cycle_stages.py` (WAY-339, `audit-series-script-paths`); the expected value changes with
         # that cause (WAY-233), and the request names this invariant test (WAY-03).
-        paths = (
-            *COST_SCRIPTS,
-            MEASURES_SCRIPT,
-            GATE_SCRIPT,
-            GATE_TEST_RUNNER,
-        )
+        paths = (*COST_SCRIPTS, MEASURES_SCRIPT)
         for path in paths:
             with self.subTest(path=path):
                 self.assertEqual([path], tracked(path))
@@ -74,8 +66,6 @@ class AuditSeriesScriptPaths(unittest.TestCase):
                 "task-cycle/cycle_stages.py",
                 "task-cycle/stage_transcripts.py",
                 MEASURES_SCRIPT,
-                GATE_SCRIPT,
-                GATE_TEST_RUNNER,
             },
             started,
         )

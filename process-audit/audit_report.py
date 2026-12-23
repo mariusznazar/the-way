@@ -23,8 +23,6 @@ from stage_pricing import UNKNOWN, Prices
 from version_analysis import (
     COST_MODULE,
     COST_SCRIPT,
-    GATE_SCRIPT,
-    GATE_TEST_RUNNER,
     MEASURES_SCRIPT,
     Analysis,
     MeasureVersions,
@@ -41,6 +39,8 @@ SHARE = Decimal("0.1")
 UNKNOWN_HEADER = ["Field", "Values", "Why", "First examples"]
 SERIES_COST = "Cost"
 SERIES_COUNT = "Count of remarks"
+# Beside each median cost: the cycles it leaves out as their cost is incomplete (WAY-337).
+LEFT_OUT = "Cycles left out, cost incomplete"
 COST_HEADER = [
     "Repository",
     "Version (commit)",
@@ -48,34 +48,32 @@ COST_HEADER = [
     "Cycles",
     "Cycles with a known cost",
     "Median cost (USD)",
+    LEFT_OUT,
     "Q3: cost falls",
 ]
 # The image of a series, the table that stands first under its heading: what its kind carries over
 # all the cycles of the series, and no Q3 and no fall (WAY-417). The tables of a series of the cost
 # and of the mechanism measures start with the repository, for each of which the cost and those
 # measures stand apart (WAY-339).
-COST_IMAGE_HEADER = ["Repository", "Cycles", "Cycles with a known cost", "Median cost (USD)"]
+COST_IMAGE_HEADER = [
+    "Repository",
+    "Cycles",
+    "Cycles with a known cost",
+    "Median cost (USD)",
+    LEFT_OUT,
+]
 COUNT_IMAGE_HEADER = [
     "Cycles",
-    "Q1: contradiction only after code",
     "Plans read",
     "Slices planned",
     "Slices returned too large",
     "Q2: more than a third of slices too large",
 ]
 MECHANISM_IMAGE_HEADER = ["Repository", "Measure", "Cycles with a value", "Median"]
-GATE_IMAGE_HEADER = [
-    "Measure",
-    "Runs compared",
-    "Median (seconds)",
-    "Runs not compared",
-    "Median of those (seconds)",
-]
 COUNT_HEADER = [
     "Version (commit)",
     "Committed",
     "Cycles",
-    "Q1: contradiction only after code",
     "Plans read",
     "Q2: more than a third of slices too large",
 ]
@@ -99,7 +97,6 @@ MECHANISM_COMPARISON_HEADER = [
     *MECHANISM_IMAGE_HEADER[1:],
     "Falls",
 ]
-GATE_COMPARISON_HEADER = [*COMPARISON_LEAD, *GATE_IMAGE_HEADER, "Falls"]
 
 MECHANISM_HEADER = [
     "Repository",
@@ -108,15 +105,6 @@ MECHANISM_HEADER = [
     "Cycles with a value",
     "Median",
     "Falls",
-]
-GATE_HEADER = [
-    "Version (commit)",
-    "Measure",
-    "Runs compared",
-    "Median (seconds)",
-    "Falls",
-    "Runs not compared",
-    "Median of those (seconds)",
 ]
 
 
@@ -176,7 +164,7 @@ def versions_lines(versions: Versions) -> list[str]:
         "the two files of the script that measures the cost, and at no "
         "other change: not at a change of the instructions of the reviewer.",
         "",
-        "A series of the count of remarks holds the answers Q1 and Q2. It begins wherever a "
+        "A series of the count of remarks holds the answer Q2. It begins wherever a "
         "series of the cost begins, and also at a date of *Added* or *Withdrawn* of the "
         "register's list of classes, and at any change of the files that give the form of a "
         "stage report or the instructions of the reviewer: those under `task-cycle/change`, "
@@ -193,12 +181,13 @@ def versions_lines(versions: Versions) -> list[str]:
         "for each version (in a series of the cost, a row for each repository on each version). "
         "The image of a series of the cost gives, for each repository that has "
         "cycles in the series, its cycles, those with a known cost and their median cost; the "
-        "image of a series of the count of remarks gives Q1 and Q2. "
-        "Q1 of a group of cycles, a version or a whole series, is the number of its cycles that "
-        "answer `yes`, the number that answer `no` and the number that answer `unknown` "
-        "(`yes n · no n · unknown n`); each cycle answers for itself. Q2 of a group is the "
-        "answer, `yes`, `no` or `unknown`, that the sum of the slices planned and the sum of the "
-        "slices returned too large over the cycles whose plans are read (*Plans read*) give: "
+        "image of a series of the count of remarks gives the plans read and Q2. "
+        "A cost marked `(incomplete)` in *Cost* enters no median, no Q3 and no side of a "
+        "comparison: *Cycles with a known cost* counts the costs of the median alone, and "
+        f"*{LEFT_OUT}*, beside each median cost, counts the cycles left out. "
+        "Q2 of a group is the answer, `yes`, `no` or `unknown`, that the sum of the slices planned "
+        "and the sum of the slices returned too large over the cycles whose plans are read "
+        "(*Plans read*) give: "
         "`unknown` where a plan of the group is not read, or no plan holds a slice. The image and "
         "each side of a comparison show the two sums beside the answer, and the row of a version "
         "shows *Plans read* and the answer. Q3 is `yes`, `no` or `unknown`, and stands only where "
@@ -207,7 +196,7 @@ def versions_lines(versions: Versions) -> list[str]:
         "row of the previous version, `unknown` where that version has no cycle of it), and "
         "beside the side after of a comparison; an image sets no two groups against "
         "each other, so it holds no Q3. *Unknown values* says why the answer of a version or the "
-        "verdict of a comparison is unknown, a cycle's Q1 included; the reason of an unknown "
+        "verdict of a comparison is unknown; the reason of an unknown "
         "answer of an image or of a side follows from the lines of its versions. The reason each "
         "series begins where it does stands under its heading.",
         "",
@@ -253,19 +242,18 @@ def versions_lines(versions: Versions) -> list[str]:
 
 
 def measure_versions_lines(measured: MeasureVersions) -> list[str]:
-    """The section *Measure versions*: a table per series of each instrument, the median of each
-    measure of each version and whether it falls against the previous version of its series, the
-    mechanism measures and the total of the gate apart for each repository (WAY-339)."""
+    """The section *Measure versions*: a table per series of the mechanism measures, the median of
+    each measure of each version and whether it falls against the previous version of its series,
+    apart for each repository (WAY-339)."""
     lines = [
         "## Measure versions",
         "",
         "The versions are those of *Process versions*, but the series are not: the measures of how "
-        "a cycle's agents use context and the prompt cache and the times of the gate are the "
+        "a cycle's agents use context and the prompt cache are the "
         "numbers by which a change to the instructions of the cycle is judged, so only a change of "
         "the instrument that measures them splits them (WAY-339). A series of the mechanism "
         f"measures begins at a version whose `{MEASURES_SCRIPT}` differs from the previous "
-        f"version's, and a series of the gate times at one whose `{GATE_SCRIPT}` or "
-        f"`{GATE_TEST_RUNNER}` differs, by "
+        f"version's, by "
         "`git diff --quiet` (exit 1, or any other failure, counts as changed). A new price list, a "
         "date of the register's list of classes and a change under `task-cycle/change`, "
         "`task-cycle/plan`, `task-cycle/review`, `task-cycle/spec` or of "
@@ -290,10 +278,7 @@ def measure_versions_lines(measured: MeasureVersions) -> list[str]:
         "side before and the side after, a pair of rows for each measure, with *Falls* beside the "
         "side after, `yes` where its median is lower than that of the side before. For the "
         "mechanism measures a repository has its pairs where it has cycles on both sides of the "
-        "fix and a cycle of either side gives a value of any measure, each side its own cycles. "
-        "For the gate times it stands where runs compared (see below) stand on both "
-        "sides of the total of at least one repository, and each side takes only the runs compared "
-        "for its fall.",
+        "fix and a cycle of either side gives a value of any measure, each side its own cycles.",
         "",
         "*Mechanism measures*: they stand apart for each repository, in rows that start with it, "
         "since the numbers of two products differ so that a median over both lies between them "
@@ -303,38 +288,14 @@ def measure_versions_lines(measured: MeasureVersions) -> list[str]:
         "same repository's row of the previous version, `unknown` where that version has no "
         "cycle of the repository.",
         "",
-        "*Gate times*: the runs are taken together over all the cycles of the version, except that "
-        "the total time of the run stands apart for each repository whose runs the group holds, "
-        "as the measure `Total time of the run (<repository>)`: the runs of two products check "
-        "other directories, and no median joins them (WAY-339). The totals stand first, in the "
-        "order of the repositories' keys, and then the directories, each with its one row. The "
-        "fall of a repository's total is set against the same repository's total, of the side "
-        "before in a comparison and of the previous version in the rows per version, and is "
-        "`unknown` where that has no run compared. The median "
-        "and *Falls* take only the runs that passed (exit code 0) during which no other gate run by "
-        "the script was going (*Runs compared*, WAY-350). The runs not compared are those with "
-        "another gate, with the count `unknown`, that failed (a failed run's time says how soon "
-        "it failed, not how long the gate takes) or whose exit code is unknown: they are counted "
-        "and their median shown apart in the last two columns and are never compared, so a "
-        "version in which no run passed alone has no comparison. Each count is of the runs that "
-        "give the time of its row, and a directory's median takes the runs that give its time. A "
-        "repository none of whose cycles on a version gives a value of the mechanism measures, "
-        "and a version no run of which gives a time, has one row, with `—` for the "
-        "measure, and a value in *Unknown values*. The image of a series takes the runs of all its "
-        "cycles, compared and not compared apart in the same way, for the total of each repository "
-        "and for each directory that any of them has.",
-        "",
     ]
-    for title, blocks, headers in (
-        (
+    for number, block in enumerate(measured.mechanism, 1):
+        lines += series_lines(
             "Mechanism measures",
-            measured.mechanism,
+            number,
+            block,
             (MECHANISM_IMAGE_HEADER, MECHANISM_COMPARISON_HEADER, MECHANISM_HEADER),
-        ),
-        ("Gate times", measured.gate, (GATE_IMAGE_HEADER, GATE_COMPARISON_HEADER, GATE_HEADER)),
-    ):
-        for number, block in enumerate(blocks, 1):
-            lines += series_lines(title, number, block, headers)
+        )
     if lines[-1] == "":
         lines.pop()
     return lines
@@ -386,31 +347,6 @@ def measures_lines(cycles: list[Cycle]) -> list[str]:
         for cycle in cycles
     ]
     return lines + table(["Repository", "Record", *MEASURE_LABELS], rows)
-
-
-def gate_lines(cycles: list[Cycle]) -> list[str]:
-    """The section *Gate runs*: one row per run, a cycle with no run having none."""
-    lines = [
-        "## Gate runs",
-        "",
-        "Written by `task-cycle/gate_times.py` into each cycle's record as `gate_times.md`, one row "
-        "per run of the gate; times are seconds, and `unknown` is never zero. *Directories* lists "
-        "each directory the gate printed with its seconds, and `—` where it printed none.",
-        "",
-    ]
-    rows = [[cycle.repository, cycle.record, *run] for cycle in cycles for run in cycle.gate_runs]
-    return lines + table(
-        [
-            "Repository",
-            "Record",
-            "Started (UTC)",
-            "Exit code",
-            "Total seconds",
-            "Other gate runs at the same time",
-            "Directories",
-        ],
-        rows,
-    )
 
 
 def intro_lines(reads: list[Read]) -> list[str]:
@@ -475,21 +411,36 @@ def cost_lines(cycles: list[Cycle], prices: Prices) -> list[str]:
         "with each of them at its own price; an earlier form "
         "has its cache writes inside its input and prices them as input, an approximation. "
         "A cycle whose stage report has no section of stages is priced from its table of "
-        "tokens by model at the same prices, and its share of the cost in fix rounds is unknown. "
-        "*Fix rounds* is the number of findings files the record's *Review rounds* "
-        "names; *Share of the cost in fix rounds* is the cost of the subagent turns given one of "
-        "those findings files — each fix and the review of that fix — over the cycle's cost. "
-        "`unknown` has its reason in *Unknown values*.",
+        "tokens by model at the same prices, and its shares of the cost in fix rounds are unknown. "
+        "*Fix rounds* is the number of rounds the record's *Review rounds* "
+        "names. The two shares are the cost of the subagent turns that serve those rounds, "
+        "each turn once, over the cycle's cost: a turn whose message names a findings file of a "
+        "round or the file of the human's remarks that opens its sub-item; where fewer than two "
+        "turns point to a round, also a turn whose handoff file names a file of the round with "
+        "`findings` in its name or the file of the human's remarks that opens its sub-item; where "
+        "exactly one turn then points to it, also each later turn whose message names a report "
+        "given in the text of the round and no findings file and no remarks of the human. *Share "
+        "of the cost in corrections after the human's remarks* holds the rounds whose sub-item "
+        "opens with `reports/correction-<n>-remarks.md`, and a turn that serves rounds of both "
+        "kinds; *Share of the cost in fixes after a review* holds every other turn of a round. A "
+        "cost marked `(incomplete)` lacks a whole correction: the copy of the record holds its "
+        "file of remarks, and no subagent turn of the stage report names it in its message or its "
+        "handoff file. Its two shares are unknown. `unknown` and the mark have their reasons in "
+        "*Unknown values*, the mark under the value `Complete cost`.",
         "",
         "| Repository | Record | Price list | Cost (USD) | Fix rounds "
-        "| Share of the cost in fix rounds |",
-        "|---|---|---|---|---|---|",
+        "| Share of the cost in fixes after a review "
+        "| Share of the cost in corrections after the human's remarks |",
+        "|---|---|---|---|---|---|---|",
     ]
     for cycle in cycles:
+        mark = " (incomplete)" if cycle.incomplete else ""
         lines.append(
             f"| {cell(cycle.repository)} | {cycle.record} | {cell(prices.date)} "
-            f"| {money(cycle.cost)} | {UNKNOWN if cycle.rounds is None else cycle.rounds} "
-            f"| {share_text(cycle.share)} |"
+            f"| {money(cycle.cost)}{mark} "
+            f"| {UNKNOWN if cycle.rounds is None else cycle.rounds} "
+            f"| {share_text(cycle.share_after_review)} "
+            f"| {share_text(cycle.share_after_remarks)} |"
         )
     return lines
 
@@ -497,12 +448,10 @@ def cost_lines(cycles: list[Cycle], prices: Prices) -> list[str]:
 def measures_and_versions_lines(
     cycles: list[Cycle], versions: Versions, measured: MeasureVersions
 ) -> list[str]:
-    """The sections *Mechanism measures*, *Gate runs*, *Process versions* and *Measure versions*."""
+    """The sections *Mechanism measures*, *Process versions* and *Measure versions*."""
     lines = [
         "",
         *measures_lines(cycles),
-        "",
-        *gate_lines(cycles),
         "",
         *versions_lines(versions),
         "",
