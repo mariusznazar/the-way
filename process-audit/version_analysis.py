@@ -45,6 +45,8 @@ from audit_shared import THE_WAY, Git, GitError
 from record_reading import (
     MEASURE_LABELS,
     MEASURES_FILE,
+    REMARKS_SHARE,
+    REVIEW_SHARE,
     SHARE_LABEL,
     Cycle,
     Read,
@@ -105,7 +107,7 @@ MEASURES_SCRIPT = "task-cycle/cycle_measures.py"
 STAGES_FILE = "stages.md"
 WORKING_NAME = "Working time without waiting for tools"
 WAITING_NAME = "Waiting for tools"
-STAGES_VALUES = (WORKING_NAME, WAITING_NAME, "Cost", "Fix rounds share")
+STAGES_VALUES = (WORKING_NAME, WAITING_NAME, "Cost", REVIEW_SHARE, REMARKS_SHARE)
 TOOL_GROUPS = (
     (STAGES_FILE, COST_SCRIPTS),
     (MEASURES_FILE, (MEASURES_SCRIPT,)),
@@ -650,7 +652,8 @@ def withdraw_values(cycle: Cycle, file: str, reason: str) -> None:
     read for this cycle. The number of fix rounds stands, since the record gives it, not the
     script."""
     if file == STAGES_FILE:
-        cycle.working = cycle.waiting = cycle.cost = cycle.share = None
+        cycle.working = cycle.waiting = cycle.cost = None
+        cycle.share_after_review = cycle.share_after_remarks = None
         names = STAGES_VALUES
         cycle.missing = []
     else:

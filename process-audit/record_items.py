@@ -52,6 +52,10 @@ SPEC = "spec"
 FINDINGS_WORD = "findings"
 HANDOFF_WORD = "handoff"
 HUMAN_REMARKS = re.compile(r"reports/correction-[0-9]{1,100}-remarks\.md")
+CORRECTIONS_LABEL = "Corrections after the request opened"
+CORRECTION_ENTRY = re.compile(r"correction [0-9]{1,100}, remarks `([^`\n]{1,200})`:")
+# The pair of a correction that only refreshed the target branch.
+REFRESH_PAIR = "target-branch · none"
 
 
 def header_field(line: str) -> tuple[str, str] | None:
@@ -268,6 +272,34 @@ def item_texts(
             below.append((text, fenced[next_index]))
         found.append((field_found[1], below))
     return found
+
+
+def refresh_only_remarks(lines: list[str], fenced: list[bool]) -> frozenset[str]:
+    """The files of remarks of the corrections that the item *Corrections after the request
+    opened* gives as `target-branch · none` alone: a refresh of the target branch, which may have
+    had no round (WAY-337). None where the item is missing or doubled."""
+    items = item_texts(lines, fenced, CORRECTIONS_LABEL)
+    if len(items) != 1:
+        return frozenset()
+    entries: list[tuple[int, list[str]]] = []
+    for text, inside in items[0][1]:
+        if inside:
+            continue
+        indent = remarks_check.indent_of(text)
+        marker = remarks_check.MARKER.fullmatch(text)
+        if marker and (not entries or indent <= entries[0][0]):
+            entries.append((indent, [marker.group("text")]))
+        elif entries:
+            entries[-1][1].append(text.strip())
+    alone: set[str] = set()
+    other: set[str] = set()
+    for _, parts in entries:
+        whole = " ".join(parts)
+        found = CORRECTION_ENTRY.match(whole)
+        if found:
+            pairs = whole[found.end() :].replace("`", "").strip(" .")
+            (alone if pairs == REFRESH_PAIR else other).add(found.group(1))
+    return frozenset(alone - other)
 
 
 def item_count_reason(label: str, items: list) -> str:

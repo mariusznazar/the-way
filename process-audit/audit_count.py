@@ -96,26 +96,31 @@ ones noted, and its values are read from the last copy, the most complete. For e
   sub-item of a review that passed
   with no fix opens with the word `review` and holds the path of its report and the result `PASS`:
   it is no fix round, and it is not counted (WAY-337);
-- the share of the cost spent in fix rounds (WAY-337): the cost of the subagent turns that serve a
-  round the record names, each turn counted once, over the cycle's cost. A turn serves a round
-  (WAY-438) where its cell *Files named* in that section of `stages.md` names a findings file of the
-  round, which is the file its sub-item opens with or a findings file that only the sub-item's text
-  names. Where fewer than two turns point to a round, a turn also serves it whose handoff, a file of
+- the two shares of the cost spent in fix rounds (WAY-337), in fixes after a review and in
+  corrections after the human's remarks: the cost of the subagent turns that serve a round the
+  record names, each turn counted once, over the cycle's cost. A turn serves a round (WAY-438)
+  where its cell *Files named* in that section of `stages.md` names a findings file of the round,
+  which is the file its sub-item opens with or a findings file that only the sub-item's text names.
+  Where fewer than two turns point to a round, a turn also serves it whose handoff, a file of
   `reports/` with `handoff` in its name that the cell names, names a findings file of the round;
   where exactly one turn then points to it, also each later turn whose cell names a report that the
   sub-item's text gives and no findings file and no remarks of the human. A handoff that cannot be
-  read in the copy names no file. The share is `0.0%` only where the item reads `none` and
-  no subagent turn was given a findings file, told by the word `findings` in its name as the check
-  of process remarks tells one (WAY-294). It is `unknown`, with the reason, where the item is
-  missing, doubled or names a round otherwise than by its findings file, where `stages.md` has no
-  column *Files named* (an earlier form of the section), where `stages.md` is of the older form,
-  whose table of tokens by model gives no turns (the number of fix rounds is still read from the
-  record's item, as for the newer form), where a cell of it is not a list of files of `reports/`,
-  where the rows of one turn disagree in their stage or their files, where a subagent turn's cell
-  reads `unknown`, since that turn may serve a round, where a round the record names is served by
-  fewer than two subagent turns, the fix and the review of that fix, or where a turn was given a
-  findings file the record does not name: a wrong figure is worse than `unknown`. The cost is still
-  given.
+  read in the copy names no file. The second share holds the turns of the rounds whose sub-item
+  opens with `reports/correction-<n>-remarks.md`, a turn that serves rounds of both kinds
+  included; the first holds every other turn of a round, so the two add up to the cost of the fix
+  rounds. A share is `0.0%` only where the record says that the cycle had no round of its kind.
+  Both are `unknown`, with the reason, where the item is missing, doubled or names a round
+  otherwise than by its findings file, where `stages.md` has no column *Files named* (an earlier
+  form of the section), where `stages.md` is of the older form, whose table of tokens by model
+  gives no turns (the number of fix rounds is still read from the record's item, as for the newer
+  form), where a cell of it is not a list of files of `reports/`, where the rows of one turn
+  disagree in their stage or their files, where a subagent turn's cell reads `unknown`, since that
+  turn may serve a round, where a round the record names is served by fewer than two subagent
+  turns, the fix and the review of that fix, or where a turn was given a findings file the record
+  does not name: a wrong figure is worse than `unknown`. The share after the human's remarks alone
+  is `unknown` where the copy holds a file `reports/correction-<n>-remarks.md` that no sub-item of
+  a round opens with, unless the item *Corrections after the request opened* gives the correction
+  as `target-branch · none` alone. The cost is still given.
 
 The process versions (WAY-339): each cycle is grouped by the version of the-way its
 *Process pin* resolves to, the full commit that `git rev-parse --disambiguate` names in the
@@ -241,7 +246,7 @@ that tool wrote as `unknown`, with the reason that the cycle changed the tool th
 its other values as they stand, under the version it ran on (WAY-339). The tools are those that
 start the series of what they measure: `task-cycle/cycle_stages.py` and the module
 `task-cycle/stage_transcripts.py` that it imports for the times, the cost and the
-share of the cost in fix rounds, read from `stages.md`; `task-cycle/cycle_measures.py` for
+shares of the cost in fix rounds, read from `stages.md`; `task-cycle/cycle_measures.py` for
 `mechanism_measures.md`. The cycle changed a tool where its files differ between the version it ran on and the commit of the last
 copy of its record in the-way's own history (`git diff --quiet`; exit 1, or any other failure,
 counts as changed). Only a cycle of `the-way` is read so: the change of a cycle of another
@@ -311,7 +316,8 @@ rows and the problems of a cycle it names) in the register, and the cycles' valu
 the cycles' records in the history of git. The values about an issue or a version are made by the
 count from the register and from those copies, and have no list of their own. A section *Cost*, a
 table of one row per cycle with its price list's date (the series the cost belongs to), its cost in
-USD, its number of fix rounds and the share of the cost in them. A section *Mechanism measures*, a
+USD, its number of fix rounds and the two shares of the cost in them. A section *Mechanism
+measures*, a
 table of one row per cycle with its measures; the section *Measure versions* gives them per version.
 The sections *Problems by cycle*, *Fixed
 issues*, *Open issues*, *Dropped issues* and *Cost of an occurrence by issue* give the register's
@@ -376,6 +382,7 @@ from record_reading import (  # noqa: E402  the reading of a cycle's record, in 
     process_questions,
     read_file,
     read_measures,
+    remarks_files,
     remarks_count,
     stages_time,
     tree_entries,
@@ -694,7 +701,15 @@ def fill(cycle: Cycle, git: Git, commit: str, folder: bytes, own: bool, prices: 
         cycle.unknown.append((WAITING_NAME, reason))
     handoff_names = handoff_reader(git, entries, prefix)
     add_cost(
-        cycle, record_lines, record_fenced, record_reason, lines, fenced, prices, handoff_names
+        cycle,
+        record_lines,
+        record_fenced,
+        record_reason,
+        lines,
+        fenced,
+        prices,
+        handoff_names,
+        remarks_files(entries, prefix),
     )
 
 

@@ -399,21 +399,29 @@ def cost_lines(cycles: list[Cycle], prices: Prices) -> list[str]:
         "with each of them at its own price; an earlier form "
         "has its cache writes inside its input and prices them as input, an approximation. "
         "A cycle whose stage report has no section of stages is priced from its table of "
-        "tokens by model at the same prices, and its share of the cost in fix rounds is unknown. "
+        "tokens by model at the same prices, and its shares of the cost in fix rounds are unknown. "
         "*Fix rounds* is the number of findings files the record's *Review rounds* "
-        "names; *Share of the cost in fix rounds* is the cost of the subagent turns given one of "
-        "those findings files — each fix and the review of that fix — over the cycle's cost. "
-        "`unknown` has its reason in *Unknown values*.",
+        "names. The two shares are the cost of the subagent turns that serve those rounds, "
+        "each turn once, over the cycle's cost: a turn whose message names a findings file of a "
+        "round; where fewer than two turns point to a round, also a turn whose handoff file names "
+        "one; where exactly one turn then points to it, also each later turn whose message names "
+        "a report given in the text of the round and no findings file and no remarks of the human. "
+        "*Share of the cost in corrections after the human's remarks* holds the rounds whose "
+        "sub-item opens with `reports/correction-<n>-remarks.md`, and a turn that serves rounds "
+        "of both kinds; *Share of the cost in fixes after a review* holds every other turn of a "
+        "round. `unknown` has its reason in *Unknown values*.",
         "",
         "| Repository | Record | Price list | Cost (USD) | Fix rounds "
-        "| Share of the cost in fix rounds |",
-        "|---|---|---|---|---|---|",
+        "| Share of the cost in fixes after a review "
+        "| Share of the cost in corrections after the human's remarks |",
+        "|---|---|---|---|---|---|---|",
     ]
     for cycle in cycles:
         lines.append(
             f"| {cell(cycle.repository)} | {cycle.record} | {cell(prices.date)} "
             f"| {money(cycle.cost)} | {UNKNOWN if cycle.rounds is None else cycle.rounds} "
-            f"| {share_text(cycle.share)} |"
+            f"| {share_text(cycle.share_after_review)} "
+            f"| {share_text(cycle.share_after_remarks)} |"
         )
     return lines
 

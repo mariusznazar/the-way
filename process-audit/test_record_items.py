@@ -271,5 +271,52 @@ class WhatARoundNames(unittest.TestCase):
         self.assertEqual({"reports/a.md"}, record_items.files_in(text))
 
 
+class RefreshOnlyRemarks(unittest.TestCase):
+    """The files of remarks of the corrections given as `target-branch · none` alone."""
+
+    def remarks(self, *items) -> set[str]:
+        text = "".join(f"- Corrections after the request opened:{item}\n" for item in items)
+        return set(record_items.refresh_only_remarks(*lines_of(text)))
+
+    def test_only_a_correction_given_by_that_pair_alone_is_one(self):
+        # decision: WAY-337 "A correction that the item *Corrections after the request opened* gives as `target-branch · none` alone does not make that share unknown."
+        line = "\n  - correction {0}, remarks `reports/correction-{0}-remarks.md`: {1}"
+        alone = {"reports/correction-1-remarks.md"}
+        cases = (
+            ("plain", line.format(1, "target-branch · none"), alone),
+            ("in backticks", line.format(1, "`target-branch · none`"), alone),
+            (
+                "wrapped",
+                line.format(1, "target-branch\n    · none"),
+                alone,
+            ),
+            ("beside another pair", line.format(1, "target-branch · none, remark · defect"), set()),
+            ("another pair", line.format(1, "item 8 · defect"), set()),
+            (
+                "given twice, once with another pair",
+                line.format(1, "target-branch · none") + line.format(1, "remark · defect"),
+                set(),
+            ),
+            (
+                "one of two",
+                line.format(1, "target-branch · none") + line.format(2, "remark · defect"),
+                alone,
+            ),
+            (
+                "in a code fence",
+                "\n  ```" + line.format(1, "target-branch · none") + "\n  ```",
+                set(),
+            ),
+            ("none", " none", set()),
+        )
+        for label, item, expected in cases:
+            with self.subTest(label):
+                self.assertEqual(expected, self.remarks(item))
+
+    def test_a_doubled_item_names_no_correction(self):
+        item = "\n  - correction 1, remarks `reports/correction-1-remarks.md`: target-branch · none"
+        self.assertEqual(set(), self.remarks(item, item))
+
+
 if __name__ == "__main__":
     unittest.main()

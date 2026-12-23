@@ -208,20 +208,31 @@ weighs it further, decides on a step, or sets it aside.
    form's table of tokens by model gives no cost, and an earlier form with that table gives the cost
    from it. The forms of `stages.md` the count reads, each with what it lacks (WAY-416):
    (a) the older table of tokens by model, with no detailed section: its cost is given, its cache
-   writes priced as input (an approximation), and the share of the cost in fix rounds `unknown`,
+   writes priced as input (an approximation), and the two shares of the cost in fix rounds `unknown`,
    since that table gives no turns;
    (b) the detailed section without the two time lines: the times `unknown`, no error;
-   (c) the detailed section without the column *Files named*: the share of the cost in fix rounds
+   (c) the detailed section without the column *Files named*: the two shares of the cost in fix rounds
    `unknown`, no error;
    (d) the detailed section without the two columns of the cache writes: its cost is given, the
    writes priced as input (an approximation), and no value `unknown` for that reason;
    (e) the newer form, with all of them.
    A file with one of the two time lines and not the other, or with one of the two columns of the
    cache writes and not the other, is not a form but a missing field: the run ends with exit 1 and
-   an `Error:` line that names the field. The share of the cost in fix rounds is `unknown` where the
+   an `Error:` line that names the field. *Cost* gives two shares of each cycle's cost, in fixes
+   after a review and in corrections after the human's remarks (WAY-337). A turn of an agent serves
+   a fix round (WAY-438) where its message names a findings file of the round; where fewer than two
+   turns point to a round, also where the turn's handoff file names one; where exactly one turn
+   then points to it, also a later turn whose message names a report given in the text of the round
+   and neither a findings file nor the human's remarks. A round whose sub-item opens with
+   `reports/correction-<n>-remarks.md` counts after the human's remarks, and so does a turn that
+   serves rounds of both kinds; every other turn of a round counts after a review. The share after
+   the human's remarks is `unknown` also where the copy of a record holds such a file of remarks
+   that no sub-item of a round opens with, unless the correction is given as `target-branch · none`
+   alone: the record of the cycle and the report of its stages do not agree. Both shares are
+   `unknown` where the
    record's *Review rounds* is not in the form `task-cycle/record_template.md` gives (the round of a
    spec's review, a sub-item opening with `spec`, is in that form and its findings file counts in the
-   share as any fix round's does, WAY-337), and in forms
+   shares as any fix round's does, WAY-337), and in forms
    (a) and (c), which have no column *Files named*. A copy with no `mechanism_measures.md` is an
    earlier cycle or one whose measuring script failed; the record's *Verification* says which.
    That is the state of those records, and no defect of the count.
@@ -279,7 +290,7 @@ weighs it further, decides on a step, or sets it aside.
    number of plans read with the answer. Q3 is `yes`, `no` or `unknown` and, with the fall of a
    mechanism measure, stands only where two groups meet: a version against the previous version
    of its series, the cycles after a fix against the cycles before it. Quote the cycles of a
-   version from *Cost*, with their share of the cost in fix rounds, where the human wants them.
+   version from *Cost*, with their two shares of the cost in fix rounds, where the human wants them.
    Name together, in one matter, the shown series whose rows give nothing but `unknown`, and the
    cycles in *No version*, with the reasons *Unknown values* gives.
    The shown series of *Measure versions* follow in the same matter, one series at a time, each

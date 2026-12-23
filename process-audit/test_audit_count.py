@@ -666,7 +666,7 @@ class Times(AuditCountCase):
         self.assertIn("no `stages.md`", self.reasons_of(unknown, "Waiting for tools"))
 
     # What the stage script writes into a copy, as the cost row and the times of the fix-round
-    # stage report of Cost give them: 0.011250 dollars, one fix round, 28.9 % of the cost in it, and
+    # stage report of Cost give them: 0.011250 dollars, one fix round of a review, 28.9 % of the cost in it, and
     # the times of STAGES_HEADER. The other file is given too, to show it is read as before.
     def stage_files(self) -> dict:
         return {
@@ -674,8 +674,14 @@ class Times(AuditCountCase):
             MEASURES: measures_file(),
         }
 
-    STAGE_VALUES = ["0.011250", "1", "28.9%"]
-    STAGE_NAMES = (WORKING, "Waiting for tools", "Cost", "Fix rounds share")
+    STAGE_VALUES = ["0.011250", "1", "28.9%", "0.0%"]
+    STAGE_NAMES = (
+        WORKING,
+        "Waiting for tools",
+        "Cost",
+        "Share after a review",
+        "Share after the human's remarks",
+    )
 
     def own_values(self, changed) -> tuple[str, dict, list[list[str]]]:
         """The copy of an own cycle that changes the files of `changed`: its record, its row of the
@@ -694,7 +700,7 @@ class Times(AuditCountCase):
         # which the record gives, and the two other files stand as before.
         added, cycle, cost = self.own_values({STAGE_SCRIPT: "version two\n"})
         self.assertEqual(["unknown", "unknown"], [cycle[self.WORKING], cycle["Waiting for tools"]])
-        self.assertEqual(["unknown", "1", "unknown"], [cost[3], cost[4], cost[5]])
+        self.assertEqual(["unknown", "1", "unknown", "unknown"], cost[3:7])
         # The files of the other two groups are read as before.
         self.assertEqual(
             [["the-way", added, *[value for _, value in MEASURE_VALUES]]],
@@ -714,7 +720,7 @@ class Times(AuditCountCase):
         # that wrote `stages.md`, and the reason names the module that changed.
         _, cycle, cost = self.own_values({STAGE_MODULE: "version two\n"})
         self.assertEqual(["unknown", "unknown"], [cycle[self.WORKING], cycle["Waiting for tools"]])
-        self.assertEqual(["unknown", "1", "unknown"], [cost[3], cost[4], cost[5]])
+        self.assertEqual(["unknown", "1", "unknown", "unknown"], cost[3:7])
         unknown = self.rows("Unknown values")
         for name in self.STAGE_NAMES:
             reason = self.reasons_of(unknown, name)
@@ -733,7 +739,7 @@ class Times(AuditCountCase):
         }
         _, cycle, cost = self.own_values(changed)
         self.assertEqual(["0:20:00", "0:05:00"], [cycle[self.WORKING], cycle["Waiting for tools"]])
-        self.assertEqual(self.STAGE_VALUES, [cost[3], cost[4], cost[5]])
+        self.assertEqual(self.STAGE_VALUES, cost[3:7])
         self.assertEqual(
             [],
             [
@@ -1203,6 +1209,23 @@ ONE_ROUND = (
 )
 
 
+CORRECTION = "reports/correction-1-remarks.md"
+TWO_KINDS = ONE_ROUND + (
+    f"  - findings `{CORRECTION}`: the correction; fix `reports/correction-fix.md`, its review "
+    "`reports/correction-review.md`\n"
+)
+
+
+def equal_stages(*files) -> str:
+    """Stages of the orchestrator's row and one turn for each of `files`, every row of the same
+    cost."""
+    rows = [stage_row(1, "orchestrator", "model-a", 1000, 0, 100, "")]
+    for number, named in enumerate(files, 2):
+        name = f"Agent {number} (general-purpose)"
+        rows.append(stage_row(number, name, "model-a", 1000, 0, 100, named))
+    return STAGES_HEADER_NAMED + "".join(rows)
+
+
 def fix_record(rounds=ONE_ROUND, events="") -> str:
     """A cycle record whose item `Review rounds` reads `rounds`."""
     text = record(remarks="- Process remarks on the-way: none\n").replace(
@@ -1261,7 +1284,7 @@ class Cost(AuditCountCase):
         """The cost row and the reasons the share is unknown."""
         done = self.count(stages, record_text, reports=reports)
         self.assertEqual(0, done.returncode, done.stderr)
-        return self.cost_row(), self.unknown_why("Fix rounds share")
+        return self.cost_row(), self.unknown_why("Share after a review")
 
     def test_a_round_named_by_its_findings_file_gives_the_share_of_the_turns_that_name_it(self):
         # Worked by hand, in millionths of a dollar: stage 1 is 1000*2 + 100*10 = 3000; stage 2 is
@@ -1270,8 +1293,8 @@ class Cost(AuditCountCase):
         # Stages 3 and 4 name the findings file: 3250 of 11250 is 28.89 %.
         row, why = self.share_of(one_fix_round())
         self.assertEqual(
-            ["product", "2026-01-01", "0.011250", "1", "28.9%"],
-            [row[0], row[2], row[3], row[4], row[5]],
+            ["product", "2026-01-01", "0.011250", "1", "28.9%", "0.0%"],
+            [row[0], row[2], row[3], row[4], row[5], row[6]],
         )
         self.assertEqual([], why)
 
@@ -1361,12 +1384,12 @@ class Cost(AuditCountCase):
         )
         self.assertEqual(0, written.returncode, written.stderr)
         row, why = self.share_of(output.read_text(encoding="utf-8"))
-        self.assertEqual(["0.015550", "1", "14.5%"], row[3:6])
+        self.assertEqual(["0.015550", "1", "14.5%", "0.0%"], row[3:7])
         self.assertEqual([], why)
 
     def test_the_same_record_with_an_earlier_form_of_stages_md_leaves_the_share_unknown(self):
         row, why = self.share_of(one_fix_round(header=STAGES_HEADER))
-        self.assertEqual(["0.011250", "1", "unknown"], row[3:6])
+        self.assertEqual(["0.011250", "1", "unknown", "unknown"], row[3:7])
         self.assertTrue(any("no column `Files named`" in reason for reason in why), why)
 
     def test_review_rounds_reading_none_gives_a_share_of_zero(self):
@@ -1374,7 +1397,7 @@ class Cost(AuditCountCase):
             fix_files="reports/author_handoff.md", review_files="reports/review_handoff.md"
         )
         row, why = self.share_of(stages, fix_record(rounds="- Review rounds: none\n"))
-        self.assertEqual(["0.011250", "0", "0.0%"], row[3:6])
+        self.assertEqual(["0.011250", "0", "0.0%", "0.0%"], row[3:7])
         self.assertEqual([], why)
 
     def test_a_turn_naming_the_findings_files_of_two_rounds_counts_once(self):
@@ -1393,7 +1416,7 @@ class Cost(AuditCountCase):
         )
         rounds = f"- Review rounds:\n  - findings `{WHOLE}`: one\n  - findings `{SLICE}`: two\n"
         row, _ = self.share_of(stages, fix_record(rounds=rounds))
-        self.assertEqual(["0.015000", "2", "60.0%"], row[3:6])
+        self.assertEqual(["0.015000", "2", "60.0%", "0.0%"], row[3:7])
 
     def test_rounds_written_in_prose_leave_the_share_unknown_not_zero(self):
         # The archived form: the fix is named, but by no findings file.
@@ -1403,7 +1426,7 @@ class Cost(AuditCountCase):
             "review. Closed at 4327974.\n",
         )
         row, why = self.share_of(one_fix_round(), record_text)
-        self.assertEqual(["unknown", "unknown"], row[4:6])
+        self.assertEqual(["unknown", "unknown", "unknown"], row[4:7])
         self.assertTrue(any("names no findings file" in reason for reason in why), why)
 
     def test_a_findings_file_no_turn_names_leaves_the_share_unknown(self):
@@ -1412,7 +1435,7 @@ class Cost(AuditCountCase):
             fix_files="reports/fix_handoff.md", review_files="reports/review_fix_handoff.md"
         )
         row, why = self.share_of(stages)
-        self.assertEqual(["1", "unknown"], row[4:6])
+        self.assertEqual(["1", "unknown", "unknown"], row[4:7])
         self.assertTrue(any("tied to 0 subagent turn(s)" in reason for reason in why), why)
 
     def test_a_findings_file_only_one_turn_names_leaves_the_share_unknown(self):
@@ -1420,30 +1443,30 @@ class Cost(AuditCountCase):
         # The fix was given its findings file only inside its handoff: the share would leave out
         # the fix itself.
         row, why = self.share_of(one_fix_round(fix_files="reports/fix_handoff.md"))
-        self.assertEqual(["1", "unknown"], row[4:6])
+        self.assertEqual(["1", "unknown", "unknown"], row[4:7])
         self.assertTrue(any("tied to 1 subagent turn(s)" in reason for reason in why), why)
 
     def test_none_beside_a_turn_naming_a_findings_file_leaves_the_share_unknown(self):
         row, why = self.share_of(one_fix_round(), fix_record(rounds="- Review rounds: none\n"))
-        self.assertEqual(["0", "unknown"], row[4:6])
+        self.assertEqual(["0", "unknown", "unknown"], row[4:7])
         self.assertTrue(any("do not agree" in reason for reason in why), why)
 
     def test_a_findings_file_the_record_does_not_name_leaves_the_share_unknown(self):
         stages = one_fix_round(review_files=f"{WHOLE}, {SLICE}")
         row, why = self.share_of(stages)
-        self.assertEqual(["1", "unknown"], row[4:6])
+        self.assertEqual(["1", "unknown", "unknown"], row[4:7])
         self.assertTrue(any("do not agree" in reason for reason in why), why)
 
     def test_a_doubled_review_rounds_line_leaves_the_share_unknown(self):
         rounds = ONE_ROUND + f"- Review rounds:\n  - findings `{SLICE}`: another\n"
         row, why = self.share_of(one_fix_round(), fix_record(rounds=rounds))
-        self.assertEqual(["unknown", "unknown"], row[4:6])
+        self.assertEqual(["unknown", "unknown", "unknown"], row[4:7])
         self.assertTrue(any("more than once" in reason for reason in why), why)
 
     def test_a_sub_item_of_review_rounds_without_its_findings_file_leaves_the_share_unknown(self):
         rounds = ONE_ROUND + "  - the return step: fix `reports/return_fix.md`\n"
         row, why = self.share_of(one_fix_round(), fix_record(rounds=rounds))
-        self.assertEqual(["unknown", "unknown"], row[4:6])
+        self.assertEqual(["unknown", "unknown", "unknown"], row[4:7])
         self.assertTrue(any("names no findings file" in reason for reason in why), why)
 
     def test_a_review_that_passed_with_no_fix_is_no_fix_round_and_a_mark_changes_no_share(self):
@@ -1463,7 +1486,7 @@ class Cost(AuditCountCase):
         ):
             with self.subTest(label):
                 row, why = self.share_of(one_fix_round(), fix_record(rounds=rounds))
-                self.assertEqual(["0.011250", "1", "28.9%"], row[3:6])
+                self.assertEqual(["0.011250", "1", "28.9%", "0.0%"], row[3:7])
                 self.assertEqual([], why)
 
     def test_reviews_that_passed_alone_say_the_cycle_had_no_fix_round(self):
@@ -1473,7 +1496,7 @@ class Cost(AuditCountCase):
         )
         rounds = "- Review rounds:\n  - review `reports/review_whole.md`, PASS: the whole change\n"
         row, why = self.share_of(stages, fix_record(rounds=rounds))
-        self.assertEqual(["0.011250", "0", "0.0%"], row[3:6])
+        self.assertEqual(["0.011250", "0", "0.0%", "0.0%"], row[3:7])
         self.assertEqual([], why)
 
     def test_review_rounds_that_contradict_themselves_leave_the_share_unknown(self):
@@ -1487,12 +1510,12 @@ class Cost(AuditCountCase):
         for label, (rounds, words) in cases.items():
             with self.subTest(label):
                 row, why = self.share_of(one_fix_round(), fix_record(rounds=rounds))
-                self.assertEqual(["unknown", "unknown"], row[4:6])
+                self.assertEqual(["unknown", "unknown", "unknown"], row[4:7])
                 self.assertTrue(any(words in reason for reason in why), why)
 
     def test_a_record_without_a_review_rounds_line_leaves_the_share_unknown(self):
         row, why = self.share_of(one_fix_round(), fix_record(rounds=""))
-        self.assertEqual(["unknown", "unknown"], row[4:6])
+        self.assertEqual(["unknown", "unknown", "unknown"], row[4:7])
         self.assertTrue(any("no item `Review rounds`" in reason for reason in why), why)
 
     def test_crafted_cells_of_files_leave_the_share_unknown_and_one_row_per_cycle(self):
@@ -1505,7 +1528,7 @@ class Cost(AuditCountCase):
         ):
             with self.subTest(files=files[:40]):
                 row, why = self.share_of(one_fix_round(fix_files=files))
-                self.assertEqual(["0.011250", "1", "unknown"], row[3:6])
+                self.assertEqual(["0.011250", "1", "unknown", "unknown"], row[3:7])
                 self.assertTrue(
                     any("not a list of files of `reports/`" in reason for reason in why), why
                 )
@@ -1520,7 +1543,7 @@ class Cost(AuditCountCase):
             with self.subTest(path=path[:40]):
                 rounds = f"- Review rounds:\n  - findings `{path}`: crafted\n"
                 row, why = self.share_of(one_fix_round(), fix_record(rounds=rounds))
-                self.assertEqual(["unknown", "unknown"], row[4:6])
+                self.assertEqual(["unknown", "unknown", "unknown"], row[4:7])
                 self.assertTrue(any("names no findings file" in reason for reason in why), why)
 
     def test_a_stage_with_no_token_usage_leaves_the_cost_unknown(self):
@@ -1536,7 +1559,7 @@ class Cost(AuditCountCase):
         # stages are priced, so the cycle's cost is known.
         stages = one_fix_round() + stage_row(5, "orchestrator", "—", 0, 0, 0, "")
         row, _ = self.share_of(stages)
-        self.assertEqual(["0.011250", "1", "28.9%"], row[3:6])
+        self.assertEqual(["0.011250", "1", "28.9%", "0.0%"], row[3:7])
         self.assertEqual([], self.unknown_why("Cost"))
 
     def test_a_subagent_stage_with_no_token_usage_leaves_the_cost_unknown(self):
@@ -1549,7 +1572,7 @@ class Cost(AuditCountCase):
         stages = one_fix_round().replace("| model-b |", "| model-c |")
         self.assertEqual(0, self.count(stages).returncode)
         row = self.cost_row()
-        self.assertEqual(["unknown", "unknown"], [row[3], row[5]])
+        self.assertEqual(["unknown", "unknown", "unknown"], [row[3], row[5], row[6]])
         reasons = self.unknown_why("Cost")
         self.assertTrue(any("no price for model `model-c`" in why for why in reasons), reasons)
 
@@ -1572,18 +1595,18 @@ class Cost(AuditCountCase):
     ):
         stages = older_stages(older_row("model-a", 3000, 1000, 300))
         cases = (
-            ("one round", ONE_ROUND, ["0.008000", "1", "unknown"]),
-            ("none", "- Review rounds: none\n", ["0.008000", "0", "unknown"]),
+            ("one round", ONE_ROUND, ["0.008000", "1", "unknown", "unknown"]),
+            ("none", "- Review rounds: none\n", ["0.008000", "0", "unknown", "unknown"]),
             (
                 "prose",
                 "- Review rounds: one round, fixed and reviewed.\n",
-                ["0.008000", "unknown", "unknown"],
+                ["0.008000", "unknown", "unknown", "unknown"],
             ),
         )
         for label, rounds, expected in cases:
             with self.subTest(label):
                 row, why = self.share_of(stages, fix_record(rounds=rounds))
-                self.assertEqual(expected, row[3:6])
+                self.assertEqual(expected, row[3:7])
                 self.assertTrue(any("gives no turns" in reason for reason in why), why)
 
     def test_the_cost_of_the_section_is_read_as_before_where_both_forms_stand(self):
@@ -1594,7 +1617,7 @@ class Cost(AuditCountCase):
             "\n" + OLDER_HEADER + older_row("model-a", 9_000_000, 0, 9_000_000) + "\n## Stages:",
         )
         row, why = self.share_of(stages)
-        self.assertEqual(["0.011250", "1", "28.9%"], row[3:6])
+        self.assertEqual(["0.011250", "1", "28.9%", "0.0%"], row[3:7])
         self.assertEqual([], why)
 
     def test_the_older_form_leaves_the_cost_unknown_where_a_row_cannot_be_priced(self):
@@ -1632,7 +1655,7 @@ class Cost(AuditCountCase):
                 self.assertEqual(0, done.returncode, done.stderr)
                 self.assertNotIn(b"Error:", done.stderr)
                 row = self.cost_row()
-                self.assertEqual(["unknown", "unknown"], [row[3], row[5]])
+                self.assertEqual(["unknown", "unknown", "unknown"], [row[3], row[5], row[6]])
                 self.assertTrue(
                     any(words in why for why in self.unknown_why("Cost")), self.unknown_why("Cost")
                 )
@@ -1813,7 +1836,7 @@ class Cost(AuditCountCase):
             "",
         )
         row, _ = self.share_of(stages)
-        self.assertEqual(["0.011250", "1", "28.9%"], row[3:6])
+        self.assertEqual(["0.011250", "1", "28.9%", "0.0%"], row[3:7])
         self.assertEqual([], self.unknown_why("Cost"))
 
     def test_a_subagent_turn_whose_message_was_not_read_leaves_the_share_unknown(self):
@@ -1833,7 +1856,7 @@ class Cost(AuditCountCase):
         for label, (stages, record_text) in cases.items():
             with self.subTest(label):
                 row, why = self.share_of(stages, record_text)
-                self.assertEqual("unknown", row[5])
+                self.assertEqual(["unknown", "unknown"], row[5:7])
                 self.assertTrue(any("could not be read" in reason for reason in why), why)
 
     def test_rows_of_one_turn_that_disagree_leave_the_share_unknown(self):
@@ -1854,7 +1877,7 @@ class Cost(AuditCountCase):
                 stages = one_fix_round()
                 self.assertEqual(1, stages.count(old), old)
                 row, why = self.share_of(stages.replace(old, new))
-                self.assertEqual("unknown", row[5])
+                self.assertEqual(["unknown", "unknown"], row[5:7])
                 self.assertTrue(any("disagree" in reason for reason in why), why)
 
     def written_cost(self, *rows, prices=TEST_PRICES):
@@ -2029,7 +2052,7 @@ class Cost(AuditCountCase):
             )
         )
         row, why = self.share_of(stages)
-        self.assertEqual(["0.009000", "1", "66.7%"], row[3:6])
+        self.assertEqual(["0.009000", "1", "66.7%", "0.0%"], row[3:7])
         self.assertEqual([], why)
 
     def test_a_findings_file_only_in_the_text_of_a_round_belongs_to_that_round(self):
@@ -2044,7 +2067,7 @@ class Cost(AuditCountCase):
             with self.subTest(label):
                 self.fresh()
                 row, why = self.share_of(stages, fix_record(rounds=rounds))
-                self.assertEqual(["1", "28.9%"], row[4:6])
+                self.assertEqual(["1", "28.9%", "0.0%"], row[4:7])
                 self.assertEqual([], why)
 
     def test_a_turn_whose_handoff_names_the_file_of_a_round_that_lacks_a_turn_serves_it(self):
@@ -2060,7 +2083,7 @@ class Cost(AuditCountCase):
                     one_fix_round(fix_files="reports/fix_handoff.md"),
                     reports={"fix_handoff.md": text},
                 )
-                self.assertEqual(["1", "28.9%"], row[4:6])
+                self.assertEqual(["1", "28.9%", "0.0%"], row[4:7])
                 self.assertEqual([], why)
 
     def test_the_handoff_ties_a_turn_also_where_its_message_names_another_rounds_file(self):
@@ -2086,7 +2109,7 @@ class Cost(AuditCountCase):
         row, why = self.share_of(
             stages, fix_record(rounds=rounds), reports={"fix_handoff.md": f"Fix {WHOLE}\n"}
         )
-        self.assertEqual(["0.012000", "2", "75.0%"], row[3:6])
+        self.assertEqual(["0.012000", "2", "75.0%", "0.0%"], row[3:7])
         self.assertEqual([], why)
 
     def test_a_later_turn_naming_the_report_of_a_round_that_one_turn_points_to_serves_it(self):
@@ -2097,7 +2120,7 @@ class Cost(AuditCountCase):
             review_files="reports/fix.md, reports/review_fix_handoff.md"
         ).replace("reports/review_handoff.md", "reports/review_whole.md, reports/review_handoff.md")
         row, why = self.share_of(stages)
-        self.assertEqual(["1", "28.9%"], row[4:6])
+        self.assertEqual(["1", "28.9%", "0.0%"], row[4:7])
         self.assertEqual([], why)
 
     def test_the_report_of_a_round_ties_a_turn_after_the_handoff_tied_the_first(self):
@@ -2108,7 +2131,7 @@ class Cost(AuditCountCase):
             one_fix_round(fix_files="reports/fix_handoff.md", review_files="reports/fix.md"),
             reports={"fix_handoff.md": f"Fix {WHOLE}\n"},
         )
-        self.assertEqual(["1", "28.9%"], row[4:6])
+        self.assertEqual(["1", "28.9%", "0.0%"], row[4:7])
         self.assertEqual([], why)
 
     def test_a_later_turn_is_not_tied_by_a_report_where_the_rule_does_not_reach_it(self):
@@ -2135,7 +2158,7 @@ class Cost(AuditCountCase):
             with self.subTest(label):
                 self.fresh()
                 row, why = self.share_of(stages, fix_record(rounds=rounds))
-                self.assertEqual(["1", "unknown"], row[4:6])
+                self.assertEqual(["1", "unknown", "unknown"], row[4:7])
                 self.assertTrue(any("subagent turn(s)" in reason for reason in why), why)
 
     def test_a_round_that_two_turns_point_to_gains_none_by_a_handoff_or_a_report(self):
@@ -2150,7 +2173,7 @@ class Cost(AuditCountCase):
             + stage_row(6, "Later (general-purpose)", "model-a", 1000, 0, 100, "reports/fix.md")
         )
         row, why = self.share_of(stages, reports={"other_handoff.md": f"Read {WHOLE}\n"})
-        self.assertEqual(["0.017250", "1", "18.8%"], row[3:6])
+        self.assertEqual(["0.017250", "1", "18.8%", "0.0%"], row[3:7])
         self.assertEqual([], why)
 
     def test_a_full_round_gains_none_by_a_handoff_while_another_round_lacks_a_turn(self):
@@ -2175,7 +2198,7 @@ class Cost(AuditCountCase):
             fix_record(rounds=rounds),
             reports={"fix_handoff.md": f"Fix {SLICE}\n", "other_handoff.md": f"Read {WHOLE}\n"},
         )
-        self.assertEqual(["0.018000", "2", "66.7%"], row[3:6])
+        self.assertEqual(["0.018000", "2", "66.7%", "0.0%"], row[3:7])
         self.assertEqual([], why)
 
     # invariant: audit-count-refuses-record-links
@@ -2196,8 +2219,8 @@ class Cost(AuditCountCase):
                 )
                 self.assertEqual(0, done.returncode, done.stderr)
                 self.assertNotIn(b"Traceback", done.stderr)
-                self.assertEqual(["1", "unknown"], self.cost_row()[4:6])
-                why = self.unknown_why("Fix rounds share")
+                self.assertEqual(["1", "unknown", "unknown"], self.cost_row()[4:7])
+                why = self.unknown_why("Share after a review")
                 self.assertTrue(any("tied to 1 subagent turn(s)" in reason for reason in why), why)
 
     def test_a_git_failure_on_a_handoff_ties_no_turn_and_the_count_goes_on(self):
@@ -2238,8 +2261,112 @@ class Cost(AuditCountCase):
             Prices("2026-11-11", {"model-a": price, "model-b": price}),
         )
         self.assertIsNotNone(cycle.cost)
-        self.assertIsNone(cycle.share)
-        self.assertIn("tied to 1 subagent turn(s)", dict(cycle.unknown)["Fix rounds share"])
+        self.assertIsNone(cycle.share_after_review)
+        self.assertIsNone(cycle.share_after_remarks)
+        self.assertIn("tied to 1 subagent turn(s)", dict(cycle.unknown)["Share after a review"])
+
+    def remarks_why(self) -> list[str]:
+        return self.unknown_why("Share after the human's remarks")
+
+    def test_each_share_takes_its_rounds_and_a_turn_of_both_kinds_counts_after_the_remarks(self):
+        # decision: WAY-337 "A round whose sub-item opens with the file `reports/correction-<n>-remarks.md` is a correction after the human's remarks and every other round counts as a fix after a review, a turn that serves rounds of both kinds counting once, in the share after the human's remarks."
+        # Every row costs 1000*2 + 100*10 = 3000: 15000 in all. Turn 2 serves the review round,
+        # turn 3 both, turns 4 and 5 the correction: 3000 is 20 %, 9000 is 60 %.
+        stages = equal_stages(WHOLE, f"{WHOLE}, {CORRECTION}", CORRECTION, CORRECTION)
+        row, why = self.share_of(
+            stages, fix_record(rounds=TWO_KINDS), reports={"correction-1-remarks.md": "a\n"}
+        )
+        self.assertEqual(["0.015000", "2", "20.0%", "60.0%"], row[3:7])
+        self.assertEqual([], why + self.remarks_why())
+
+    def test_a_turn_tied_to_a_correction_by_its_handoff_counts_after_the_remarks(self):
+        # decision: WAY-337 "A round whose sub-item opens with the file `reports/correction-<n>-remarks.md` is a correction after the human's remarks"
+        # Turn 2 names the review's findings file, and its handoff the human's remarks, which one
+        # turn alone names: of 12000, turns 2 and 4 are 50 %, turn 3 is 25 %.
+        stages = equal_stages(f"{WHOLE}, reports/correction_handoff.md", WHOLE, CORRECTION)
+        row, why = self.share_of(
+            stages,
+            fix_record(rounds=TWO_KINDS),
+            reports={"correction_handoff.md": f"Make the remarks of {CORRECTION}\n"},
+        )
+        self.assertEqual(["0.012000", "2", "25.0%", "50.0%"], row[3:7])
+        self.assertEqual([], why + self.remarks_why())
+
+    def test_a_later_turn_tied_to_a_correction_by_its_report_counts_after_the_remarks(self):
+        # decision: WAY-337 "A round whose sub-item opens with the file `reports/correction-<n>-remarks.md` is a correction after the human's remarks"
+        # Turns 5 and 6 name the reports of the correction's sub-item: of 18000, turns 4 to 6 are
+        # 50 %, turns 2 and 3 are 33.3 %.
+        stages = equal_stages(
+            WHOLE,
+            WHOLE,
+            CORRECTION,
+            "reports/correction-fix.md",
+            "reports/correction-review.md",
+        )
+        row, why = self.share_of(stages, fix_record(rounds=TWO_KINDS))
+        self.assertEqual(["0.018000", "2", "33.3%", "50.0%"], row[3:7])
+        self.assertEqual([], why + self.remarks_why())
+
+    def test_a_cycle_with_corrections_alone_has_a_zero_share_after_a_review(self):
+        # decision: WAY-337 "A share is `0.0%` only where the record says that the cycle had no round of its kind"
+        # Turns 2 and 3 of four rows of 3000 serve the correction: 50 %.
+        stages = equal_stages(CORRECTION, CORRECTION, "reports/other_handoff.md")
+        rounds = f"- Review rounds:\n  - findings `{CORRECTION}`: the correction\n"
+        row, why = self.share_of(stages, fix_record(rounds=rounds))
+        self.assertEqual(["0.012000", "1", "0.0%", "50.0%"], row[3:7])
+        self.assertEqual([], why + self.remarks_why())
+
+    def test_a_file_of_remarks_that_no_round_opens_with_leaves_the_share_after_them_unknown(self):
+        # decision: WAY-337 "Where the copy of the record holds a file `reports/correction-<n>-remarks.md` and no sub-item of a round opens with it, the share after the human's remarks is unknown"
+        second = "reports/correction-2-remarks.md"
+        cases = (
+            ("no correction round", one_fix_round(), ONE_ROUND, CORRECTION, "28.9%"),
+            (
+                "a second correction beside a recorded one",
+                equal_stages(WHOLE, WHOLE, CORRECTION, CORRECTION),
+                TWO_KINDS,
+                second,
+                "40.0%",
+            ),
+        )
+        for label, stages, rounds, unnamed, after_review in cases:
+            with self.subTest(label):
+                self.fresh()
+                reports = {path.removeprefix("reports/"): "a\n" for path in (CORRECTION, unnamed)}
+                row, why = self.share_of(stages, fix_record(rounds=rounds), reports=reports)
+                self.assertEqual([after_review, "unknown"], row[5:7])
+                self.assertEqual([], why)
+                [reason] = self.remarks_why()
+                self.assertIn("do not agree", reason)
+                self.assertIn(f"`{unnamed}`", reason)
+                if unnamed != CORRECTION:
+                    self.assertNotIn(f"`{CORRECTION}`", reason)
+
+    def test_a_correction_that_only_refreshed_the_target_branch_leaves_both_shares_given(self):
+        # decision: WAY-337 "A correction that the item *Corrections after the request opened* gives as `target-branch · none` alone does not make that share unknown."
+        for pairs, after_remarks in (
+            ("target-branch · none", "0.0%"),
+            ("target-branch · none, remark · defect", "unknown"),
+        ):
+            with self.subTest(pairs):
+                self.fresh()
+                corrections = (
+                    "- Corrections after the request opened:\n"
+                    f"  - correction 1, remarks `{CORRECTION}`: {pairs}\n"
+                )
+                row, _ = self.share_of(
+                    one_fix_round(),
+                    fix_record(rounds=ONE_ROUND + corrections),
+                    reports={"correction-1-remarks.md": "a\n"},
+                )
+                self.assertEqual(["28.9%", after_remarks], row[5:7])
+
+    def test_a_round_that_cannot_be_tied_leaves_both_shares_unknown_with_one_reason(self):
+        # decision: WAY-337 "A share is `0.0%` only where the record says that the cycle had no round of its kind, and both shares are unknown wherever the record and the stages cannot tie each round to the turns that served it"
+        row, why = self.share_of(one_fix_round(fix_files="reports/fix_handoff.md"))
+        self.assertEqual(["unknown", "unknown"], row[5:7])
+        self.assertEqual(why, self.remarks_why())
+        self.assertEqual(1, len(why))
 
 
 SECTION = "Stages: start, waiting for tools and tokens by model"
