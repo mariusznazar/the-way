@@ -2378,10 +2378,6 @@ def measures_file(values=MEASURE_VALUES) -> str:
     )
 
 
-def gate_row(started, code, total, others, directory="—", seconds="—") -> str:
-    return f"| {started} | {code} | {total} | {others} | {directory} | {seconds} |\n"
-
-
 def gate_file(table=GATE_TABLE, rows="") -> str:
     """gate_times.md as task-cycle/gate_times.py writes it, with the table header given."""
     return GATE_HEADING + table + rows
