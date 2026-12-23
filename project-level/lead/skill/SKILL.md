@@ -156,8 +156,8 @@ the path of its `SKILL.md`, so that no personal skill of the same name stands in
    search for no answer yourself. Check instead that each question the refiner wrote for the human
    is complete, as "How a skill asks" gives it, that its field *Searched* says where the refiner
    looked, and that no source that bears on it was passed over. Return an incomplete question, or
-   one with a source passed over, to a fresh refiner. Check the same rule for a required-behavior
-   answer the refiner closed by a quotation.
+   one with a source passed over, to a fresh refiner. Check too that a required-behavior answer
+   the refiner closed is a sourced document quotation, never code or inference.
 3. Read the files to assemble one round package: unanswered questions, each with its full material,
    a question the last refiner's turn does not write in full taken from its newest version, found as
    the paragraph on resumption of `project-level/lead/conversation_template.md` gives (WAY-427), complete candidate tables
@@ -171,10 +171,11 @@ the path of its `SKILL.md`, so that no personal skill of the same name stands in
 4. Before presenting the completed proposed set, dispatch one fresh independent `critique` on
    the whole set, its sources and applicable rules through `elements/common/critique/SKILL.md`
    (WAY-120). Put material and the critic's observations in the conversation files; prompts carry
-   paths/routing. In a round of one task the critic also verifies each statement about the product,
-   each quotation and each recorded contradiction between sources that the questions and their field
-   *Searched* hold (WAY-155). Verify each observation and record its verdict. Body corrections
-   return to fresh refiners; a conflict with a human settlement goes back to the human. If critique
+   paths/routing. In a round of one task the critic also reads each question's field *Searched* and
+   verifies each statement about the product and each quotation that the question holds, and each
+   contradiction between sources recorded in it or in *Sources checked* (WAY-155). Verify
+   each observation and record its verdict. Body corrections return to fresh refiners; a conflict
+   with a human settlement goes back to the human. If critique
    cannot run, report the obstacle and wait before collective presentation; self-review is not a
    substitute.
 5. Present the single package in plain conversation, in the task's language, following "How a

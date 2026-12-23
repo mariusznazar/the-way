@@ -211,12 +211,12 @@ Write the plan in this form; the script reads the slice headings and the fields 
   orchestrator gives it an owner by editing the plan before the next slice is dispatched.
 - A slice that changes what a user sees in the running product leaves the walk of that change to a
   later slice only where the running product does not show the change before that later slice is
-  made; a slice whose change the product already shows walks through it itself (WAY-406). In the-way
-  itself no slice has a walk, and a plan leaves none to a later slice (WAY-437). The *Goal* of the
-  leaving slice names the slice that takes the walk over and the requirements of the task it leaves
-  to it, as passages of the task. The section of the slice that takes it over says that its walk
-  covers those requirements too, and its *Read* names those passages. Its executor draws the cases
-  from them (WAY-407); the plan writes no ready case of that walk.
+  made; a slice whose change the product already shows walks through it itself (WAY-406). The
+  *Goal* of the leaving slice names the slice that takes the walk over and the requirements of the
+  task it leaves to it, as passages of the task. The section of the slice that takes it over says
+  that its walk covers those requirements too, and its *Read* names those passages. Its executor
+  draws the cases from them (WAY-407); the plan writes no ready case of that walk. In the-way itself
+  no slice has a walk, and a plan leaves none to a later slice (WAY-437).
 - Where a slice adds to a function or a file that stands over the threshold of the rule of size in
   the product's coding guidelines, or whose length now and the estimated addition together exceed it
   (WAY-365), the plan begins with a slice that moves a part of that function or file out without a

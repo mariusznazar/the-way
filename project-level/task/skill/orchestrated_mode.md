@@ -21,8 +21,9 @@ to guess or overwrite another task.
   (WAY-427). In a round of one task, which the header shows by naming one conversation, no answering
   agent runs (WAY-155): write each question to the human in full in *Human question* and say in
   *Searched* where you looked for an answer. Check in the source each statement about the product
-  and each quotation that a question holds, and record there each contradiction between sources.
-  Only a document settles how the product is to be, never code or your inference. A question you
+  and each quotation that a question holds, and record each contradiction between sources: one that
+  bears on a question stands in its *Human question* with both passages, any other in *Sources
+  checked* of your turn. Only a document settles how the product is to be, never code or your inference. A question you
   close yourself by a quotation or a code fact, fill as "Answer authority" of
   `project-level/lead/answering.md` gives. A quotation the human struck returns as a question you
   write.

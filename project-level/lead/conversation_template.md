@@ -128,10 +128,10 @@ Answer kind: pending | document quotation | code fact | human
 Source: <exact document location and revision; code file:line and revision; or human and date>
 Answer review: pending | supplied | struck by human | resolved
 Searched: <in a round of one task: the files, sections and words the refiner searched for an
-  answer, and each contradiction between sources with both passages; read by the project
-  orchestrator and the critic, never shown to the human; otherwise none>
+  answer; read by the project orchestrator and the critic, never shown to the human; otherwise none>
 Human question: <if unresolved: the full question of decision as "How a skill asks" gives it;
-  for assessment an open question; otherwise none>
+  for assessment an open question; otherwise none. In a round of one task a contradiction between
+  sources that bears on the question stands in it with both passages>
 
 ### Human material
 
