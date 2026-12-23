@@ -2153,6 +2153,31 @@ class Cost(AuditCountCase):
         self.assertEqual(["0.017250", "1", "18.8%"], row[3:6])
         self.assertEqual([], why)
 
+    def test_a_full_round_gains_none_by_a_handoff_while_another_round_lacks_a_turn(self):
+        # decision: WAY-438 "Where fewer than two turns point to a round, a turn also counts whose handoff file"
+        # The fix and the review of the whole change name its findings file; the slice's fix has
+        # its file in its handoff alone. The last turn's handoff names only the file of the full
+        # round, so it serves none. Each row costs 3000: turns 2 to 5 are 12000 of 18000.
+        stages = STAGES_HEADER_NAMED + stage_row(1, "orchestrator", "model-a", 1000, 0, 100, "")
+        for number, files in (
+            (2, WHOLE),
+            (3, WHOLE),
+            (4, "reports/fix_handoff.md"),
+            (5, SLICE),
+            (6, "reports/other_handoff.md"),
+        ):
+            stages += stage_row(
+                number, f"Agent {number} (general-purpose)", "model-a", 1000, 0, 100, files
+            )
+        rounds = f"- Review rounds:\n  - findings `{WHOLE}`: one\n  - findings `{SLICE}`: two\n"
+        row, why = self.share_of(
+            stages,
+            fix_record(rounds=rounds),
+            reports={"fix_handoff.md": f"Fix {SLICE}\n", "other_handoff.md": f"Read {WHOLE}\n"},
+        )
+        self.assertEqual(["0.018000", "2", "66.7%"], row[3:6])
+        self.assertEqual([], why)
+
     # invariant: audit-count-refuses-record-links
     def test_a_handoff_that_cannot_be_read_ties_no_turn_and_ends_the_run_in_no_error(self):
         # A symbolic link holds its target as its text, so a reader that took it for a file
