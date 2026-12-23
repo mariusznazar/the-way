@@ -1,0 +1,1 @@
+The executor read WAY-416 only at its start and did not open WAY-437, the part map entry or `task-cycle/record_template.md` 68-99: judge those against the change. The range removes many tests: check that each removed test held only behaviour the task removes.

@@ -1,0 +1,2 @@
+
+Current ranges of code your *Read* names, after the earlier slices: see the classes' first lines of `process-audit/test_audit_count.py`: 349:class CycleFound(AuditCountCase): 583:class Times(AuditCountCase): 770:class CraftedInput(AuditCountCase): 922:class Locations(AuditCountCase): 1240:class Cost(AuditCountCase): 2258:class StagesForms(AuditCountCase): (helpers above CycleFound); `task-cycle/record_template.md:60-89` Review rounds, the item *Corrections after the request opened* at `:253`. Read only the report files your handoff names: none of another agent.

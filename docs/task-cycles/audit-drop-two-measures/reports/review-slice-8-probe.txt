@@ -1,0 +1,52 @@
+import sys, time, tracemalloc, unittest
+sys.path.insert(0, "process-audit")
+import test_audit_count as t
+import record_reading as rr
+
+
+class Probe(t.Cost):
+    def test_probe_prose_rounds_reason(self):
+        prose = "- Review rounds: one whole-change round and its fix.\n"
+        row, _ = self.share_of(
+            t.one_fix_round(),
+            t.fix_record(rounds=prose),
+            reports={"correction-1-remarks.md": "a\n", "fix_handoff.md": "a\n", "review_handoff.md": "a\n"},
+        )
+        print("\nROW", row)
+        for r in self.rows("Unknown values"):
+            print("UNKNOWN", r[2], "|", r[3])
+
+    def test_probe_truncated_cell(self):
+        import stage_transcripts as st
+
+        msg = " ".join(f"reports/r{i}.md" for i in range(20)) + " " + t.CORRECTION
+        named, over = st.files_named(msg)
+        assert over and t.CORRECTION not in named
+        stages = t.equal_stages(t.WHOLE, ", ".join(named))
+        warning = "Warnings:\n- Claude Code session `x`: 1 turn(s) name more than 20 files of `reports/`; the rest are left out of *Files named*\n\n"
+        row, _ = self.share_of(warning + stages, t.fix_record(), reports={"correction-1-remarks.md": "a\n"})
+        print("\nTRUNCATED ROW", row)
+
+
+def memory(n):
+    blob = " ".join(f"reports/x{i}.md" for i in range(60000)).encode()
+
+    class Git:
+        def run(self, *a):
+            return blob
+
+    entries = {f"p/reports/handoff-{i}.md".encode(): (b"100644", b"blob", "s", str(len(blob)).encode()) for i in range(n)}
+    reader = rr.handoff_reader(Git(), entries, b"p/")
+    tracemalloc.start()
+    start = time.time()
+    for i in range(n):
+        reader(f"reports/handoff-{i}.md")
+    cur, peak = tracemalloc.get_traced_memory()
+    tracemalloc.stop()
+    print(f"handoffs={n} blob={len(blob)} retained={cur / 1e6:.0f}MB seconds={time.time() - start:.1f}")
+
+
+suite = unittest.TestSuite([Probe("test_probe_prose_rounds_reason"), Probe("test_probe_truncated_cell")])
+unittest.TextTestRunner(stream=sys.stdout).run(suite)
+memory(10)
+memory(40)

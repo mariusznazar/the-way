@@ -1,0 +1,20 @@
+cycles 317 317 same keys True
+after 12-22 [('cycle-rules-after-review', '2026-12-23'), ('drobne-usterki-ekranow', '2026-12-23'), ('misleading-sentences', '2026-12-23'), ('project-closing-fixes', '2026-12-23'), ('zapis-po-zgubionej-odpowiedzi', '2026-12-23'), ('zapisy-miedzy-wersjami', '2026-12-23')]
+known at base 114 exact 108 max diff 1E-26
+of them review share alone 18
+differences 0
+lost 0
+gain 9
+   ('loop2', 'ci-przy-pr', '2026-11-15', True, True, ['the findings file `reports/correction-1-remarks.md` that the item `Review rounds` names is named by 1 subagent turn(s), and a round has a fix and the review of that fix'])
+   ('loop2', 'przywrocic-decyzje-drogi-agenta', '2026-11-16', True, True, ['the findings file `reports/fix-1-findings.md` that the item `Review rounds` names is named by 1 subagent turn(s), and a round has a fix and the review of that fix'])
+   ('loop2', 'sciany-drabiny', '2026-12-06', True, False, ['the findings file `reports/review-correction-1-report.md` that the item `Review rounds` names is named by 1 subagent turn(s), and a round has a fix and the review of that fix'])
+   ('loop2', 'mapy', '2026-12-12', True, True, ['1 findings file(s) the subagent turns were given are not named by the item `Review rounds`, which names 4: the record and `stages.md` do not agree'])
+   ('loop2', 'siedziba-i-postac', '2026-12-12', True, True, ['the findings file `reports/return-findings.md` that the item `Review rounds` names is named by 1 subagent turn(s), and a round has a fix and the review of that fix'])
+   ('loop2', 'przyciecie-komentarzy', '2026-12-17', True, True, ['1 findings file(s) the subagent turns were given are not named by the item `Review rounds`, which names 2: the record and `stages.md` do not agree'])
+   ('loop2', 'testy-karty-i-python', '2026-12-20', True, True, ['the findings file `reports/review-26-findings.md` that the item `Review rounds` names is named by 1 subagent turn(s), and a round has a fix and the review of that fix'])
+   ('loop2', 'spotkanie-rzemieslnika', '2026-12-22', True, False, ['the findings file `reports/whole-findings.md` that the item `Review rounds` names is named by 1 subagent turn(s), and a round has a fix and the review of that fix'])
+   ('the-way', 'installer-preview-ignores-line-endings', '2026-11-16', True, True, ['the findings file `reports/correction-1-remarks.md` that the item `Review rounds` names is named by 1 subagent turn(s), and a round has a fix and the review of that fix'])
+marked 2
+   ('loop2', 'odrzucony-zapis-bez-utraty', '2026-12-20', None)
+   ('loop2', 'wiedza', '2026-12-20', None)
+cost 0

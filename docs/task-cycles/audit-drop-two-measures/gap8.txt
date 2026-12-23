@@ -1,0 +1,1 @@
+Judge the executor's first two choices against *To do* 5 of the task (a cycle whose `cycle.md` cannot be read; only subagent turns count as naming the file) and the change of an existing test it names. Check crafted input at the record reading.
