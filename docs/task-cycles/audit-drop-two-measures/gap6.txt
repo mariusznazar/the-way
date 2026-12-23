@@ -1,1 +1,0 @@
-The executor's report names `task-cycle/cycle_stages.py:68` as stating the old tie: the task keeps that file, its descriptions included, out of scope. It names `process-audit/audit_report.py:404` too, which Slice 7 changes. Check crafted input at the handoff reading, since this range adds it at a trust boundary.
