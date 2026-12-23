@@ -3,7 +3,7 @@
 Prices of the models the cycles' `stages.md` name, read from the providers' published price pages.
 `process-audit/audit_count.py` reads this file to give each cycle's cost at constant prices (WAY-337).
 
-- List date: 2026-11-15
+- List date: 2026-12-23
 
 Unit: USD per million tokens, as the pages state them. The date above is the day the pages were
 read; a new list with another date starts a new series of the cost and of no mechanism measure or
@@ -29,22 +29,24 @@ and the command gives its cost as `unknown`; a model of `stages.md` that no row 
 
 ## Anthropic
 
-- Page: https://platform.claude.com/docs/en/about-claude/pricing (read 2026-11-15)
+- Page: https://platform.claude.com/docs/en/about-claude/pricing (read 2026-12-23)
 
 | Model id in stages.md | Page name | Input | Cached input | Output | Cache write (5 minutes) | Cache write (1 hour) |
 |---|---|---|---|---|---|---|
+| claude-opus-5-6 | Claude Opus 5.6 | 4 | 0.20 | 20 | 5 | 8 |
+| claude-sonnet-5-6 | Claude Sonnet 5.6 | 2 | 0.10 | 10 | 2.50 | 4 |
 | claude-opus-5-5 | Claude Opus 5.5 | 4 | 0.20 | 20 | 5 | 8 |
 | claude-sonnet-5-5 | Claude Sonnet 5.5 | 2 | 0.10 | 10 | 2.50 | 4 |
 | claude-haiku-5-5 | Claude Haiku 5.5 (prompts up to 100,000 tokens) | 0.10 | 0.01 | 0.50 | 0.125 | 0.20 |
 | claude-fable-5-1 | Claude Fable 5.1 | 10 | 0.25 | 50 | 12.50 | 20 |
 
 Notes of the page: Haiku 5.5 over 100,000 tokens: input 0.50, cache hits 0.05, output 2.50. Batch is
-50% off; data residency `us` is x1.1; fast mode of Opus 5.5 is 8 in / 40 out. None of these applies to
-the plain first-party API use the cycles make.
+50% off; data residency `us` is x1.1; fast mode of Opus 5.6 and Opus 5.5 is 8 in / 40 out. None of
+these applies to the plain first-party API use the cycles make.
 
 ## OpenAI
 
-- Page: https://developers.openai.com/api/docs/pricing (read 2026-11-15; the address
+- Page: https://developers.openai.com/api/docs/pricing (read 2026-12-23; the address
   https://platform.openai.com/docs/pricing redirects to it)
 
 | Model id in stages.md | Page name | Input | Cached input | Output | Cache write (5 minutes) | Cache write (1 hour) |
