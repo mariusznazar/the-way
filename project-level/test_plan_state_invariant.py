@@ -681,12 +681,24 @@ class PlanStateEvidence(unittest.TestCase):
         self.proposals_are()
         self.task_unchecked()
 
-    def test_unanchored_same_basename_provenance_remains_unchecked(self):
+    def test_two_records_of_one_snapshot_remain_unchecked(self):
         # invariant: project-plan-state-evidence
-        # Break caught: resolving ambiguous task/plan basenames by choosing a same-named project.
-        self.other_plan()
+        # Break caught: resolving ambiguous provenance by choosing one of two matching records.
+        directory = self.repo / "docs/task-cycles/report-download"
+        self.cycle(directory)
+        self.cycle(directory, basename="second-record.md")
+        self.commit_archive_files()
+        self.assertEqual(self.run_reader(), 0, self.output)
+        self.proposals_are()
+        self.task_unchecked()
+
+    def test_cleaned_record_with_an_untold_plan_remains_unchecked(self):
+        # invariant: project-plan-state-evidence
+        # Break caught: taking a same-named task for this plan's where no line names the plan file.
         self.cycle(
-            self.repo / "docs/task-cycles/report-download", source="tasks/report-download.md"
+            self.repo / "docs/task-cycles/report-download",
+            source="the task document",
+            frozen_text=TASK.replace("../plan.md", "the plan of the project"),
         )
         self.commit_archive_files()
         self.assertEqual(self.run_reader(), 0, self.output)

@@ -5493,14 +5493,19 @@ to the human without automatically correcting the plan. The reader reads no `Sta
 document: the project orchestrator, reconciling progress, reads it for each row reading
 `ready for cycle` and shows the human each such document that is not ready.
 
+A record that gives no absolute path of its source, for a task whose plan links no frozen copy of
+it, is tied to the task by the plan's file name and the task's name. Where more than one record of a
+snapshot matches a task, or the plan cannot be established, the reader leaves the task unchecked
+there and says why.
+
 - **Scope:** project-level
 - **Based on:** none
 - **Relations:** derives from WAY-38 · derives from WAY-142 · derives from
   WAY-147
 - **Verification:** invariants: project-plan-state-evidence · project-plan-state-subprocesses ·
-  blocked-request-wording · blocked-request-label. For applying proposals, resolving PR outcomes and
-  the `Status:` of task documents, an agent compares the evidence and leading session with the
-  decision:
+  blocked-request-wording · blocked-request-label. No invariant and no test checks the applying of
+  proposals, the resolving of PR outcomes and the check of the `Status:` of task documents. An agent
+  compares the evidence and leading session with that part:
   - complies: the project orchestrator applies supported transitions with a reason and evidence
     in the plan's log, resolves an unchecked PR outcome through the product's chosen PR tool,
     and shows a closed-unmerged PR to the human without automatic correction; it finds a row
@@ -5518,14 +5523,20 @@ an uncertain observation claim delivery. Separating observation from the plan wr
 human-facing judgment visible; unresolved host outcomes cost a lookup or a question. A row can read
 ready over a document reopened for refinement, and the orchestrator, which reaches the task place,
 checks it there, so the reader stays on git alone; the price is that the mismatch shows only when a
-leading session reconciles.
+leading session reconciles. A published record holds no absolute path (WAY-308), so the names its
+lines keep are what ties it to a plan's task, and a doubt leaves the task unchecked, since a wrong
+confirmation hides work not delivered. The price taken: a cleaned record does not tell apart two
+projects of one product whose plans have the same file name and each a task of the same name.
 *Rejected:* a state reader that reads the `Status:` of the document of every row reading ready for
 cycle and reports a mismatch as a conflict — a new read and its tests, and a change of what the
 reader reads and prints, on which products that pin the-way rely; a document in a private place is
 often unreadable, which gives one more unchecked line; a state reader that also queries the PR
 host — it couples observation to a host-specific executable; inferring completion from a local
 trace — unfinished or abandoned work looks delivered; automatically normalizing conflicts — a
-plausible state hides the discrepancy the human needs.
+plausible state hides the discrepancy the human needs; a link to the frozen copy of the task put
+into the plan after each merge - one more step after each merge, the plan loses its link to the
+task's note, and the reader still does not recognise a task just merged; no change to how a cleaned
+record is tied - each session that leads the project checks each merge by hand.
 
 ### WAY-230 — How does a project plan order two tasks that realize the same projected entry?
 
@@ -9274,7 +9285,8 @@ description, the first and every later edit; the messages of the commits are not
 - **Scope:** task-cycle, agent-instructions, project-level
 - **Based on:** none
 - **Relations:** derives from WAY-27
-- **Verification:** an agent compares a cycle, its record and its request with the decision:
+- **Verification:** No invariant and no test checks any part of this decision. An agent compares a
+  cycle, its record and its request with it:
   - complies: the copy of a record for a request names a worktree by its path from the root of the
     repository, a private note by "the task's note in the author's backlog", and keeps the
     `Task relation:` line of the record and the `Project relation:` line of the task document as
@@ -9299,18 +9311,19 @@ and its record is not open to a reader of this repository. Cleaning keeps the re
 three of its readers go on reading it as before: the human, who follows the link from the request;
 the plan's link to the task's document; and the nightly review of process remarks. The fourth, the
 reader of a project plan's state, which proves from the record that a task entered its cycle and was
-finished (WAY-153), reads it with one loss. It ties the record to the plan's task by the
-`Task relation:` and `Project relation:` lines, which stay as they are unless the check lists them;
-but until the plan row's document link names the frozen copy of the task, it anchors the record by
-the absolute path in the record's `Task source:` line, which the cleaning replaces. For a task of a
-project plan the reader then reports the copy as unchecked and proposes no move to done from it
-until a human links the frozen copy; it fails closed and proposes nothing it cannot prove. A task
+finished (WAY-153), needs no absolute path for it. Where the cleaning has replaced the path in the
+record's `Task source:` line and the plan row's document link names no frozen copy of the task, it
+ties the record to the plan's task by the plan's file name and the task's name, which the
+`Task relation:` and `Project relation:` lines give and which stay as they are unless the check
+lists them. Where they do not establish the plan, it leaves the task unchecked. A task
 that belongs to no plan is not read this way. A relation line the check lists is cleaned like any
 other, since nothing the check lists is published, and the reader may then report a conflict for
 that task; the request tells the human, who sees it. The same rule in every repository spares the
 cycle a question only the hosting service can answer, the visibility of a repository. The price
 taken: one more step in every cycle; the published copy of the task document differs from the
-document in the author's notes; the reader's loss above; a cleaned relation line that can make the
+document in the author's notes; a cleaned record that does not tell apart two projects of one
+product whose plans have the same file name and each a task of the same name; a cleaned relation
+line that can make the
 reader report a conflict, visible in the request; the messages of commits stay unchecked; a private
 name written as plain words is not seen by the check of WAY-309.
 *Rejected:* committing no record, which leaves it on the disk — the reader of a project plan's state

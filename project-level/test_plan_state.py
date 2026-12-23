@@ -925,27 +925,19 @@ class Command(unittest.TestCase):
                 self.assertIn("conflict 1 reports:", output)
                 self.assertNotIn("propose ", output)
 
-    def test_source_without_a_leading_absolute_path_is_unchecked(self):
-        # Break caught: prose or a placeholder in place of the path is called a foreign task.
+    def test_source_without_a_leading_absolute_path_is_tied_by_plan_and_task_names(self):
+        # Break caught: a record whose `Task source:` gives no absolute path is left unchecked or
+        # called foreign although its relation lines name this plan and this task.
         record = self.repo / ".runs/task-cycles/reports/progress.md"
         for source in (
             "private task document; accepted 2026-10-24",
             "<notes>/task.md, accepted 2026-10-24",
         ):
             with self.subTest(source=source):
-                self.cycle(record)
-                self.write(
-                    record,
-                    re.sub(
-                        r"(?m)^- Task source: .*$",
-                        lambda _: "- Task source: " + source,
-                        record.read_text(encoding="utf-8"),
-                    ),
-                )
+                self.cycle(record, source=source)
                 output = self.run_reader()
-                self.assertIn("unchecked 1 reports:", output)
-                self.assertNotIn("conflict 1 reports:", output)
-                self.assertNotIn("propose ", output)
+                self.assertIn("propose 1 reports: ready for cycle -> in cycle\n", output)
+                self.assertNotIn("conflict", output)
 
     def archive_cleaned(
         self, source="the task document in the author's backlog", relation_line=None
@@ -966,18 +958,189 @@ class Command(unittest.TestCase):
         self.git(self.repo, "commit", "-m", "Archive cycle")
         return self.git(self.repo, "rev-parse", "HEAD")
 
-    def test_cleaned_copy_of_an_unfinished_plan_item_is_unchecked_until_the_copy_is_linked(self):
-        # Break caught: a copy cleaned of its absolute `Task source:` is taken as proof the cycle
-        # was done (a proposal nothing anchors), or is reported as a contradiction, while the plan's
-        # Document still names the task document; WAY-308 states what the reader does here.
-        self.archive_cleaned()
+    def set_line(self, record, label, value):
+        self.write(
+            record,
+            re.sub(
+                r"(?m)^- %s: .*$" % label,
+                lambda _: "- %s: %s" % (label, value),
+                record.read_text(encoding="utf-8"),
+            ),
+        )
+
+    def commit_cycles(self):
+        self.git(self.repo, "add", "-A", "docs/task-cycles/reports")
+        self.git(self.repo, "commit", "-m", "Archive cycle")
         self.git(self.repo, "push", "origin", "release")
+        return self.git(self.repo, "rev-parse", "HEAD")
+
+    def test_cleaned_copy_is_tied_to_the_plan_task_by_names(self):
+        # Break caught: a delivered task whose record was cleaned stays unconfirmed while the
+        # plan's Document names the task document, or one of the two relation forms is not read.
+        # decision: WAY-153 "A record that gives no absolute path of its source"
+        record = self.repo / "docs/task-cycles/reports/record.md"
+        self.state("done")
+        for relation, membership in (
+            ("plan item", "plan.md — reports"),
+            ("plan item: plan.md — reports", "../plan.md — reports"),
+            ("plan item — plan.md (handed over 2026-10-02), item 1 reports", "plan.md — reports"),
+            ("plan item 1, reports, other-plan.md", "plan.md — reports"),
+        ):
+            with self.subTest(relation=relation):
+                self.cycle(record, source="the task document", relation=membership)
+                self.set_line(record, "Task relation", relation)
+                commit = self.commit_cycles()
+                output = self.run_reader()
+                self.assertIn(
+                    "cycle record docs/task-cycles/reports/record.md commit " + commit, output
+                )
+                self.assertNotIn("conflict", output)
+
+    def test_cleaned_copy_without_its_frozen_task_is_unchecked(self):
+        # Break caught: a record is tied by its own relation line alone, with no frozen task to
+        # confirm the plan and the task.
+        record = self.repo / "docs/task-cycles/reports/record.md"
+        self.cycle(record, source="the task document")
+        self.set_line(record, "Task relation", "plan item: plan.md — reports")
+        record.with_name("accepted.md").unlink()
+        self.commit_cycles()
+        output = self.run_reader()
+        self.assertIn("frozen task artifact absent from this cycle snapshot", output)
+        self.assertNotIn(" -> done", output)
+
+    def test_frozen_task_given_from_the_repository_root_is_found_in_its_cycle(self):
+        # Break caught: a frozen-task cell that starts at the repository root is not found, or
+        # reaches a file outside the record's own directory.
+        record = self.repo / "docs/task-cycles/reports/record.md"
+        self.write(self.repo / "docs/task-cycles/other/accepted.md", self.task.read_text("utf-8"))
+        self.git(self.repo, "add", "docs/task-cycles/other")
         self.state("in cycle")
+        for cell, found in (
+            (".runs/task-cycles/reports/accepted.md", True),
+            ("`docs/task-cycles/reports/accepted.md` (frozen at the start)", True),
+            ("docs/task-cycles/other/accepted.md", False),
+            (".runs/task-cycles/reports/../other/accepted.md", False),
+        ):
+            with self.subTest(cell=cell):
+                self.cycle(record)
+                self.write(
+                    record,
+                    record.read_text("utf-8").replace("[accepted](accepted.md)", cell),
+                )
+                self.commit_cycles()
+                output = self.run_reader()
+                if found:
+                    self.assertIn("propose 1 reports: in cycle -> done", output)
+                else:
+                    self.assertIn("frozen task artifact absent from this cycle snapshot", output)
+
+    def test_frozen_task_given_from_the_repository_root_is_found_in_a_working_cycle(self):
+        # Break caught: the form from the repository root is read in an archive commit alone.
+        record = self.repo / ".runs/task-cycles/reports/progress.md"
+        self.cycle(record)
+        self.write(
+            record,
+            record.read_text("utf-8").replace(
+                "[accepted](accepted.md)", "`.runs/task-cycles/reports/accepted.md`"
+            ),
+        )
+        self.assertIn("propose 1 reports: ready for cycle -> in cycle\n", self.run_reader())
+
+    def test_record_of_another_plan_is_no_trace_and_no_conflict(self):
+        # Break caught: a record of the same-named task of another plan is reported as this
+        # task's evidence or contradiction. Without it the report is the same as with no record.
+        self.state("done")
+        without = self.run_reader()
+        record = self.repo / "docs/task-cycles/reports/record.md"
+        other_source = str(self.root / "other/task.md")
+        for source, relation in (
+            ("the task document", "plan item"),
+            ("the task document", "plan item: other-plan.md — reports"),
+            (other_source, "plan item — other-plan.md (handed over 2026-10-02), item 3 reports"),
+            (other_source, "plan item"),
+        ):
+            with self.subTest(source=source, relation=relation):
+                self.cycle(record, source=source, relation="other-plan.md — reports")
+                self.set_line(record, "Task relation", relation)
+                self.commit_cycles()
+                output = self.run_reader()
+                self.assertEqual(
+                    output.splitlines()[2:],
+                    without.splitlines()[2:],
+                    "the lines after `repository:` and `integration:`",
+                )
+
+    def test_linked_copy_passes_over_the_record_of_another_plan(self):
+        # Break caught: the comparison with the linked frozen copy calls another plan's record a
+        # conflict, so the two same-named tasks cannot both be confirmed.
+        record = self.repo / "docs/task-cycles/reports/record.md"
+        self.cycle(record, source="the task document")
+        own = self.commit_cycles()
+        frozen = self.task.read_text("utf-8")
+        self.cycle(record, source="the task document", relation="other-plan.md — reports")
+        self.write(
+            record.with_name("accepted.md"),
+            "# Other\n" + frozen.replace("plan.md", "other-plan.md"),
+        )
+        self.commit_cycles()
+        self.state("done")
+        self.frozen_link(own, "docs/task-cycles/reports/accepted.md")
+        output = self.run_reader()
+        self.assertIn("cycle record docs/task-cycles/reports/record.md commit " + own, output)
+        self.assertNotIn("conflict", output)
+        self.assertNotIn("unchecked 1 reports:", output)
+
+    def test_cleaned_record_and_copy_that_contradict_each_other_conflict(self):
+        # Break caught: a record and its frozen task naming different plans are passed over as
+        # another plan's record, or one of them is believed.
+        record = self.repo / "docs/task-cycles/reports/record.md"
+        for relation, membership in (
+            ("plan item: other-plan.md — reports", "plan.md — reports"),
+            ("plan item: plan.md — reports", "other-plan.md — reports"),
+            ("plan item: third-plan.md — reports", "other-plan.md — reports"),
+            ("plan item", "plan.md — other-task"),
+        ):
+            with self.subTest(relation=relation, membership=membership):
+                self.cycle(record, source="the task document", relation=membership)
+                self.set_line(record, "Task relation", relation)
+                self.commit_cycles()
+                output = self.run_reader(1)
+                self.assertIn("conflict 1 reports:", output)
+                self.assertNotIn("propose ", output)
+
+    def test_cleaned_copy_whose_plan_cannot_be_told_is_unchecked(self):
+        # Break caught: the reader guesses the plan where the frozen task only describes it.
+        record = self.repo / "docs/task-cycles/reports/record.md"
+        self.cycle(record, source="the task document", relation="the plan in the backlog — reports")
+        self.commit_cycles()
         output = self.run_reader()
         self.assertIn("unchecked 1 reports:", output)
-        self.assertIn("original Task source or Document cannot be anchored", output)
+        self.assertIn("plan cannot be established", output)
         self.assertNotIn(" -> done", output)
         self.assertNotIn("conflict", output)
+
+    def test_two_records_in_one_snapshot_are_unchecked_and_one_in_another_still_confirms(self):
+        # Break caught: one of two matching records is chosen, or the doubt about one commit
+        # takes away the proof another commit gives; successive versions of one record stay one.
+        # decision: WAY-153 "Where more than one record of a snapshot matches a task"
+        directory = self.repo / "docs/task-cycles/reports"
+        self.cycle(directory / "record.md", source="the task document")
+        single = self.commit_cycles()
+        self.cycle(directory / "record.md", "Second version\n", source="the task document")
+        second_version = self.commit_cycles()
+        self.cycle(directory / "second.md", source="the task document")
+        double = self.commit_cycles()
+        self.state("in cycle")
+        output = self.run_reader()
+        self.assertIn(
+            "unchecked 1 reports: commit " + double + ": more than one record of the task", output
+        )
+        self.assertNotIn("reports/second.md commit", output)
+        for commit in (single, second_version):
+            self.assertIn(
+                "cycle record docs/task-cycles/reports/record.md commit " + commit, output
+            )
+        self.assertIn("propose 1 reports: in cycle -> done", output)
 
     def test_cleaned_copy_anchors_a_done_task_once_the_document_links_the_frozen_copy(self):
         # Break caught: the cleaned copy stays unusable after the human links it, so a task whose

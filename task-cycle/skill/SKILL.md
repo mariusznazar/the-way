@@ -865,10 +865,10 @@ the worktree's root (in a product, the path starts with `.the-way/`):
      file name, so neither is expected to hold a path. A line the check lists is cleaned like any
      other, and the reader may then report a conflict with exit 1 for this task, which the human
      sees in the request (step 4);
-   - the line `Task source:` is cleaned like any other. For a plan item this costs the reader part
-     of its proof until the plan row's *Document* links the frozen copy: it cannot anchor the
-     copy, reports it `unchecked` and proposes no move to `done` from it. An independent task is
-     not touched.
+   - the line `Task source:` is cleaned like any other. For a plan item the reader then ties the
+     record to its task by the plan's file name and the task's name, which the two lines above give,
+     or by the frozen copy where the plan row's *Document* links it (WAY-153). Where neither
+     establishes the plan, it reports the task `unchecked`. An independent task is not touched.
 4. Run the-way's check of private paths on the copy:
 
    ```
