@@ -2426,6 +2426,7 @@ class MeasuresCase(AuditCountCase):
             self.rows("Mechanism measures"),
         )
 
+
 class MechanismMeasures(MeasuresCase):
     def test_the_file_gives_the_values_of_the_cycle_worked_out_by_hand(self):
         done, added = self.count({MEASURES: measures_file()})
@@ -2596,6 +2597,78 @@ class MechanismMeasures(MeasuresCase):
         reason = self.reasons_of(self.rows("Unknown values"), "Mechanism measures")
         self.assertIn("the copy holds no `mechanism_measures.md`: an earlier cycle", reason)
         self.assertNotIn(CHANGED_WHY, self.latest())
+
+    def test_a_cycle_of_the_way_whose_pin_does_not_resolve_is_not_put_in_doubt(self):
+        # The version the cycle ran on is not in the-way's history, so no change of a tool can be
+        # told: the values stand as the copy gives them, and the pin is unknown as before.
+        way = self.repository("the-way")
+        work = way.commit({"README.md": "the-way\n", **{path: "two\n" for path in TOOLS}}, "Task")
+        added, _ = way.cycle(
+            "a-task",
+            {"cycle.md": record(), **self.own_files()},
+            base_files={"README.md": "the-way\n"},
+            parent=work,
+        )
+        self.write_locations(self.places(**{"the-way": way}))
+        done = self.run_with_prices()
+        self.assertEqual(0, done.returncode, done.stderr)
+        self.assert_measures_stand(added)
+        self.assertNotIn(CHANGED_WHY, self.latest())
+
+    def test_a_cycle_corrected_after_the_tool_changed_is_judged_by_its_last_copy(self):
+        # The first copy of the record is added before the tool is changed, the last one after it:
+        # the change counts, since it lies between the version and the last copy.
+        way = self.repository("the-way")
+        base = {"README.md": "the-way\n", **{path: "version one\n" for path in TOOLS}}
+        version = way.commit(base, "The version the cycle ran on")
+        text = record().replace(PIN, version)
+        first, removed = way.cycle(
+            "a-task", {"cycle.md": text, **self.own_files()}, base_files=base, parent=version
+        )
+        changed = {**base, MEASURES_SCRIPT: "version two\n"}
+        work = way.commit(changed, "The task branch changes the script", removed)
+        way.cycle("a-task", {"cycle.md": text, **self.own_files()}, base_files=changed, parent=work)
+        self.write_locations(self.places(**{"the-way": way}))
+        done = self.run_with_prices()
+        self.assertEqual(0, done.returncode, done.stderr)
+        [row] = self.rows("Mechanism measures")
+        self.assertEqual(["the-way", first], row[:2])
+        self.assertEqual(["unknown"] * len(MEASURE_LABELS), row[2:])
+        self.assertIn(
+            CHANGED_WHY, self.reasons_of(self.rows("Unknown values"), "Mechanism measures")
+        )
+
+    def test_a_git_failure_on_the_measures_file_leaves_the_files_that_were_read(self):
+        sys.path.insert(0, str(HERE))
+        import audit_count
+        from audit_shared import Git, GitError
+        from record_reading import Cycle
+        from stage_pricing import Prices
+
+        product = self.repository()
+        added, _ = product.cycle("a-task", {"cycle.md": record(), MEASURES: measures_file()})
+        measures_blob = product.git("rev-parse", f"{added}:docs/task-cycles/a-task/{MEASURES}")
+
+        class Failing(Git):
+            def run(self, *arguments):
+                if arguments[:2] == ("cat-file", "blob") and arguments[2] == measures_blob:
+                    raise GitError("git cat-file failed (128): made up")
+                return super().run(*arguments)
+
+        cycle = Cycle("product", "a-task", added, added)
+        audit_count.fill(
+            cycle,
+            Failing(product.root),
+            added,
+            b"a-task",
+            True,
+            Prices("2026-11-11", {}),
+        )
+        reasons = dict(cycle.unknown)
+        self.assertIn("git could not read the copy", reasons["Mechanism measures"])
+        # The record was read: its remarks are counted and no reason about git stands for them.
+        self.assertEqual(0, cycle.remarks)
+        self.assertNotIn("Remarks", reasons)
 
 
 class GateTimesNotRead(MeasuresCase):
