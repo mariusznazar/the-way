@@ -1,5 +1,5 @@
 """Tests of process-audit/record_items.py: the reading of the item `Review rounds` of a cycle
-record, as lines of text with no git and no file."""
+record and the cutting of an item out of its lines, as lines of text with no git and no file."""
 
 import sys
 import unittest
@@ -202,6 +202,26 @@ class FixRounds(unittest.TestCase):
         names, why = record_items.review_rounds(*lines_of("- Discarded attempt: none\n"))
         self.assertIsNone(names)
         self.assertIn("no item `Review rounds`", why)
+
+
+class ItemTexts(unittest.TestCase):
+    """How `item_texts` cuts an item out of a record: a line in a code fence starts no item, and a
+    line at the left margin ends the item, a bare CR ending a line too."""
+
+    def items(self, record: str, label: str):
+        lines = remarks_check.split_lines(record)
+        return record_items.item_texts(lines, remarks_check.fenced_flags(lines), label)
+
+    def test_an_item_in_a_code_fence_is_not_read(self):
+        found = self.items("```\n- Plan: 3 slices\n```\n- Plan: none\n", "Plan")
+        self.assertEqual(["none"], [text for text, _ in found])
+
+    def test_a_line_at_the_margin_ends_the_item_after_a_bare_cr_too(self):
+        for separator in ("\n", "\r"):
+            with self.subTest(separator=repr(separator)):
+                record = separator.join(["- Plan:", "  - one", "at the margin", "  - two"]) + "\n"
+                found = self.items(record, "Plan")
+                self.assertEqual(["  - one"], [text for text, _ in found[0][1]])
 
 
 if __name__ == "__main__":
