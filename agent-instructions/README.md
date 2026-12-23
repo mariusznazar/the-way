@@ -29,9 +29,10 @@ of the two entries as a whole, and lists any other such invariant. The script
 Start new work on a short task branch from a current, clean `foundations` commit. Keep unrelated
 working-tree changes out of that branch and out of its commits.
 
-Before editing, use `foundations/part_map.md` to identify the parts touched and read the decisions
-whose *Scope* names those parts. Read the affected invariants and the relevant element templates
-and skills. A change to a foundation entry follows the skill for that element.
+Before editing, use `foundations/part_map.md` to identify the parts touched, and select the
+decisions as "Reading the foundation" in `elements/common/way_of_working.md` gives. Read the
+affected invariants and the relevant element templates and skills. A change to a foundation entry
+follows the skill for that element.
 
 Edit an existing decision in place, on the main branch as before it (WAY-07).
 

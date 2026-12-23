@@ -2,8 +2,9 @@
 
 - Task source: <the task document and its approval date or source commit; in the working record its
   absolute path, by which the plan-state reader ties the record of a plan item to its task (WAY-153);
-  the committed copy is cleaned of it and names the document by what it is, so that for a plan item
-  the reader cannot anchor the copy until the plan row's *Document* links the frozen copy>
+  the committed copy is cleaned of it and names the document by what it is, and the reader then ties
+  it to its task by the plan's file name and the task's name, or by the frozen copy where the plan
+  row's *Document* links it>
 - Task relation: <independent | plan item | source only; for a plan item, the plan named by its file
   name, never by a path: the cleaning leaves this line as it is unless the check of private paths
   lists it>

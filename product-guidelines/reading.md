@@ -1,8 +1,8 @@
 # Reading a product's guidelines
 
-Use this procedure whenever an agent's work touches a product's user interface, code or tests: in task
-refinement, in project breakdown and in the task cycle (WAY-213). Read it from
-the checkout or pinned the-way the calling workflow uses.
+Use this procedure whenever an agent's work touches a product's user interface, code or tests, or a
+text for which the product has guidelines: in task refinement, in project breakdown and in the task
+cycle (WAY-213). Read it from the checkout or pinned the-way the calling workflow uses.
 
 Who selects: outside the task cycle, the agent doing the work selects the guidelines of the parts
 its work touches. In the task cycle, the orchestrator of `implement-task` reads by this procedure
@@ -23,8 +23,8 @@ Name the parts the work touches as step 1 of "Reading the foundation" in
 `elements/common/way_of_working.md` names them: from the files the work changes or is to change,
 or, where the work names no file yet, from the responsibilities it changes. Inspect the
 product's files to establish what is already there. For each part, settle whether the work changes
-a user interface, writes code or writes or changes a test, and which kinds of code it creates or
-changes. A backend's admin
+a user interface, writes code or writes or changes a test, whether it writes or changes a text that
+the product has guidelines for, and which kinds of code it creates or changes. A backend's admin
 panel is a user interface; helper and build scripts are code. Names and file extensions alone do
 not settle the classification. An API or terminal alone is no user interface in the styleguide's
 sense.
@@ -60,8 +60,8 @@ reach does not update a list of selected files; the report names it.
 
 ## Distinguish the gaps
 
-Discovery uses the common form above; the response follows when the discipline's guidelines come
-into being:
+A text for which the product has no guidelines lacks none, and gives no finding. Discovery uses the
+common form above; the response follows when the discipline's guidelines come into being:
 
 - A user interface with no styleguide, code work in a product with no `guidelines/coding.md`, or
   work that writes or changes a test in a product with no `guidelines/testing.md`, lacks discipline

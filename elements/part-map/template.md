@@ -63,7 +63,8 @@ one left behind is withdrawn and never reused stand in `elements/common/rules.md
   matched by git rather than by a script of this process (WAY-44).
 - A pattern names a directory, or one kind of file by a single pattern — every invariant test,
   say — rather than files one by one, so that adding or moving a file inside a directory leaves the
-  map as it is (WAY-44).
+  map as it is. The files at the root of the repository are the exception: the root is the directory
+  of no part, and the map names its files one by one (WAY-44).
 - A part whose tool does not exist yet holds no files (`Files: none`); every file git tracks
   still belongs to exactly one part.
 - Tests belong to the part they test. Generated files belong to the part of their generator

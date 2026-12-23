@@ -267,7 +267,7 @@ are tests without value that no rule above carries. Nothing here binds.
 Before finishing a change, its author mutates the code in their head — a wrong constant or branch, a
 missing side effect, an empty return, unchecked empty or hostile input — and treats a mutation no
 test catches as behaviour left unprotected. WAY-402 departs from the mutation tool of the template
-and keeps this check (WAY-253). Nothing here binds.
+and keeps this check (WAY-253).
 
 ## Where in code
 

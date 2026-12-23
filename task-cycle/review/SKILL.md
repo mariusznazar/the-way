@@ -77,8 +77,9 @@ scope are yours.
   a mention in *Verification* that it is unchecked (WAY-419). Open the test that the author's report
   gives for the part and see that it holds the part; the report's word is no evidence. Where no
   report lists it, find the test by its line `decision:` and open it.
-- Against the guidelines: compare a change of code with each rule of the guidelines you read that
-  has no invariant and that the change reaches (WAY-168).
+- Against the guidelines: compare each change that the guidelines concern, a change of text alone
+  included, with each rule of each guideline file you read that has no invariant and that the change
+  reaches, the rules of a file on writing and of every other file alike (WAY-168).
 - Where the change writes or changes a product's guidelines, compare them with
   `product-guidelines/template.md` (in a product, `.the-way/product-guidelines/template.md`) and,
   where the-way gives one, the template of their discipline,

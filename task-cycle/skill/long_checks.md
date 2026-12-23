@@ -39,7 +39,7 @@ the description the line links. A task that changes what the check covers, or le
 The line needs no fixed mark in its name, so that a task a human wrote in their own words counts
 (WAY-421). Where you cannot tell, propose the task and name the line as one that may already cover
 it: a second proposal costs the human a glance, while a wrong pointer silences the alarm. The cycle
-adds and changes no line of the backlog (WAY-140).
+adds no line to the backlog and changes none but the line of its own task (WAY-140).
 
 ## What the description says
 
