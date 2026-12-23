@@ -405,6 +405,10 @@ gives: its agent — the one author with its code, or on the planned route the a
 returns `blocked` with a question for the human, and at step 7 for a finding that the spec
 contradicts a decision.
 
+The spec's designer and reviewer, the planner, the writer of the plan's *Foundation entries*, the
+return step of a planned change and every other reviewer work on no class cheaper than yours
+(WAY-229).
+
 The strongest class available is the model a probe fixes, in every cycle and again in every later
 session of its orchestrator, a correction's included, before that session's first dispatch of the
 strongest class — the one author, an executor or the retry of one on that class, or a review on it,
@@ -752,14 +756,13 @@ human with a way to shorten it (WAY-421); where no run is long, the description 
     section names. Where no such line stands, or
     the backlog cannot be read, the description's *How to merge* carries the reminder as
     `task-cycle/skill/request_template.md` gives it. Where the line stands, the description says
-    nothing about a review of the foundation. The cycle adds and changes no line of the backlog
-    (WAY-140); the reminder blocks nothing, and every request the cycle writes or rewrites gets it
-    while the count and the backlog ask for it (WAY-300). Where the last line reads `reminder: no`, the
-    description says nothing about a review of the foundation. Record the output under
-    *Verification*.
-    Where a run of the cycle so far is long ("Long checks"), read `task-cycle/skill/long_checks.md`
-    and follow it as you write the description.
-    Write the request's description into `.runs/task-cycles/<task-slug>/request.md` by
+    nothing about a review of the foundation. The cycle adds no line to the backlog and changes none
+    but the line of its own task (WAY-140); the reminder blocks nothing, and every request the cycle
+    writes or rewrites gets it while the count and the backlog ask for it (WAY-300). Where the last
+    line reads `reminder: no`, the description says nothing about a review of the foundation. Record
+    the output under *Verification*. Where a run of the cycle so far is long ("Long checks"), read
+    `task-cycle/skill/long_checks.md` and follow it as you write the description. Write the
+    request's description into `.runs/task-cycles/<task-slug>/request.md` by
     `task-cycle/skill/request_template.md` of the pinned the-way, which holds its sections, where each
     takes its content from and the variants of a blocked, reserved or corrected request; check its
     form with `task-cycle/request_check.py` and its text for private paths with
@@ -799,8 +802,9 @@ merge:
    reconciliation. Apply it in one pass, never decision by decision, since a new number can be the
    old number of another decision, and match a whole number, so that `35` is not found in `355`.
    Leave as they are the texts written after the pass, the human's remarks as the record holds them
-   word for word and the rows of an earlier reconciliation's conversion: such a row is true as it was
-   written, and a reader follows the rows one after the other.
+   word for word and the rows of an earlier reconciliation's conversion: such a row is true as it
+   was written. A reader of an old number starts at the first row of a conversion added after the
+   number was written, and follows the rows one after the other from there.
 3. Count again, in the same texts, each new number: it stands as many times as the old number that
    became it stood before the pass. An old number that is no new number stands there no more. A
    search for an old number that is also a new one finds correct references, so it proves nothing.

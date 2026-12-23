@@ -99,10 +99,10 @@ the entry sets apart, one paragraph for each such part>
   the source that stays out; `none considered` where the human said so; or `unknown`, written with
   no question to the human. A way the writer derives — from what the cycle would otherwise guess, from the cost of
   the way chosen, or from the foundation — never enters it (WAY-134). Where the row adopts a
-  practice from outside the product, the parts the practice leaves out are among the ways the row's
-  source keeps when the human weighed them, and then stand in *Rejected*; where the source keeps
-  none, *Rejected* holds no left-out part, and the decision names what it takes from the practice in
-  its binding sentences or *Rationale* (WAY-100, which WAY-134 narrows here).
+  practice from outside the product, the parts of the practice the decision leaves out are among the
+  ways the row's source keeps when the human weighed them, and then stand in *Rejected*; where the
+  source keeps none, *Rejected* holds no left-out part, and the decision names what it takes from
+  the practice in its binding sentences or *Rationale* (WAY-100, which WAY-134 narrows here).
 - The *Rejected* of a decision marked `the cycle's` that the cycle writes whole on its own takes
   `unknown`, unless it takes ways that move to it from another entry with a part of that entry, or a
   statement of the human names the ways weighed — then those ways, or `none considered` where the

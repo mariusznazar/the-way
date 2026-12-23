@@ -35,13 +35,14 @@ waits, so that a resumed step finds it.
    agent cannot use (WAY-166). Where no option can be used by an agent, the recommendation goes by
    the other consequences and says in one sentence that no option lets an agent check the running
    product this way, so the check stays with the human; the step does not look again for an option
-   an agent can use (WAY-166). Then give one
-   fresh agent for the wave the option recommended for every choice of the wave, one a constraint
-   of the document settles included, with the document and the comparisons, and ask it to run
-   on each a devil's advocate, a pre-mortem and a search for unknown unknowns: what choosing that
-   option could break. A choice the list names `held by` is never tested (WAY-138). Write the
-   risks the tests give into the choice's report, `.runs/technology/<choice>.md`, so that a
-   resumed step finds them, as sub-step 6, Choose, needs.
+   an agent can use (WAY-166). Where no option of a choice reaches the goal, its question recommends
+   none (WAY-113), and no option of that choice is tested before the human answers (WAY-138). Then
+   give one fresh agent for the wave the option recommended for every choice of the wave that has
+   one, one a constraint of the document settles included, with the document and the comparisons,
+   and ask it to run on each a devil's advocate, a pre-mortem and a search for unknown unknowns:
+   what choosing that option could break. A choice the list names `held by` is never tested
+   (WAY-138). Write the risks the tests give into the choice's report,
+   `.runs/technology/<choice>.md`, so that a resumed step finds them, as sub-step 6, Choose, needs.
    Then give one fresh agent, following `critique`, whose file is
    `elements/common/critique/SKILL.md`, the whole message with the
    risks and the document, telling it that the risks are hypotheses with no source rather than
@@ -53,20 +54,28 @@ waits, so that a resumed step finds it.
    person who does not know the technology can follow; the options that decide it, each under its
    own name and by what it changes for the product; the other options, one line each, and the lines
    of the options left out; a recommendation, the weak point of the option recommended and beside
-   it the risks the tests gave, each marked as a hypothesis (WAY-123, WAY-138, WAY-113). Where a
-   decision of the foundation is nested under the choice, its present answer stands among the
-   options, and the option that changes it says in its line which decision it changes, naming it
-   by its identifier (WAY-314).
+   it the risks the tests gave, each marked as a hypothesis (WAY-123, WAY-138, WAY-113). For a
+   choice with no recommendation, say in place of these that you recommend none, that you have
+   tested no option's risks, and that "you choose" or "I do not know" does not settle it: the human
+   names an option or changes the goal (WAY-138). Where a decision of the foundation is nested under
+   the choice, its present answer stands among the options, and the option that changes it says in
+   its line which decision it changes, naming it by its identifier (WAY-314).
 6. **Choose.** The human chooses each; never choose alone (WAY-123). The human who chooses the
-   option recommended takes the risks shown beside it (WAY-138). A human who answers "you
-   choose" or "I do not know" takes the recommendation; write it as the human's choice. The
-   recommended option taken as offered passes without a further question; any other answer is
-   written as given, and gets one question against it only where it contradicts a sentence the human
-   said earlier, which the question quotes, as the section "How a skill asks" of
-   `elements/common/way_of_working.md` gives for refinement, asked here and not again (WAY-113). The
-   human's choice of an option that changes a decision is the one consent to the change, and no
-   later step asks about it again (WAY-314); these looser rules hold only until the task's cycle
-   starts (WAY-315). A choice the human leaves unanswered goes into the next
+   option recommended takes the risks shown beside it (WAY-138). Where the choice has a
+   recommendation, a human who answers "you choose" or "I do not know" takes it; write it as the
+   human's choice. Where it has none, such an answer does not settle it: ask the human again to name
+   an option or to change the goal. Once the human names an option, say that you have not tested its
+   risks and offer to test them before you write the choice. Where the human accepts the offer, test
+   that option as sub-step 5 tests a recommended one and show the risks. The human then keeps the
+   option, taking its risks, or names another, for which you make the same offer. Where the human
+   declines, write the choice with no further note. The other choices of the message go on as this
+   sub-step gives for them (WAY-138). The recommended option taken as offered passes without a
+   further question; any other answer is written as given, and gets one question against it only
+   where it contradicts a sentence the human said earlier, which the question quotes, as the section
+   "How a skill asks" of `elements/common/way_of_working.md` gives for refinement, asked here and
+   not again (WAY-113). The human's choice of an option that changes a decision is the one consent
+   to the change, and no later step asks about it again (WAY-314); these looser rules hold only
+   until the task's cycle starts (WAY-315). A choice the human leaves unanswered goes into the next
    message with the risks already shown beside its option recommended, and is not tested again
    unless that option changes, when the new one is tested (WAY-138).
 7. **Write.** In a run at a task, `task_run.md` beside this file holds this sub-step. Hand each

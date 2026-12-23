@@ -260,7 +260,9 @@ that settles it (WAY-121). The skill `settle-technology` writes it before the re
   and they stand in the message beside the option recommended before the human chooses. The human
   who chooses that option takes its risks, and each risk taken reaches the decision of that choice
   in its *Rationale*, beside the lacks of the option chosen, marked as a hypothesis
-  (WAY-138). `settle-technology` leads that.
+  (WAY-138). Where the question of a choice recommends none, no option of it is tested before the
+  human answers, and the step offers to test the one the human names (WAY-138). `settle-technology`
+  leads that.
 
 ## Projected foundation changes
 

@@ -227,10 +227,12 @@ group come in the order of their kinds.
   names. They stand here, since they cannot be run until the human decides, and kind 4 does not list
   them again.
 - **2.** *Questions*: only those the foundation step allows, which
-  `task-cycle/skill/foundation_step.md` says, a reserved choice, a question about a test that
-  no source settles (WAY-410), and the question of a move where no part can be split off (WAY-365),
-  each put as "What an item carries" gives for an item in which the human chooses, from the report
-  of the agent that returned `blocked`, `reserved` or `questions`; the recommendation, with its weak point, stands where that report holds one.
+  `task-cycle/skill/foundation_step.md` says, a reserved choice, a question about a test that no
+  source settles (WAY-410), a question of the goal where the code cannot proceed without a change of
+  it (WAY-113), and the question of a move where no part can be split off (WAY-365), each put as
+  "What an item carries" gives for an item in which the human chooses, from the report of the agent
+  that returned `blocked`, `reserved` or `questions`; the recommendation, with its weak point,
+  stands where that report holds one.
 - **3.** *Human actions*: each action the task document places in the cycle, as the document names
   it, and each effect outside the repository the cycle found that the document does not name, for
   the human to place (WAY-140); from the task's *Human actions*, the Events and the reports. The
@@ -316,6 +318,11 @@ group come in the order of their kinds.
   longest run in the cycle lasted, how many other gate runs went beside it, and the proposal of a
   task that speeds it up, which says which check is long and whether it can run in parallel. The
   question is "Make a task of it?" alone, which the human who makes none lets through by merging.
+- **19.** *A goal the cycle holds not worth its cost* (WAY-113), where the code can be made without a
+  change of the goal: in plain words what the goal costs and what it gives, from the reports and the
+  record. The question, put as "What an item carries" gives, is whether to change the goal. A merge
+  with no answer keeps it. Where the code cannot be made without the change, the question is one of
+  kind 2 instead.
 
 *You accept by merging*
 

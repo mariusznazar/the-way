@@ -34,9 +34,16 @@ and no entry is written.
   human made between ways shown is built `accepted`, as any such row is. Its *Source* names a
   question whose *Not chosen* keeps the parts of the practice the human turned down, or holds them
   itself. Where the source keeps none, the question of "How a skill asks" in `way_of_working.md`
-  shows the parts the practice leaves out as ways before the table closes, and the parts the human
-  turns down go into the row's *Source*, with the cost or the reason, as step 4 gives for a
-  question against a choice, so that the decision's *Rejected* takes them (WAY-134).
+  shows the parts of the practice the decision leaves out as ways before the table closes, and the
+  parts the human turns down go into the row's *Source*, with the cost or the reason, as step 4
+  gives for a question against a choice, so that the decision's *Rejected* takes them (WAY-134).
+- A candidate that adopts a practice from outside the product, that you derived from the material or
+  from the human's loose words and whose decision would leave out parts of the practice, gets that
+  question too, before the table closes. Its answer settles the row, which starts `accepted` or
+  `rejected` as the answer gives, with no second question about its acceptance, and the parts the
+  human turns down go into the row's *Source*. Where the decision would leave nothing of the
+  practice out, there is no such question, and the row starts `waiting` as every row you derived
+  does (WAY-134).
 - Write the table under "Settlements to record" with a column *State* after the template's
   columns: proposed rows start `waiting`, a row that repeats a choice the human made between ways
   shown starts `accepted` and is marked as the human's choice (`build_table.md`), and rows with no
