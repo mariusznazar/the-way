@@ -34,6 +34,12 @@ def lines_of(record: str):
     return lines, remarks_check.fenced_flags(lines)
 
 
+def round_paths(lines: list[str], fenced: list[bool]):
+    """The files the fix rounds open with, and the reason where there are none to give."""
+    rounds, why = record_items.review_rounds(lines, fenced)
+    return (None if rounds is None else [entry.path for entry in rounds]), why
+
+
 class RoundSubItems(unittest.TestCase):
     """The sub-items of *Review rounds* that give the findings files of the fix rounds."""
 
@@ -43,16 +49,14 @@ class RoundSubItems(unittest.TestCase):
         # colon, and without it, names the same findings file, so the share and the rounds are the same.
         for mark in ("", ", contradiction yes", ", contradiction no"):
             with self.subTest(mark):
-                names, why = record_items.review_rounds(
-                    *lines_of(f"- Review rounds:{findings('a', mark)}\n")
-                )
+                names, why = round_paths(*lines_of(f"- Review rounds:{findings('a', mark)}\n"))
                 self.assertEqual(["reports/a_findings.md"], names)
                 self.assertIsNone(why)
         marked = findings("a", ", contradiction yes") + findings("b", ", contradiction no")
         plain = findings("a") + findings("b")
         self.assertEqual(
-            record_items.review_rounds(*lines_of(f"- Review rounds:{plain}\n")),
-            record_items.review_rounds(*lines_of(f"- Review rounds:{marked}\n")),
+            round_paths(*lines_of(f"- Review rounds:{plain}\n")),
+            round_paths(*lines_of(f"- Review rounds:{marked}\n")),
         )
 
     def test_a_sub_item_in_neither_form_gives_no_rounds_and_names_no_findings_file(self):
@@ -81,7 +85,7 @@ class RoundSubItems(unittest.TestCase):
             ),
         ):
             with self.subTest(record[-40:]):
-                names, why = record_items.review_rounds(*lines_of(record))
+                names, why = round_paths(*lines_of(record))
                 self.assertIsNone(names)
                 self.assertIn(words, why)
 
@@ -96,13 +100,13 @@ class RoundSubItems(unittest.TestCase):
         )
         for rounds in (deeper, fenced):
             with self.subTest(rounds[-30:]):
-                names, why = record_items.review_rounds(*lines_of(f"- Review rounds:{rounds}\n"))
+                names, why = round_paths(*lines_of(f"- Review rounds:{rounds}\n"))
                 self.assertEqual((["reports/a_findings.md"], None), (names, why))
         other = (
             "- Review rounds: none\n- Process remarks on the-way:\n"
             "  - findings `reports/b_findings.md`, contradiction yes: quoted\n"
         )
-        self.assertEqual(([], None), record_items.review_rounds(*lines_of(other)))
+        self.assertEqual(([], None), round_paths(*lines_of(other)))
 
     def test_a_hundred_thousand_sub_items_are_read_at_once(self):
         # The names stand once each: a reading that compared each sub-item with the ones before it
@@ -110,7 +114,7 @@ class RoundSubItems(unittest.TestCase):
         rounds = "".join(
             findings(f"f{number}", ", contradiction no", "x") for number in range(100_000)
         )
-        names = record_items.review_rounds(*lines_of(f"- Review rounds:{rounds}\n"))[0]
+        names = round_paths(*lines_of(f"- Review rounds:{rounds}\n"))[0]
         self.assertEqual(100_000, len(names))
 
 
@@ -128,14 +132,14 @@ class SpecRound(unittest.TestCase):
     def test_the_findings_file_of_a_spec_round_stands_among_the_fix_rounds(self):
         # decision: WAY-337 "The round of the review of a spec, which is the fix of a spec whose review failed and the review of that fix, stands in the item *Review rounds* as a sub-item that opens with the word `spec`"
         rounds = spec_round() + findings("b", ", contradiction no")
-        names, why = record_items.review_rounds(*lines_of(f"- Review rounds:{rounds}\n"))
+        names, why = round_paths(*lines_of(f"- Review rounds:{rounds}\n"))
         self.assertEqual([SPEC_FILE, "reports/b_findings.md"], names)
         self.assertIsNone(why)
 
     def test_a_spec_sub_item_that_ends_after_its_path_is_in_its_form(self):
         # The path of a spec's round is followed by the end of the text or a colon.
         rounds = f"\n  - spec `{SPEC_FILE}`"
-        names, why = record_items.review_rounds(*lines_of(f"- Review rounds:{rounds}\n"))
+        names, why = round_paths(*lines_of(f"- Review rounds:{rounds}\n"))
         self.assertEqual(([SPEC_FILE], None), (names, why))
 
     def test_a_spec_sub_item_with_a_field_of_contradiction_or_another_path_is_in_no_form(self):
@@ -158,7 +162,7 @@ class SpecRound(unittest.TestCase):
         again = f"\n  - findings `{SPEC_FILE}`, contradiction no: the fix of the spec"
         for rounds in (spec_round() + again, again + spec_round(), spec_round() + spec_round()):
             with self.subTest(rounds[:60]):
-                names, why = record_items.review_rounds(*lines_of(f"- Review rounds:{rounds}\n"))
+                names, why = round_paths(*lines_of(f"- Review rounds:{rounds}\n"))
                 self.assertIsNone(names)
                 self.assertIn("names a findings file twice", why)
 
@@ -175,31 +179,27 @@ class FixRounds(unittest.TestCase):
             + findings("b")
             + "\n  - review `reports/review_fix.md`, PASS: the fix"
         )
-        names, why = record_items.review_rounds(*lines_of(f"- Review rounds:{rounds}\n"))
+        names, why = round_paths(*lines_of(f"- Review rounds:{rounds}\n"))
         self.assertEqual(["reports/a_findings.md", "reports/b_findings.md"], names)
         self.assertIsNone(why)
 
     def test_the_item_reading_none_has_no_round_and_an_item_of_reviews_alone_has_none(self):
-        self.assertEqual(
-            ([], None), record_items.review_rounds(*lines_of("- Review rounds: none\n"))
-        )
+        self.assertEqual(([], None), round_paths(*lines_of("- Review rounds: none\n")))
         only = "\n  - review `reports/r.md`, PASS: the return step"
-        self.assertEqual(
-            ([], None), record_items.review_rounds(*lines_of(f"- Review rounds:{only}\n"))
-        )
+        self.assertEqual(([], None), round_paths(*lines_of(f"- Review rounds:{only}\n")))
 
     def test_a_findings_file_named_twice_or_a_sub_item_in_neither_form_gives_none(self):
         twice = findings("a") + findings("a", ", contradiction no")
-        names, why = record_items.review_rounds(*lines_of(f"- Review rounds:{twice}\n"))
+        names, why = round_paths(*lines_of(f"- Review rounds:{twice}\n"))
         self.assertIsNone(names)
         self.assertIn("names a findings file twice", why)
-        names, why = record_items.review_rounds(*lines_of("- Review rounds:\n  - prose about it\n"))
+        names, why = round_paths(*lines_of("- Review rounds:\n  - prose about it\n"))
         self.assertIsNone(names)
         self.assertIn("names no findings file", why)
 
     def test_a_record_without_the_item_gives_none_with_its_reason(self):
         # decision: WAY-344 "Each reading of a file that the rule covers has one test"
-        names, why = record_items.review_rounds(*lines_of("- Discarded attempt: none\n"))
+        names, why = round_paths(*lines_of("- Discarded attempt: none\n"))
         self.assertIsNone(names)
         self.assertIn("no item `Review rounds`", why)
 
@@ -222,6 +222,53 @@ class ItemTexts(unittest.TestCase):
                 record = separator.join(["- Plan:", "  - one", "at the margin", "  - two"]) + "\n"
                 found = self.items(record, "Plan")
                 self.assertEqual(["  - one"], [text for text, _ in found[0][1]])
+
+
+class WhatARoundNames(unittest.TestCase):
+    """The findings files and the reports that the whole text of a fix round's sub-item gives."""
+
+    def rounds(self, item: str):
+        rounds, why = record_items.review_rounds(*lines_of(f"- Review rounds:{item}\n"))
+        self.assertIsNone(why)
+        return [(set(entry.findings), set(entry.reports)) for entry in rounds]
+
+    def test_the_text_of_a_round_gives_its_findings_files_and_reports(self):
+        # decision: WAY-438 "such a file that stands only in the text of a round's sub-item belongs to that round"
+        # The first round opens with a file, the second is named in its text and stays the second's
+        # alone; a handoff, the human's remarks and a fenced line give neither.
+        item = (
+            findings("a", details="report `reports/review.md`, then `reports/b_findings.md`")
+            + "\n    fix `.runs/task-cycles/t/reports/fix.md`; `reports/again_findings.md`."
+            + "\n    - handoff `reports/fix_handoff.md`, `reports/correction-2-remarks.md`"
+            + "\n  ```\n  reports/fenced.md reports/fenced_findings.md\n  ```"
+            + findings("b", details="its fix `reports/b_fix.md`")
+            + "\n  - review `reports/passed.md`, PASS: `reports/passed_findings.md`"
+        )
+        self.assertEqual(
+            [
+                (
+                    {"reports/a_findings.md", "reports/again_findings.md"},
+                    {"reports/review.md", "reports/fix.md"},
+                ),
+                ({"reports/b_findings.md"}, {"reports/b_fix.md"}),
+            ],
+            self.rounds(item),
+        )
+
+    def test_the_file_a_round_opens_with_is_no_report_whatever_its_name(self):
+        item = "\n  - findings `reports/gate.md`: fix `reports/fix.md` of `reports/gate.md`"
+        self.assertEqual([({"reports/gate.md"}, {"reports/fix.md"})], self.rounds(item))
+
+    def test_a_long_run_of_separators_and_dots_is_read_at_once(self):
+        text = (
+            "reports"
+            + "/" * 500_000
+            + " reports/"
+            + "." * 500_000
+            + " reports/a.md"
+            + "." * 500_000
+        )
+        self.assertEqual({"reports/a.md"}, record_items.files_in(text))
 
 
 if __name__ == "__main__":

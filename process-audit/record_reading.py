@@ -2,11 +2,12 @@
 
 The values of a `Cycle` read from the copy of a record that a commit holds: the record `cycle.md`
 (its *Process pin*, its process remarks and the items the questions of a process version read),
-`stages.md` (the times, the cost and the share of the fix rounds) and `mechanism_measures.md`
-(WAY-337, WAY-339), as `process-audit/audit_count.py` counts them; the classes the reading fills
-(`Cycle` and `Read`). The git it runs to read only, the error of the
-command and the cells of a table stand in `audit_shared.py`. A record and each file of a copy are
-untrusted input (WAY-48). It is imported, never run, and runs nothing when imported. Standard
+`stages.md` (the times, the cost and the share of the fix rounds), the handoffs of `reports/` that
+tie a turn to its round (WAY-438) and `mechanism_measures.md` (WAY-337, WAY-339), as
+`process-audit/audit_count.py` counts them; the classes the reading fills (`Cycle` and `Read`). The
+git it runs to read only, the error of the command and the cells of a table stand in
+`audit_shared.py`. A record and each file of a copy are untrusted input (WAY-48). It is imported,
+never run, and runs nothing when imported. Standard
 library only.
 """
 
@@ -14,6 +15,7 @@ from __future__ import annotations
 
 import re
 import sys
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from decimal import Decimal
 from pathlib import Path
@@ -34,7 +36,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "elements" / "co
 from command_line import display  # noqa: E402
 import remarks_check  # noqa: E402  the cutting of a record's lines, shared with its check
 from record_items import (  # noqa: E402  the reading of the items of a record
+    FixRound,
+    files_in,
     header_field,
+    is_findings_file,
+    is_handoff_file,
+    is_remarks_file,
     is_report_file,
     item_count_reason,
     item_texts,
@@ -93,9 +100,6 @@ OLDER_NO_TURNS = (
     "`stages.md` is of the older form, whose table of tokens by model gives no turns, "
     "so no round is tied to the turns that served it"
 )
-# A findings file is told by the word in its name, as the check of process remarks tells it
-# (WAY-294); used only to find a turn given a findings file the record does not name.
-FINDINGS_WORD = "findings"
 # A token count longer than this is not a count of tokens: no model's input comes near it.
 TOKEN_DIGITS = 15
 # A cost at or above this many dollars is not given: a crafted count would otherwise overrun the
@@ -587,10 +591,12 @@ def add_cost(
     stages_lines: list[str],
     stages_fenced: list[bool],
     prices: Prices,
+    handoff_names: Callable[[str], frozenset[str]],
 ) -> None:
     """The cycle's cost at the list's prices and the share of its fix rounds in it; a value that
     cannot be given is `unknown` with its reason, never zero. A field the form of `stages.md` needs
-    and the file lacks is also put on the cycle's `missing`, for the `Error:` line (WAY-416)."""
+    and the file lacks is also put on the cycle's `missing`, for the `Error:` line (WAY-416).
+    `handoff_names` gives the files of `reports/` that a handoff of the copy names."""
     table = stage_table(stages_lines, stages_fenced)
     if table.rows is None:
         if table.missing:
@@ -622,14 +628,16 @@ def add_cost(
     if record_lines is None:
         cycle.unknown.append(("Fix rounds share", record_reason))
         return
-    findings, reason = review_rounds(record_lines, record_fenced)
-    if findings is None:
+    rounds, reason = review_rounds(record_lines, record_fenced)
+    if rounds is None:
         cycle.unknown.append(("Fix rounds share", reason))
         return
-    cycle.rounds = len(findings)
+    cycle.rounds = len(rounds)
     if table.older:
         return
-    reason = fix_rounds_share(table.rows, costs, total, table.named, findings, cycle)
+    cycle.share, reason = fix_rounds_share(
+        table.rows, costs, total, table.named, rounds, handoff_names
+    )
     if reason:
         cycle.unknown.append(("Fix rounds share", reason))
 
@@ -639,23 +647,65 @@ def fix_rounds_share(
     costs: list[Decimal],
     total: Decimal,
     named: bool,
-    findings: list[str],
-    cycle: Cycle,
-) -> str | None:
-    """Set the share of the cost spent in the fix rounds whose findings files the record names:
-    the cost of the subagent turns given one of those files, each turn once, over the cycle's
-    cost (WAY-337). Returns the reason where it cannot be given."""
+    rounds: list[FixRound],
+    handoff_names: Callable[[str], frozenset[str]],
+) -> tuple[Decimal | None, str | None]:
+    """The share of the cost spent in the fix rounds the record names: the cost of the subagent
+    turns that serve one (WAY-438), each turn once, over the cycle's cost (WAY-337). None with
+    the reason where it cannot be given."""
     if not named:
-        return f"`stages.md` has no column `{FILES_COLUMN}`: an earlier form"
+        return None, f"`stages.md` has no column `{FILES_COLUMN}`: an earlier form"
     if total == 0:
-        return "the stages hold no tokens"
+        return None, "the stages hold no tokens"
+    turns, reason = subagent_turns(rows, costs)
+    if turns is None:
+        return None, reason
+    findings = frozenset().union(*(entry.findings for entry in rounds))
+    extra = {
+        path
+        for files, _ in turns
+        if files is not None
+        for path in files
+        if is_findings_file(path) and path not in findings
+    }
+    if extra:
+        return None, (
+            f"{len(extra)} findings file(s) the subagent turns were given are not named by "
+            f"the item `Review rounds`, which names {len(rounds)}: the record and "
+            "`stages.md` do not agree"
+        )
+    unread = sum(files is None for files, _ in turns)
+    if unread:
+        # Such a turn may be a fix or the review of a fix: neither `none` nor a share without it
+        # can be told.
+        return None, (
+            f"the message of {unread} subagent turn(s) could not be read, so whether they "
+            "serve a fix round is not known"
+        )
+    serving, pointing = tied_turns([files for files, _ in turns], rounds, handoff_names)
+    for entry, found in zip(rounds, pointing):
+        if len(found) < 2:
+            return None, (
+                f"the round of the findings file `{entry.path}` that the item `Review rounds` "
+                f"names is tied to {len(found)} subagent turn(s), and a round has a fix and the "
+                "review of that fix"
+            )
+    spent = sum((turns[index][1] for index in serving), Decimal(0))
+    return spent / total * 100, None
+
+
+def subagent_turns(
+    rows: list[StageTokens], costs: list[Decimal]
+) -> tuple[list[tuple[frozenset[str] | None, Decimal]] | None, str | None]:
+    """The turns of subagents in their order, each as the files it was given and its cost, or
+    None with the reason where the rows do not tell them."""
     turns: dict[str, tuple[frozenset[str] | None, Decimal]] = {}
     names: dict[str, str] = {}
     for row, cost in zip(rows, costs):
         if is_orchestrator_row(row.name):
             continue
         if not row.files_read:
-            return (
+            return None, (
                 f"the cell `{FILES_COLUMN}` of stage `{row.name[:TEXT_CAP]}` is not a list of "
                 "files of `reports/`"
             )
@@ -664,7 +714,7 @@ def fix_rounds_share(
             # not tell which of them the turn was given.
             files, spent = turns[row.number]
             if names[row.number] != row.name or files != row.files:
-                return (
+                return None, (
                     f"the rows of stage number {row.number[:TEXT_CAP]} disagree in their stage "
                     f"or in their cell `{FILES_COLUMN}`"
                 )
@@ -672,38 +722,110 @@ def fix_rounds_share(
         else:
             turns[row.number] = (row.files, cost)
             names[row.number] = row.name
-    given = [files for files, _ in turns.values() if files is not None]
-    unread = len(turns) - len(given)
-    extra = sorted(
-        {path for files in given for path in files if FINDINGS_WORD in path.rsplit("/", 1)[-1]}
-        - set(findings)
-    )
-    if extra:
-        return (
-            f"{len(extra)} findings file(s) the subagent turns were given are not named by "
-            f"the item `Review rounds`, which names {len(findings)}: the record and "
-            "`stages.md` do not agree"
-        )
-    if unread:
-        # Such a turn may be a fix or the review of a fix: neither `none` nor a share without it
-        # can be told.
-        return (
-            f"the message of {unread} subagent turn(s) could not be read, so whether they "
-            "serve a fix round is not known"
-        )
-    for path in findings:
-        count = sum(1 for files in given if path in files)
-        if count < 2:
-            return (
-                f"the findings file `{path}` that the item `Review rounds` names is named by "
-                f"{count} subagent turn(s), and a round has a fix and the review of that fix"
-            )
-    spent = sum(
-        (cost for files, cost in turns.values() if files is not None and files & set(findings)),
-        Decimal(0),
-    )
-    cycle.share = spent / total * 100
-    return None
+    return list(turns.values()), None
+
+
+# The ties of turns to rounds (WAY-438). Each keeps at most two turns of a round or of a file,
+# since a round needs no more, so that no crafted record or stage report makes the count of each
+# round's turns grow with the product of the two.
+
+
+def tied_turns(
+    turns: list[frozenset[str]],
+    rounds: list[FixRound],
+    handoff_names: Callable[[str], frozenset[str]],
+) -> tuple[set[int], list[set[int]]]:
+    """The turns that serve a fix round, as their places in `turns`, the files each turn was
+    given, and for each round up to two of its turns."""
+    by_file: dict[str, list[int]] = {}
+    for index, files in enumerate(turns):
+        for path in files:
+            add_turn(by_file, path, index)
+    pointing = [two_turns(by_file, entry.findings) for entry in rounds]
+    findings = frozenset().union(*(entry.findings for entry in rounds))
+    serving = {index for index, files in enumerate(turns) if not files.isdisjoint(findings)}
+    serving |= tie_by_handoff(turns, rounds, pointing, handoff_names)
+    serving |= tie_by_report(turns, rounds, pointing)
+    return serving, pointing
+
+
+def add_turn(by_file: dict[str, list[int]], path: str, index: int) -> None:
+    found = by_file.setdefault(path, [])
+    if len(found) < 2 and index not in found:
+        found.append(index)
+
+
+def two_turns(by_file: dict[str, list[int]], files: frozenset[str]) -> set[int]:
+    found: set[int] = set()
+    for path in files:
+        found.update(by_file.get(path, ()))
+        if len(found) >= 2:
+            break
+    return found
+
+
+def tie_by_handoff(
+    turns: list[frozenset[str]],
+    rounds: list[FixRound],
+    pointing: list[set[int]],
+    handoff_names: Callable[[str], frozenset[str]],
+) -> set[int]:
+    """The turns whose handoff names a file of a round that fewer than two turns point to; adds
+    them to that round's `pointing`. Each handoff is read once, and none where no round lacks a
+    turn."""
+    lacking = [(entry, found) for entry, found in zip(rounds, pointing) if len(found) < 2]
+    wanted = {path for entry, _ in lacking for path in entry.findings}
+    if not wanted:
+        return set()
+    given: dict[str, list[int]] = {}
+    for index, files in enumerate(turns):
+        for path in filter(is_handoff_file, files):
+            given.setdefault(path, []).append(index)
+    tied: set[int] = set()
+    by_file: dict[str, list[int]] = {}
+    for handoff, indexes in given.items():
+        named = handoff_names(handoff) & wanted
+        if not named:
+            continue
+        tied.update(indexes)
+        for path in named:
+            for index in indexes[:2]:
+                add_turn(by_file, path, index)
+    for entry, found in lacking:
+        found |= two_turns(by_file, entry.findings)
+    return tied
+
+
+def tie_by_report(
+    turns: list[frozenset[str]], rounds: list[FixRound], pointing: list[set[int]]
+) -> set[int]:
+    """The turns that, later than the one turn of a round, name a report of that round's text and
+    no findings file and no remarks of the human; adds one of them to that round's `pointing`."""
+    single = [
+        (entry, found, min(found)) for entry, found in zip(rounds, pointing) if len(found) == 1
+    ]
+    earliest: dict[str, int] = {}
+    for entry, _, first in single:
+        for path in entry.reports:
+            earliest[path] = min(first, earliest.get(path, first))
+    openings = {entry.path for entry in rounds}
+    tied: set[int] = set()
+    latest: dict[str, int] = {}
+    for index, files in enumerate(turns):
+        if any(
+            path in openings or is_findings_file(path) or is_remarks_file(path) for path in files
+        ):
+            continue
+        for path in files:
+            if path in earliest:
+                latest[path] = index
+                if earliest[path] < index:
+                    tied.add(index)
+    for entry, found, first in single:
+        last = max((latest[path] for path in entry.reports if path in latest), default=first)
+        if last > first:
+            found.add(last)
+    return tied
 
 
 def tree_entries(git: Git, commit: str) -> dict[bytes, tuple[bytes, bytes, str, str]]:
@@ -734,6 +856,20 @@ def read_file(git: Git, entries: dict, path: bytes) -> tuple[str | None, str | N
         return data.decode("utf-8-sig"), None
     except UnicodeDecodeError:
         return None, f"`{name}` of the copy is not UTF-8"
+
+
+def handoff_reader(git: Git, entries: dict, prefix: bytes) -> Callable[[str], frozenset[str]]:
+    """What gives the files of `reports/` that the handoff `path` of the copy names: none where
+    it cannot be read, a failure of git included."""
+
+    def names(path: str) -> frozenset[str]:
+        try:
+            text, _ = read_file(git, entries, prefix + path.encode("ascii"))
+        except GitError, ValueError, UnicodeError:
+            return frozenset()
+        return frozenset() if text is None else files_in(text)
+
+    return names
 
 
 def read_optional(

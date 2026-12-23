@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from decimal import Decimal
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -1237,9 +1238,10 @@ def one_fix_round(
 
 
 class Cost(AuditCountCase):
-    def count(self, stages, record_text=None, prices=TEST_PRICES):
+    def count(self, stages, record_text=None, prices=TEST_PRICES, reports=None):
         product = self.repository()
         files = {"cycle.md": record_text if record_text is not None else fix_record()}
+        files.update({f"reports/{name}": content for name, content in (reports or {}).items()})
         if stages is not None:
             files["stages.md"] = stages
         product.cycle("a-task", files)
@@ -1255,9 +1257,9 @@ class Cost(AuditCountCase):
     def unknown_why(self, value: str) -> list[str]:
         return [row[3] for row in self.rows("Unknown values") if row[2] == value]
 
-    def share_of(self, stages, record_text=None) -> tuple[list[str], list[str]]:
+    def share_of(self, stages, record_text=None, reports=None) -> tuple[list[str], list[str]]:
         """The cost row and the reasons the share is unknown."""
-        done = self.count(stages, record_text)
+        done = self.count(stages, record_text, reports=reports)
         self.assertEqual(0, done.returncode, done.stderr)
         return self.cost_row(), self.unknown_why("Fix rounds share")
 
@@ -1410,14 +1412,14 @@ class Cost(AuditCountCase):
         )
         row, why = self.share_of(stages)
         self.assertEqual(["1", "unknown"], row[4:6])
-        self.assertTrue(any("named by 0 subagent turn(s)" in reason for reason in why), why)
+        self.assertTrue(any("tied to 0 subagent turn(s)" in reason for reason in why), why)
 
     def test_a_findings_file_only_one_turn_names_leaves_the_share_unknown(self):
         # The fix was given its findings file only inside its handoff: the share would leave out
         # the fix itself.
         row, why = self.share_of(one_fix_round(fix_files="reports/fix_handoff.md"))
         self.assertEqual(["1", "unknown"], row[4:6])
-        self.assertTrue(any("named by 1 subagent turn(s)" in reason for reason in why), why)
+        self.assertTrue(any("tied to 1 subagent turn(s)" in reason for reason in why), why)
 
     def test_none_beside_a_turn_naming_a_findings_file_leaves_the_share_unknown(self):
         row, why = self.share_of(one_fix_round(), fix_record(rounds="- Review rounds: none\n"))
@@ -2027,6 +2029,190 @@ class Cost(AuditCountCase):
         row, why = self.share_of(stages)
         self.assertEqual(["0.009000", "1", "66.7%"], row[3:6])
         self.assertEqual([], why)
+
+    def test_a_findings_file_only_in_the_text_of_a_round_belongs_to_that_round(self):
+        # decision: WAY-438 "such a file that stands only in the text of a round's sub-item belongs to that round"
+        # The fix names the file the sub-item opens with, its review only the other findings file:
+        # the round has its two turns, 3250 of 11250, and no file stands outside the record.
+        stages = one_fix_round(review_files=f"{SLICE}, reports/fix.md")
+        for label, rounds in (
+            ("a continuation line", ONE_ROUND + f"    after it, findings `{SLICE}`\n"),
+            ("a nested line", ONE_ROUND + f"    - its review found `{SLICE}`\n"),
+        ):
+            with self.subTest(label):
+                self.fresh()
+                row, why = self.share_of(stages, fix_record(rounds=rounds))
+                self.assertEqual(["1", "28.9%"], row[4:6])
+                self.assertEqual([], why)
+
+    def test_a_turn_whose_handoff_names_the_file_of_a_round_that_lacks_a_turn_serves_it(self):
+        # decision: WAY-438 "Where fewer than two turns point to a round, a turn also counts whose handoff file"
+        # The fix was given its findings file only inside its handoff: 3250 of 11250.
+        for label, text in (
+            ("by its path in reports/", f"Fix the findings of {WHOLE}.\n"),
+            ("by a longer path", f"Read `.runs/task-cycles/t/{WHOLE}` whole.\n"),
+        ):
+            with self.subTest(label):
+                self.fresh()
+                row, why = self.share_of(
+                    one_fix_round(fix_files="reports/fix_handoff.md"),
+                    reports={"fix_handoff.md": text},
+                )
+                self.assertEqual(["1", "28.9%"], row[4:6])
+                self.assertEqual([], why)
+
+    def test_the_handoff_ties_a_turn_also_where_its_message_names_another_rounds_file(self):
+        # decision: WAY-438 "also where the message names the file of another round"
+        # The second turn names the slice's findings file, its handoff that of the whole change,
+        # which its review alone names. Turns 2, 3 and 4 serve a round: 9000 of 12000.
+        stages = (
+            STAGES_HEADER_NAMED
+            + stage_row(1, "orchestrator", "model-a", 1000, 0, 100, "")
+            + stage_row(
+                2,
+                "Fix (general-purpose)",
+                "model-a",
+                1000,
+                0,
+                100,
+                f"{SLICE}, reports/fix_handoff.md",
+            )
+            + stage_row(3, "Review A (general-purpose)", "model-a", 1000, 0, 100, WHOLE)
+            + stage_row(4, "Review B (general-purpose)", "model-a", 1000, 0, 100, SLICE)
+        )
+        rounds = f"- Review rounds:\n  - findings `{WHOLE}`: one\n  - findings `{SLICE}`: two\n"
+        row, why = self.share_of(
+            stages, fix_record(rounds=rounds), reports={"fix_handoff.md": f"Fix {WHOLE}\n"}
+        )
+        self.assertEqual(["0.012000", "2", "75.0%"], row[3:6])
+        self.assertEqual([], why)
+
+    def test_a_later_turn_naming_the_report_of_a_round_that_one_turn_points_to_serves_it(self):
+        # decision: WAY-438 "each later turn also counts whose message names a report given in the text of the round"
+        # The review of the fix names the fix report of the sub-item and no findings file. The
+        # earlier review, turn 2, names the other report of the sub-item and is no later turn.
+        stages = one_fix_round(
+            review_files="reports/fix.md, reports/review_fix_handoff.md"
+        ).replace("reports/review_handoff.md", "reports/review_whole.md, reports/review_handoff.md")
+        row, why = self.share_of(stages)
+        self.assertEqual(["1", "28.9%"], row[4:6])
+        self.assertEqual([], why)
+
+    def test_the_report_of_a_round_ties_a_turn_after_the_handoff_tied_the_first(self):
+        # decision: WAY-438 "Where exactly one turn then points to a round"
+        # No message names the findings file: the fix by its handoff, then its review by the
+        # fix report.
+        row, why = self.share_of(
+            one_fix_round(fix_files="reports/fix_handoff.md", review_files="reports/fix.md"),
+            reports={"fix_handoff.md": f"Fix {WHOLE}\n"},
+        )
+        self.assertEqual(["1", "28.9%"], row[4:6])
+        self.assertEqual([], why)
+
+    def test_a_later_turn_is_not_tied_by_a_report_where_the_rule_does_not_reach_it(self):
+        # decision: WAY-438 "names neither a review's findings file nor the human's remarks"
+        remarks = "reports/correction-1-remarks.md"
+        handoff_in_text = ONE_ROUND + "    handoff `reports/fix_handoff_2.md`\n"
+        for label, stages, rounds in (
+            (
+                "it names the human's remarks",
+                one_fix_round(review_files=f"reports/fix.md, {remarks}"),
+                ONE_ROUND,
+            ),
+            (
+                "it names only a handoff of the text",
+                one_fix_round(review_files="reports/fix_handoff_2.md"),
+                handoff_in_text,
+            ),
+            (
+                "no turn points to the round",
+                one_fix_round(fix_files="reports/fix.md", review_files="reports/fix.md"),
+                ONE_ROUND,
+            ),
+        ):
+            with self.subTest(label):
+                self.fresh()
+                row, why = self.share_of(stages, fix_record(rounds=rounds))
+                self.assertEqual(["1", "unknown"], row[4:6])
+                self.assertTrue(any("subagent turn(s)" in reason for reason in why), why)
+
+    def test_a_round_that_two_turns_point_to_gains_none_by_a_handoff_or_a_report(self):
+        # decision: WAY-438 "Where fewer than two turns point to a round, a turn also counts whose handoff file"
+        # The first round of the tests with two more turns of 3000 each: one whose handoff names
+        # the findings file, one later that names the fix report. 3250 of 17250.
+        stages = (
+            one_fix_round()
+            + stage_row(
+                5, "Other (general-purpose)", "model-a", 1000, 0, 100, "reports/other_handoff.md"
+            )
+            + stage_row(6, "Later (general-purpose)", "model-a", 1000, 0, 100, "reports/fix.md")
+        )
+        row, why = self.share_of(stages, reports={"other_handoff.md": f"Read {WHOLE}\n"})
+        self.assertEqual(["0.017250", "1", "18.8%"], row[3:6])
+        self.assertEqual([], why)
+
+    # invariant: audit-count-refuses-record-links
+    def test_a_handoff_that_cannot_be_read_ties_no_turn_and_ends_the_run_in_no_error(self):
+        # A symbolic link holds its target as its text, so a reader that took it for a file
+        # would find the findings file in it.
+        for label, content in (
+            ("a symbolic link", ("120000", WHOLE.encode("ascii"))),
+            ("too large", f"{WHOLE}\n" + "x" * 4_200_000),
+            ("not UTF-8", b"\xff " + WHOLE.encode("ascii")),
+            ("no file of the copy", None),
+        ):
+            with self.subTest(label):
+                self.fresh()
+                reports = {} if content is None else {"fix_handoff.md": content}
+                done = self.count(
+                    one_fix_round(fix_files="reports/fix_handoff.md"), reports=reports
+                )
+                self.assertEqual(0, done.returncode, done.stderr)
+                self.assertNotIn(b"Traceback", done.stderr)
+                self.assertEqual(["1", "unknown"], self.cost_row()[4:6])
+                why = self.unknown_why("Fix rounds share")
+                self.assertTrue(any("tied to 1 subagent turn(s)" in reason for reason in why), why)
+
+    def test_a_git_failure_on_a_handoff_ties_no_turn_and_the_count_goes_on(self):
+        sys.path.insert(0, str(HERE))
+        import audit_count
+        from audit_shared import Git, GitError
+        from record_reading import Cycle
+        from stage_pricing import ModelPrice, Prices
+
+        product = self.repository()
+        added, _ = product.cycle(
+            "a-task",
+            {
+                "cycle.md": fix_record(),
+                "stages.md": one_fix_round(fix_files="reports/fix_handoff.md"),
+                "reports/fix_handoff.md": f"Fix {WHOLE}\n",
+            },
+        )
+        handoff = product.git(
+            "rev-parse", f"{added}:docs/task-cycles/a-task/reports/fix_handoff.md"
+        )
+
+        class Failing(Git):
+            def run(self, *arguments):
+                if arguments == ("cat-file", "blob", handoff):
+                    raise GitError("git cat-file failed (128): made up")
+                return super().run(*arguments)
+
+        one = Decimal(1)
+        price = ModelPrice(one, one, one, one, one)
+        cycle = Cycle("product", "a-task", added, added)
+        audit_count.fill(
+            cycle,
+            Failing(product.root),
+            added,
+            b"a-task",
+            False,
+            Prices("2026-11-11", {"model-a": price, "model-b": price}),
+        )
+        self.assertIsNotNone(cycle.cost)
+        self.assertIsNone(cycle.share)
+        self.assertIn("tied to 1 subagent turn(s)", dict(cycle.unknown)["Fix rounds share"])
 
 
 SECTION = "Stages: start, waiting for tools and tokens by model"
@@ -3994,6 +4180,7 @@ class Run(AuditCountCase):
             "process-audit/stage_pricing.py",
             "process-audit/price_list.md",
             "task-cycle/remarks_check.py",
+            "task-cycle/stage_transcripts.py",
             "elements/common/command_line.py",
         ]
         names += [

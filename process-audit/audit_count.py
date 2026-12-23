@@ -96,9 +96,15 @@ ones noted, and its values are read from the last copy, the most complete. For e
   sub-item of a review that passed
   with no fix opens with the word `review` and holds the path of its report and the result `PASS`:
   it is no fix round, and it is not counted (WAY-337);
-- the share of the cost spent in fix rounds (WAY-337): the cost of the subagent turns whose cell
-  *Files named* in that section of `stages.md` names a findings file of a round the record names,
-  each turn counted once, over the cycle's cost. It is `0.0%` only where the item reads `none` and
+- the share of the cost spent in fix rounds (WAY-337): the cost of the subagent turns that serve a
+  round the record names, each turn counted once, over the cycle's cost. A turn serves a round
+  (WAY-438) where its cell *Files named* in that section of `stages.md` names a findings file of the
+  round, which is the file its sub-item opens with or a findings file that only the sub-item's text
+  names. Where fewer than two turns point to a round, a turn also serves it whose handoff, a file of
+  `reports/` with `handoff` in its name that the cell names, names a findings file of the round;
+  where exactly one turn then points to it, also each later turn whose cell names a report that the
+  sub-item's text gives and no findings file and no remarks of the human. A handoff that cannot be
+  read in the copy names no file. The share is `0.0%` only where the item reads `none` and
   no subagent turn was given a findings file, told by the word `findings` in its name as the check
   of process remarks tells one (WAY-294). It is `unknown`, with the reason, where the item is
   missing, doubled or names a round otherwise than by its findings file, where `stages.md` has no
@@ -106,10 +112,10 @@ ones noted, and its values are read from the last copy, the most complete. For e
   whose table of tokens by model gives no turns (the number of fix rounds is still read from the
   record's item, as for the newer form), where a cell of it is not a list of files of `reports/`,
   where the rows of one turn disagree in their stage or their files, where a subagent turn's cell
-  reads `unknown`, since that turn may serve a round, where a findings file the record names is
-  named by fewer than two subagent turns, the fix and the review of that fix, or where a turn was
-  given a findings file the record does not name: a wrong figure is worse than `unknown`. The cost
-  is still given.
+  reads `unknown`, since that turn may serve a round, where a round the record names is served by
+  fewer than two subagent turns, the fix and the review of that fix, or where a turn was given a
+  findings file the record does not name: a wrong figure is worse than `unknown`. The cost is still
+  given.
 
 The process versions (WAY-339): each cycle is grouped by the version of the-way its
 *Process pin* resolves to, the full commit that `git rev-parse --disambiguate` names in the
@@ -244,13 +250,15 @@ is of an earlier form and a cycle whose version does not resolve has none to com
 put in doubt. The file of a changed tool is not read for the cycle, so no field of it is missing,
 and the number of fix rounds, which the record gives, stands.
 
-The file of a copy that the count reads, `mechanism_measures.md`, is read in the form its script
-writes, `task-cycle/cycle_measures.py` (WAY-339). A copy that lacks it is of an earlier cycle or of
-one whose script failed: its values are `unknown`, with that reason, and no error. The audit reads
-no other file of a copy, and no `gate_times.md`, whatever it holds (WAY-339). `mechanism_measures.md`
-is read by the cycle-level lines it opens with, each by its label; a label it lacks is a missing
-field, and then every value of the file is `unknown`. A label written twice, a value that is not
-what its label gives and a value `unknown` are `unknown` with a reason, and the count goes on.
+The file of a copy that the count reads for the mechanism measures, `mechanism_measures.md`, is
+read in the form its script writes, `task-cycle/cycle_measures.py` (WAY-339). A copy that lacks it
+is of an earlier cycle or of one whose script failed: its values are `unknown`, with that reason,
+and no error. Beside `cycle.md`, `stages.md` and that file the audit reads of a copy the handoffs
+of its `reports/` alone, where a round lacks a turn (WAY-438), and no `gate_times.md`, whatever it
+holds (WAY-339). `mechanism_measures.md` is read by the cycle-level lines it opens with, each by
+its label; a label it lacks is a missing field, and then every value of the file is `unknown`. A
+label written twice, a value that is not what its label gives and a value `unknown` are `unknown`
+with a reason, and the count goes on.
 
 The register of problems is read as untrusted input, in the form `process-audit/problem_register.md`
 gives: five tables, *Classes*, *Weights*, *Costs of an occurrence*, *Issues* and *Problems*, found
@@ -359,6 +367,7 @@ from record_reading import (  # noqa: E402  the reading of a cycle's record, in 
     Read,
     add_cost,
     guarded_optional,
+    handoff_reader,
     has_line,
     header_fields,
     missing_line,
@@ -629,6 +638,7 @@ def read_prices(name: str) -> Prices:
 def fill(cycle: Cycle, git: Git, commit: str, folder: bytes, own: bool, prices: Prices) -> None:
     """Read the values of a cycle from the copy its commit holds."""
     prefix = RECORDS.encode("ascii") + folder + b"/"
+    entries: dict = {}
     try:
         entries = tree_entries(git, commit)
         record, record_reason = read_file(git, entries, prefix + b"cycle.md")
@@ -682,7 +692,10 @@ def fill(cycle: Cycle, git: Git, commit: str, folder: bytes, own: bool, prices: 
         reason = missing_line(cycle, WAITING_LINE)
     if reason:
         cycle.unknown.append((WAITING_NAME, reason))
-    add_cost(cycle, record_lines, record_fenced, record_reason, lines, fenced, prices)
+    handoff_names = handoff_reader(git, entries, prefix)
+    add_cost(
+        cycle, record_lines, record_fenced, record_reason, lines, fenced, prices, handoff_names
+    )
 
 
 def read_repository(key: str, path: Path, prices: Prices) -> Read:

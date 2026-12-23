@@ -1,8 +1,9 @@
 """The reading of the item `Review rounds` of a cycle record (`task-cycle/record_template.md`), which
-gives the findings files of the fix rounds, and the helpers that cut an item out of the record's
-lines. `process-audit/audit_count.py` imports it and gives it the lines of a record it read from git
-history; the lines are untrusted input and are read in one pass, with no pattern that tries a line
-again (WAY-48).
+gives the findings files and the reports of the fix rounds, the reading of the files of `reports/`
+a text names, and the helpers that cut an item out of the record's lines.
+`process-audit/record_reading.py` imports it and gives it the lines of a record and the texts of
+handoffs it read from git history; both are untrusted input and are read in one pass, with no
+pattern that tries a line again (WAY-48).
 
 Each sub-item of the item `Review rounds` opens in one of three forms (WAY-337):
 
@@ -13,18 +14,20 @@ Each sub-item of the item `Review rounds` opens in one of three forms (WAY-337):
 - ``spec `reports/<file>.md` `` with nothing after it but the end or a colon is the round of the
   review of a spec, a fix round with its findings file.
 
-Only the start of each sub-item is read, and a line at the left margin ends the item.
+The form of a sub-item is read at its start alone, the files of `reports/` it names in its whole
+text, and a line at the left margin ends the item.
 """
 
 from __future__ import annotations
 
 import re
 import sys
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "task-cycle"))
 import remarks_check  # noqa: E402  the cutting of a record's lines, shared with its check
+from stage_transcripts import FILE_NAMED  # noqa: E402  how a message names a file of `reports/`
 
 # A file of the cycle's `reports/` as `task-cycle/cycle_stages.py` writes it and as the record's
 # item `Review rounds` names a findings file: a name that starts with a letter, a digit or `_`,
@@ -44,6 +47,11 @@ SPEC_ENTRY = re.compile(r"spec `([^`\n]{1,200})`(?=:|$)")
 FINDINGS = "findings"
 REVIEW = "review"
 SPEC = "spec"
+# A findings file is told by the word in its name, as the check of process remarks tells it
+# (WAY-294). The human's remarks of a correction are no review's findings file (WAY-438).
+FINDINGS_WORD = "findings"
+HANDOFF_WORD = "handoff"
+HUMAN_REMARKS = re.compile(r"reports/correction-[0-9]{1,100}-remarks\.md")
 
 
 def header_field(line: str) -> tuple[str, str] | None:
@@ -65,21 +73,56 @@ def is_report_file(path: str) -> bool:
     return REPORT_FILE.fullmatch(path) is not None and ".." not in path
 
 
+def is_findings_file(path: str) -> bool:
+    """Whether a file of `reports/` is a review's findings file."""
+    return FINDINGS_WORD in path.rsplit("/", 1)[-1]
+
+
+def is_remarks_file(path: str) -> bool:
+    """Whether a file of `reports/` is the human's remarks of a correction."""
+    return HUMAN_REMARKS.fullmatch(path) is not None
+
+
+def is_handoff_file(path: str) -> bool:
+    return HANDOFF_WORD in path.rsplit("/", 1)[-1]
+
+
+def files_in(text: str) -> frozenset[str]:
+    """The files of `reports/` that `text` names, as `reports/<name>`, whatever folder stands
+    before `reports`; the full stops that end a sentence are no part of a name."""
+    names = (f"reports/{match.group(1).rstrip('.')}" for match in FILE_NAMED.finditer(text))
+    return frozenset(path for path in names if is_report_file(path))
+
+
 @dataclass(frozen=True)
 class Round:
-    """A sub-item of the item `Review rounds`: its form (FINDINGS, REVIEW or SPEC) and the report
-    it names."""
+    """A sub-item of the item `Review rounds`: its form (FINDINGS, REVIEW or SPEC), the report
+    it opens with and its whole text outside code fences."""
 
     kind: str
     path: str
+    text: str = ""
 
 
-def rounds_item(lines: list[str], fenced: list[bool]) -> tuple[list[str] | None, str | None]:
-    """The texts of the sub-items of the record's item `Review rounds`, the
-    ones at its first indent,
-    or [] where the item reads `none`; None with the reason where the item is missing, doubled, or
-    holds neither `none` nor sub-items, or text beside its sub-items. Outside code fences only; one
-    pass over the lines."""
+@dataclass(frozen=True)
+class FixRound:
+    """A fix round: the file its sub-item opens with, the findings files that are its own (that
+    file and each review's findings file that only its text names) and the reports its text
+    gives."""
+
+    path: str
+    findings: frozenset[str]
+    reports: frozenset[str]
+
+
+def rounds_item(
+    lines: list[str], fenced: list[bool]
+) -> tuple[list[tuple[str, str]] | None, str | None]:
+    """The sub-items of the record's item `Review rounds`, the ones at its first indent, each as
+    the text after its marker and its whole text with the lines under it, or [] where the item
+    reads `none`; None with the reason where the item is missing, doubled, or holds neither `none`
+    nor sub-items, or text beside its sub-items. Outside code fences only; one pass over the
+    lines."""
     openers = [
         index
         for index, line in enumerate(lines)
@@ -93,16 +136,18 @@ def rounds_item(lines: list[str], fenced: list[bool]) -> tuple[list[str] | None,
         return None, "the record holds the item `Review rounds` more than once"
     start = openers[0]
     rest = header_field(lines[start])[1]
-    markers: list[tuple[int, str]] = []
+    below: list[tuple[int, str | None, str]] = []
     for line, inside in zip(lines[start + 1 :], fenced[start + 1 :]):
         if not line.strip():
             continue
         indent = remarks_check.indent_of(line)
         if indent == 0:
             break
-        marker = None if inside else remarks_check.MARKER.fullmatch(line)
-        if marker:
-            markers.append((indent, marker.group("text")))
+        if inside:
+            continue
+        marker = remarks_check.MARKER.fullmatch(line)
+        below.append((indent, marker.group("text") if marker else None, line))
+    markers = [indent for indent, text, _ in below if text is not None]
     if not markers:
         if remarks_check.reads_none(rest):
             return [], None
@@ -112,8 +157,14 @@ def rounds_item(lines: list[str], fenced: list[bool]) -> tuple[list[str] | None,
         )
     if rest:
         return None, "the item `Review rounds` holds text beside its sub-items"
-    base = min(indent for indent, _ in markers)
-    return [text for indent, text in markers if indent == base], None
+    base = min(markers)
+    items: list[tuple[str, list[str]]] = []
+    for indent, text, line in below:
+        if text is not None and indent == base:
+            items.append((text, [line]))
+        elif items:
+            items[-1][1].append(line)
+    return [(text, "\n".join(whole)) for text, whole in items], None
 
 
 def round_of(text: str) -> Round | None:
@@ -140,7 +191,7 @@ def read_rounds(lines: list[str], fenced: list[bool]) -> tuple[list[Round] | Non
         return None, reason
     rounds: list[Round] = []
     findings: set[str] = set()
-    for text in texts:
+    for text, whole in texts:
         entry = round_of(text)
         if entry is None:
             return None, (
@@ -156,21 +207,39 @@ def read_rounds(lines: list[str], fenced: list[bool]) -> tuple[list[Round] | Non
             if entry.path in findings:
                 return None, "the item `Review rounds` names a findings file twice"
             findings.add(entry.path)
-        rounds.append(entry)
+        rounds.append(replace(entry, text=whole))
     return rounds, None
 
 
-def review_rounds(lines: list[str], fenced: list[bool]) -> tuple[list[str] | None, str | None]:
-    """The findings files of the fix rounds that the record's item `Review rounds` names, in its
-    form: the item reading `none`, or nothing after its colon and one sub-item indented under it for
-    each round, opening with the word `findings` or `spec` and `reports/<file>.md` between
-    backticks. The round of a spec's review is a fix round and gives its file (WAY-337). A
-    sub-item of a review that passed with no fix is no fix round and gives no file. None with the
-    reason where the item is missing, doubled, or not in that form."""
+def review_rounds(lines: list[str], fenced: list[bool]) -> tuple[list[FixRound] | None, str | None]:
+    """The fix rounds that the record's item `Review rounds` names, in its form: the item reading
+    `none`, or nothing after its colon and one sub-item indented under it for each round, opening
+    with the word `findings` or `spec` and `reports/<file>.md` between backticks. The round of a
+    spec's review is a fix round (WAY-337). A sub-item of a review that passed with no fix is no
+    fix round. A findings file that only a round's text names is one of that round's (WAY-438).
+    None with the reason where the item is missing, doubled, or not in that form."""
     rounds, reason = read_rounds(lines, fenced)
     if rounds is None:
         return None, reason
-    return [entry.path for entry in rounds if entry.kind in (FINDINGS, SPEC)], None
+    fixes = [entry for entry in rounds if entry.kind in (FINDINGS, SPEC)]
+    openings = frozenset(entry.path for entry in fixes)
+    return [fix_round(entry, openings) for entry in fixes], None
+
+
+def fix_round(entry: Round, openings: frozenset[str]) -> FixRound:
+    """The fix round of a sub-item; `openings` are the files the fix rounds of the record open
+    with, each a findings file of its own round alone."""
+    named = files_in(entry.text)
+    findings = {entry.path}
+    reports = set()
+    for path in named:
+        if path in openings:
+            continue
+        if is_findings_file(path):
+            findings.add(path)
+        elif not is_remarks_file(path) and not is_handoff_file(path):
+            reports.add(path)
+    return FixRound(entry.path, frozenset(findings), frozenset(reports))
 
 
 def item_texts(
