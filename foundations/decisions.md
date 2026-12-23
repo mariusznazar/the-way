@@ -94,8 +94,9 @@ place of its tasks and the rules of that place, the register of problems and the
 audit — which are no source of reasoning, and a file that needs one names it by a key of the
 locations file of WAY-320, never by a path.
 
-- **Scope:** decisions, invariants, glossary, part-map, environment-facts, relation-model,
-  installation, agent-instructions, instruction-files, product-guidelines, task-cycle
+- **Scope:** decisions, invariants, glossary, part-map, environment-facts, elements-common,
+  relation-model, gate, installation, agent-instructions, instruction-files, repository,
+  project-level, product-guidelines, foundation-review, process-audit, task-cycle
 - **Based on:** none
 - **Relations:** none
 - **Verification:** invariants: outbound-link-reach. For the reasoning in the entry, an agent
@@ -214,15 +215,16 @@ of what is taken from one source is no decision: each rule taken stands in the d
 carries it (WAY-19).
 
 A decision written from a row of a task's *Settlements to record* takes the ways in its *Rejected*
-from the row's source, which keeps the parts the practice leaves out where the human weighed them,
-as WAY-134 gives; there WAY-134 prevails over the paragraph above.
+from the row's source, which keeps the parts of the practice the decision leaves out where the human
+weighed them, as WAY-134 gives; there WAY-134 prevails over the paragraph above.
 
 - **Scope:** decisions, invariants, glossary, part-map, environment-facts, elements-common,
   relation-model, gate, installation, agent-instructions, instruction-files, repository,
-  project-level, product-guidelines, task-cycle
+  project-level, product-guidelines, foundation-review, process-audit, task-cycle
 - **Based on:** none
 - **Relations:** none
-- **Verification:** an agent compares the change with the decision:
+- **Verification:** No invariant and no test checks any part of this decision. An agent compares a
+  change with it:
   - complies: a decision adopts only the risk assessment step of an outside process for task
     planning and gives its reason; an agent offers an unadopted technique as a proposal; the
     decision on that step names the step and what it takes from the process in its *Rationale*,
@@ -304,7 +306,7 @@ to what.
 
 - **Scope:** decisions, invariants, glossary, part-map, environment-facts, elements-common,
   relation-model, gate, installation, agent-instructions, instruction-files, repository,
-  project-level, product-guidelines, task-cycle
+  project-level, product-guidelines, foundation-review, process-audit, task-cycle
 - **Based on:** none
 - **Relations:** none
 - **Verification:** an agent compares the change with the decision:
@@ -1415,14 +1417,18 @@ binding sentences is not a contradiction, and no exception lives only in a task 
 cycle record.
 
 A change to a decision's *Verification* that adds, removes or renames the identifier of an invariant
-derived from it, and alters none of its binding sentences, needs no approval before the code. The
-human who accepts decisions accepts it at the merge, with the list of the request's entries
-(WAY-114), and the agent making it asks that human no question about it.
+derived from it, removes the description of its tests or names a part of its binding sentences as
+unchecked, and alters none of its binding sentences, needs no approval before the code. The human
+who accepts decisions accepts it at the merge, with the list of the request's entries (WAY-114), and
+the agent making it asks that human no question about it. The removal of a description of tests and
+the naming of a part as unchecked need the approval all the same where a part of a binding sentence
+then loses its only check, or the change adds or removes a pair of examples (WAY-419).
 
 - **Scope:** decisions, task-cycle
 - **Based on:** none
 - **Relations:** derives from WAY-01 · narrows WAY-114
-- **Verification:** an agent compares the change with the decision:
+- **Verification:** No invariant and no test checks any part of this decision. An agent compares a
+  change with it:
   - complies: a task branch whose code goes against a decision carries a proposed narrowing, and
     the merge waits for the human who accepts it; a task without a plan carries the known decision
     revision in its task document, accepted by that human before dependent code, and the entry's
@@ -1447,14 +1453,20 @@ a new choice; a meaning beyond it still needs that choice. A line in *Verificati
 invariant derived from the decision leaves what the decision requires as it stood, so it presents no
 choice to the human, who sees it at the merge among the request's entries; a stop before the code
 for each such line would halt a cycle without a plan at every new rule derived from an existing
-decision, for one mechanical line.
+decision, for one mechanical line. A line that names a part as unchecked, and the removal of a
+description of tests, leave what the decision requires as it stood too. A change after which a part
+loses its only check takes away what would show that part broken, and agents measure later changes
+by a pair of examples, so a removal of a description or a naming of a part that does either keeps
+the approval.
 *Rejected:* a justified violation recorded in the plan, the decision unchanged — the foundation
 stops matching the code; a whole new answer as the only way to change a decision — a narrow
 exception takes the whole decision with it; repeated approval of the same meaning — the human
 answers a question already settled; an implied exception to WAY-114 — competing instructions leave
 the entry writer to choose which one governs; approval before the code for each line that names a
 derived invariant in a decision's *Verification* — a cycle without a plan stops at every new rule
-derived from an existing decision, for one mechanical line.
+derived from an existing decision, for one mechanical line; approval before the code for a change
+that removes an old description of tests or names a part as unchecked - the agent breaks this
+decision at an ordinary correction, or stops the cycle and asks.
 
 ### WAY-114 — What does a human accept of an entry, and when?
 
@@ -1468,14 +1480,21 @@ human's decisions gives one plain sentence of its meaning with no identifier, re
 human's language in the description's collapsed block, while the full list of the change's entries,
 each by its identifier with one English sentence of its meaning, stands in the description's lower
 part, and an entry that is marked as the cycle's because of a pair of examples its writer added has
-that pair there word for word under it. Before that, a question goes to the human only where the agent has no recommendation or the
-entry would change the meaning of an approved decision; a translation never enters the foundation.
+that pair there word for word under it. Before that, a question goes to the human only where the
+agent has no recommendation or the entry would change the meaning of an approved decision; a
+translation never enters the foundation.
+
+An entry that no row and no projected entry carries, and that the change alters only by naming in
+*Verification* a part that nothing checks or by removing the description of its tests, keeps its
+meaning, so it takes no item in the section for the human's decisions and stands in the full list
+alone. In this area this decision prevails over WAY-287.
 
 - **Scope:** decisions, invariants, glossary, part-map, environment-facts, elements-common,
   project-level, task-cycle
 - **Based on:** none
-- **Relations:** none
-- **Verification:** an agent compares the work with the decision:
+- **Relations:** narrows WAY-287
+- **Verification:** No invariant and no test checks any part of this decision. An agent compares the
+  work with it:
   - complies: the readiness approval shows each projected entry's meaning as
     one sentence in Polish with
     the entry beside it; the request's section for the human's decisions gives a plain sentence of
@@ -1498,7 +1517,10 @@ human approved at the readiness approval; asking again at the merge buries the e
 human has not seen among those
 already accepted, and a list the human does not read accepts nothing. The price is that an entry
 whose wording drifts from its row reaches the merge unseen by the human, and the review of the whole
-change, which reads the entry against the row, is what catches it (WAY-134, WAY-10).
+change, which reads the entry against the row, is what catches it (WAY-134, WAY-10). A change that
+only says what checks an entry leaves what the entry settles as it stood, so it gives the human no
+meaning to accept. The section for the human's decisions holds the entries the human did not see at
+the task document, and such an entry asks for no decision, so this decision prevails there.
 *Rejected:* acceptance of the whole wording before an entry is written — attention goes to wording
 while the meaning rarely moves, and each acceptance costs a round; storing a translation in the
 foundation — two binding wordings could drift apart; the sentence of meaning alone for an entry
@@ -1508,7 +1530,8 @@ request with its sentence in Polish, as before — a wall of text the human does
 list in the lower part and nothing about the entries at the top — the entries the cycle adds enter
 without the human's knowledge; at the top also an entry from a row whose wording the cycle wrote,
 where it differs from the human's sentence by more than words — asked again, the human chose to be
-shown only the entries no row carries.
+shown only the entries no row carries; for the sentences on an entry altered only in what checks it:
+unknown.
 
 ### WAY-313 — What is a decision of the foundation to the refinement of a project or a task?
 
@@ -1715,14 +1738,21 @@ line, and is never recommended; where no way reaches the goal, the question reco
 says so. An agent that holds the goal not worth its cost asks that as a question of decision of
 its own — whether to change the goal, also where no way reaches it — settled where the goal
 stands: a plan with its owner, a project definition by the approval of its readiness (WAY-118),
-the goal of an independent task with the human in the same refinement, or in its cycle through a
-blocked draft request (WAY-227).
+the goal of an independent task with the human in the same refinement, or, in its cycle, in the
+request, through a blocked draft request where the code cannot proceed without the change (WAY-227).
+
+Where the code can proceed without the change, the question a task's cycle asks stands in the
+request's group *Fix or let through*, and a merge with no answer keeps the goal.
+
+A technology choice with no way that reaches the goal reaches the human with no recommendation and
+no weak point of one. In this area this decision prevails over WAY-123.
 
 - **Scope:** decisions, invariants, glossary, part-map, environment-facts, elements-common,
   project-level, task-cycle, foundation-review, process-audit, product-guidelines
 - **Based on:** none
-- **Relations:** none
-- **Verification:** an agent compares the exchange with the decision:
+- **Relations:** narrows WAY-123
+- **Verification:** No invariant and no test checks any part of this decision. An agent compares an
+  exchange with it:
   - complies: a choice is presented in text with the cost of each way, the cost of undoing it in
     one word where it is nil, a recommendation and the weak point of the way recommended, which for
     a shortcut names the right way and why it is not recommended, followed by a source-anchored
@@ -1793,7 +1823,12 @@ forward as the better choice. That a goal is not worth its cost is another quest
 owns the goal, and asked on its own it also covers the case where no way reaches the goal, which
 then needs neither a recommended way nor a second answer. The price is a question that may
 recommend none, so that the person chooses with no hint from the agent, and one question more
-whenever an agent holds a goal too dear.
+whenever an agent holds a goal too dear. A goal not worth its cost stops no code, so in a task's
+cycle the question waits in the request with the other matters the human may let through, and the
+cycle stops at a blocked draft only where no code can be made without another goal. The price of
+that: code is made for a goal the human may then change. The message that settles technology gives
+each choice a recommendation, and where no way reaches the goal a recommendation there would put
+forward a way short of it, so this decision prevails in that case.
 *Rejected:* a panel of options separate from the conversation — its context is detached from the
 material; a challenge to every choice, including one that ends with the work — repeated questions
 would add no later protection; a challenge to every choice entering a binding entry, even a way
@@ -1826,7 +1861,10 @@ a goal with no model can still be recommended; a way below the goal recommended 
 point says so and why — that is the rule of the weak point, which leaves such a way recommended;
 the rule on the goal with no word on the case where no way reaches it — the agent holds two
 sentences that contradict, a way never recommended and a decision question that gives a
-recommendation, and settles both cases without the person.
+recommendation, and settles both cases without the person; the question asked in the request with no
+place named for it - the agent does not know where to write it, so it may leave it out or go on
+opening a blocked draft request; for the sentence on a technology choice with no way that reaches
+the goal: unknown.
 
 ### WAY-120 — How does the-way critique an agent's proposal?
 
@@ -4439,11 +4477,21 @@ the human chooses. The human who chooses that option takes its risks, and each r
 the decision of that choice in its *Rationale*, beside the lacks of the option chosen, marked as a
 hypothesis, through the task document where the step ran at a task.
 
+Where the question of a choice recommends no option (WAY-113), the step tests none of its options
+before the human answers, and says at once that this is so and that an answer such as "you choose"
+or "I do not know" does not settle it: the human names an option or changes the goal. Once the
+human names an option, the step says that it has not tested its risks and offers to test them before
+the choice is written, shows and records them as those of a recommended option, and offers the same
+for another option the human names after seeing them. A human who declines leaves the decision of the
+choice with no further note, and the other choices of the same message go on as the paragraph above
+gives.
+
 - **Scope:** project-level, decisions
 - **Based on:** none
 - **Relations:** derives from WAY-100 · derives from WAY-122 · derives from
   WAY-123
-- **Verification:** an agent compares the work with the decision:
+- **Verification:** No invariant and no test checks any part of this decision. An agent compares the
+  work with it:
   - complies: a project settles its store of data and its place to run, the message puts beside each
     option recommended the risks the three tests gave, each marked as a hypothesis, and the human
     who takes the recommended host finds those risks in the *Rationale* of its decision beside its
@@ -4451,10 +4499,10 @@ hypothesis, through the task document where the step ran at a task.
     foundation holds is not; a run at a task tests a service the task document names as a
     constraint, and a way of logging in the step opened though a decision held it, each risk taken
     standing in the task document until the cycle writes the decision;
-  - violates: the critique strikes a risk from the message for want of a source; the risks are shown
-    only after the human has chosen; every option of a choice is tested; an agent tests a decision
-    written before the project and adds risks to it; a risk taken reaches the decision's *Based on*
-    as a fact.
+  - violates: the critique strikes a risk from the message for want of a source; the risks of a
+    recommended option are shown only after the human has chosen; every option of a choice is
+    tested; an agent tests a decision written before the project and adds risks to it; a risk taken
+    reaches the decision's *Based on* as a fact.
 - **Origin:** none
 
 *Rationale:* the critique checks that a comparison is true, not what choosing an option sets off; a
@@ -4463,31 +4511,36 @@ version drops the driver of the store of data chosen, a service whose free tier 
 traffic the project expects — comes to light only when someone asks what the choice could break.
 Such a risk has no source yet, so the human weighs it as a hypothesis and takes it knowingly,
 instead of the critique striking it as an unsupported claim or the agent dropping it. Shown before
-the choice, a risk can still change it; carried into the decision as a hypothesis, it tells a later
-reader what was accepted without passing for a sourced fact. The tests run on the option
-recommended, the one the human most often takes, and only where this project or task chooses: a
-choice a decision already holds has been made, and testing it again would reopen it with no reason
-in the work, while a choice the step opens has that reason and is chosen anew. The step takes the
-three tests from lesson m1l5 of the 10xDevs course, on deploying a product with an agent, which
-runs them on the platform its research recommends against the confirmation bias of a model: a
-devil's advocate looking for the flaws, hidden costs and risks of the winning option, a pre-mortem
-telling how the choice failed three months later, and a search for the classes of risk the scoring
-missed, each test ending in accepting the risk, recording it as a known limitation or changing the
-choice. The lessons of the course are not open to a reader of this repository.
+the choice of a recommended option, a risk can still change it; carried into the decision as a
+hypothesis, it tells a later reader what was accepted without passing for a sourced fact. The tests
+run on the option recommended, the one the human most often takes, and only where this project or
+task chooses: a choice a decision already holds has been made, and testing it again would reopen it
+with no reason in the work, while a choice the step opens has that reason and is chosen anew. The
+step takes the three tests from lesson m1l5 of the 10xDevs course, on deploying a product with an
+agent, which runs them on the platform its research recommends against the confirmation bias of a
+model: a devil's advocate looking for the flaws, hidden costs and risks of the winning option, a
+pre-mortem telling how the choice failed three months later, and a search for the classes of risk
+the scoring missed, each test ending in accepting the risk, recording it as a known limitation or
+changing the choice. The lessons of the course are not open to a reader of this repository. Where
+the question recommends none, no option is the one the human most often takes, so the test waits for
+the option the human names, and the human hears beforehand that leaving the choice to the agent is
+not enough. The price: the risks reach the human only after an option is named, and only where the
+human takes the offer.
 *Rejected:* tests on every option of a choice — their cost grows with options the human mostly does
-not take; the risks shown after the choice — the human takes them unseen; the risks put through the
-critique as claims — with no source, every one would be struck; the risks in *Based on* — it names
-facts with sources, and a risk read there passes for one; an entry of its own for each risk —
-assumptions as a kind of entry escape checking (WAY-04); tests on choices decisions of the
-foundation hold — they reopen what was settled; a risk taken recorded as a known limitation in a
-document of the product's infrastructure, left out of what the step takes from the lesson — such a
-document answers no question, and the decision of the choice carries it and its reasons; the
-comparison of three alternatives in a table, which the lesson adds beside the three tests, left out
-of what the step takes from the lesson — the step already compares the options of each choice, and
-its decision keeps those not chosen in *Rejected*; the change of roles, in which a model weighs the
-choice as each of several people who will live with it, which the lesson adds beside the three
-tests, left out of what the step takes from the lesson — no decision of the-way has several roles on
-its other side.
+not take; the risks of a recommended option shown after the choice — the human takes them unseen; no
+word on a choice with no recommendation - in the rare case one exchange more, and the agent guesses
+for which option to test the risks; the risks put through the critique as claims — with no source,
+every one would be struck; the risks in *Based on* — it names facts with sources, and a risk read
+there passes for one; an entry of its own for each risk — assumptions as a kind of entry escape
+checking (WAY-04); tests on choices decisions of the foundation hold — they reopen what was settled;
+a risk taken recorded as a known limitation in a document of the product's infrastructure, left out
+of what the step takes from the lesson — such a document answers no question, and the decision of
+the choice carries it and its reasons; the comparison of three alternatives in a table, which the
+lesson adds beside the three tests, left out of what the step takes from the lesson — the step
+already compares the options of each choice, and its decision keeps those not chosen in *Rejected*;
+the change of roles, in which a model weighs the choice as each of several people who will live with
+it, which the lesson adds beside the three tests, left out of what the step takes from the lesson —
+no decision of the-way has several roles on its other side.
 
 ### WAY-267 — How does the step that settles technology run outside a project definition?
 
@@ -5857,18 +5910,19 @@ a way of the process rather than of the product, such as how or when an answer i
 out of them.
 
 Where a row adopts a practice from outside the product, the refinement shows the human, among the
-ways of the question that settles it, the parts the practice leaves out, so that the row's source
-keeps them as ways not chosen and the decision's rejected options take them; where the source keeps
-none, the decision names what it takes from the practice in its binding sentences or its *Rationale*
-as WAY-100 gives and puts no left-out part in its rejected options. In this area this decision
-prevails over WAY-100, which asks a decision that adopts a practice to put what it leaves out in
-*Rejected*.
+ways of the question that settles it, the parts of the practice the decision leaves out, so that the
+row's source keeps them as ways not chosen and the decision's rejected options take them; where the
+source keeps none, the decision names what it takes from the practice in its binding sentences or
+its *Rationale* as WAY-100 gives and puts no left-out part in its rejected options. In this area
+this decision prevails over WAY-100, which asks a decision that adopts a practice to put what it
+leaves out in *Rejected*.
 
 - **Scope:** project-level, task-cycle, elements-common, decisions, invariants, glossary,
   environment-facts
 - **Based on:** none
 - **Relations:** derives from WAY-33 · narrows WAY-114 · narrows WAY-100
-- **Verification:** an agent compares the task document, or the cycle, with the decision:
+- **Verification:** No invariant and no test checks any part of this decision. An agent compares a
+  task document, or a cycle, with it:
   - complies: a task whose human settled in refinement that an exported record keeps its owner
     carries that row, and its cycle writes a decision with that meaning in the same change as its
     code and lists it in the lower part of the request's description; a task whose refinement found
@@ -5879,17 +5933,17 @@ prevails over WAY-100, which asks a decision that adopts a practice to put what 
     one; a decision row whose question keeps two ways the human did not choose gives its decision
     those two as rejected options, and one whose source keeps none, or keeps only ways that answer
     another part of the question, gives `unknown` with no question to the human; the row that
-    adopts a practice from outside shows the human, as ways of its question, the parts the practice
-    leaves out, and its decision takes the ones the human did not choose as rejected options, while
-    a row of such a practice whose source keeps none gives a decision that names what it takes in
-    its *Rationale* and holds in *Rejected* only the ways the source keeps; the row that
-    repeats the choice the human made between two ways shown stands in the table accepted and
-    marked, while the rows the agent derived from the material wait for the human; a rule of how an
-    agent works that only one skill holds stands in the table as a row that goes to that skill, the
-    human accepts it with the other rows, and the cycle writes the line in the skill in the same
-    change as the code; a decision row whose source keeps a way with only the cost of a gate to
-    reopen gives that way `no cost to the product known` in the decision's rejected options, and
-    leaves out the way that only chose when the answer is recorded;
+    adopts a practice from outside shows the human, as ways of its question, the parts of the
+    practice the decision leaves out, and its decision takes the ones the human did not choose as
+    rejected options, while a row of such a practice whose source keeps none gives a decision that
+    names what it takes in its *Rationale* and holds in *Rejected* only the ways the source keeps;
+    the row that repeats the choice the human made between two ways shown stands in the table
+    accepted and marked, while the rows the agent derived from the material wait for the human; a
+    rule of how an agent works that only one skill holds stands in the table as a row that goes to
+    that skill, the human accepts it with the other rows, and the cycle writes the line in the skill
+    in the same change as the code; a decision row whose source keeps a way with only the cost of a
+    gate to reopen gives that way `no cost to the product known` in the decision's rejected options,
+    and leaves out the way that only chose when the answer is recorded;
   - violates: the cycle writes the entry with another meaning, or leaves out a kept settlement
     because no code makes it true; a settlement that goes to a skill, to guidelines or to the
     product's code is left out of the table because it is no entry, or is written into the log as a
@@ -5902,9 +5956,9 @@ prevails over WAY-100, which asks a decision that adopts a practice to put what 
     row that repeats the human's choice between ways shown waits for the human's acceptance like a
     row the agent derived; the cycle puts in the rejected options of a decision written from a row
     a part of an outside practice that the row's source does not keep, because WAY-100 asks for what
-    a practice leaves out; the cycle puts in the rejected options a way of the process, such as when
-    an answer is recorded, or leaves a way whose source keeps no cost without the words `no cost to
-    the product known`.
+    a decision leaves out of a practice; the cycle puts in the rejected options a way of the
+    process, such as when an answer is recorded, or leaves a way whose source keeps no cost without
+    the words `no cost to the product known`.
 - **Origin:** none
 
 *Rationale:* a settlement the human makes while a task is refined binds after the merge as much as
@@ -5931,16 +5985,16 @@ human. The ways the human saw and did not choose outlive the conversation that s
 the task document. A rejected option the writer of an entry derives reads as one the human weighed,
 and an agent that proposes it later has to say what has changed for a way nobody turned down, so a
 way kept from the refinement is written and a missing one is `unknown`, which tells the reader
-nobody knows what was weighed. A practice adopted from outside leaves parts out, and a part the
-human never saw would read in *Rejected* as a way the human refused, so the refinement shows each
-part among the ways of the question and the row keeps those the human turned down; for a decision
-written from a row this decision therefore prevails over WAY-100, whose rule on what a decision
-leaves out of a practice holds for every other decision. Where the source of a row keeps a way
-with no cost or with only a cost of the process, or keeps a way of the process such as how or when
-an answer is recorded, agents settled the case one way in one cycle and another way in the next, so
-this decision settles it once. The price: the refinement of a row that adopts a practice asks one
-question more, and a decision from a row whose source kept no left-out part says nothing in
-*Rejected* of what the practice leaves out.
+nobody knows what was weighed. A decision that adopts a practice from outside leaves parts of it
+out, and a part the human never saw would read in *Rejected* as a way the human refused, so the
+refinement shows each part among the ways of the question and the row keeps those the human turned
+down; for a decision written from a row this decision therefore prevails over WAY-100, whose rule on
+what a decision leaves out of a practice holds for every other decision. Where the source of a row
+keeps a way with no cost or with only a cost of the process, or keeps a way of the process such as
+how or when an answer is recorded, agents settled the case one way in one cycle and another way in
+the next, so this decision settles it once. The price: the refinement of a row that adopts a
+practice asks one question more, and a decision from a row whose source kept no left-out part says
+nothing in *Rejected* of the parts of the practice the decision leaves out.
 *Rejected:* whole entries written while the task is refined, as a project definition projects them —
 a task has no readiness approval to approve their wording, and refining a task would
 weigh as much as defining a
@@ -5962,11 +6016,11 @@ this one has to be corrected anyway; every row accepted separately, as before �
 the same choice; rows that repeat a choice kept out of the table, the cycle writing the decision
 straight from the answer under the question — the sieve of choices that bind no longer after the
 merge goes (the column of what the cycle would otherwise guess), the cycle itself judges which
-choice to enter, and this decision needs a stronger rebuild; the parts a practice leaves out taken into the rejected
-options by the cycle from the practice's source, WAY-100 prevailing — a part nobody turned down
-reads as one the human refused, and the human merging does not read the *Rejected* of an entry; the
-two rules left with no precedence — each cycle reads the collision as it can, and the next row that
-adopts a practice meets it again.
+choice to enter, and this decision needs a stronger rebuild; the parts of the practice the decision
+leaves out taken into the rejected options by the cycle from the practice's source, WAY-100
+prevailing — a part nobody turned down reads as one the human refused, and the human merging does
+not read the *Rejected* of an entry; the two rules left with no precedence — each cycle reads the
+collision as it can, and the next row that adopts a practice meets it again.
 
 ### WAY-140 — How does a task change something outside the product's repository?
 
@@ -7155,8 +7209,9 @@ its links must name the same entry by the same number, so that the human who rea
 none by hand. The conversion of a reconciliation stands once, in the row where the cycle already says
 that it reconciled, so that an old commit or an earlier remark of the human that carries an old
 number can still be read; a row of an earlier reconciliation stays as it was written, since it was
-true then, and the rows are read one after the other. The price: a reader of an old number follows
-two rows after a second renumbering; the reports of the agents differ from what the agents wrote in
+true then. A reader of an old number starts at the first row added after the number was written and
+follows the rows one after the other from there. The price: a reader of an old number follows two
+rows after a second renumbering; the reports of the agents differ from what the agents wrote in
 their numbers; the rewrite of the record is checked by no reviewer of the merge since the record is
 no code; and a correction can renumber a second time when the request returns after another request
 that adds decisions has merged.
@@ -9032,16 +9087,15 @@ of the repository, which is the same in every cycle, open as the rules of the ta
 (WAY-107). Where no such line stands, or the backlog cannot be read, the sentence asks the human to
 add the task of the review and gives what its name holds, the number of merges, the tag of the last
 review and the skill that starts the review; where the line stands, the description says nothing of a
-review. The cycle adds and changes no line of the backlog (WAY-140).
+review. The cycle adds no line to the backlog and changes none but the line of its own task
+(WAY-140).
 
 - **Scope:** task-cycle, foundation-review
 - **Based on:** none
 - **Relations:** derives from WAY-24 · derives from WAY-107 · derives from WAY-140
-- **Verification:** invariants: review-tag-pattern. tests: the count of merges to the main branch
-  since the nearest review tag, from the start of the history where none stands, with the merges of
-  the main branch into task branches left out; that the reminder line of the script turns to yes at
-  the threshold and not one merge before it, and that the script gives one threshold. An agent
-  compares the cycle and its request with the part no test holds:
+- **Verification:** invariants: review-tag-pattern. No invariant and no test checks what a request's
+  description says of the review, nor how the cycle reads and writes the backlog. An agent compares a
+  cycle and its request with these parts:
   - complies: a cycle that ends at the threshold with no open line of the review in the backlog
     ends *How to merge* with a reminder that asks the human to add the task, names what its name
     holds, the number of merges, the tag and the skill, and the request merges like any other; the
@@ -9052,7 +9106,8 @@ review. The cycle adds and changes no line of the backlog (WAY-140).
   - violates: the reminder stops the merge or fails a check of the gate; a product sets a number of
     its own; the count starts at the merge of the review's own change; the reminder is written
     only in the first request after the number is reached; the description speaks of a review while an
-    open line of the review stands; the cycle adds or changes a line of the backlog.
+    open line of the review stands; the cycle adds a line to the backlog or changes a line other
+    than its own task's.
 - **Origin:** none
 
 *Rationale:* the end of the cycle is the point every product passes, and the request is where the
@@ -9063,14 +9118,14 @@ while the human has the review planned is scrolled past, and so is a sentence th
 planned task: in one product it stood in 41 requests with no review made meanwhile, a count of the
 product's own whose record is not open to a reader of this repository. So the cycle reads the backlog
 and says nothing where the line stands; the human adds the line because each product keeps its
-backlog where it chooses and the cycle only reads it (WAY-140, WAY-161), and a name that holds the
-skill and the repository is a mark that can be written in any backlog with no identifier for the-way to issue.
-Weak points taken: everyone with access to the repository sees the tag; the sentence asks until a
-human adds the line; a backlog the cycle cannot read leaves it asking for a line that may stand
-there; and a line that holds the mark but is no review of the foundation silences it. The number is
-one for every product so that no product has a rhythm of review of its own, and it stands in the
-code that counts, with its reason beside it, since a single number carries no choice that a later
-reader could take otherwise (WAY-22).
+backlog where it chooses and the cycle adds no line there and changes only its own task's (WAY-140,
+WAY-161), and a name that holds the skill and the repository is a mark that can be written in any
+backlog with no identifier for the-way to issue. Weak points taken: everyone with access to the
+repository sees the tag; the sentence asks until a human adds the line; a backlog the cycle cannot
+read leaves it asking for a line that may stand there; and a line that holds the mark but is no
+review of the foundation silences it. The number is one for every product so that no product has a
+rhythm of review of its own, and it stands in the code that counts, with its reason beside it, since
+a single number carries no choice that a later reader could take otherwise (WAY-22).
 *Rejected:* a check in the gate — the gate stops or lets through, a stop would block unrelated
 changes, and a warning that stops nothing is not read there; a script the human runs, in a weekly
 review say — it depends on a memory or a ritual that another product does not have; the merge of
@@ -9091,7 +9146,8 @@ task "if there is none" — the reminder never goes quiet while the review is pl
 written less often — the source of the decision keeps no reason beside it; the number in
 the sentence of this decision, repeated in the code — the entry keeps a single number and each
 change of the threshold becomes a change of a decision, against the gain of the rhythm and the
-rejected numbers standing in one place of the log.
+rejected numbers standing in one place of the log; for the sentence on the lines of the backlog the
+cycle writes: unknown.
 
 ### WAY-316 — Where do the screenshots that a change shows the human lie, and how do they reach the request?
 
@@ -10711,14 +10767,16 @@ using the product sees on the screen, never by the names or values of design tok
 guidelines' by their effect on the product, never by the names of a linter's rules or the values of
 a tool's configuration, and testing guidelines' by their effect on the product, never by the name of
 a technique or a tool — saying in plain words what a term of the field means before they first use
-it. The coding-guidelines skill asks for decisions, never for single rules, so that the human adopts
-a linter's set of rules whole. In the area of the questions these skills ask this decision prevails
-over WAY-114, under which a question goes to the human only where the agent has no recommendation.
+it. The coding-guidelines skill asks for decisions, never for the single rules of a linter's set, so
+that the human adopts a linter's set of rules whole. In the area of the questions these skills ask
+this decision prevails over WAY-114, under which a question goes to the human only where the agent
+has no recommendation.
 
 - **Scope:** product-guidelines, decisions
 - **Based on:** none
 - **Relations:** derives from WAY-113 · narrows WAY-114
-- **Verification:** an agent compares the conversation with the decision:
+- **Verification:** No invariant and no test checks any part of this decision. An agent compares a
+  conversation with it:
   - complies: the styleguide skill shows "the button that saves stands out, and the one that deletes
     is red with white text on it", as a question of decision (WAY-113); it asks whether to adopt
     WCAG though it recommends adopting it, after saying in plain words what contrast is; the
@@ -10744,13 +10802,16 @@ through its consequences (WAY-123). A meaning binds every later screen, a standi
 exemplar every later change of the code or of the tests, and no decision enters without the human's
 acceptance, so a recommendation the human never heard would be a choice no human made. Asked rule by
 rule, the human would judge each rule's worth in code, which the trial run already shows by its
-effect. The price is a longer conversation in each task that writes guidelines.
+effect. The price is a longer conversation in each task that writes guidelines. A rule outside a
+linter's set, such as a rule of the size of a function and a file or a rule of comments, is a choice
+of its own that the skill may ask about, also where the linter measures the size.
 *Rejected:* the skill writing what it recommends and asking only where it has no recommendation, as
 WAY-114 gives it — screens are built on meanings the human never saw, and turning one down at the
 merge reworks them, and the human meets the choice of an exemplar or a departure from a standing
 check only in the finished document; questions about the names and values of design tokens, or by
 the names of testing techniques and tools — the human cannot weigh them; the human deciding rule by
-rule — they would judge what they cannot judge.
+rule — they would judge what they cannot judge; for the sentence on the rules of a linter's set:
+unknown.
 
 ### WAY-215 — What happens to a task that needs missing discipline guidelines?
 
@@ -10881,12 +10942,14 @@ For the skills `maintain-coding-guidelines`, `maintain-styleguide` and
 `maintain-testing-guidelines`, a refresh updates or corrects accepted guidelines within the scope
 they already cover, including adapting them to a new version of a tool the product already uses.
 An extension covers something new, and its research checks whether to use what the product already
-has or something else, with the human's preferred tool remaining the proposal.
+has or something else, with the human's preferred tool remaining the proposal where it reaches the
+goal (WAY-113).
 
 - **Scope:** product-guidelines
 - **Based on:** none
 - **Relations:** none
-- **Verification:** an agent compares the work with the decision:
+- **Verification:** No invariant and no test checks any part of this decision. An agent compares the
+  work with it:
   - complies: adapting the accepted testing guidelines to a new major version of their test tool
     is a refresh; covering a new level of tests is an extension whose research checks whether the
     product's existing tool fits it;
@@ -10900,7 +10963,7 @@ every discipline the same boundary and spends research where it answers a new qu
 preference still belongs to the human, so research informs its use rather than replacing it.
 *Rejected:* refresh and extension treated alike — routine corrections pay for research, or new
 scope receives none; a version change alone treated as an extension — new versions can leave the
-covered scope unchanged.
+covered scope unchanged; for the condition that the preferred tool reaches the goal: unknown.
 
 ### WAY-280 — On what scale does an audit of the skills of guidelines weigh what it found?
 
@@ -11385,36 +11448,45 @@ impression.
 
 The test of a product's rule of size, when it fails, names every function and file over a threshold
 with its size, and the reviewer of the whole change runs it as an ordinary test of the product's
-suite on the state before the change and on the state after it. A product has no command of its own
-that gives the sizes of functions: the one command that runs all of its tests stays the only one
-(WAY-16).
+suite on the state after the change, and on the state before it only where the run after the change
+names a function or a file. A change that touches no file the rule of size covers needs no run, and
+the reviewer's report then names the changed files, or their kind, in one sentence. A product has no
+command of its own that gives the sizes of functions: the one command that runs all of its tests
+stays the only one (WAY-16).
 
 - **Scope:** product-guidelines, task-cycle
 - **Based on:** none
 - **Relations:** derives from WAY-360 · derives from WAY-16
-- **Verification:** an agent compares the template, the reviewer's run and a product's guidelines
-  with the decision:
+- **Verification:** No invariant and no test checks any part of this decision. An agent compares the
+  template, the reviewer's run and a product's guidelines with it:
   - complies: a test of the rule of size that finds three functions and a file over their thresholds
     fails with a message naming each of the four, with its place and its size; the reviewer of the
-    whole change runs that test in a worktree of the base and in one of the head, and reports the
-    functions and files named after the change that were not named before it;
+    whole change runs that test in a worktree of the head and then, since it names four, in one of
+    the base, and reports the functions and files named after the change that were not named before
+    it;
   - violates: the test stops at the first function over a threshold, or names a function with no
     size; a product's guidelines or instructions name a command that prints the size of each function
     beside the command that runs all the tests; the orchestrator runs a command of the product that
     counts sizes before the review and hands the reviewer its output.
 - **Origin:** none
 
-*Rationale:* the test of the rule of size is already a test of the suite, so running it on the base
-and on the head costs the reviewer two runs and no new command, and the difference between its two
-failures shows what the change pushed over a threshold and what it left; a failure that names every
-function and file with its size gives the reviewer the numbers without a second tool. One command
-runs every test so that no list of commands written by hand drifts from the tests (WAY-16), and the
-rule of size needs no exception to that. The price: the test gives sizes only of what stands over a
-threshold, so the size of a function under its threshold shows only in the diff.
+*Rationale:* the test of the rule of size is already a test of the suite, so running it on the head
+costs the reviewer one run and no new command, and a run on the base only where that one names
+something, the difference between the two failures showing what the change pushed over a threshold
+and what it left. Where the run on the head names nothing, no function and no file stands over a
+threshold after the change, so a run on the base could not show one that the change pushed over. A
+change that touches no covered file moves no size the rule counts, and the sentence that names the
+changed files lets a reader see a mistake in that judgment. A failure that names every function and
+file with its size gives the reviewer the numbers without a second tool. One command runs every test
+so that no list of commands written by hand drifts from the tests (WAY-16), and the rule of size
+needs no exception to that. The price: the test gives sizes only of what stands over a threshold, so
+the size of a function under its threshold shows only in the diff.
 *Rejected:* a command of the product that writes the size of each function of the files of a change,
 run by the orchestrator before the review of the whole change — a new decision with a second exception
 to WAY-16, a second command in every product and a step of the orchestrator in every cycle, for a
-count of functions under the threshold, which by the threshold are in order.
+count of functions under the threshold, which by the threshold are in order; the run on the state
+after the change also where the change touches no file the rule covers - a short run at every change
+of texts, and further departures from the letter of the rule.
 
 ### WAY-423 — Does the template of the coding discipline require a rule of comments, and how does it reach a product?
 

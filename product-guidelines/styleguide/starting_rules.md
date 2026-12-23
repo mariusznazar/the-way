@@ -7,8 +7,9 @@ proposal binds a product only through a decision of the product's log (WAY-173).
 For the first styleguide, with or without screens, and at every refresh or extension:
 
 - Ask, as one question of assessment, for the human's preferences for styling in the technology of
-  the user interface that the product's foundation settles; "I do not know" is an answer. A tool
-  the human prefers is the one proposed, and no other is offered in its place.
+  the user interface that the product's foundation settles; "I do not know" is an answer. A tool the
+  human prefers is the one proposed where it reaches the goal, and no other is offered in its place
+  (WAY-113).
 - For the first styleguide where the human has no preference, and at every extension, research the
   basic rules for that technology: read `research.md` beside this skill. At a refresh, do no
   research and use the accepted styleguide with the update or correction the task calls for.

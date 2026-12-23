@@ -238,7 +238,8 @@ that settles it (WAY-121). The skill `settle-technology` writes it before the re
   cheapest option. The choices whose research started together reach the human together, in one
   message, one choice after another and in plain text, once every one of their comparisons has
   passed the critique and a fresh agent has checked that message, each choice with its
-  recommendation and the weak point of the option recommended (WAY-123).
+  recommendation and the weak point of the option recommended, save a choice with no option that
+  reaches the goal, which has neither (WAY-123, WAY-113).
 - In a choice of an agent's way to the running product, whether an agent can use an option is a
   consequence for the product: an option an agent cannot use stays in the comparison with that lack
   said as "an agent does not check the running product this way", and the recommendation passes
@@ -259,8 +260,10 @@ that settles it (WAY-121). The skill `settle-technology` writes it before the re
   differences claimed between options, so the critique of the comparison does not strike them,
   and they stand in the message beside the option recommended before the human chooses. The human
   who chooses that option takes its risks, and each risk taken reaches the decision of that choice
-  in its *Rationale*, beside the lacks of the option chosen, marked as a hypothesis
-  (WAY-138). `settle-technology` leads that.
+  in its *Rationale*, beside the lacks of the option chosen, marked as a hypothesis. Where the
+  question of a choice recommends none, no option of it is tested before the human answers, and the
+  step offers to test the one the human names (WAY-138). `settle-technology` leads both the tests
+  and the offer.
 
 ## Projected foundation changes
 

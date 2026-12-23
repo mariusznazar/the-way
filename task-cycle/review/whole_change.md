@@ -50,10 +50,10 @@ function or a file, code that has no user after the change, a name that stopped 
 that the change repeats from code that already exists instead of merging it (WAY-420), and a
 comment that breaks the rule `### Comments` of the product's coding guidelines.
 A diff shows the lines a change adds, not the size of the function or the file they reach, so a
-reviewer reading it sees each addition as small while the function grows. Take your numbers from two
-runs of your own, the first in the reviewed worktree, which it changes
-in nothing, and the second in worktrees of your directory for working copies that the dispatch
-names:
+reviewer reading it sees each addition as small while the function grows. Take your numbers from
+runs of your own, the lines of the files in the reviewed worktree, which that run changes in
+nothing, and the test of the rule of size in worktrees of your directory for working copies that the
+dispatch names:
 
 - the lines of each changed file before the change and after it: from the root of the repository,
   `python -B task-cycle/change_file_sizes.py <base> <head>` on the dispatch's range, in a product
@@ -61,12 +61,14 @@ names:
   code 2 and an `Error:` line where it cannot read the range;
 - the functions and files over a threshold: the test of the invariant that the rule
   `### Size of a function and a file` in the product's `guidelines/coding.md` names, run as an
-  ordinary test of the product's suite in a worktree of the base and in one of the head
-  (WAY-361). What the run on the head names and the run on the base does not is what the change
-  pushed over a threshold. Where the rule's invariant is marked violated, its test stands marked as
-  an expected failure (WAY-51); take the mark off in those worktrees, so that the test's
-  message shows. Where that heading holds `none —`, or the product's guidelines hold no such rule,
-  there is no such test, the first numbers and the diff are your material, and a finding of
+  ordinary test of the product's suite in a worktree of the head and, only where that run names a
+  function or a file, in one of the base too. Where the change touches no file that the rule of size
+  covers, do not run the test, and say so in your report in one sentence that names the changed
+  files or their kind (WAY-361). What the run on the head names and the run on the base does not is
+  what the change pushed over a threshold. Where the rule's invariant is marked violated, its test
+  stands marked as an expected failure (WAY-51); take the mark off in those worktrees, so that the
+  test's message shows. Where that heading holds `none —`, or the product's guidelines hold no such
+  rule, there is no such test, the first numbers and the diff are your material, and a finding of
   structure is reported and is Minor (WAY-363).
 
 Name a growth by those numbers, read the functions the diff reaches in the files that grew, and
