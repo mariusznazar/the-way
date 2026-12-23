@@ -39,6 +39,8 @@ SHARE = Decimal("0.1")
 UNKNOWN_HEADER = ["Field", "Values", "Why", "First examples"]
 SERIES_COST = "Cost"
 SERIES_COUNT = "Count of remarks"
+# Beside each median cost: the cycles it leaves out as their cost is incomplete (WAY-337).
+LEFT_OUT = "Cycles left out, cost incomplete"
 COST_HEADER = [
     "Repository",
     "Version (commit)",
@@ -46,13 +48,20 @@ COST_HEADER = [
     "Cycles",
     "Cycles with a known cost",
     "Median cost (USD)",
+    LEFT_OUT,
     "Q3: cost falls",
 ]
 # The image of a series, the table that stands first under its heading: what its kind carries over
 # all the cycles of the series, and no Q3 and no fall (WAY-417). The tables of a series of the cost
 # and of the mechanism measures start with the repository, for each of which the cost and those
 # measures stand apart (WAY-339).
-COST_IMAGE_HEADER = ["Repository", "Cycles", "Cycles with a known cost", "Median cost (USD)"]
+COST_IMAGE_HEADER = [
+    "Repository",
+    "Cycles",
+    "Cycles with a known cost",
+    "Median cost (USD)",
+    LEFT_OUT,
+]
 COUNT_IMAGE_HEADER = [
     "Cycles",
     "Plans read",
@@ -173,6 +182,9 @@ def versions_lines(versions: Versions) -> list[str]:
         "The image of a series of the cost gives, for each repository that has "
         "cycles in the series, its cycles, those with a known cost and their median cost; the "
         "image of a series of the count of remarks gives the plans read and Q2. "
+        "A cost marked `(incomplete)` in *Cost* enters no median, no Q3 and no side of a "
+        "comparison: *Cycles with a known cost* counts the costs of the median alone, and "
+        f"*{LEFT_OUT}*, beside each median cost, counts the cycles left out. "
         "Q2 of a group is the answer, `yes`, `no` or `unknown`, that the sum of the slices planned "
         "and the sum of the slices returned too large over the cycles whose plans are read "
         "(*Plans read*) give: "
@@ -412,7 +424,7 @@ def cost_lines(cycles: list[Cycle], prices: Prices) -> list[str]:
         "round. A cost marked `(incomplete)` lacks a whole correction: the copy of the "
         "record holds its file of remarks, and no subagent turn of the stage report names it "
         "in its message or its handoff file. Its two shares are unknown. `unknown` and the "
-        "mark have their reasons in *Unknown values*.",
+        "mark have their reasons in *Unknown values*, the mark under the value `Complete cost`.",
         "",
         "| Repository | Record | Price list | Cost (USD) | Fix rounds "
         "| Share of the cost in fixes after a review "

@@ -12,7 +12,9 @@ cost has a row for each repository that has cycles in the series, and that of th
 measures a row for each such repository and each measure, the repositories in the order of their
 keys (`by_repository`), since no median joins the cycles of two products (WAY-339). The cycles it
 reads are those of `record_reading.py`; it reads no file and runs no command. It is imported, never
-run, and runs nothing when imported. Standard library only.
+run, and runs nothing when imported. Standard library only. A cost that is incomplete enters no
+median of the cost, and each row of the cost gives the number of cycles left out beside its median
+(WAY-337).
 
 The comparison before and after a fix is made of the same figures for two groups of cycles, those on
 the versions that lack a fix and those on the versions that hold it, both of one series (WAY-339,
@@ -125,19 +127,26 @@ def by_repository(cycles: list[Cycle]) -> dict[str, list[Cycle]]:
     return dict(sorted(found.items()))
 
 
-def known_costs(cycles: list[Cycle]) -> list[Decimal]:
-    """The costs of the cycles that have one."""
-    return [cycle.cost for cycle in cycles if cycle.cost is not None]
+def whole_costs(cycles: list[Cycle]) -> list[Decimal]:
+    """The costs that enter a median: each that is known and not incomplete (WAY-337, WAY-417)."""
+    return [cycle.cost for cycle in cycles if cycle.cost is not None and not cycle.incomplete]
+
+
+def left_out(cycles: list[Cycle]) -> int:
+    """The number of the cycles whose cost a median leaves out as incomplete."""
+    return sum(cycle.incomplete for cycle in cycles)
 
 
 def cost_image(cycles: list[Cycle]) -> list[list[str]]:
     """The image of a series of the cost: for each repository that has cycles in it, its key, its
-    cycles, those with a known cost, and the median cost of those, the rows in the order of the
-    keys. The cost of two repositories is never joined into one median (WAY-339)."""
+    cycles, those with a known cost that is not incomplete, the median cost of those and the number
+    of cycles it leaves out as incomplete, the rows in the order of the keys. The cost of two
+    repositories is never joined into one median (WAY-339)."""
     rows = []
     for key, mine in by_repository(cycles).items():
-        costs = known_costs(mine)
-        rows.append([key, str(len(mine)), str(len(costs)), money(median_of(costs))])
+        costs = whole_costs(mine)
+        median = money(median_of(costs))
+        rows.append([key, str(len(mine)), str(len(costs)), median, str(left_out(mine))])
     return rows
 
 
@@ -227,7 +236,7 @@ def cost_comparison(name: str, fix: str, before: list[Cycle], after: list[Cycle]
     result = Comparison()
     for key in sorted(sides[0].keys() & sides[1].keys()):
         cycles = [side[key] for side in sides]
-        medians = [median_of(known_costs(each)) for each in cycles]
+        medians = [median_of(whole_costs(each)) for each in cycles]
         answer, why = falls_between(medians[0], medians[1], "the cost")
         if why:
             value = f"cost falls after the fix of issue `{name}`, repository {key}"

@@ -132,7 +132,9 @@ ones noted, and its values are read from the last copy, the most complete. For e
   turns were given are not all known: the older form, no column *Files named*, a cell that
   reads `unknown` or cannot be read, a cell of 20 files, the most the stage report keeps of a
   message, or a handoff file that a turn names and the copy does not give. A cycle whose cost is withdrawn, because it changed the script that measures it, has no
-  mark.
+  mark. An amount so marked enters no median of the cost, no Q3 and neither side of a comparison
+  before and after a fix, and the column *Cycles left out, cost incomplete* beside each median
+  cost counts the cycles left out, `0` where none was (WAY-337).
 
 The process versions (WAY-339): each cycle is grouped by the version of the-way its
 *Process pin* resolves to, the full commit that `git rev-parse --disambiguate` names in the
@@ -172,7 +174,8 @@ series that ends there.
 Each series gives, before its rows per version, an image of all its cycles and, where a fixed issue
 of the register has cycles on both sides of its fix inside the series, a comparison before and after
 that fix (WAY-339, WAY-417). The image of a series of the cost: for each repository that has cycles
-in the series, one row with its cycles, those with a known cost and the median cost of those, the
+in the series, one row with its cycles, those with a known cost that is not incomplete, the median
+cost of those and the cycles left out as incomplete, the
 repositories in the order of their keys, since no median joins the cycles of two products (WAY-339);
 of a series of the count of remarks: its cycles, the plans read and Q2. An image sets no two
 groups against each other, so it has no Q3. The comparison gives each side, the cycles on the
@@ -181,7 +184,8 @@ beside the side after for the cost; in a series of the cost it gives, for each i
 for each repository that has cycles on both sides of the fix inside the series, each side the
 repository's own cycles, and no pair for a repository with cycles on one side only. Then the rows
 per version: per version of a series of the cost, for each repository that has cycles on it, the
-median cost at constant prices of its cycles with a known cost, and the answer Q3 set against the
+median cost at constant prices of its cycles with a known cost that is not incomplete, the number
+left out as incomplete and the answer Q3 set against the
 same repository's row of the previous version of the series, `unknown`, with its reason in
 *Unknown values*, where that version has no cycle of the repository or a median is not known; per
 version of a series of the count of remarks, the answer Q2. Q2 and Q3

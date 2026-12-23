@@ -59,7 +59,7 @@ from series_summary import (
     cost_image,
     count_comparison,
     count_image,
-    known_costs,
+    left_out,
     mechanism_comparison,
     mechanism_image,
     measure_values,
@@ -67,6 +67,7 @@ from series_summary import (
     median_text,
     money,
     plan_sums,
+    whole_costs,
 )
 from stage_pricing import TEXT_CAP, UNKNOWN, Prices
 
@@ -1015,15 +1016,15 @@ def cost_falls(
 def cost_rows(block: Series, unknown: list[tuple[str, str, str, str]]) -> None:
     """The rows of a series of the cost: for each version a row for each repository that has cycles
     on it, in the order of the keys, with the median cost of the repository's cycles with a known
-    cost and Q3, whether it is lower than the same repository's on the previous version of the
-    series; and the image of the series, the median of each repository over all its cycles with no
-    Q3 (WAY-339)."""
+    cost that is not incomplete, the number left out as incomplete and Q3, whether the median is
+    lower than the same repository's on the previous version of the series; and the image of the
+    series, the median of each repository over all its cycles with no Q3 (WAY-339)."""
     block.image = cost_image(block.cycles())
     previous: dict[str, Decimal | None] | None = None
     for version in block.versions:
         medians: dict[str, Decimal | None] = {}
         for key, mine in by_repository(version.cycles).items():
-            costs = known_costs(mine)
+            costs = whole_costs(mine)
             median = medians[key] = median_of(costs)
             answer3, why3 = cost_falls(previous, key, median)
             if why3:
@@ -1037,6 +1038,7 @@ def cost_rows(block: Series, unknown: list[tuple[str, str, str, str]]) -> None:
                     str(len(mine)),
                     str(len(costs)),
                     money(median),
+                    str(left_out(mine)),
                     answer3,
                 ]
             )

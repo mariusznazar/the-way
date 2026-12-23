@@ -17,6 +17,7 @@ from test_audit_count import (
     STAGE_MODULE,
     STAGE_SCRIPT,
     STAGES_HEADER,
+    STAGES_HEADER_NAMED,
     TEST_PRICES,
     AuditCountCase,
     Repository,
@@ -34,6 +35,10 @@ HERE = Path(__file__).resolve().parent
 
 
 NL = chr(10)
+
+# The column of the cycles a median cost leaves out. It stands beside each median cost, so each
+# row of a table of the cost holds its cell, `0` where no cost is incomplete (WAY-337).
+LEFT_OUT = "Cycles left out, cost incomplete"
 
 
 def process_record(
@@ -183,9 +188,9 @@ class ProcessVersions(VersionsCase):
         # The table gains the repository as its first cell (the task's To do 6, WAY-339).
         self.assertEqual(
             [
-                ["product", v1, "2025-10-09", "2", "2", "3.000000", "unknown"],
-                ["product", v2, "2025-10-10", "1", "1", "1.000000", "yes"],
-                ["product", v3, "2026-03-01", "1", "1", "0.500000", "yes"],
+                ["product", v1, "2025-10-09", "2", "2", "3.000000", "0", "unknown"],
+                ["product", v2, "2025-10-10", "1", "1", "1.000000", "0", "yes"],
+                ["product", v3, "2026-03-01", "1", "1", "0.500000", "0", "yes"],
             ],
             self.cost_series(1),
         )
@@ -245,8 +250,8 @@ class ProcessVersions(VersionsCase):
         # The table gains the repository as its first cell (the task's To do 6, WAY-339).
         self.assertEqual(
             [
-                ["product", v1, "2025-10-09", "1", "1", "2.000000", "unknown"],
-                ["product", v2, "2025-10-10", "1", "1", "0.500000", "yes"],
+                ["product", v1, "2025-10-09", "1", "1", "2.000000", "0", "unknown"],
+                ["product", v2, "2025-10-10", "1", "1", "0.500000", "0", "yes"],
             ],
             self.cost_series(1),
         )
@@ -270,7 +275,7 @@ class ProcessVersions(VersionsCase):
         self.run_versions(way, product)
         # The column of Q3 moved one place right: the repository is the first cell (the task's To
         # do 6, WAY-339).
-        self.assertEqual(["unknown", "yes"], [row[6] for row in self.cost_series(1)])
+        self.assertEqual(["unknown", "yes"], [row[7] for row in self.cost_series(1)])
         self.assertNotIn("### Cost, series 2", self.latest())
         self.assertEqual(
             [[v1], [v2]], [[row[0] for row in self.count_series(number)] for number in (1, 2)]
@@ -314,7 +319,7 @@ class ProcessVersions(VersionsCase):
         self.run_versions(way, product)
         # The column of Q3 moved one place right: the repository is the first cell (the task's To
         # do 6, WAY-339).
-        self.assertEqual(["unknown", "yes", "yes"], [row[6] for row in self.cost_series(1)])
+        self.assertEqual(["unknown", "yes", "yes"], [row[7] for row in self.cost_series(1)])
         self.assertNotIn("### Cost, series 2", self.latest())
         self.assertEqual(
             [[v1], [v2, v3]], [[row[0] for row in self.count_series(number)] for number in (1, 2)]
@@ -340,10 +345,12 @@ class ProcessVersions(VersionsCase):
         self.run_versions(way, product)
         # The table gains the repository as its first cell (the task's To do 6, WAY-339).
         self.assertEqual(
-            [["product", v1, "2025-10-09", "1", "1", "2.000000", "unknown"]], self.cost_series(1)
+            [["product", v1, "2025-10-09", "1", "1", "2.000000", "0", "unknown"]],
+            self.cost_series(1),
         )
         self.assertEqual(
-            [["product", v2, "2025-10-10", "1", "1", "0.500000", "unknown"]], self.cost_series(2)
+            [["product", v2, "2025-10-10", "1", "1", "0.500000", "0", "unknown"]],
+            self.cost_series(2),
         )
         self.assertEqual(
             [[v1], [v2]], [[row[0] for row in self.count_series(number)] for number in (1, 2)]
@@ -378,7 +385,8 @@ class ProcessVersions(VersionsCase):
                 # The table gains the repository as its first cell: the cycle is one of the-way
                 # (the task's To do 6, WAY-339).
                 self.assertEqual(
-                    [["the-way", version, day, "1", known, cost, "unknown"]], self.cost_series(1)
+                    [["the-way", version, day, "1", known, cost, "0", "unknown"]],
+                    self.cost_series(1),
                 )
                 self.assertEqual([[version, day, "1", "0 of 0", "unknown"]], self.count_series(1))
                 self.assertNotIn("### Cost, series 2", self.latest())
@@ -565,14 +573,15 @@ class ProcessVersions(VersionsCase):
         # The table gains the repository as its first cell (the task's To do 6, WAY-339).
         self.assertEqual(
             [
-                ["product", v1, "2025-10-09", "1", "1", "2.000000", "unknown"],
-                ["product", v2, "2025-10-10", "1", "1", "1.000000", "yes"],
-                ["product", v3, "2025-10-11", "1", "1", "0.500000", "yes"],
+                ["product", v1, "2025-10-09", "1", "1", "2.000000", "0", "unknown"],
+                ["product", v2, "2025-10-10", "1", "1", "1.000000", "0", "yes"],
+                ["product", v3, "2025-10-11", "1", "1", "0.500000", "0", "yes"],
             ],
             self.cost_series(1),
         )
         self.assertEqual(
-            [["product", v4, "2025-10-12", "1", "1", "0.250000", "unknown"]], self.cost_series(2)
+            [["product", v4, "2025-10-12", "1", "1", "0.250000", "0", "unknown"]],
+            self.cost_series(2),
         )
         self.assertNotIn("### Cost, series 3", self.latest())
         self.assertEqual(
@@ -616,7 +625,8 @@ class ProcessVersions(VersionsCase):
         self.assertEqual([[v1, "2025-10-09", "3", "2 of 3", "unknown"]], self.count_series(1))
         # The table gains the repository as its first cell (the task's To do 6, WAY-339).
         self.assertEqual(
-            [["product", v1, "2025-10-09", "3", "3", "2.000000", "unknown"]], self.cost_series(1)
+            [["product", v1, "2025-10-09", "3", "3", "2.000000", "0", "unknown"]],
+            self.cost_series(1),
         )
         plan_reasons = [row[3] for row in self.rows("Unknown values") if row[2] == "Plan"]
         self.assertEqual(["the record holds the item `Plan` more than once"], plan_reasons)
@@ -731,7 +741,8 @@ class ProcessVersions(VersionsCase):
         self.assertEqual([v2, "2025-10-10", "3", "1 of 2", "unknown"], row)
         # The table gains the repository as its first cell (the task's To do 6, WAY-339).
         self.assertEqual(
-            [["product", v2, "2025-10-10", "3", "3", "2.000000", "unknown"]], self.cost_series(1)
+            [["product", v2, "2025-10-10", "3", "3", "2.000000", "0", "unknown"]],
+            self.cost_series(1),
         )
         unknown = self.rows("Unknown values")
         self.assertEqual(
@@ -761,13 +772,13 @@ class ProcessVersions(VersionsCase):
         )
         self.run_versions(way, product, alpha=alpha)
         self.assertEqual(
-            [["alpha", "3", "3", "6.000000"], ["product", "2", "2", "0.750000"]],
+            [["alpha", "3", "3", "6.000000", "0"], ["product", "2", "2", "0.750000", "0"]],
             self.image("Cost", 1),
         )
         self.assertEqual(
             [
-                ["alpha", v1, "2025-10-09", "3", "3", "6.000000", "unknown"],
-                ["product", v1, "2025-10-09", "2", "2", "0.750000", "unknown"],
+                ["alpha", v1, "2025-10-09", "3", "3", "6.000000", "0", "unknown"],
+                ["product", v1, "2025-10-09", "2", "2", "0.750000", "0", "unknown"],
             ],
             self.cost_series(1),
         )
@@ -809,13 +820,13 @@ class ProcessVersions(VersionsCase):
         self.run_versions(way, product, alpha=alpha, beta=beta)
         self.assertEqual(
             [
-                ["alpha", v1, "2025-10-09", "2", "2", "7.000000", "unknown"],
-                ["product", v1, "2025-10-09", "1", "1", "1.000000", "unknown"],
-                ["alpha", v2, "2025-10-10", "1", "1", "3.000000", "yes"],
-                ["product", v2, "2025-10-10", "1", "1", "1.500000", "no"],
-                ["alpha", v3, "2025-10-11", "1", "1", "2.500000", "yes"],
-                ["beta", v3, "2025-10-11", "1", "1", "0.100000", "unknown"],
-                ["product", v4, "2025-10-12", "1", "1", "0.500000", "unknown"],
+                ["alpha", v1, "2025-10-09", "2", "2", "7.000000", "0", "unknown"],
+                ["product", v1, "2025-10-09", "1", "1", "1.000000", "0", "unknown"],
+                ["alpha", v2, "2025-10-10", "1", "1", "3.000000", "0", "yes"],
+                ["product", v2, "2025-10-10", "1", "1", "1.500000", "0", "no"],
+                ["alpha", v3, "2025-10-11", "1", "1", "2.500000", "0", "yes"],
+                ["beta", v3, "2025-10-11", "1", "1", "0.100000", "0", "unknown"],
+                ["product", v4, "2025-10-12", "1", "1", "0.500000", "0", "unknown"],
             ],
             self.cost_series(1),
         )
@@ -861,10 +872,10 @@ class ProcessVersions(VersionsCase):
         self.add_cycles(odd, [("o1", process_record(v1), 250_000)])
         self.run_versions(way, product, **{"a|b": odd})
         self.assertEqual(
-            [[r"a\x7cb", "1", "1", "0.500000"], ["product", "1", "1", "1.000000"]],
+            [[r"a\x7cb", "1", "1", "0.500000", "0"], ["product", "1", "1", "1.000000", "0"]],
             self.image("Cost", 1),
         )
-        self.assertEqual({7}, {len(row) for row in self.cost_series(1)})
+        self.assertEqual({8}, {len(row) for row in self.cost_series(1)})
 
 
 class MeasureVersions(VersionsCase):
@@ -1415,7 +1426,7 @@ class SeriesImages(VersionsCase):
         self.two_versions(self.SPECS)
         # The image of the cost gains the repository as its first cell (the task's To do 6,
         # WAY-339).
-        self.assertEqual([["product", "4", "3", "2.000000"]], self.image("Cost", 1))
+        self.assertEqual([["product", "4", "3", "2.000000", "0"]], self.image("Cost", 1))
         self.assertEqual(
             [["4", "3 of 3", "9", "1", "no"]],
             self.image("Count of remarks", 1),
@@ -1444,8 +1455,8 @@ class SeriesImages(VersionsCase):
         # The table gains the repository as its first cell (the task's To do 6, WAY-339).
         self.assertEqual(
             [
-                ["product", v1, "2025-10-09", "2", "2", "3.000000", "unknown"],
-                ["product", v2, "2025-10-10", "2", "1", "1.000000", "yes"],
+                ["product", v1, "2025-10-09", "2", "2", "3.000000", "0", "unknown"],
+                ["product", v2, "2025-10-10", "2", "1", "1.000000", "0", "yes"],
             ],
             self.cost_series(1),
         )
@@ -1457,7 +1468,10 @@ class SeriesImages(VersionsCase):
         expected = {
             # The image of the cost gains the repository as its first column (the task's To do 6,
             # WAY-339).
-            "Cost": (["Repository", "Cycles", "Cycles with a known cost", "Median cost (USD)"], 4),
+            "Cost": (
+                ["Repository", "Cycles", "Cycles with a known cost", "Median cost (USD)", LEFT_OUT],
+                5,
+            ),
             "Count of remarks": (
                 [
                     "Cycles",
@@ -1493,8 +1507,8 @@ class SeriesImages(VersionsCase):
         self.two_versions(self.SPECS, changed={"task-cycle/cycle_stages.py": "newer form\n"})
         # The image of the cost gains the repository as its first cell (the task's To do 6,
         # WAY-339).
-        self.assertEqual([["product", "2", "2", "3.000000"]], self.image("Cost", 1))
-        self.assertEqual([["product", "2", "1", "1.000000"]], self.image("Cost", 2))
+        self.assertEqual([["product", "2", "2", "3.000000", "0"]], self.image("Cost", 1))
+        self.assertEqual([["product", "2", "1", "1.000000", "0"]], self.image("Cost", 2))
         self.assertEqual([["2", "2 of 2", "6", "1", "no"]], self.image("Count of remarks", 1))
         self.assertEqual([["2", "1 of 1", "3", "0", "no"]], self.image("Count of remarks", 2))
         calls = [row for row in self.image("Mechanism measures", 1) if row[1] == self.CALLS]
@@ -1511,7 +1525,7 @@ class SeriesImages(VersionsCase):
         self.run_versions(way, product)
         # The image of the cost gains the repository as its first cell (the task's To do 6,
         # WAY-339).
-        self.assertEqual([["product", "1", "1", "4.000000"]], self.image("Cost", 1))
+        self.assertEqual([["product", "1", "1", "4.000000", "0"]], self.image("Cost", 1))
         self.assertEqual([["1", "1 of 1", "2", "0", "no"]], self.image("Count of remarks", 1))
         calls = [row for row in self.image("Mechanism measures", 1) if row[1] == self.CALLS]
         self.assertEqual([["product", self.CALLS, "1", "4"]], calls)
@@ -1532,6 +1546,7 @@ class SeriesComparisons(VersionsCase):
     stages_of = ProcessVersions.stages_of
     add_cycles = ProcessVersions.add_cycles
     add_images = SeriesImages.add_images
+    cost_series = ProcessVersions.cost_series
 
     CALLS = "Calls in all"
     SHARE = "Share of the context in calls above 200000 tokens"
@@ -1587,16 +1602,67 @@ class SeriesComparisons(VersionsCase):
         # WAY-339).
         self.assertEqual(
             [
-                ["product", "slow", fix, "before", "2", "2", "3.000000", "—"],
-                ["product", "slow", fix, "after", "2", "1", "1.000000", "yes"],
+                ["product", "slow", fix, "before", "2", "2", "3.000000", "0", "—"],
+                ["product", "slow", fix, "after", "2", "1", "1.000000", "0", "yes"],
             ],
             self.comparison("Cost", 1),
         )
         header = self.tables("Cost", 1)[1][0]
         self.assertEqual(
             ["Repository", "Issue", "Fix", "Side"]
-            + ["Cycles", "Cycles with a known cost", "Median cost (USD)", "Q3: cost falls"],
+            + [
+                "Cycles",
+                "Cycles with a known cost",
+                "Median cost (USD)",
+                LEFT_OUT,
+                "Q3: cost falls",
+            ],
             header,
+        )
+
+    def test_an_incomplete_cost_enters_no_median_no_q3_and_neither_side_of_a_fix(self):
+        # decision: WAY-337 "It leaves that amount out of every median of the cost, of the answer Q3"
+        # decision: WAY-339 "The count gives each series as an image of all its cycles"
+        # decision: WAY-417 "A median of the cost leaves out each cost that is incomplete"
+        # Before the fix, on v1: 2 and 4 dollars, median 3. After it, on v2: 3 dollars whole and 1
+        # dollar with a correction's file of remarks that no turn names. Median after: 3, so the
+        # cost does not fall; with the incomplete amount it would be 2 and Q3 `yes`.
+        way, v1, fix, v2 = self.history()
+        self.fixed("slow", fix=fix)
+        lacking = STAGES_HEADER_NAMED + stage_row(1, "orchestrator", "model-a", 500_000, 0, 0, "")
+        product = self.repository()
+        parent = product.commit({"README.md": "a product\n"}, "Start")
+        for folder, version, stages in (
+            ("a", v1, self.stages_of(1_000_000)),
+            ("b", v1, self.stages_of(2_000_000)),
+            ("c", v2, self.stages_of(1_500_000)),
+            ("d", v2, lacking),
+        ):
+            files = {"cycle.md": process_record(version), "stages.md": stages}
+            if folder == "d":
+                files["reports/correction-1-remarks.md"] = "a\n"
+            _, parent = product.cycle(folder, files, parent=parent, branch=None)
+        product.branch("main", parent)
+        self.run_versions(way, product)
+        median = "Median cost (USD)"
+        for table in self.tables("Cost", 1):
+            header = table[0]
+            at = header.index(median) + 1
+            self.assertEqual([LEFT_OUT], header[at : at + 1])
+        self.assertEqual([["product", "4", "3", "3.000000", "1"]], self.image("Cost", 1))
+        self.assertEqual(
+            [
+                ["product", "slow", fix, "before", "2", "2", "3.000000", "0", "—"],
+                ["product", "slow", fix, "after", "2", "1", "3.000000", "1", "no"],
+            ],
+            self.comparison("Cost", 1),
+        )
+        self.assertEqual(
+            [
+                ["product", v1, "2025-10-09", "2", "2", "3.000000", "0", "unknown"],
+                ["product", v2, "2025-10-10", "2", "1", "3.000000", "1", "no"],
+            ],
+            self.cost_series(1),
         )
 
     def test_a_repository_with_cycles_on_both_sides_has_a_pair_and_one_with_cycles_on_one_has_none(
@@ -1637,10 +1703,10 @@ class SeriesComparisons(VersionsCase):
         self.run_versions(way, product, alpha=alpha, gamma=gamma)
         self.assertEqual(
             [
-                ["alpha", "slow", fix, "before", "2", "2", "8.000000", "—"],
-                ["alpha", "slow", fix, "after", "2", "2", "6.000000", "yes"],
-                ["product", "slow", fix, "before", "2", "2", "0.750000", "—"],
-                ["product", "slow", fix, "after", "2", "2", "1.750000", "no"],
+                ["alpha", "slow", fix, "before", "2", "2", "8.000000", "0", "—"],
+                ["alpha", "slow", fix, "after", "2", "2", "6.000000", "0", "yes"],
+                ["product", "slow", fix, "before", "2", "2", "0.750000", "0", "—"],
+                ["product", "slow", fix, "after", "2", "2", "1.750000", "0", "no"],
             ],
             self.comparison("Cost", 1),
         )
@@ -1722,8 +1788,8 @@ class SeriesComparisons(VersionsCase):
         # The table gains the repository as its first cell (the task's To do 6, WAY-339).
         self.assertEqual(
             [
-                ["product", "slow", fix, "before", "2", "2", "3.000000", "—"],
-                ["product", "slow", fix, "after", "1", "1", "1.000000", "yes"],
+                ["product", "slow", fix, "before", "2", "2", "3.000000", "0", "—"],
+                ["product", "slow", fix, "after", "1", "1", "1.000000", "0", "yes"],
             ],
             self.comparison("Cost", 1),
         )
@@ -1804,8 +1870,8 @@ class SeriesComparisons(VersionsCase):
         # The table gains the repository as its first cell (the task's To do 6, WAY-339).
         self.assertEqual(
             [
-                ["product", "slow", fix, "before", "1", "1", "4.000000", "—"],
-                ["product", "slow", fix, "after", "1", "1", "1.000000", "yes"],
+                ["product", "slow", fix, "before", "1", "1", "4.000000", "0", "—"],
+                ["product", "slow", fix, "after", "1", "1", "1.000000", "0", "yes"],
             ],
             self.comparison("Cost", 1),
         )

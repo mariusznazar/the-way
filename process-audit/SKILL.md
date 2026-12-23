@@ -234,7 +234,14 @@ weighs it further, decides on a step, or sets it aside.
    *Review rounds* is not in the form `task-cycle/record_template.md` gives (the round of a
    spec's review, a sub-item opening with `spec`, is in that form and its findings file counts in the
    shares as any fix round's does, WAY-337), and in forms
-   (a) and (c), which have no column *Files named*. A copy with no `mechanism_measures.md` is an
+   (a) and (c), which have no column *Files named*. *Cost* marks an amount `(incomplete)` where the
+   copy of a record holds a file `reports/correction-<n>-remarks.md` that no turn of its stage
+   report names, in its message or its handoff file: the cycle cost at least that much, and the
+   value `Complete cost` of *Unknown values* names the file. Say so beside the amount wherever you
+   quote it. Such an amount enters no median of the cost, no Q3 and no comparison before and after
+   a fix (WAY-337): *Cycles with a known cost* counts the costs of the median alone, and the column
+   *Cycles left out, cost incomplete* beside each median counts the cycles left out, `0` where none
+   was. Where it is above `0`, say how many cycles the median does not cover. A copy with no `mechanism_measures.md` is an
    earlier cycle or one whose measuring script failed; the record's *Verification* says which.
    That is the state of those records, and no defect of the count.
 2. **What came back after a fix.** Each issue of *Fixed issues*: its problems in the cycles whose
@@ -257,7 +264,8 @@ weighs it further, decides on a step, or sets it aside.
    these parts stand as follows (WAY-339, WAY-417):
    - *The image* of a series is what its kind carries over all the cycles of the series. A series
      of the cost gives, in a row for each repository that has cycles in the series, the
-     repository's cycles, those with a known cost and their median cost at constant prices: the
+     repository's cycles, those with a known cost, their median cost at constant prices and the
+     column *Cycles left out, cost incomplete*: the
      audit shows the cost apart for each repository, since the cycles of two products cost so
      differently that a median over both lies between them and moves with one cycle (WAY-339). A
      series of the count of remarks gives, in one row, its cycles, *Plans read*, the slices
@@ -277,7 +285,8 @@ weighs it further, decides on a step, or sets it aside.
      its own. A change of the process with no fixed issue in the register gets no comparison, and
      the audit holds none for it.
    - *The rows per version* come last: a series of the cost shows, for each version, a row for
-     each repository that has cycles on it, with its median cost at constant prices and its answer
+     each repository that has cycles on it, with its median cost at constant prices, the column
+     *Cycles left out, cost incomplete* and its answer
      Q3, set against the row of the same repository of the previous version of its series, and
      `unknown`, with its reason in *Unknown values*, where that version has no cycle of the
      repository or a median is not known; a series of the count of remarks shows Q2 of each
