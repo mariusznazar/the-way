@@ -1420,9 +1420,9 @@ A change to a decision's *Verification* that adds, removes or renames the identi
 derived from it, removes the description of its tests or names a part of its binding sentences as
 unchecked, and alters none of its binding sentences, needs no approval before the code. The human
 who accepts decisions accepts it at the merge, with the list of the request's entries (WAY-114), and
-the agent making it asks that human no question about it. This does not reach a change after which a
-part of a binding sentence loses its only check, nor one that adds or removes a pair of examples
-(WAY-419).
+the agent making it asks that human no question about it. The removal of a description of tests and
+the naming of a part as unchecked need the approval all the same where a part of a binding sentence
+then loses its only check, or the change adds or removes a pair of examples (WAY-419).
 
 - **Scope:** decisions, task-cycle
 - **Based on:** none
@@ -1456,7 +1456,8 @@ for each such line would halt a cycle without a plan at every new rule derived f
 decision, for one mechanical line. A line that names a part as unchecked, and the removal of a
 description of tests, leave what the decision requires as it stood too. A change after which a part
 loses its only check takes away what would show that part broken, and agents measure later changes
-by a pair of examples, so both keep the approval.
+by a pair of examples, so a removal of a description or a naming of a part that does either keeps
+the approval.
 *Rejected:* a justified violation recorded in the plan, the decision unchanged — the foundation
 stops matching the code; a whole new answer as the only way to change a decision — a narrow
 exception takes the whole decision with it; repeated approval of the same meaning — the human
@@ -1481,16 +1482,18 @@ each by its identifier with one English sentence of its meaning, stands in the d
 part, and an entry that is marked as the cycle's because of a pair of examples its writer added has
 that pair there word for word under it. Before that, a question goes to the human only where the
 agent has no recommendation or the entry would change the meaning of an approved decision; a
-translation never enters the foundation. An entry that no row and no projected entry carries, and
-that the change alters only by naming in *Verification* a part that nothing checks or by removing
-the description of its tests, keeps its meaning, so it takes no item in the section for the human's
-decisions and stands in the full list alone.
+translation never enters the foundation.
+
+An entry that no row and no projected entry carries, and that the change alters only by naming in
+*Verification* a part that nothing checks or by removing the description of its tests, keeps its
+meaning, so it takes no item in the section for the human's decisions and stands in the full list
+alone. In this area this decision prevails over WAY-287.
 
 - **Scope:** decisions, invariants, glossary, part-map, environment-facts, elements-common,
   project-level, task-cycle
 - **Based on:** none
-- **Relations:** none
-- **Verification:** No invariant and no test checks any part of this decision. An agent compares a
+- **Relations:** narrows WAY-287
+- **Verification:** No invariant and no test checks any part of this decision. An agent compares the
   work with it:
   - complies: the readiness approval shows each projected entry's meaning as
     one sentence in Polish with
@@ -1516,7 +1519,8 @@ already accepted, and a list the human does not read accepts nothing. The price 
 whose wording drifts from its row reaches the merge unseen by the human, and the review of the whole
 change, which reads the entry against the row, is what catches it (WAY-134, WAY-10). A change that
 only says what checks an entry leaves what the entry settles as it stood, so it gives the human no
-meaning to accept.
+meaning to accept. The section for the human's decisions holds the entries the human did not see at
+the task document, and such an entry asks for no decision, so this decision prevails there.
 *Rejected:* acceptance of the whole wording before an entry is written — attention goes to wording
 while the meaning rarely moves, and each acceptance costs a round; storing a translation in the
 foundation — two binding wordings could drift apart; the sentence of meaning alone for an entry
@@ -1526,7 +1530,7 @@ request with its sentence in Polish, as before — a wall of text the human does
 list in the lower part and nothing about the entries at the top — the entries the cycle adds enter
 without the human's knowledge; at the top also an entry from a row whose wording the cycle wrote,
 where it differs from the human's sentence by more than words — asked again, the human chose to be
-shown only the entries no row carries; for the sentence on an entry altered only in what checks it:
+shown only the entries no row carries; for the sentences on an entry altered only in what checks it:
 unknown.
 
 ### WAY-313 — What is a decision of the foundation to the refinement of a project or a task?
@@ -4486,7 +4490,7 @@ gives.
 - **Based on:** none
 - **Relations:** derives from WAY-100 · derives from WAY-122 · derives from
   WAY-123
-- **Verification:** No invariant and no test checks any part of this decision. An agent compares a
+- **Verification:** No invariant and no test checks any part of this decision. An agent compares the
   work with it:
   - complies: a project settles its store of data and its place to run, the message puts beside each
     option recommended the risks the three tests gave, each marked as a hypothesis, and the human
@@ -10944,7 +10948,7 @@ goal (WAY-113).
 - **Scope:** product-guidelines
 - **Based on:** none
 - **Relations:** none
-- **Verification:** No invariant and no test checks any part of this decision. An agent compares a
+- **Verification:** No invariant and no test checks any part of this decision. An agent compares the
   work with it:
   - complies: adapting the accepted testing guidelines to a new major version of their test tool
     is a refresh; covering a new level of tests is an extension whose research checks whether the
@@ -10959,7 +10963,7 @@ every discipline the same boundary and spends research where it answers a new qu
 preference still belongs to the human, so research informs its use rather than replacing it.
 *Rejected:* refresh and extension treated alike — routine corrections pay for research, or new
 scope receives none; a version change alone treated as an extension — new versions can leave the
-covered scope unchanged.
+covered scope unchanged; for the condition that the preferred tool reaches the goal: unknown.
 
 ### WAY-280 — On what scale does an audit of the skills of guidelines weigh what it found?
 

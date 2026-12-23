@@ -30,12 +30,12 @@ A row that adopts a practice from outside the product (WAY-100) and repeats a ch
 between ways shown enters `accepted` as the human's choice, like any such row, and carries among the
 ways its source keeps the parts of the practice the human turned down; where its source keeps none,
 a question shows the parts as ways before the table closes, and the parts the human turns down go
-into the row's *Source* (WAY-134). A row of such a practice that you derived from the material or
-from the human's loose words, whose decision would leave out parts of the practice, is settled by
-one question: before the table closes it shows those parts as ways, its answer settles the row, so
-that no second question asks the human to accept it, and the parts the human turns down go into the
-row's *Source* (WAY-134). Where the decision would leave nothing of the practice out, ask no such
-question: the row waits for the human in the table, as every row you derived does.
+into the row's *Source*. A row of such a practice that you derived from the material or from the
+human's loose words, whose decision would leave out parts of the practice, is settled by one
+question: before the table closes it shows those parts as ways, its answer settles the row, so that
+no second question asks the human to accept it, and the parts the human turns down go into the row's
+*Source*. Where the decision would leave nothing of the practice out, ask no such question: the row
+waits for the human in the table, as every row you derived does (WAY-134).
 
 A candidate that collides with a projected entry or with a current decision the human has not
 agreed to change goes back to step 4 as a conflict; one that changes the task's scope goes back to
