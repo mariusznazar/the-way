@@ -1740,10 +1740,13 @@ request, through a blocked draft request where the code cannot proceed without t
 Where the code can proceed without the change, the question a task's cycle asks stands in the
 request's group *Fix or let through*, and a merge with no answer keeps the goal.
 
+A technology choice with no way that reaches the goal reaches the human with no recommendation and
+no weak point of one. In this area this decision prevails over WAY-123.
+
 - **Scope:** decisions, invariants, glossary, part-map, environment-facts, elements-common,
   project-level, task-cycle, foundation-review, process-audit, product-guidelines
 - **Based on:** none
-- **Relations:** none
+- **Relations:** narrows WAY-123
 - **Verification:** No invariant and no test checks any part of this decision. An agent compares an
   exchange with it:
   - complies: a choice is presented in text with the cost of each way, the cost of undoing it in
@@ -1819,7 +1822,9 @@ recommend none, so that the person chooses with no hint from the agent, and one 
 whenever an agent holds a goal too dear. A goal not worth its cost stops no code, so in a task's
 cycle the question waits in the request with the other matters the human may let through, and the
 cycle stops at a blocked draft only where no code can be made without another goal. The price of
-that: code is made for a goal the human may then change.
+that: code is made for a goal the human may then change. The message that settles technology gives
+each choice a recommendation, and where no way reaches the goal a recommendation there would put
+forward a way short of it, so this decision prevails in that case.
 *Rejected:* a panel of options separate from the conversation — its context is detached from the
 material; a challenge to every choice, including one that ends with the work — repeated questions
 would add no later protection; a challenge to every choice entering a binding entry, even a way
@@ -1854,7 +1859,8 @@ the rule on the goal with no word on the case where no way reaches it — the ag
 sentences that contradict, a way never recommended and a decision question that gives a
 recommendation, and settles both cases without the person; the question asked in the request with no
 place named for it - the agent does not know where to write it, so it may leave it out or go on
-opening a blocked draft request.
+opening a blocked draft request; for the sentence on a technology choice with no way that reaches
+the goal: unknown.
 
 ### WAY-120 — How does the-way critique an agent's proposal?
 

@@ -26,8 +26,9 @@ waits, so that a resumed step finds it.
    agent can run, neither the research nor the comparison goes on: stop and say so (WAY-122,
    WAY-120).
 5. **Show.** Once every comparison of the wave reads `critique: passed`, form the recommendation
-   of each choice and the weak point of the option recommended, anchored in the document or a
-   source of the comparison. A difference with no consequence for the product decides nothing;
+   of each choice with an option that reaches the goal, and the weak point of the option
+   recommended, anchored in the document or a source of the comparison. A difference with no
+   consequence for the product decides nothing;
    where none remains, recommend the simplest and cheapest option (WAY-123). For a place to run,
    where more than one option is the simplest and cheapest, recommend of those the one an agent
    works with best, by the template's rule (WAY-137). In a
