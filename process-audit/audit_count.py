@@ -102,10 +102,12 @@ ones noted, and its values are read from the last copy, the most complete. For e
   where its cell *Files named* in that section of `stages.md` names a findings file of the round,
   which is the file its sub-item opens with or a findings file that only the sub-item's text names.
   Where fewer than two turns point to a round, a turn also serves it whose handoff, a file of
-  `reports/` with `handoff` in its name that the cell names, names a findings file of the round;
-  where exactly one turn then points to it, also each later turn whose cell names a report that the
-  sub-item's text gives and no findings file and no remarks of the human. A handoff that cannot be
-  read in the copy names no file. The second share holds the turns of the rounds whose sub-item
+  `reports/` with `handoff` in its name that the cell names, names a file of the round with
+  `findings` in its name or the file of the human's remarks that its sub-item opens with; a file of
+  another name that the sub-item opens with counts in no handoff. Where exactly one turn then points
+  to the round, also each later turn whose cell names a report that the sub-item's text gives and no
+  findings file and no remarks of the human. A handoff that cannot be read in the copy names no
+  file. The second share holds the turns of the rounds whose sub-item
   opens with `reports/correction-<n>-remarks.md`, a turn that serves rounds of both kinds
   included; the first holds every other turn of a round, so the two split the cost of the fix
   rounds. A share is `0.0%` only where the record says that the cycle had no round of its kind.

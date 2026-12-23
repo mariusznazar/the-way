@@ -221,8 +221,9 @@ weighs it further, decides on a step, or sets it aside.
    an `Error:` line that names the field. *Cost* gives two shares of each cycle's cost, in fixes
    after a review and in corrections after the human's remarks (WAY-337). A turn of an agent serves
    a fix round (WAY-438) where its message names a findings file of the round; where fewer than two
-   turns point to a round, also where the turn's handoff file names one; where exactly one turn
-   then points to it, also a later turn whose message names a report given in the text of the round
+   turns point to a round, also where the turn's handoff file names a file of the round with
+   `findings` in its name or the file of the human's remarks that opens its sub-item; where exactly
+   one turn then points to it, also a later turn whose message names a report given in the text of the round
    and neither a findings file nor the human's remarks. A round whose sub-item opens with
    `reports/correction-<n>-remarks.md` counts after the human's remarks, and so does a turn that
    serves rounds of both kinds; every other turn of a round counts after a review. The share after

@@ -893,11 +893,18 @@ def tie_by_handoff(
     remarks: frozenset[str],
     handoff_names: Callable[[str], frozenset[str]],
 ) -> tuple[set[int], set[int]]:
-    """The turns whose handoff names a file of a round that fewer than two turns point to, and
-    those of them whose handoff names one of `remarks`; adds them to that round's `pointing`. Each
-    handoff is read once, and none where no round lacks a turn."""
+    """The turns whose handoff names a findings file or the human's remarks of a round that fewer
+    than two turns point to, and those of them whose handoff names one of `remarks`; adds them to
+    that round's `pointing`. A round may open with another file, such as the report of the review
+    that raised its findings, whose handoff names it as the file to write: that review is no part
+    of the round. Each handoff is read once, and none where no round lacks a turn."""
     lacking = [(entry, found) for entry, found in zip(rounds, pointing) if len(found) < 2]
-    wanted = {path for entry, _ in lacking for path in entry.findings}
+    wanted = {
+        path
+        for entry, _ in lacking
+        for path in entry.findings
+        if is_findings_file(path) or is_remarks_file(path)
+    }
     if not wanted:
         return set(), set()
     given: dict[str, list[int]] = {}

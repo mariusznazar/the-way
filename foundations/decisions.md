@@ -10069,10 +10069,11 @@ findings file is a file with `findings` in its name, and such a file that stands
 a round's sub-item belongs to that round.
 
 Where fewer than two turns point to a round, a turn also counts whose handoff file, a file of
-`reports/` that its message names and that has `handoff` in its name, names a file of that round,
-also where the message names the file of another round. Where exactly one turn then points to a
-round, each later turn also counts whose message names a report given in the text of the round and
-names neither a review's findings file nor the human's remarks.
+`reports/` that its message names and that has `handoff` in its name, names a review's findings
+file of that round or the file of the human's remarks that opens its sub-item, also where the
+message names the file of another round. Where exactly one turn then points to a round, each later
+turn also counts whose message names a report given in the text of the round and names neither a
+review's findings file nor the human's remarks.
 
 A round that fewer than two turns point to after these rules, or a review's findings file that the
 record does not name, leaves both shares of the cost in fix rounds unknown, with a reason (WAY-337).

@@ -2102,6 +2102,44 @@ class Cost(AuditCountCase):
                 self.assertEqual(["1", "28.9%", "0.0%"], row[4:7])
                 self.assertEqual([], why)
 
+    def test_a_handoff_ties_no_turn_by_a_file_that_only_opens_a_round(self):
+        # decision: WAY-438 "Where fewer than two turns point to a round, a turn also counts whose handoff file"
+        # The sub-item opens with a report. The fix names it in its message. The handoff of the
+        # review that raised the findings names it as the file it writes, and that of the fix's
+        # review as the file it reads: the second rule looks for neither, so the round stays with
+        # one turn.
+        report = "reports/review_whole_report.md"
+        rounds = f"- Review rounds:\n  - findings `{report}`: the whole change\n"
+        stages = one_fix_round(fix_files=report, review_files="reports/fix_review_handoff.md")
+        row, why = self.share_of(
+            stages,
+            fix_record(rounds=rounds),
+            reports={
+                "review_handoff.md": f"Write your report to {report}\n",
+                "fix_review_handoff.md": f"Review the fix of {report}\n",
+            },
+        )
+        self.assertEqual(["1", "unknown", "unknown"], row[4:7])
+        self.assertTrue(any("tied to 1 subagent turn(s)" in reason for reason in why), why)
+
+    def test_a_handoff_ties_a_turn_by_the_findings_file_in_the_text_of_such_a_round(self):
+        # decision: WAY-438 "Where fewer than two turns point to a round, a turn also counts whose handoff file"
+        # The same round with a findings file in its text, which the handoff of the fix's review
+        # names: 3250 of 11250.
+        report = "reports/review_whole_report.md"
+        rounds = f"- Review rounds:\n  - findings `{report}`: the change\n    after `{SLICE}`\n"
+        stages = one_fix_round(fix_files=report, review_files="reports/fix_review_handoff.md")
+        row, why = self.share_of(
+            stages,
+            fix_record(rounds=rounds),
+            reports={
+                "review_handoff.md": f"Write your report to {report}\n",
+                "fix_review_handoff.md": f"Review the fix of {SLICE}\n",
+            },
+        )
+        self.assertEqual(["1", "28.9%", "0.0%"], row[4:7])
+        self.assertEqual([], why)
+
     def test_the_handoff_ties_a_turn_also_where_its_message_names_another_rounds_file(self):
         # decision: WAY-438 "Where fewer than two turns point to a round, a turn also counts whose handoff file"
         # The second turn names the slice's findings file, its handoff that of the whole change,
