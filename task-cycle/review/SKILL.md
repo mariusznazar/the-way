@@ -104,10 +104,15 @@ scope are yours.
   that cannot be undone, check that it only prepares it.
 - The author's own-work check: does the requirement it names fit where this change is weakest, and
   would its check catch that requirement unmet?
-- The walk of the author, or of the executor of a slice, through the running product, in its
-  report: does its judgment that the change alters, or does not alter, behaviour a user sees agree
-  with the change; do its cases follow from the requirements of the task and not from the code
-  alone; does each case it left unchecked give a reason?
+- The walk of the author, of the executor of a slice or of the agent of a correction through the
+  running product, in its report: does its judgment that the change alters, or does not alter,
+  behaviour a user sees agree with the change; do its cases follow from the requirements of the task
+  and not from the code alone, in a correction from the human's remarks and the requirements the
+  changed code touches (WAY-406); does each case it left unchecked give a reason? In the-way itself
+  no walk is due, and a report with no cases is complete (WAY-437): where the change alters a script
+  that reads the records of cycles, the records of sessions or the register of problems, the report
+  of the author, of the executor or of the agent of the correction gives the result of its run on a
+  real record, or why it was not run.
 - For a user interface, the states the applicable styleguide requires and the author's screenshot
   evidence; a screenshot file among the commits of the range is a finding (WAY-316). A
   screenshot you take to show the human lies in the place the foundation settles for screenshots,

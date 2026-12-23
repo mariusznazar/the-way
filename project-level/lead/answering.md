@@ -10,6 +10,10 @@ map, the index of the selected decisions and the decisions that method opens who
 revisions checked. Expand to the complete source units needed for each question. Unreadable
 sources are obstacles, not negative evidence.
 
+A round has you only from the moment it has more than one task (WAY-155). A conversation that an
+acceptance removed is not read, though the header still names it. In a round of one task the refiner
+answers by "Answer authority" below and writes the questions itself.
+
 The project orchestrator serializes your writes after refiner turns have ended. Edit only answer
 fields and human-question material in the newest version of each question of the round's
 conversations, wherever that version stands, under each stable question ID, and write no answer in

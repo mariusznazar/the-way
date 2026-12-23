@@ -185,10 +185,11 @@ here as images, each from the place the product's foundation settles for screens
 reports name; no file of the repository or of the record's copy is linked as an image (WAY-316).
 Where the foundation settles no such place, no screenshot is shown, and *For you to decide* says so.
 Of the artifacts of the check only screenshots reach the description: describe motion in words, and
-leave logs and outputs in the reports, the cases and verdicts of the walk of an author or of the
-executor of a slice through the running product among them. A screenshot is read at a glance in the description, while
-logs and outputs are read in the reports by the agents and the humans who check closely, where they
-already stand. *Underneath*: one or two sentences on what is under the change.
+leave logs and outputs in the reports, the cases and verdicts of the walk of an author, of the
+executor of a slice or of the agent of a correction through the running product among them. A
+screenshot is read at a glance in the description, while logs and outputs are read in the reports by
+the agents and the humans who check closely, where they already stand. *Underneath*: one or two
+sentences on what is under the change.
 
 **For you to decide.** Everything whose merge needs the human's yes, and nothing else, in three
 groups under headings of their own (WAY-287). The three groups stand in every request, in this
@@ -244,21 +245,30 @@ group come in the order of their kinds.
   (`SKILL.md`, step 10), which stays in *Checks*; a
   check the change needed that an author reports as not done — a screenshot unchecked, a
   missing state check, a missing own-work check (WAY-164), or a walk through the running product
-  not performed or a case of it left unchecked, each with its reason (WAY-406). Where the foundation
-  settles no way to the running product, a screenshot unchecked and a walk not performed for that
-  reason stand as one item, not two. A check the skill does not call for
-  this change is none, and a check that failed and passed again stays in *Checks* (WAY-261). The
-  stages a blocked request did not run because it stopped are kind 1's, not these. The answer "do it
-  in this request" runs the step or the check that was left out. Where the check an author reports
-  as not done is one the human can do by hand, the item carries the steps for it that "What an item
-  carries" gives as its fifth part. A check command that an agent stopped unfinished after 30
-  minutes (WAY-255) is one of these unrun checks. An item for a run of CI that gave no result (step 12
-  of `SKILL.md`) says that CI did not answer. For a check that had started it says instead that CI
-  gave no result in 30 minutes and how long the check had run, whether or not that is long. Where
-  such a command, or a check of CI that had
-  started and gave no result, is long (`SKILL.md`, "Long checks"), its item carries what
+  not performed or a case of it left unchecked, each with its reason, as the report of the author,
+  of the executor of a slice or of the agent of a correction gives it, for the state after the
+  correction in a description after one (WAY-406); in the-way no walk is due, so none stands here
+  and no part of the description speaks of its lack (WAY-437). Where the foundation settles no way
+  to the running product, a screenshot unchecked and a walk not performed for that reason stand as
+  one item, not two. A check the skill does not call for this change is none, and a check that
+  failed and passed again stays in *Checks* (WAY-261). The stages a blocked request did not run
+  because it stopped are kind 1's, not these. The answer "do it in this request" runs the step or
+  the check that was left out. Where the check an author reports as not done is one the human can do
+  by hand, the item carries the steps for it that "What an item carries" gives as its fifth part. A
+  check command that an agent stopped unfinished after 30 minutes (WAY-255) is one of these unrun
+  checks. An item for a run of CI that gave no result (step 12 of `SKILL.md`) says that CI did not
+  answer. For a check that had started it says instead that CI gave no result in 30 minutes and how
+  long the check had run, whether or not that is long. Where such a command, or a check of CI that
+  had started and gave no result, is long (`SKILL.md`, "Long checks"), its item carries what
   `task-cycle/skill/long_checks.md` gives for a check that did not run, and no item 18 and no line
   of *How to merge* stands for it (WAY-421).
+  One item of this kind stands in *You accept by merging* and not in this group, and asks no
+  question (WAY-406): where resolving a conflict with the target branch, in a cycle or in a
+  correction, changed what a user sees in the running product, its look included, the item says that
+  no one has seen it in the running product, and names the screen and the place on it, or otherwise
+  where to look. Judge it from the conflicts the merge resolved and the reports on that merge. It is
+  not written of a part that a case of the walk of a correction made after that merge checked, and
+  never in the-way (WAY-437).
 - **8.** *Unfixed findings the user or the human will feel, and errors the walk found outside the
   task's scope* (WAY-289, WAY-408): read each Minor finding that no fix made and each finding outside the task's scope, of the review of the whole change and of
   every later review, each defect a fix or a correction left uncorrected and named (WAY-420), and
@@ -272,9 +282,10 @@ group come in the order of their kinds.
   lower part, as anything else a correction left undone does. The finding stays in its list below,
   with its kind and grade; the judgment decides no fix and no block. Also in this item, with no
   judgment of what is felt, since WAY-408 prevails over WAY-289 here: each error outside the task's
-  scope that the walk through the running product found and its author or executor reported
-  instead of correcting, restated in plain words with only the question "Make a task of it?",
-  which the human who makes none lets through by merging; it stands in *Findings outside the task's scope* below.
+  scope that the walk through the running product found and its author, executor or agent of a
+  correction reported instead of correcting, restated in plain words with only the question "Make a
+  task of it?", which the human who makes none lets through by merging; it stands in *Findings
+  outside the task's scope* below.
 - **9.** *Decisions of the task's own sections*: each item of those sections that waits on a yes,
   such as a proposal not applied. The answer "do it in this request" applies the proposal.
 - **14.** *An incomplete reading by the review of the whole change* (WAY-287), from the
@@ -520,21 +531,23 @@ run by name, and
 for a check that failed and passed when run again the number of cycle runs in which it failed and
 passed and its rerun's result (WAY-160, WAY-261); where the gate was red, the result of the run of
 its failing checks on the base state, with each check that fails there too, which the cycle does not
-fix (step 10 of `SKILL.md`); what each own-work check showed (WAY-164); where CI runs
-on the request, its run on the last head, with the link to the run and each check by name, its
-conclusion and its time from its start to its end and, for a red run, the tests that failed, a run
-that did not report named as a check that did not run (step 12 of `SKILL.md`, WAY-160), and in a
-request left blocked for unfinished code, that the result of the run stands on the request's page
-and was not waited for; the user-interface states and the screenshot evidence, a
-screenshot unchecked for no settled way or the failure of a settled one included; the form check's
-last run; the check of private paths' last run on the description and its last run on the copy of
-the record, each with its command and exit code (WAY-309); the image check's last run on the copy of
-the record, with its command and exit code (WAY-316); the remarks check's last run
-on the original and on the copy (WAY-294); each working
-copy an agent could not remove, with its agent and its path from the repository's root; each
-directory of an earlier task that the script of step 4 of `SKILL.md` left standing, with its name,
-its branch and its reason, and no absolute path; each long run of a check (`SKILL.md`, "Long
-checks"), as `task-cycle/skill/long_checks.md` gives its evidence.
+fix (step 10 of `SKILL.md`); what each own-work check showed (WAY-164); in the-way, where the change
+alters a script that reads the records of cycles, the records of sessions or the register of
+problems and no real record was there to run it on, one sentence that the script was not run and
+why, with no question (WAY-437); where CI runs on the request, its run on the last head, with the
+link to the run and each check by name, its conclusion and its time from its start to its end and,
+for a red run, the tests that failed, a run that did not report named as a check that did not run
+(step 12 of `SKILL.md`, WAY-160), and in a request left blocked for unfinished code, that the result
+of the run stands on the request's page and was not waited for; the user-interface states and the
+screenshot evidence, a screenshot unchecked for no settled way or the failure of a settled one
+included; the form check's last run; the check of private paths' last run on the description and its
+last run on the copy of the record, each with its command and exit code (WAY-309); the image check's
+last run on the copy of the record, with its command and exit code (WAY-316); the remarks check's
+last run on the original and on the copy (WAY-294); each working copy an agent could not remove,
+with its agent and its path from the repository's root; each directory of an earlier task that the
+script of step 4 of `SKILL.md` left standing, with its name, its branch and its reason, and no
+absolute path; each long run of a check (`SKILL.md`, "Long checks"), as
+`task-cycle/skill/long_checks.md` gives its evidence.
 
 **Foundation entries.** Each foundation entry the change writes or changes, by its identifier and
 one English sentence of its meaning, marked `row <n>`, `projected` or `the cycle's`, save an entry
@@ -561,11 +574,11 @@ the code (WAY-162).
 each the same way, for the human to choose which become new tasks and to create them (WAY-161),
 each defect that a fix or a correction named under **Defects left uncorrected** of its report,
 with the report's words and its place, once where the list holds it already (WAY-420), and
-each error outside the task's scope that the walk through the running product of an author or of the
-executor of a slice reported, with its words and where it showed (WAY-408);
-beside them, each check whose file belongs to a part outside the task's parts that failed in a cycle
-run and passed again, with its file path, its rerun's result and its counts, and the task that
-fixes it, or the proposal of one where none exists (WAY-261).
+each error outside the task's scope that the walk through the running product of an author, of the
+executor of a slice or of the agent of a correction reported, with its words and where it showed
+(WAY-408); beside them, each check whose file belongs to a part outside the task's parts that failed
+in a cycle run and passed again, with its file path, its rerun's result and its counts, and the task
+that fixes it, or the proposal of one where none exists (WAY-261).
 
 **The task's own sections.** Each section the task document keeps of its own, under its own heading,
 here; what in it waits on a yes also stands in *For you to decide*.

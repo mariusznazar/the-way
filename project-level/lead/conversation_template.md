@@ -13,9 +13,12 @@ examples and recommendations are never human decisions. Sections without materia
 ## Ownership and turns
 
 - The project orchestrator initializes the header, chooses the next actor and serializes writers
-  on each file. Parallel refiners write different conversations/tasks; one answering agent reads
-  the whole round after refiners return. Dispatch supplies only this file's path and minimal
-  actor/stage routing; all source paths, questions and previous answers are read here.
+  on each file. Parallel refiners write different conversations/tasks; where the round has more than
+  one task, one answering agent reads the whole round after refiners return. A round keeps in *Round
+  conversations* each task confirmed into it, one whose conversation an acceptance removed included,
+  so the answering agent runs from the moment the list names more than one to the round's end
+  (WAY-155). Dispatch supplies only this file's path and minimal actor/stage routing; all source
+  paths, questions and previous answers are read here.
 - A refiner follows `project-level/task/skill/SKILL.md` in orchestrated mode. Only it creates or
   changes this task document's body. It writes its numbered turn, questions and human material,
   checks sources and copies resolved answers with provenance and the ways the human did not choose
@@ -25,7 +28,10 @@ examples and recommendations are never human decisions. Sections without materia
   It never writes the shared plan, definition or foundation, asks the human, starts a child agent,
   launches implementation, moves a line to ready or records its own recommendation as acceptance.
 - The answering agent follows `project-level/lead/answering.md`. It fills answers below questions
-  and prepares human questions in these files; it edits no task document, plan or foundation.
+  and prepares human questions in these files; it edits no task document, plan or foundation. In a
+  round of one task there is none: the refiner writes each question to the human in full in *Human
+  question*, fills *Searched*, and fills *Answer*, *Answer kind*, *Source* and *Answer review* of a
+  question it closes itself, by the rules of "Answer authority" in that file.
 - The project orchestrator records the human's words, question IDs and explicit acceptance or
   rejection separately from sourced answers. It presents one round package including every
   document quotation answer as question, quotation and source, candidates, Human-action placement
@@ -94,7 +100,7 @@ Task: <number> - <stable task-name>
 Task document: <absolute path, or not yet created>
 Round conversations:
 - <absolute path, including this file>
-Next actor: refiner | answering agent | project orchestrator
+Next actor: refiner | answering agent (only in a round of more than one task) | project orchestrator
 Instructions:
 - <absolute process path>/project-level/lead/conversation_template.md
 - <absolute process path>/project-level/lead/answering.md
@@ -121,6 +127,9 @@ Answer: TODO
 Answer kind: pending | document quotation | code fact | human
 Source: <exact document location and revision; code file:line and revision; or human and date>
 Answer review: pending | supplied | struck by human | resolved
+Searched: <in a round of one task: the files, sections and words the refiner searched for an
+  answer, and each contradiction between sources with both passages; read by the project
+  orchestrator and the critic, never shown to the human; otherwise none>
 Human question: <if unresolved: the full question of decision as "How a skill asks" gives it;
   for assessment an open question; otherwise none>
 
@@ -159,7 +168,7 @@ return are identical, with no extra label or punctuation (substitute the actual 
 
 | Result | Evidence and routing | Plan state |
 |---|---|---|
-| `questions` | Questions or human material remain; next the round answerer, then the project orchestrator for human material. | `to refine` during agent turns; `waiting for human` when the package is presented. |
+| `questions` | Questions or human material remain; next the round answerer, where the round has one, then the project orchestrator for human material. | `to refine` during agent turns; `waiting for human` when the package is presented. |
 | `waits for task <n>` | A named question needs the result of task n, which exists in the plan; retain the question/reason in the task and conversation. The project orchestrator logs the wait and proposes the task again when n is done. Dependencies alone do not block refinement. | `to refine` |
 | `ready for approval` | All applicable refinement checks pass except final acceptance of this complete document; next the project orchestrator presents it whole, one document at a time. | `waiting for human` |
 | `plan change` | Name the source mismatch and requested plan/definition change for the owning workflow; do not expand the task silently. | No implied readiness; keep the unfinished state until routing is settled. |

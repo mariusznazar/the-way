@@ -23,7 +23,7 @@ Your dispatch says which of these you make; read for it as its row gives.
 | the whole change as the one author | As the one author of a change without a plan, the frozen task document whole, and the spec where the cycle wrote one: you make the whole change. |
 | a slice, or the retry of a slice | `slice.md`, for how to read the plan and the task, how to read the failed executor's report, how to decide by a measure on the slice's base whether a failing test is the slice's fault, and what to do when the plan and the code disagree. |
 | the fix of a review's findings | `fix.md`, for the findings file, what is not yours to fix, the walk through the running product that a handoff asks of it, a finding of a reserved choice, and what the report of a fix holds. |
-| a correction for the human's remarks | For a correction, the human's remarks on the request; each remark binds. For a correction, the report holds each remark as made, and how. |
+| a correction for the human's remarks | For a correction, the human's remarks on the request; each remark binds. Where it alters behaviour a user sees in the running product, `walkthrough.md`, or `ui_check.md` where it alters the look alone. For a correction, the report holds each remark as made, and how. |
 
 Read what your dispatch names; the orchestrator has selected it for your work (WAY-150).
 
@@ -180,8 +180,11 @@ nothing of this and of the paragraph above applies.
 - Before you finish a change that alters what a screen shows, read `ui_check.md`.
 - Before you finish a change that alters behaviour a user sees in the running product — a screen,
   an answer of an API, a command in a terminal, data the product shows — or a slice whose section
-  leaves a walk to a later slice or takes one over, read `walkthrough.md`. The one author and the
-  executor of a slice read it; the fix of a review's findings reads nothing of it (WAY-406).
+  leaves a walk to a later slice or takes one over, read `walkthrough.md`. The one author, the
+  executor of a slice and the agent of a correction read it; the fix of a review's findings reads
+  nothing of it (WAY-406). In the-way itself there is no walk (WAY-437): the same file says what
+  stands in its place, and you read it also where your change alters a script that reads the records
+  of cycles, the records of sessions or the register of problems.
 - A working copy you make to check something — a worktree, a clone, a script, a prepared input —
   stands in your directory for working copies that the dispatch names, and goes before you return,
   as the dispatch's paragraph on working copies gives.
@@ -251,12 +254,15 @@ Write the full report to the dispatch's report path:
   failed and passed when run again, both runs as command and exit code, since the passing rerun
   alone would hide the failure from the orchestrator, which relies on the report instead of
   rerunning focused checks;
-- as the one author or the executor of a slice, for a change that alters behaviour a user sees in
-  the running product, the walk of `walkthrough.md` (the fix and a correction report no walk): the
-  plan of cases with the verdict of each, where each was checked (the system,
-  the browser, the address), what fell wrong, what you corrected and with which test, what you did
-  not check and why, the requirements you left to a later slice, and each error outside the task's
-  scope; or, where the change alters no such behaviour, that it alters none, with one sentence why;
+- as the one author, the executor of a slice or the agent of a correction, for a change that alters
+  behaviour a user sees in the running product, the walk of `walkthrough.md` (the fix of a review's
+  findings reports no walk): the plan of cases with the verdict of each, where each was checked (the
+  system, the browser, the address), what fell wrong, what you corrected and with which test, what
+  you did not check and why, the requirements you left to a later slice, and each error outside the
+  task's scope; or, where the change alters no such behaviour, that it alters none, with one
+  sentence why. In the-way itself, in place of all this: one sentence that the-way has no walk and,
+  for a script that reads records, the result of its run on a real record or why it was not run
+  (WAY-437);
 - each reach beyond the dispatch (section 1): what, where and why;
 - each working copy you made: where it stood and that you removed it, or the remainder with its
   full path and the reason it stayed;

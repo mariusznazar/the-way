@@ -60,10 +60,10 @@ the path of its `SKILL.md`, so that no personal skill of the same name stands in
   Recover a pending readiness approval of the definition or plan recheck before permitting
   any readiness writes. Step 5
   gives that recovery.
-- Require child-agent capability for fresh refiners, the round answerer, independent critique,
-  plan changes and the readiness approval of the definition. If unavailable, name the
-  capability and blocked next step
-  and wait; do not impersonate these actors, claim an independent review or launch task cycles.
+- Require child-agent capability for fresh refiners, the round answerer of a round with more than
+  one task, independent critique, plan changes and the readiness approval of the definition. If
+  unavailable, name the capability and blocked next step and wait; do not impersonate these actors,
+  claim an independent review or launch task cycles.
 
 ## 1. Reconcile progress
 
@@ -142,30 +142,41 @@ the path of its `SKILL.md`, so that no personal skill of the same name stands in
    For a refiner's *Child-work request* for a run of the step that settles technology (WAY-267),
    in any turn of a round, one resumed from the conversation files included, read
    `technology_run.md` beside this skill.
-2. Wait for refiner turns to finish, then dispatch exactly one answering agent for the round
-   through one conversation path whose header names the others. It follows
-   `project-level/lead/answering.md`, reads all round questions and alone writes their answer
-   fields during that turn. It edits no task body. Check that a required-behavior answer is a
-   sourced document quotation, never code or inference; code facts answer only current behavior
-   and retain file:line/revision separately. Missing/conflicting sources stay unresolved.
-   Resume that round's sole answerer for later answering turns; if a session interruption needs
-   a replacement, recover from files and retire the previous writer before dispatching it.
+2. Wait for refiner turns to finish. Where the round has more than one task, dispatch exactly one
+   answering agent for the round through one conversation path whose header names the others. A
+   round has more than one task from the moment a second task is confirmed into it to its end, also
+   where only one task still has questions; where the human adds a second task during the round, the
+   agent runs from the next turn (WAY-155). It follows `project-level/lead/answering.md`, reads all
+   round questions and alone writes their answer fields during that turn. It edits no task body.
+   Check that a required-behavior answer is a sourced document quotation, never code or inference;
+   code facts answer only current behavior and retain file:line/revision separately.
+   Missing/conflicting sources stay unresolved. Resume that round's sole answerer for later
+   answering turns; if a session interruption needs a replacement, recover from files and retire the
+   previous writer before dispatching it. In a round of one task dispatch no answering agent and
+   search for no answer yourself. Check instead that each question the refiner wrote for the human
+   is complete, as "How a skill asks" gives it, that its field *Searched* says where the refiner
+   looked, and that no source that bears on it was passed over. Return an incomplete question, or
+   one with a source passed over, to a fresh refiner. Check the same rule for a required-behavior
+   answer the refiner closed by a quotation.
 3. Read the files to assemble one round package: unanswered questions, each with its full material,
    a question the last refiner's turn does not write in full taken from its newest version, found as
    the paragraph on resumption of `project-level/lead/conversation_template.md` gives (WAY-427), complete candidate tables
    for Settlements to record, Human-action placement, complete wording proposals, and every
-   document quotation answer as question, full quotation and source (WAY-155). Keep code facts
-   separately identified. Preserve the answerer's canonical question and affected tasks so an
-   identical choice is asked once; distinct scopes remain distinct. Do not hide quotation answers
-   behind a summary or offer recommendations as accepted decisions. A run of the step that settles
-   technology in the conversations enters the package as `technology_run.md` gives; read it
-   unless 3.1 did.
+   document quotation answer as question, full quotation and source (WAY-155). Show the human
+   nothing of the field *Searched*. Keep code facts separately identified. Preserve the canonical
+   question the answerer chose, where the round has one, and its affected tasks so an identical
+   choice is asked once; distinct scopes remain distinct. Do not hide quotation answers behind a
+   summary or offer recommendations as accepted decisions. A run of the step that settles technology
+   in the conversations enters the package as `technology_run.md` gives; read it unless 3.1 did.
 4. Before presenting the completed proposed set, dispatch one fresh independent `critique` on
    the whole set, its sources and applicable rules through `elements/common/critique/SKILL.md`
    (WAY-120). Put material and the critic's observations in the conversation files; prompts carry
-   paths/routing. Verify each observation and record its verdict. Body corrections return to
-   fresh refiners; a conflict with a human settlement goes back to the human. If critique cannot
-   run, report the obstacle and wait before collective presentation; self-review is not a substitute.
+   paths/routing. In a round of one task the critic also verifies each statement about the product,
+   each quotation and each recorded contradiction between sources that the questions and their field
+   *Searched* hold (WAY-155). Verify each observation and record its verdict. Body corrections
+   return to fresh refiners; a conflict with a human settlement goes back to the human. If critique
+   cannot run, report the obstacle and wait before collective presentation; self-review is not a
+   substitute.
 5. Present the single package in plain conversation, in the task's language, following "How a
    skill asks". Put affected plan rows in `waiting for human` when this package is presented;
    turns in progress, `questions` and explicit waits otherwise keep `to refine`. Log updates with
@@ -176,19 +187,20 @@ the path of its `SKILL.md`, so that no personal skill of the same name stands in
    a choice that changes a decision, or follows a loose remark, is an exception (WAY-113, WAY-314).
 6. Record the human's exact answers, question/row IDs and acceptance/rejection in the conversations
    before fresh refiner turns. A struck quotation is marked struck and its question returns to
-   the human, once for all affected tasks, as "How a skill asks" gives it; it cannot be reused as
-   a settled answer. Only fresh refiners transfer resolved answers with their original provenance
-   and the ways the human did not choose into Questions to settle and change task bodies. Verify
-   this transfer, including canonical answers in every affected task, before advancing or removing
-   a conversation.
+   the human, once for all affected tasks, as "How a skill asks" gives it, written by the refiner in
+   a round of one task; it cannot be reused as a settled answer. Only fresh refiners transfer
+   resolved answers with their original provenance and the ways the human did not choose into
+   Questions to settle and change task bodies. Verify this transfer, including canonical answers in
+   every affected task, before advancing or removing a conversation.
 
 Read each refiner's exact result and evidence using the companion contract's routing table:
-`questions` repeats answerer/human/refiner turns as needed; `waits for task <n>` records a real
-question-specific wait; `ready for approval` reaches step 4; `plan change` reaches step 5;
-`obstacle` names what prevents a valid next action and what resolves it. No result is human
-approval; `ready for approval` is not a task-document Status. A missing result or report is
-unfinished work, not permission to advance. When repeating turns refresh sources and next actor;
-do not repeat an already settled human choice unless its meaning or source changed.
+`questions` repeats answerer/human/refiner turns as needed, with no answerer turn in a round of one
+task; `waits for task <n>` records a real question-specific wait; `ready for approval` reaches step
+4; `plan change` reaches step 5; `obstacle` names what prevents a valid next action and what
+resolves it. No result is human approval; `ready for approval` is not a task-document Status. A
+missing result or report is unfinished work, not permission to advance. When repeating turns refresh
+sources and next actor; do not repeat an already settled human choice unless its meaning or source
+changed.
 
 ## 4. Accept one complete document
 
