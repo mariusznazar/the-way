@@ -704,8 +704,8 @@ class RunnerOutputTest(GateTimesTest):
 
 class CapTest(GateTimesTest):
     """A flood of blocks or a very long directory line keeps the record small and readable: no more
-    than 50 directories are listed per run (the number the audit reads), a directory cell is cut at
-    200 characters, and the cut is written in the record."""
+    than 50 directories are listed per run, a directory cell is cut at 200 characters, and the cut
+    is written in the record."""
 
     def flood(self, blocks: int) -> list[str]:
         """A command that prints `blocks` blocks, each with a line of its time, as a loop."""
