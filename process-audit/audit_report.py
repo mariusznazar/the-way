@@ -412,7 +412,7 @@ def cost_lines(cycles: list[Cycle], prices: Prices) -> list[str]:
         "has its cache writes inside its input and prices them as input, an approximation. "
         "A cycle whose stage report has no section of stages is priced from its table of "
         "tokens by model at the same prices, and its shares of the cost in fix rounds are unknown. "
-        "*Fix rounds* is the number of findings files the record's *Review rounds* "
+        "*Fix rounds* is the number of rounds the record's *Review rounds* "
         "names. The two shares are the cost of the subagent turns that serve those rounds, "
         "each turn once, over the cycle's cost: a turn whose message names a findings file of a "
         "round or the file of the human's remarks that opens its sub-item; where fewer than two "

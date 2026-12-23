@@ -1415,6 +1415,7 @@ class SeriesImages(VersionsCase):
         return v1, v2
 
     def test_a_series_of_two_versions_with_two_cycles_each_has_an_image_of_each_kind(self):
+        # decision: WAY-337 "A reviewer marks no finding as a contradiction with the settlements, and the audit of the process does not ask whether such a contradiction came out only after the code was written."
         # decision: WAY-339 "The count gives each series as an image of all its cycles"
         # decision: WAY-417 "The image of a series, which sets no two groups against each other"
         # Every figure by hand from the description of SPECS. Cost: the cycles 4, the known costs 3

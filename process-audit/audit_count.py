@@ -85,17 +85,16 @@ ones noted, and its values are read from the last copy, the most complete. For e
   no stage has any, a table of the older form with no row, or such a table written twice, gives the
   cost `unknown`, never zero; a row of the orchestrator with no token usage, time it worked with no
   response of a model, costs nothing;
-- *Fix rounds*: the number of findings files the record's item `Review rounds` names, `0` where it
-  reads `none`. A fix round is the fix of a review's findings and the review of that fix; the
-  orchestrator gives both the findings file, by its path in `reports/`, and the item names each
-  round by that path: one sub-item for each round under the item, opening with the word `findings`
-  and the path between backticks (`task-cycle/record_template.md`). The round of the review of a
-  spec, the fix of a spec whose review failed and the review of that fix, is a fix round too: its
-  sub-item opens with the word `spec` and the path of the spec's findings file between backticks,
-  and that file is counted (WAY-337). A
-  sub-item of a review that passed
-  with no fix opens with the word `review` and holds the path of its report and the result `PASS`:
-  it is no fix round, and it is not counted (WAY-337);
+- *Fix rounds*: the number of rounds the record's item `Review rounds` names, `0` where it
+  reads `none`. A fix round is the fix of a review's findings, the fix of a red gate on the
+  author's machine or of a red CI, the fix of a spec whose review failed or a correction after the
+  human's remarks, each with its review. The item holds one sub-item for each round, opening with
+  the word `findings` and, between backticks, the path in `reports/` of the file that the fix and
+  its review are given, which for a correction is the file of the human's remarks
+  (`task-cycle/record_template.md`); the sub-item of the round of a spec's review opens with the
+  word `spec` and the path of the spec's findings file (WAY-337). A sub-item of a review that
+  passed with no fix opens with the word `review` and holds the path of its report and the result
+  `PASS`: it is no fix round, and it is not counted (WAY-337);
 - the two shares of the cost spent in fix rounds (WAY-337), in fixes after a review and in
   corrections after the human's remarks: the cost of the subagent turns that serve a round the
   record names, each turn counted once, over the cycle's cost. A turn serves a round (WAY-438)
@@ -114,8 +113,8 @@ ones noted, and its values are read from the last copy, the most complete. For e
   cost of the fix rounds. A share is `0.0%` only where the record says that the cycle had no round
   of its kind. The first share alone is `unknown` where the record names a round that does not
   open with such a file and every turn of those rounds also serves a correction, and so is counted
-  in the second. Both are `unknown`, with the reason, where the item is missing, doubled or names
-  a round otherwise than by its findings file, where `stages.md` has no column *Files named* (an
+  in the second. Both are `unknown`, with the reason, where the item is missing, doubled or holds
+  a sub-item in none of these forms, where `stages.md` has no column *Files named* (an
   earlier form of the section), where `stages.md` is of the older form, whose table of tokens by
   model gives no turns (the number of fix rounds is still read from the record's item, as for the
   newer form), where a cell of it is not a list of files of `reports/`, where the rows of one turn

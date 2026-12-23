@@ -9717,20 +9717,14 @@ does not ask whether such a contradiction came out only after the code was writt
 - **Scope:** process-audit, task-cycle
 - **Based on:** none
 - **Relations:** none
-- **Verification:** No invariant and no test checks any part of this decision but the sub-item of a
-  review that passed with no fix. An agent compares a change with the other parts:
-  - complies: the cost of a cycle is shown as an amount at the prices of one dated list with the two
-    shares of it; the fix of a red CI counts in the share after a review; a cycle whose record names
-    a correction's file of remarks in no round gets an unknown share after the human's remarks and
-    keeps the share after a review; the reviewer grades a finding and adds no mark about the
-    settlements; the fix of a spec whose review failed counts in the share after a review; a
-    correction given as `target-branch · none` alone marks no cost as incomplete;
-  - violates: the cost is a sum of tokens of every kind and model; the cost is divided by the lines
-    a cycle changed; a record that names a fix round in any form gets a share of `0.0%`; a median of
-    the cost holds an amount that lacks a whole correction; a turn that serves a round of each kind
-    counts in both shares; the round of a spec is left out of the fix rounds; a cost is marked as
-    incomplete although the report of the stages does not give the files that the turns were given;
-    the reviewer marks a finding as a contradiction, or the audit counts the cycles that had one.
+- **Verification:** No invariant and no test checks that the fix of a red gate or of a red CI stands
+  among the fix rounds, or that a reviewer marks no finding as a contradiction with the settlements.
+  An agent compares a change with these parts:
+  - complies: the cycle writes the errors of a red CI into a findings file and its fix into a
+    sub-item of *Review rounds*, so that its turns count in the share after a review; the reviewer
+    grades a finding and adds no mark about the settlements;
+  - violates: the fix of a red CI stands in no sub-item of *Review rounds*; the reviewer marks a
+    finding as a contradiction with the settlements.
 - **Origin:** none
 
 *Rationale:* at constant prices a cycle's cost changes when its work changes, not when the price of
@@ -9820,21 +9814,18 @@ takes its figures from the file of the other.
 - **Relations:** none
 - **Verification:** invariants: audit-series-script-paths. No invariant and no test checks that the
   measures of context and cache use stand in a file of their own and are no columns of the stage
-  report, or that an incomplete cost enters neither group of a comparison. An agent compares a
-  change with these parts:
+  report. An agent compares a change with that part:
   - complies: a later change that adds one more measure of context or cache use adds it to the
     script and the file of those measures, and the stage report keeps the columns it has; the file
     of those measures gives for the reviewer of the whole change the bytes of the decision log that
     entered its context and in how many reads, and the bytes and reads of the index of decisions it
-    wrote, beside its other figures; a comparison before and after a fix takes no amount from a
-    cycle whose cost is incomplete;
+    wrote, beside its other figures;
   - violates: a change adds to the stage report a column of a measure of context or cache use other
     than the tokens written to the cache by lifetime that the cost is priced from; the script of
     those measures writes its numbers into the stage report; the script that measures the cost takes
     the tokens written to the cache from the file of the measures, or the script of the measures
     takes them from the stage report; the bytes of the decision log are counted once for the whole
-    cycle and not for each agent, or the reads of the index of decisions are left out of them; a
-    comparison sets an incomplete amount against whole ones.
+    cycle and not for each agent, or the reads of the index of decisions are left out of them.
 - **Origin:** none
 
 *Rationale:* a change of the form of a stage report changes how many remarks a cycle yields, as the
@@ -9929,12 +9920,13 @@ neither reads nor compares them. A comparison of them can come back, since the d
 - **Scope:** process-audit, task-cycle
 - **Based on:** none
 - **Relations:** none
-- **Verification:** No invariant and no test checks any part of this decision. An agent compares a
-  change with it:
+- **Verification:** No invariant and no test checks that a run of the gate records the count of the
+  other runs from its registry, or that the times of the gate stay in the records of the cycles. An
+  agent compares a change with these parts:
   - complies: a run of the gate records how many other runs went beside it; the cycle keeps the
-    times in its record; the audit counts its result without opening them;
-  - violates: the audit lists the runs of the gate or takes a median of their times; the cycle stops
-    recording the times; the count of other runs is taken for the load of the machine as a whole.
+    times in its record;
+  - violates: the cycle stops recording the times; the count of other runs is taken for the load of
+    the machine as a whole.
 - **Origin:** none
 
 *Rationale:* the final run of the gate of most cycles goes in CI, so a comparison of the times that
@@ -10050,11 +10042,7 @@ the cost leaves out each cost that is incomplete (WAY-337).
 - **Scope:** process-audit
 - **Based on:** none
 - **Relations:** derives from WAY-339
-- **Verification:** No invariant and no test checks that a median of the cost leaves out an
-  incomplete cost. An agent compares a change with that part:
-  - complies: the median cost of a version is taken over its cycles whose cost is whole, and the
-    number left out stands beside it;
-  - violates: a marked amount enters the median of a group or decides its answer Q3.
+- **Verification:** none
 - **Origin:** none
 
 *Rationale:* a fall and the answer Q3 are a judgment of one group against another, and a group that
@@ -10151,19 +10139,13 @@ record does not name, leaves both shares of the cost in fix rounds unknown, with
 - **Scope:** process-audit, task-cycle
 - **Based on:** none
 - **Relations:** derives from WAY-337
-- **Verification:** No invariant and no test checks any part of this decision. An agent compares a
-  change with it:
-  - complies: the share counts once each turn whose message named a findings file of a round the
-    record names; a round that one turn points to gains the turn whose handoff file names its
-    findings file; a record that tells its rounds in prose, without their findings files, leaves the
-    shares unknown; a findings file named only in a further line of a round's sub-item belongs to
-    that round; a round that one turn points to gains a later turn whose message names the round's
-    report and no findings file;
-  - violates: a turn is put in a fix round by the words in the name of a report or of an agent; the
-    handoff rule adds a turn to a round that two turns already point to; the message that resumes
-    the agent of a fix names its findings file only inside its handoff; a findings file that stands
-    in the text of a sub-item counts as one the record does not name; a later turn whose message
-    names the human's remarks is tied to a round by that round's report.
+- **Verification:** No invariant and no test checks that only the messages of a fix and of its
+  review name the round's findings file, or that the cycle's record names each round by that path.
+  An agent compares a change with these parts:
+  - complies: the path of a round's findings file stands in the message of the fix, in that of its
+    review and in the round's sub-item of the record, and in no other message;
+  - violates: the message that resumes the agent of a fix names its findings file only inside its
+    handoff; the message to an agent of another step names a round's findings file.
 - **Origin:** none
 
 *Rationale:* the message that sets an agent working is the one text that holds, at the moment the

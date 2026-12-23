@@ -124,8 +124,8 @@ SLICES_WORD = re.compile(r"slices", re.I)
 # letter or digit before it, so `F1a` and `F1–F4` give none. Every repetition is bounded.
 SLICES_COUNT = re.compile(r"(?<![A-Za-z0-9])([0-9]{1,6})[ \t]{1,8}slices(?![A-Za-z0-9])", re.I)
 # The file of a cycle's record that the count reads for the mechanism measures (WAY-339):
-# `mechanism_measures.md`, written by task-cycle/cycle_measures.py. A copy that lacks it is of an earlier cycle or of one whose script
-# failed; the cause is named in ABSENCE_CAUSES below.
+# `mechanism_measures.md`, written by task-cycle/cycle_measures.py. A copy that lacks it is
+# of an earlier cycle or of one whose script failed; the cause is named in ABSENCE_CAUSES below.
 MEASURES_FILE = "mechanism_measures.md"
 ABSENCE_CAUSES = {
     MEASURES_FILE: "an earlier cycle, or a script that failed",
@@ -809,8 +809,8 @@ def fix_rounds_shares(
                     f"; the handoff file {first_of(sorted(unread_handoffs))} could not be read"
                 )
             return None, (
-                f"the round of the findings file `{entry.path}` that the item `Review rounds` "
-                f"names is tied to {len(found)} subagent turn(s), and a round has a fix and the "
+                f"the round that opens with `{entry.path}` in the item `Review rounds` "
+                f"is tied to {len(found)} subagent turn(s), and a round has a fix and the "
                 f"review of that fix{unread_note}"
             )
     review, remarks = (
