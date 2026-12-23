@@ -147,19 +147,18 @@ and with it the plan's row and the task's line in the backlog (WAY-154).
   gave it or the human's reason in the human's words; an answer transferred from a conversation
   brings them with it, and an answer with no ways shown has no *Not chosen* (WAY-134). A question
   that settles the adoption of a practice from outside the product shows the parts of the practice
-  it leaves out among its ways (WAY-134). A question a
-  run of `settle-technology` settles holds, after these and only there, what the cycle needs to
-  write its decision (WAY-267): *Based on*, the source of each difference claimed between the
-  options — its address, the place in it, the passage word for word and the date read, the form the
-  template of decisions gives; *Lacks*, each lack of the option chosen, as what it means for the
-  product; and *Risks taken*, each risk the human took with it, marked as a hypothesis (WAY-138).
-  Its *Not chosen* holds every option shown and not chosen, the options left out of the comparison
-  with their line included, each with its consequences as the message gave them. A canonical answer
-  shared by tasks is copied with its source, its ways not chosen and these three fields into each
-  affected task; a link to an ignored conversation or another question alone is insufficient. A
-  struck quotation remains unresolved until answered again. This section also keeps a
-  question/reason explicitly waiting for another task's result; plan dependencies alone do not delay
-  refinement.
+  the decision leaves out among its ways (WAY-134). A question a run of `settle-technology` settles
+  holds, after these and only there, what the cycle needs to write its decision (WAY-267): *Based
+  on*, the source of each difference claimed between the options — its address, the place in it, the
+  passage word for word and the date read, the form the template of decisions gives; *Lacks*, each
+  lack of the option chosen, as what it means for the product; and *Risks taken*, each risk the
+  human took with it, marked as a hypothesis (WAY-138). Its *Not chosen* holds every option shown
+  and not chosen, the options left out of the comparison with their line included, each with its
+  consequences as the message gave them. A canonical answer shared by tasks is copied with its
+  source, its ways not chosen and these three fields into each affected task; a link to an ignored
+  conversation or another question alone is insufficient. A struck quotation remains unresolved
+  until answered again. This section also keeps a question/reason explicitly waiting for another
+  task's result; plan dependencies alone do not delay refinement.
 - **Technology:** the notes and the list of choices of the runs of `settle-technology` at this task,
   from which a run resumes (WAY-267). The section holds one item for each run's note, as it was
   given, with its date, and one item per choice, named in the document's language by what the
@@ -221,12 +220,12 @@ and with it the plan's row and the task's line in the backlog (WAY-154).
   question against a choice while the candidates are cut — holds those ways itself, each with its
   cost or the human's reason; a decision's *Rejected* is taken from them (WAY-134). A row that
   adopts a practice from outside the product and repeats a choice the human made among ways shown
-  names among those ways each part of the practice the human turned down, the parts it leaves out
-  (WAY-100); the cycle puts none there that the source does not keep. Keep enough of
-  that answer, its provenance and its ways not chosen in this document to survive removal of a
-  temporary conversation; no accepted row may rely only on a deleted file. In orchestrated mode the
-  project orchestrator presents the candidates and required questions against choices through the
-  round package; the refiner records the human's selection without making it itself (WAY-134).
+  names among those ways each part of the practice the human turned down, the parts of the practice
+  the decision leaves out (WAY-100); the cycle puts none there that the source does not keep. Keep
+  enough of that answer, its provenance and its ways not chosen in this document to survive removal
+  of a temporary conversation; no accepted row may rely only on a deleted file. In orchestrated mode
+  the project orchestrator presents the candidates and required questions against choices through
+  the round package; the refiner records the human's selection without making it itself (WAY-134).
   The last column names a concrete thing the cycle would do or choose without the row. A settlement
   that an entry of the current foundation the refinement reads for the task's parts, or a projected
   entry under *Decisions in play*, already states is no row. The cycle writes each row whole,

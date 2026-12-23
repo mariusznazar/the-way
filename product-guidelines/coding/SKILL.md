@@ -59,14 +59,16 @@ carries takes no approval.
   skill writes there is written for a reader who was not in it.
 - **How to show.** Show each choice by its effect on the product in plain words — "a change that
   adds a library with a known security hole does not get in", "every new endpoint checks its input
-  as the exemplar does" — never by the name of a linter's rule or a value of a tool's
-  configuration, as a question of decision "How a skill asks" gives. Put every choice to the
-  human, a choice the skill recommends included, and after a choice that enters a binding part ask
-  the one question "How a skill asks" gives. Ask for decisions, never for single rules: a set of
-  rules is adopted whole, its split shown as "this many rules will block a change; these few
-  flagged sound code here and stay as examples", each of the few shown by what it flagged. Before
-  first speaking of a linter, a formatter or an audit of dependencies, say in plain words what it
-  does for the product (WAY-174, WAY-113).
+  as the exemplar does" — never by the name of a linter's rule or a value of a tool's configuration,
+  as a question of decision "How a skill asks" gives. Put every choice to the human, a choice the
+  skill recommends included, and after a choice that enters a binding part ask the one question "How
+  a skill asks" gives. Ask for decisions, never for the single rules of a linter's set: a set of
+  rules is adopted whole, its split shown as "this many rules will block a change; these few flagged
+  sound code here and stay as examples", each of the few shown by what it flagged. Before first
+  speaking of a linter, a formatter or an audit of dependencies, say in plain words what it does for
+  the product. The rules `### Size of a function and a file` and `### Comments` of the template are
+  no rules of a linter's set, also where a linter measures the size, so you may ask about them
+  (WAY-174, WAY-113).
 - Extend what exists: rules are added to the linter the product runs, never a second linter beside
   it, and a way of writing log lines the product or its language already gives raises no question.
   An existing tool, even a worse one, beats a better one brought in, since the code and the people

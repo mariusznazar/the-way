@@ -123,7 +123,9 @@ correction the same way, the item it names being the remark the correction binds
   holds its **Unread material**, and its findings are handled as those of every review are;
 - for something an entry stands on that the foundation does not hold yet (item 16): the correction
   writes the missing fact, decision or source, as that item says, and has it reviewed as every
-  correction is.
+  correction is;
+- for a goal the cycle holds not worth its cost (item 19), where the answer changes the goal: the
+  correction makes the change meet the goal as the human gave it.
 
 What such a correction leaves undone, or finds anew, is put by the request only with the question
 of a task, as for item 8, and so is an item that cannot be done in this request at all. The human

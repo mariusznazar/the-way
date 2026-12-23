@@ -45,7 +45,7 @@ Where {merge-onto} exists, every element directory holds a template, examples or
 
 ## return-step-record
 
-Where {merge-onto} exists, every change against {fork-point} holds, in one of its commits, the record of its task's return step.
+Where {merge-onto} exists, every change against {fork-point} that a task's cycle carries out holds, in one of its commits, the record of its task's return step.
 
 - **Method:** review
 - **Rests on:** none
