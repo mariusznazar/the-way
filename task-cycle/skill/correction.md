@@ -54,7 +54,7 @@ says of a part that resolving a conflict changed stands in item 4 of
 `task-cycle/skill/request_template.md`.
 A new open design choice, a reserved choice or an oversized attempt follows the
 recovery "Design and execution choice" gives, with its reset base recorded and its reason written
-under *Discarded attempt* as `task-cycle/record_template.md` gives it (WAY-405). Repeat only what the
+under *Discarded attempt* as `task-cycle/record_template.md` gives it. Repeat only what the
 remarks touch — the return step included — run the gate on the corrected tree on your own system
 as step 10 gives its local run, where CI does not run on the request and so is not its final gate,
 and repeat the record's pair of commits from step 12, preparing the copy before it as `implement-task`
@@ -102,7 +102,9 @@ regression, which is the test of `project-level/task/template.md` for a task tha
 several sources gives each pair once. The pair keeps apart who raised a correction and what was
 wrong. So `remark · defect` counts a defect that the review of the change let through, and
 `item · defect` one that the cycle saw and left. The nightly review of cycles reads the cause in the
-record, so the title of the commit that adds a copy of the record holds none.
+record, so the title of the commit that adds a copy of the record holds none. Before the new copy,
+count `stages.md` and `mechanism_measures.md` again, with the sessions of the correction. Step 12 of
+`task-cycle/skill/SKILL.md` gives the call of the two scripts and what to do where one fails.
 
 An answer to the item of the request's *For you to decide* on unfixed findings (item 8 of
 `request_template.md`) that asks for the fix makes the findings it names the remarks the correction

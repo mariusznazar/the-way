@@ -40,16 +40,13 @@ not authorize running it.
   model fixed, for each session of the orchestrator that probed, a correction's included; `not applied` where the harness cannot choose a model; `none` where the cycle ended
   before any dispatch of the class>
 - Plan: <none on the one-author route | number of slices and size-report verdicts>
-- Discarded attempt: <`none`, or `reason: ` and the reason in backticks — one of `open design
-  choice`, `reserved choice` and `size` — opening the text, and after it the time, report, last
+- Discarded attempt: <`none`, or the reason in plain words, and after it the time, report, last
   commit and changed files including foundation entries, reset base, discard confirmation and next
   route; after an open design choice, spec review and renewed judgment; after a reserved choice, the
   blocked draft request; after size, planning. Where the cycle discarded more than one attempt,
   nothing after the colon and, under this line, one sub-item for each
-  attempt, the first rewritten as one too, all at one indent with
-  no other line at that indent, each written as above and opening with its own `reason: ` and
-  reason; every line of the item stands indented under this line, since a line at the left margin
-  ends the item, and the text of one attempt holds no other `reason: ` followed by a backtick>
+  attempt, the first rewritten as one too, each written as above; every line of the item stands
+  indented under this line, since a line at the left margin ends the item>
 - Slices returned too large: <`none`, or, for one slice returned too large, after the colon the
   slice, its agent's report, its last commit and files, reset commit, earlier completed/reviewed
   slices retained, and slices it was split into, any further line of it indented under this line.
@@ -71,32 +68,25 @@ not authorize running it.
   review's findings and the review of that fix, a slice's round included; the fix of a red gate or a
   red CI, whose errors the cycle writes into a findings file `reports/<…>-findings.md` that the agent
   of the fix and the reviewer of the fix are given; and a correction after the human's remarks, which
-  opens its sub-item as ``findings `reports/correction-<n>-remarks.md`, contradiction <yes | no>: …``,
+  opens its sub-item as ``findings `reports/correction-<n>-remarks.md`: …``,
   the file being the human's remarks. The second form serves each review that passed with no fix
   that the cycle lists. The third serves the round of the review of a spec, a revision and its
   review. `none` has no sub-item>
-  - findings `reports/<file>.md`, contradiction <yes | no>: <the findings file the fix and the
-    review of that fix were given, by its path in `reports/`, and whether the round had a
-    contradiction, opening the sub-item as written here: `yes` where any blocking finding of the
-    round, those the review of the fix found new included, carries the reviewer's mark of a
-    contradiction with the settlements in the findings file or the report of that review, `no`
-    where none does; then, for a code review whose findings blocked — of the whole change, of
-    the return step, of the reconciliation with the target branch, of a correction — its range and
-    report, the blocking findings, the fix range and the review of that fix, and any blocking
-    finding that remained after it; for the fix of the whole-change review's Minor findings
-    within the task, whether it ran alone or with a blocking fix, its review and, where the cycle
-    reverted it, the revert commit and the new finding; for a slice's round, the slice, whose row
-    of Slices holds the rest>
+  - findings `reports/<file>.md`: <the findings file the fix and the review of that fix were
+    given, by its path in `reports/`, opening the sub-item as written here; then, for a code review
+    whose findings blocked - of the whole change, of the return step, of the reconciliation with the
+    target branch, of a correction - its range and report, the blocking findings, the fix range and
+    the review of that fix, and any blocking finding that remained after it; for the fix of the
+    whole-change review's Minor findings within the task, whether it ran alone or with a blocking
+    fix, its review and, where the cycle reverted it, the revert commit and the new finding; for a
+    slice's round, the slice, whose row of Slices holds the rest>
   - review `reports/<file>.md`, PASS: <a review that passed with no fix and so has no findings
     file, by the path of its report in `reports/`, opening the sub-item as
     written here; then what it
-    reviewed and its range. It is no fix round, and the audit reads it as a round with no
-    contradiction with the settlements>
+    reviewed and its range. It is no fix round>
   - spec `reports/spec-findings.md`: <the round of the review of a spec that failed: the reviewer's
-    findings in its words, the designer's revision and the review of that revision. It has no field
-    of contradiction with the settlements, since what it finds came out before the code. The audit
-    counts it among the fix rounds of the cost and leaves it out of the question whether a
-    contradiction came out only after the code was written>
+    findings in its words, the designer's revision and the review of that revision. The audit
+    counts it among the fix rounds of the cost>
 - Weakest-point checks: <for the author and each executor: the requirement named, the check, what
   it showed and the report that states it>
 
@@ -198,8 +188,7 @@ gate on the tree that goes into the request where it does not (step 10 of
 `task-cycle/skill/SKILL.md`), and the rows say which. Where CI is the final gate, a row written at
 step 10, before the copy is made, says that the final gate is the CI run on the request's last
 head, that the cycle has no local time of it and that its result stands in *Checks* of the
-request's description, so that the audit of the process
-tells this cycle from one whose measuring script failed; the result itself is a row of the
+request's description. The result itself is a row of the
 original, written at step 12 once the run ends: the link to the run in place of the command, its
 conclusion as the result with the name and the time of each of its checks, from its start to its
 end, and, for a red run, the tests that failed. A check of CI that ran on an earlier head the cycle

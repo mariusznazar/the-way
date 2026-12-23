@@ -6,8 +6,8 @@ Prices of the models the cycles' `stages.md` name, read from the providers' publ
 - List date: 2026-12-23
 
 Unit: USD per million tokens, as the pages state them. The date above is the day the pages were
-read; a new list with another date starts a new series of the cost and of no mechanism measure or
-gate time (WAY-339).
+read; a new list with another date starts a new series of the cost and of no mechanism measure
+(WAY-339).
 
 How the command uses the columns: for the newer form of the stage report, which has the columns
 *Cache write (5 minutes)* and *Cache write (1 hour)*, a stage's cost is the part of its *Input* that is
