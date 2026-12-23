@@ -484,7 +484,6 @@ class ProcessPin(AuditCountCase):
             ("Process pin", "the record holds no line `Process pin`"),
             ("Process pin", "the line `Target branch and base` is missing"),
             ("Remarks", "the record holds no item `Process remarks on the-way`"),
-            ("Discarded attempt", "the record holds no item `Discarded attempt`"),
             ("Plan", "the record holds no item `Plan`"),
             ("Slices returned too large", "the record holds no item `Slices returned too large`"),
         ):
@@ -498,6 +497,32 @@ class ProcessPin(AuditCountCase):
     def test_a_pin_in_a_later_section_is_not_the_header_line(self):
         pin, _ = self.pin_of("- Status: complete")
         self.assertEqual("unknown", pin)
+
+
+class DiscardedAttemptNotRead(AuditCountCase):
+    """The audit reads no item `Discarded attempt`: a record with no such item, or with any text in
+    it, gives no unknown value for it."""
+
+    def test_a_record_gives_no_unknown_value_for_the_item_whatever_it_holds(self):
+        # decision: WAY-337 "A reviewer marks no finding as a contradiction with the settlements, and the audit of the process does not ask whether such a contradiction came out only after the code was written."
+        items = [
+            "",
+            "- Discarded attempt: none\n",
+            "- Discarded attempt: a time overrun, `reason: open design choice`\n",
+            "- Discarded attempt: none\n- Discarded attempt: none\n",
+        ]
+        products = {}
+        for number, item in enumerate(items):
+            text = record().replace("- Status: request open\n", "- Status: request open\n" + item)
+            products[f"product{number}"] = self.repository(f"product{number}")
+            products[f"product{number}"].cycle("a-task", {"cycle.md": text})
+        self.write_locations(self.places(**products))
+        done = self.run_count()
+        self.assertEqual(0, done.returncode, done.stderr)
+        self.assertEqual(len(items), len(self.cycles()))
+        self.assertEqual(
+            [], [row for row in self.rows("Unknown values") if row[2] == "Discarded attempt"]
+        )
 
 
 class Remarks(AuditCountCase):

@@ -92,7 +92,7 @@ ones noted, and its values are read from the last copy, the most complete. For e
   and the path between backticks (`task-cycle/record_template.md`). The round of the review of a
   spec, the fix of a spec whose review failed and the review of that fix, is a fix round too: its
   sub-item opens with the word `spec` and the path of the spec's findings file between backticks,
-  with no mark of a contradiction, and that file is counted (WAY-404). A
+  and that file is counted (WAY-337). A
   sub-item of a review that passed
   with no fix opens with the word `review` and holds the path of its report and the result `PASS`:
   it is no fix round, and it is not counted (WAY-337);
@@ -128,7 +128,7 @@ consecutive versions between which neither of these changes:
   the two files of the script that measures the cost, and no other script
   (`git diff --quiet`; exit 1, or any other failure, counts as changed).
 
-A series of the count of remarks, in which the answers Q1 and Q2 are compared, ends wherever a
+A series of the count of remarks, in which the answer Q2 is compared, ends wherever a
 series of the cost ends, and also at either of these changes:
 
 - the register's list of classes: a date of *Added* or *Withdrawn* on or between the days of the
@@ -151,7 +151,7 @@ of the register has cycles on both sides of its fix inside the series, a compari
 that fix (WAY-339, WAY-417). The image of a series of the cost: for each repository that has cycles
 in the series, one row with its cycles, those with a known cost and the median cost of those, the
 repositories in the order of their keys, since no median joins the cycles of two products (WAY-339);
-of a series of the count of remarks: its cycles, Q1, the plans read and Q2. An image sets no two
+of a series of the count of remarks: its cycles, the plans read and Q2. An image sets no two
 groups against each other, so it has no Q3. The comparison gives each side, the cycles on the
 versions that lack the fix and those on the versions that hold it, as the image gives it, and Q3
 beside the side after for the cost; in a series of the cost it gives, for each issue, a pair of rows
@@ -161,39 +161,8 @@ per version: per version of a series of the cost, for each repository that has c
 median cost at constant prices of its cycles with a known cost, and the answer Q3 set against the
 same repository's row of the previous version of the series, `unknown`, with its reason in
 *Unknown values*, where that version has no cycle of the repository or a median is not known; per
-version of a series of the count of remarks, the answers Q1 and Q2. Q2 and Q3
-are `yes`, `no` or `unknown`. Q1 of a group of cycles, a version, a series or a side of a
-comparison, is the number of its cycles that answer yes, the number that answer no and the number
-that answer unknown (`yes n · no n · unknown n`), never one word taken from them (WAY-417); a cycle
-answers for itself, as follows. A cycle's own answer to Q1, a contradiction with the product's
-settlements that came out only after code was written: from two marks of the cycle's record, never
-from the words of a reviewer's remarks or from the text of an item (WAY-404, WAY-405). It is yes
-where a sub-item of *Review rounds* opens with the path of its findings file and
-`, contradiction yes`, or the
-item *Discarded attempt* opens with `reason: ` and the marker `open design choice` in backticks, or
-any of its sub-items does, where a cycle that discarded more than one attempt writes one sub-item for each
-(the markers are `open design choice`, `reserved choice` and `size`, and only the start of the item,
-or of the first line of each sub-item, is read; the sub-items are read only
-as a list: nothing stands
-beside the colon, the first line under the item is a sub-item at the indent
-of the others and no plain
-line stands at that indent or less; any other lines under the item are the details of one attempt,
-read for a second `reason: ` followed by a backtick alone, whatever word stands there; a line at
-the left margin ends the item). It is no where
-every sub-item of *Review rounds* gives its mark, `contradiction no`, or is the form of a review that
-passed with no fix or the round of a spec, which has no mark and is left out of Q1 (WAY-404), and
-*Discarded attempt* reads `none` or opens with the marker
-`reserved choice` or `size` (each of its sub-items does, where it holds
-several). Each yes stands over
-the unknown that the other item gives, but the mark of a sub-item is read only where *Review rounds*
-is held once and in its form (no sub-item in none of its forms, no findings file named twice, nothing
-beside its colon), and the marker only where *Discarded attempt* is held once. It is unknown,
-with the one reason `the sub-item of a round does not say whether there was a contradiction` for a
-round of any record, older or newer, where a sub-item of a code review's round carries no mark; with its own reason where *Discarded attempt* opens with no marker and does
-not read `none`, where its lines are no sub-items at one indent alone or text stands beside its
-colon and the whole text, which does not read `none`, holds a second `reason: ` followed by a
-backtick or opens with no marker, where it is missing or doubled, or where *Review rounds* is
-missing, doubled or in none of its forms. Q2, more than one third of the slices of the plans came
+version of a series of the count of remarks, the answer Q2. Q2 and Q3
+are `yes`, `no` or `unknown`. Q2, more than one third of the slices of the plans came
 back too large: from the item
 *Plan* (`none` on the one-author route leaves the cycle out; otherwise the figure written just
 before the word `slices`, as in `8 slices`, and where there is none or more than one, unknown) and

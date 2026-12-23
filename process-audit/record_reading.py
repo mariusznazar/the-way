@@ -34,13 +34,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "elements" / "co
 from command_line import display  # noqa: E402
 import remarks_check  # noqa: E402  the cutting of a record's lines, shared with its check
 from record_items import (  # noqa: E402  the reading of the items of a record
-    ITEM_DISCARDED,
     header_field,
     is_report_file,
     item_count_reason,
     item_texts,
     item_words,
-    read_contradiction,
     reads_none_first,
     review_rounds,
 )
@@ -159,10 +157,8 @@ class Cycle:
     cost: Decimal | None = None
     rounds: int | None = None
     share: Decimal | None = None
-    # The questions of the process version: Q1 as yes, no or unknown; the plan's slices, and the
-    # slices returned too large, each None where unknown; and whether the plan is left out (the
-    # one-author route).
-    contradiction: str | None = None
+    # The questions of the process version: the plan's slices, and the slices returned too large,
+    # each None where unknown; and whether the plan is left out (the one-author route).
     plan_left_out: bool = False
     planned: int | None = None
     too_large: int | None = None
@@ -562,11 +558,8 @@ def process_questions(
     """Read the questions of a process version from the cycle's record; a value that cannot be
     read is `unknown` with its reason, and the record missing makes all of them unknown."""
     if lines is None or fenced is None:
-        cycle.unknown += [(ITEM_DISCARDED, reason), (ITEM_PLAN, reason), (ITEM_TOO_LARGE, reason)]
+        cycle.unknown += [(ITEM_PLAN, reason), (ITEM_TOO_LARGE, reason)]
         return
-    cycle.contradiction, why = read_contradiction(lines, fenced)
-    if why:
-        cycle.unknown.append((ITEM_DISCARDED, why))
     cycle.plan_left_out, cycle.planned, why = read_plan(lines, fenced)
     if cycle.plan_left_out:
         return
