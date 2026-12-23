@@ -409,7 +409,10 @@ def cost_lines(cycles: list[Cycle], prices: Prices) -> list[str]:
         "*Share of the cost in corrections after the human's remarks* holds the rounds whose "
         "sub-item opens with `reports/correction-<n>-remarks.md`, and a turn that serves rounds "
         "of both kinds; *Share of the cost in fixes after a review* holds every other turn of a "
-        "round. `unknown` has its reason in *Unknown values*.",
+        "round. A cost marked `(incomplete)` lacks a whole correction: the copy of the "
+        "record holds its file of remarks, and no subagent turn of the stage report names it "
+        "in its message or its handoff file. Its two shares are unknown. `unknown` and the "
+        "mark have their reasons in *Unknown values*.",
         "",
         "| Repository | Record | Price list | Cost (USD) | Fix rounds "
         "| Share of the cost in fixes after a review "
@@ -417,9 +420,11 @@ def cost_lines(cycles: list[Cycle], prices: Prices) -> list[str]:
         "|---|---|---|---|---|---|---|",
     ]
     for cycle in cycles:
+        mark = " (incomplete)" if cycle.incomplete else ""
         lines.append(
             f"| {cell(cycle.repository)} | {cycle.record} | {cell(prices.date)} "
-            f"| {money(cycle.cost)} | {UNKNOWN if cycle.rounds is None else cycle.rounds} "
+            f"| {money(cycle.cost)}{mark} "
+            f"| {UNKNOWN if cycle.rounds is None else cycle.rounds} "
             f"| {share_text(cycle.share_after_review)} "
             f"| {share_text(cycle.share_after_remarks)} |"
         )

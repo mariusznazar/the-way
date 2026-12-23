@@ -122,7 +122,17 @@ ones noted, and its values are read from the last copy, the most complete. For e
   does not name: a wrong figure is worse than `unknown`. The share after the human's remarks alone
   is `unknown` where the copy holds a file `reports/correction-<n>-remarks.md` that no sub-item of
   a round opens with, unless the item *Corrections after the request opened* gives the correction
-  as `target-branch · none` alone. The cost is still given.
+  as `target-branch · none` alone. The cost is still given;
+- whether that cost is incomplete (WAY-337): the copy holds a file
+  `reports/correction-<n>-remarks.md`, each checked apart, that no subagent turn names in its
+  cell *Files named* or in its handoff file, a correction given as `target-branch · none` alone
+  not counting. The amount then reads `<amount> (incomplete)`, the value `Complete cost` of
+  *Unknown values* gives the reason with the file, and both shares are `unknown` with the same
+  reason, before any tie of turns to rounds is judged. Nothing is marked where the files the
+  turns were given are not all known: the older form, no column *Files named*, a cell that
+  reads `unknown` or cannot be read, or a handoff file that a turn names and the copy does not
+  give. A cycle whose cost is withdrawn, because it changed the script that measures it, has no
+  mark.
 
 The process versions (WAY-339): each cycle is grouped by the version of the-way its
 *Process pin* resolves to, the full commit that `git rev-parse --disambiguate` names in the

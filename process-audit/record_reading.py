@@ -18,6 +18,7 @@ import sys
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from decimal import Decimal
+from functools import cache
 from pathlib import Path
 
 from audit_shared import MAX_BYTES, Git, GitError, is_separator, table_cells
@@ -100,6 +101,8 @@ FIELD_OLDER_TABLE = f"table with the first cell {MODEL_COLUMN}"
 # The values of the two shares, as *Unknown values* names them.
 REVIEW_SHARE = "Share after a review"
 REMARKS_SHARE = "Share after the human's remarks"
+# The value of *Unknown values* that says why a cost lacks a whole correction.
+COMPLETE_COST = "Complete cost"
 REVIEW_ALL_AFTER_REMARKS = (
     "every turn of the rounds after a review also serves a correction, and is counted after the "
     "human's remarks"
@@ -167,6 +170,9 @@ class Cycle:
     working: int | None = None
     waiting: int | None = None
     cost: Decimal | None = None
+    # Whether the cost lacks a whole correction: it is then only the least the cycle cost
+    # (WAY-337).
+    incomplete: bool = False
     rounds: int | None = None
     share_after_review: Decimal | None = None
     share_after_remarks: Decimal | None = None
@@ -614,14 +620,15 @@ def add_cost(
     stages_lines: list[str],
     stages_fenced: list[bool],
     prices: Prices,
-    handoff_names: Callable[[str], frozenset[str]],
+    handoff_names: Callable[[str], frozenset[str] | None],
     copy_remarks: list[str],
 ) -> None:
     """The cycle's cost at the list's prices and the two shares of its fix rounds in it; a value
     that cannot be given is `unknown` with its reason, never zero. A field the form of `stages.md`
     needs and the file lacks is also put on the cycle's `missing`, for the `Error:` line (WAY-416).
     `handoff_names` gives the files of `reports/` that a handoff of the copy names, and
-    `copy_remarks` the files of the human's remarks that the copy holds."""
+    `copy_remarks` the files of the human's remarks that the copy holds. A cost that lacks a
+    whole correction is marked and gives no share, whatever the tie of turns to rounds."""
     table = stage_table(stages_lines, stages_fenced)
     if table.rows is None:
         if table.missing:
@@ -644,6 +651,19 @@ def add_cost(
         unknown_shares(cycle, "the cost is at or above the command's limit")
         return
     cycle.cost = total
+    unseen = []
+    if table.named:
+        refreshed = frozenset()
+        if record_lines is not None:
+            refreshed = refresh_only_remarks(record_lines, record_fenced)
+        wanted = [path for path in copy_remarks if path not in refreshed]
+        unseen = unseen_corrections(table.rows, costs, wanted, handoff_names)
+    if unseen:
+        mark_incomplete(cycle, unseen)
+        if record_lines is not None:
+            rounds, _ = review_rounds(record_lines, record_fenced)
+            cycle.rounds = None if rounds is None else len(rounds)
+        return
     if table.older:
         # The table of tokens by model ties no round to the turns that served it: the shares are
         # unknown, but the number of rounds stands in the record.
@@ -669,15 +689,58 @@ def add_cost(
     unnamed = [path for path in copy_remarks if path not in opened]
     if unnamed:
         cycle.share_after_remarks = None
-        more = f" and {len(unnamed) - 1} more" if len(unnamed) > 1 else ""
         cycle.unknown.append(
             (
                 REMARKS_SHARE,
-                f"the copy holds `{unnamed[0]}`{more}, with which no sub-item of the item "
+                f"the copy holds {first_of(unnamed)}, with which no sub-item of the item "
                 "`Review rounds` opens: the record of the cycle and the report of its stages "
                 "do not agree",
             )
         )
+
+
+def first_of(paths: list[str]) -> str:
+    """The first of `paths` in a reason, with the number of the others."""
+    more = f" and {len(paths) - 1} more" if len(paths) > 1 else ""
+    return f"`{paths[0]}`{more}"
+
+
+def mark_incomplete(cycle: Cycle, unseen: list[str]) -> None:
+    """Mark the cost as lacking the corrections of the remarks `unseen`: both shares would
+    be divided by too small an amount."""
+    reason = (
+        f"the copy holds {first_of(unseen)}, which no message and no handoff file of a "
+        "subagent turn in `stages.md` names: the cost lacks that correction"
+    )
+    cycle.incomplete = True
+    cycle.unknown.append((COMPLETE_COST, reason))
+    unknown_shares(cycle, reason)
+
+
+def unseen_corrections(
+    rows: list[StageTokens],
+    costs: list[Decimal],
+    remarks: list[str],
+    handoff_names: Callable[[str], frozenset[str] | None],
+) -> list[str]:
+    """The files of `remarks` that no subagent turn was given, by its message or by its
+    handoff file (WAY-337). None of them where the files the turns were given are not all
+    known: nobody then established that a correction is missing."""
+    if not remarks:
+        return []
+    turns, _ = subagent_turns(rows, costs)
+    if turns is None or any(files is None for files, _ in turns):
+        return []
+    given = frozenset().union(*(files for files, _ in turns))
+    unseen = set(remarks) - given
+    for path in sorted(filter(is_handoff_file, given)):
+        if not unseen:
+            break
+        named = handoff_names(path)
+        if named is None:
+            return []
+        unseen.difference_update(named)
+    return sorted(unseen)
 
 
 def fix_rounds_shares(
@@ -844,7 +907,7 @@ def tie_by_handoff(
     tied_after_remarks: set[int] = set()
     by_file: dict[str, list[int]] = {}
     for handoff, indexes in given.items():
-        named = handoff_names(handoff) & wanted
+        named = (handoff_names(handoff) or frozenset()) & wanted
         if not named:
             continue
         tied.update(indexes)
@@ -927,16 +990,19 @@ def read_file(git: Git, entries: dict, path: bytes) -> tuple[str | None, str | N
         return None, f"`{name}` of the copy is not UTF-8"
 
 
-def handoff_reader(git: Git, entries: dict, prefix: bytes) -> Callable[[str], frozenset[str]]:
-    """What gives the files of `reports/` that the handoff `path` of the copy names: none where
-    it cannot be read, a failure of git included."""
+def handoff_reader(
+    git: Git, entries: dict, prefix: bytes
+) -> Callable[[str], frozenset[str] | None]:
+    """What gives the files of `reports/` that the handoff `path` of the copy names, or None
+    where it cannot be read, a failure of git included; each handoff is read once."""
 
-    def names(path: str) -> frozenset[str]:
+    @cache
+    def names(path: str) -> frozenset[str] | None:
         try:
             text, _ = read_file(git, entries, prefix + path.encode("ascii"))
         except GitError, ValueError, UnicodeError:
-            return frozenset()
-        return frozenset() if text is None else files_in(text)
+            return None
+        return None if text is None else files_in(text)
 
     return names
 

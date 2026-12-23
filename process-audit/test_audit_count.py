@@ -728,6 +728,21 @@ class Times(AuditCountCase):
             self.assertIn("`task-cycle/stage_transcripts.py`", reason, name)
             self.assertNotIn("`task-cycle/cycle_stages.py`", reason, name)
 
+    def test_a_changed_stage_script_leaves_no_mark_of_an_incomplete_cost(self):
+        # The copy lacks a whole correction, but its cost is withdrawn: there is no amount to mark.
+        files = {
+            **self.stage_files(),
+            "reports/correction-1-remarks.md": "a\n",
+            "reports/review_handoff.md": "a\n",
+            "reports/fix_handoff.md": "a\n",
+        }
+        self.own_cycle(files, {STAGE_SCRIPT: "version two\n"}, fix_record())
+        done = self.run_with_prices()
+        self.assertEqual(0, done.returncode, done.stderr)
+        [cost] = self.rows("Cost")
+        self.assertEqual("unknown", cost[3])
+        self.assertEqual("", self.reasons_of(self.rows("Unknown values"), "Complete cost"))
+
     def test_a_cycle_that_changed_none_of_the_stage_tools_gives_the_stage_values_as_before(self):
         # The cycle changes the other tools and another file, which the stage script does not write:
         # the times and the cost are read as written.
@@ -2335,7 +2350,8 @@ class Cost(AuditCountCase):
             ("no correction round", one_fix_round(), ONE_ROUND, CORRECTION, "28.9%"),
             (
                 "a second correction beside a recorded one",
-                equal_stages(WHOLE, WHOLE, CORRECTION, CORRECTION),
+                # A turn was given the second file, so the cost lacks no correction.
+                equal_stages(WHOLE, WHOLE, CORRECTION, f"{CORRECTION}, {second}"),
                 TWO_KINDS,
                 second,
                 "40.0%",
@@ -2379,6 +2395,136 @@ class Cost(AuditCountCase):
         self.assertEqual(["unknown", "unknown"], row[5:7])
         self.assertEqual(why, self.remarks_why())
         self.assertEqual(1, len(why))
+
+    def test_a_correction_that_no_turn_names_marks_the_cost_and_gives_no_share(self):
+        # decision: WAY-337 "The cost is incomplete where the copy of the record holds a file `reports/correction-<n>-remarks.md`"
+        # decision: WAY-337 "The audit of the process shows such an amount marked as incomplete, with the reason, and gives both shares as unknown with the same reason."
+        # The mark stands before any tie of turns to rounds is judged: also where the record
+        # tells its rounds in prose, or a round lacks a turn.
+        prose = "- Review rounds: one whole-change round and its fix.\n"
+        for label, stages, rounds, count in (
+            ("rounds that tie", one_fix_round(), ONE_ROUND, "1"),
+            ("rounds in prose", one_fix_round(), prose, "unknown"),
+            (
+                "a round that lacks a turn",
+                one_fix_round(fix_files="reports/fix_handoff.md"),
+                ONE_ROUND,
+                "1",
+            ),
+        ):
+            with self.subTest(label):
+                self.fresh()
+                row, why = self.share_of(
+                    stages,
+                    fix_record(rounds=rounds),
+                    reports={
+                        "correction-1-remarks.md": "a\n",
+                        "fix_handoff.md": "a\n",
+                        "review_handoff.md": "a\n",
+                    },
+                )
+                self.assertEqual(["0.011250 (incomplete)", count, "unknown", "unknown"], row[3:7])
+                [reason] = self.unknown_why("Complete cost")
+                self.assertIn(f"`{CORRECTION}`", reason)
+                self.assertEqual([reason], why)
+                self.assertEqual([reason], self.remarks_why())
+
+    def test_a_correction_that_a_message_or_a_handoff_names_leaves_the_cost_complete(self):
+        # decision: WAY-337 "The cost is incomplete where the copy of the record holds a file `reports/correction-<n>-remarks.md`"
+        # No round of the record opens with the file of remarks, so only the turns speak for it.
+        named = f"reports/fix_handoff.md, {WHOLE}, {CORRECTION}"
+        for label, fix_files, handoff in (
+            ("the message", named, "a\n"),
+            ("the handoff", f"reports/fix_handoff.md, {WHOLE}", f"Make {CORRECTION}\n"),
+        ):
+            with self.subTest(label):
+                self.fresh()
+                row, _ = self.share_of(
+                    one_fix_round(fix_files=fix_files),
+                    reports={
+                        "correction-1-remarks.md": "a\n",
+                        "fix_handoff.md": handoff,
+                        "review_handoff.md": "a\n",
+                    },
+                )
+                self.assertEqual("0.011250", row[3])
+                self.assertEqual([], self.unknown_why("Complete cost"))
+
+    def test_each_correction_is_checked_apart(self):
+        # decision: WAY-337 "The cost is incomplete where the copy of the record holds a file `reports/correction-<n>-remarks.md`"
+        second = "reports/correction-2-remarks.md"
+        row, _ = self.share_of(
+            equal_stages(WHOLE, WHOLE, CORRECTION, CORRECTION),
+            fix_record(rounds=TWO_KINDS),
+            reports={"correction-1-remarks.md": "a\n", "correction-2-remarks.md": "a\n"},
+        )
+        self.assertEqual(["0.015000 (incomplete)", "2", "unknown", "unknown"], row[3:7])
+        [reason] = self.unknown_why("Complete cost")
+        self.assertIn(f"`{second}`", reason)
+        self.assertNotIn(f"`{CORRECTION}`", reason)
+
+    def test_a_correction_that_only_refreshed_the_target_branch_marks_no_cost(self):
+        # decision: WAY-337 "The cost is incomplete where the copy of the record holds a file `reports/correction-<n>-remarks.md`"
+        for pairs, cost in (
+            ("target-branch · none", "0.011250"),
+            ("target-branch · none, remark · defect", "0.011250 (incomplete)"),
+        ):
+            with self.subTest(pairs):
+                self.fresh()
+                corrections = (
+                    "- Corrections after the request opened:\n"
+                    f"  - correction 1, remarks `{CORRECTION}`: {pairs}\n"
+                )
+                row, _ = self.share_of(
+                    one_fix_round(),
+                    fix_record(rounds=ONE_ROUND + corrections),
+                    reports={
+                        "correction-1-remarks.md": "a\n",
+                        "fix_handoff.md": "a\n",
+                        "review_handoff.md": "a\n",
+                    },
+                )
+                self.assertEqual(cost, row[3])
+
+    def test_no_cost_is_marked_where_the_files_the_turns_were_given_are_not_known(self):
+        # decision: WAY-337 "The cost is incomplete where the copy of the record holds a file `reports/correction-<n>-remarks.md`"
+        for label, stages in (
+            ("the older form of the report", older_stages(older_row("model-a", 1000, 0, 100))),
+            ("no column of files", one_fix_round(header=STAGES_HEADER)),
+            ("a turn that reads unknown", one_fix_round(review_files="unknown")),
+            ("a cell that is no list of files", one_fix_round(review_files="notes.txt")),
+        ):
+            with self.subTest(label):
+                self.fresh()
+                row, _ = self.share_of(
+                    stages,
+                    reports={
+                        "correction-1-remarks.md": "a\n",
+                        "fix_handoff.md": "a\n",
+                        "review_handoff.md": "a\n",
+                    },
+                )
+                self.assertNotIn("incomplete", row[3])
+                self.assertEqual([], self.unknown_why("Complete cost"))
+
+    # invariant: audit-count-refuses-record-links
+    def test_a_handoff_that_cannot_be_read_leaves_the_cost_unmarked(self):
+        # A turn names the handoff, which may name the correction: nobody established that the
+        # cost lacks it. The target of the link names no file of remarks, so a reader that took
+        # the link for a file would mark the cost.
+        for label, content in (
+            ("a symbolic link", ("120000", b"elsewhere")),
+            ("not UTF-8", b"\xff"),
+            ("no file of the copy", None),
+        ):
+            with self.subTest(label):
+                self.fresh()
+                reports = {"correction-1-remarks.md": "a\n", "review_handoff.md": "a\n"}
+                if content is not None:
+                    reports["fix_handoff.md"] = content
+                row, _ = self.share_of(one_fix_round(), reports=reports)
+                self.assertEqual("0.011250", row[3])
+                self.assertEqual([], self.unknown_why("Complete cost"))
 
 
 SECTION = "Stages: start, waiting for tools and tokens by model"

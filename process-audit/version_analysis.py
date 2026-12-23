@@ -43,6 +43,7 @@ from problem_register import (
 )
 from audit_shared import THE_WAY, Git, GitError
 from record_reading import (
+    COMPLETE_COST,
     MEASURE_LABELS,
     MEASURES_FILE,
     REMARKS_SHARE,
@@ -654,6 +655,9 @@ def withdraw_values(cycle: Cycle, file: str, reason: str) -> None:
     if file == STAGES_FILE:
         cycle.working = cycle.waiting = cycle.cost = None
         cycle.share_after_review = cycle.share_after_remarks = None
+        # There is no amount left to mark as incomplete.
+        cycle.incomplete = False
+        cycle.unknown = [pair for pair in cycle.unknown if pair[0] != COMPLETE_COST]
         names = STAGES_VALUES
         cycle.missing = []
     else:
