@@ -1407,6 +1407,7 @@ class Cost(AuditCountCase):
         self.assertTrue(any("names no findings file" in reason for reason in why), why)
 
     def test_a_findings_file_no_turn_names_leaves_the_share_unknown(self):
+        # decision: WAY-337 "A share is `0.0%` only where the record says that the cycle had no round of its kind, and both shares are unknown wherever the record and the stages cannot tie each round to the turns that served it"
         stages = one_fix_round(
             fix_files="reports/fix_handoff.md", review_files="reports/review_fix_handoff.md"
         )
@@ -1415,6 +1416,7 @@ class Cost(AuditCountCase):
         self.assertTrue(any("tied to 0 subagent turn(s)" in reason for reason in why), why)
 
     def test_a_findings_file_only_one_turn_names_leaves_the_share_unknown(self):
+        # decision: WAY-337 "A share is `0.0%` only where the record says that the cycle had no round of its kind, and both shares are unknown wherever the record and the stages cannot tie each round to the turns that served it"
         # The fix was given its findings file only inside its handoff: the share would leave out
         # the fix itself.
         row, why = self.share_of(one_fix_round(fix_files="reports/fix_handoff.md"))
@@ -2031,7 +2033,7 @@ class Cost(AuditCountCase):
         self.assertEqual([], why)
 
     def test_a_findings_file_only_in_the_text_of_a_round_belongs_to_that_round(self):
-        # decision: WAY-438 "such a file that stands only in the text of a round's sub-item belongs to that round"
+        # decision: WAY-438 "A review's findings file is a file with `findings` in its name, and such a file that stands only in the text of a round's sub-item belongs to that round"
         # The fix names the file the sub-item opens with, its review only the other findings file:
         # the round has its two turns, 3250 of 11250, and no file stands outside the record.
         stages = one_fix_round(review_files=f"{SLICE}, reports/fix.md")
@@ -2062,7 +2064,7 @@ class Cost(AuditCountCase):
                 self.assertEqual([], why)
 
     def test_the_handoff_ties_a_turn_also_where_its_message_names_another_rounds_file(self):
-        # decision: WAY-438 "also where the message names the file of another round"
+        # decision: WAY-438 "Where fewer than two turns point to a round, a turn also counts whose handoff file"
         # The second turn names the slice's findings file, its handoff that of the whole change,
         # which its review alone names. Turns 2, 3 and 4 serve a round: 9000 of 12000.
         stages = (
@@ -2088,7 +2090,7 @@ class Cost(AuditCountCase):
         self.assertEqual([], why)
 
     def test_a_later_turn_naming_the_report_of_a_round_that_one_turn_points_to_serves_it(self):
-        # decision: WAY-438 "each later turn also counts whose message names a report given in the text of the round"
+        # decision: WAY-438 "Where exactly one turn then points to a round, each later turn also counts whose message names a report given in the text of the round"
         # The review of the fix names the fix report of the sub-item and no findings file. The
         # earlier review, turn 2, names the other report of the sub-item and is no later turn.
         stages = one_fix_round(
@@ -2110,7 +2112,7 @@ class Cost(AuditCountCase):
         self.assertEqual([], why)
 
     def test_a_later_turn_is_not_tied_by_a_report_where_the_rule_does_not_reach_it(self):
-        # decision: WAY-438 "names neither a review's findings file nor the human's remarks"
+        # decision: WAY-438 "Where exactly one turn then points to a round, each later turn also counts whose message names a report given in the text of the round"
         remarks = "reports/correction-1-remarks.md"
         handoff_in_text = ONE_ROUND + "    handoff `reports/fix_handoff_2.md`\n"
         for label, stages, rounds in (

@@ -233,7 +233,7 @@ class WhatARoundNames(unittest.TestCase):
         return [(set(entry.findings), set(entry.reports)) for entry in rounds]
 
     def test_the_text_of_a_round_gives_its_findings_files_and_reports(self):
-        # decision: WAY-438 "such a file that stands only in the text of a round's sub-item belongs to that round"
+        # decision: WAY-438 "A review's findings file is a file with `findings` in its name, and such a file that stands only in the text of a round's sub-item belongs to that round"
         # The first round opens with a file, the second is named in its text and stays the second's
         # alone; a handoff, the human's remarks and a fenced line give neither.
         item = (
