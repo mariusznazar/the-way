@@ -2320,6 +2320,7 @@ class Cost(AuditCountCase):
                 "cycle.md": fix_record(),
                 "stages.md": one_fix_round(fix_files="reports/fix_handoff.md"),
                 "reports/fix_handoff.md": f"Fix {WHOLE}\n",
+                "reports/review_handoff.md": "a\n",
             },
         )
         handoff = product.git(
