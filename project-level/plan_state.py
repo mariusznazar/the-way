@@ -281,11 +281,9 @@ def anchored_parents(path, source, document, task, frozen_copy):
     """The folders a record's task documents may stand in, anchored at its original source, as
     (parents, None); where the source cannot be anchored or is another task's, (None, problem)
     with the problem as (kind, message)."""
-    candidates = [
-        candidate for candidate in map(source_path, leading_values(source)) if candidate is not None
-    ]
+    candidates = absolute_sources(source)
     if frozen_copy is None:
-        if not candidates or document is None or task.document == "—":
+        if document is None or task.document == "—":
             return None, (
                 "unresolved",
                 path + ": original Task source or Document cannot be anchored",
@@ -300,26 +298,115 @@ def anchored_parents(path, source, document, task, frozen_copy):
     return [Path(candidate).parent for candidate in candidates], None
 
 
+TASK_NAME = r"([a-z0-9]+(?:-[a-z0-9]+)*)"
+MEMBERSHIP = re.compile(r"plan item: (.+) — " + TASK_NAME)
+NOT_A_PLAN_ITEM = "Task relation does not establish this plan's membership"
+
+
+def is_plan_item(relation_text):
+    return re.match(r"plan item(?![\w-])", relation_text)
+
+
+def relation_names(relation_text):
+    """The plan and the task a record's Task relation names, as (plan, task, item number or None);
+    None in every form but the two that name both, where the frozen task decides."""
+    colon = re.fullmatch(r"plan item: (.+?) — " + TASK_NAME + r"(?:; .+)?", relation_text)
+    if colon:
+        return colon[1], colon[2], None
+    # Only the one expanded form with the item number is read; a looser reading would guess.
+    listed = re.fullmatch(
+        r"plan item — (.+?) \([^\n]+\), item ([1-9][0-9]*) " + TASK_NAME + r"(?:; .+)?",
+        relation_text,
+    )
+    return (listed[1], listed[3], listed[2]) if listed else None
+
+
+def plan_file(value):
+    """The file name of the plan a relation line names, or None where it names no Markdown file."""
+    name = os.path.basename(path_value(value).replace("\\", "/"))
+    return os.path.normcase(name) if name.lower().endswith(".md") else None
+
+
+def absolute_sources(source):
+    return [
+        candidate for candidate in map(source_path, leading_values(source)) if candidate is not None
+    ]
+
+
+def membership_of(frozen_text):
+    """The (plan, task) match of a frozen task's one Project relation, or (None, problem)."""
+    memberships = header_fields(frozen_text, "Project relation")
+    if len(memberships) != 1:
+        return None, "missing or ambiguous frozen task membership"
+    membership = MEMBERSHIP.fullmatch(memberships[0])
+    if not membership:
+        return None, "frozen task membership cannot be read"
+    return membership, None
+
+
+def of_another_plan(frozen_text, relation_text, source, plan_path, task, document):
+    """Whether a record is that of the same-named task of another plan: its frozen task and, where
+    it names a plan, its Task relation agree on another plan file (WAY-153)."""
+    membership, _ = membership_of(frozen_text)
+    if not membership or membership[2] != task.name:
+        return False
+    plan = plan_file(membership[1])
+    if plan is None or plan == os.path.normcase(os.path.basename(plan_path)):
+        return False
+    named = relation_names(relation_text)
+    if named and (plan_file(named[0]) != plan or named[1] != task.name):
+        return False
+    # A source that is this task's own document contradicts the other plan; it is not passed over.
+    return document is None or document not in absolute_sources(source)
+
+
+def frozen_artifact(path, paths, text, task):
+    """The path in this snapshot of the frozen task a record lists, or None and the problem."""
+    artifacts = re.search(r"^## Artifacts\s*\n(.*?)(?=^## |\Z)", text, re.MULTILINE | re.DOTALL)
+    frozen = []
+    if artifacts:
+        for line in artifacts[1].splitlines():
+            cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+            if len(cells) >= 2 and cells[0].lower() == "frozen task":
+                frozen.append(cells[1])
+    if len(frozen) != 1:
+        return None, path + ": missing or ambiguous frozen task artifact"
+    # Frozen artifacts must belong to this snapshot, not today's external source or another cycle.
+    targets = set()
+    for value in leading_values(frozen[0]):
+        value = path_value(value).replace("\\", "/")
+        if not value:
+            continue
+        folder = posixpath.dirname(path)
+        targets.add(posixpath.normpath(posixpath.join(folder, value)))
+        # A cycle also writes the artifact from the repository root.
+        for root in (".runs/task-cycles/", "docs/task-cycles/"):
+            prefix = root + task.name + "/"
+            if value.startswith(prefix):
+                targets.add(posixpath.normpath(posixpath.join(folder, value[len(prefix) :])))
+    targets &= set(paths)
+    if len(targets) != 1:
+        return None, path + ": frozen task artifact absent from this cycle snapshot"
+    return targets.pop(), None
+
+
 def relation_problem(path, relation_text, parents, plan_path, task, frozen_copy):
     """None where a record's Task relation names this plan's item of the task, else the problem as
     (kind, message)."""
-    if not re.match(r"plan item(?![\w-])", relation_text):
-        return (
-            "unresolved",
-            path + ": same-source Task relation does not establish this plan's membership",
-        )
-    # The frozen task binds plan and name below; only the one expanded form also names them.
-    relation = re.fullmatch(
-        r"plan item — (.+?) \([^\n]+\), item ([1-9][0-9]*) "
-        r"([a-z0-9]+(?:-[a-z0-9]+)*)(?:; .+)?",
-        relation_text,
-    )
-    if not relation:
+    if not is_plan_item(relation_text):
+        return "unresolved", path + ": same-source " + NOT_A_PLAN_ITEM
+    # The frozen task binds plan and name below; only two forms of the relation also name them.
+    named = relation_names(relation_text)
+    if not named:
         return None
-    related_plan = source_path(relation[1], parents[0]) if parents else relation[1]
-    if names_plan(relation[1], parents, plan_path) and relation[3] == task.name:
+    plan, name, item = named
+    # A description in the short form names no plan, so the source and the frozen task tell it.
+    if item is None and plan_file(plan) is None and name == task.name:
         return None
-    if unsure(relation[1], frozen_copy) and relation[3] == task.name:
+    related_plan = source_path(plan, parents[0]) if parents else plan
+    if names_plan(plan, parents, plan_path) and name == task.name:
+        return None
+    if unsure(plan, frozen_copy) and name == task.name:
         return (
             "unresolved",
             path + ": Task relation's plan cannot be resolved without the removed source document",
@@ -329,46 +416,22 @@ def relation_problem(path, relation_text, parents, plan_path, task, frozen_copy)
         path
         + ": Task relation names plan "
         + str(related_plan)
-        + " item "
-        + relation[2]
+        + (" item " + item if item else "")
         + " "
-        + relation[3],
+        + name,
     )
 
 
-def frozen_artifact_problem(path, paths, read, text, parents, plan_path, task, frozen_copy):
-    """None where a record's frozen task artifact stands in its cycle snapshot and names this plan
-    and task, else the problem as (kind, message)."""
-    artifacts = re.search(r"^## Artifacts\s*\n(.*?)(?=^## |\Z)", text, re.MULTILINE | re.DOTALL)
-    frozen = []
-    if artifacts:
-        for line in artifacts[1].splitlines():
-            cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
-            if len(cells) >= 2 and cells[0].lower() == "frozen task":
-                frozen.append(cells[1])
-    if len(frozen) != 1:
-        return "unresolved", path + ": missing or ambiguous frozen task artifact"
-    # Frozen artifacts must belong to this snapshot, not today's external source or another cycle.
-    targets = {
-        posixpath.normpath(
-            posixpath.join(posixpath.dirname(path), path_value(value).replace("\\", "/"))
-        )
-        for value in leading_values(frozen[0])
-        if path_value(value)
-    } & set(paths)
-    if len(targets) != 1:
-        return "unresolved", path + ": frozen task artifact absent from this cycle snapshot"
-    target = targets.pop()
-    if frozen_copy is not None and read(target).replace("\r\n", "\n") != frozen_copy.replace(
+def membership_problem(path, frozen_text, parents, plan_path, task, frozen_copy):
+    """None where a record's frozen task names this plan and task and agrees with the linked copy,
+    else the problem as (kind, message)."""
+    if frozen_copy is not None and frozen_text.replace("\r\n", "\n") != frozen_copy.replace(
         "\r\n", "\n"
     ):
         return "foreign", path + ": frozen task differs from the frozen copy the Document links"
-    memberships = header_fields(read(target), "Project relation")
-    if len(memberships) != 1:
-        return "unresolved", path + ": missing or ambiguous frozen task membership"
-    membership = re.fullmatch(r"plan item: (.+) — ([a-z0-9]+(?:-[a-z0-9]+)*)", memberships[0])
-    if not membership:
-        return "unresolved", path + ": frozen task membership cannot be read"
+    membership, problem = membership_of(frozen_text)
+    if problem:
+        return "unresolved", path + ": " + problem
     member_plan = source_path(membership[1], parents[0]) if parents else membership[1]
     if names_plan(membership[1], parents, plan_path) and membership[2] == task.name:
         return None
@@ -388,9 +451,43 @@ def frozen_artifact_problem(path, paths, read, text, parents, plan_path, task, f
     )
 
 
+def names_problem(path, frozen_text, relation_text, plan_path, task):
+    """Judge a record with no absolute Task source and no linked copy, by the plan's file name and
+    the task's name alone (WAY-153). None where both lines name them, else (kind, message)."""
+    if not is_plan_item(relation_text):
+        return "unresolved", path + ": " + NOT_A_PLAN_ITEM
+    membership, problem = membership_of(frozen_text)
+    if problem:
+        return "unresolved", path + ": " + problem
+    member_plan = plan_file(membership[1])
+    if member_plan is None:
+        return "unresolved", path + ": the plan cannot be established from the frozen task"
+    supplied = os.path.normcase(os.path.basename(plan_path))
+    named = relation_names(relation_text)
+    if named:
+        related = plan_file(named[0])
+        if named[1] != task.name or related not in (None, supplied):
+            return "foreign", path + ": Task relation names plan " + named[0] + " " + named[1]
+        # A description contradicts no plan, so it leaves a doubt and never a conflict.
+        if related is None and membership[2] == task.name:
+            return "unresolved", path + ": the plan cannot be established from the Task relation"
+    if member_plan != supplied or membership[2] != task.name:
+        return (
+            "foreign",
+            path
+            + ": frozen task names plan "
+            + membership[1]
+            + " task "
+            + membership[2]
+            + ", not the supplied plan/task",
+        )
+    return None
+
+
 def record_provenance(path, paths, read, plan_path, task, frozen_copy, document):
-    """Judge one record of a cycle: ("skip", None) where it holds no provenance field, ("owned",
-    None) where it belongs to the task, else ("unresolved" or "foreign", the reason)."""
+    """Judge one record of a cycle: ("skip", None) where it holds no provenance field, ("other",
+    None) where it is that of another plan, ("owned", None) where it belongs to the task, else
+    ("unresolved" or "foreign", the reason)."""
     text = read(path)
     sources = header_fields(text, "Task source")
     relations = header_fields(text, "Task relation")
@@ -398,31 +495,40 @@ def record_provenance(path, paths, read, plan_path, task, frozen_copy, document)
         return "skip", None
     if len(sources) != 1 or len(relations) != 1:
         return "unresolved", path + ": missing or ambiguous task provenance fields"
+    target, missing = frozen_artifact(path, paths, text, task)
+    frozen_text = read(target) if target else None
+    if target and of_another_plan(frozen_text, relations[0], sources[0], plan_path, task, document):
+        return "other", None
     if frozen_copy is False:
         return (
             "unresolved",
             path + ": frozen copy the Document links is absent from the product repository",
         )
+    if frozen_copy is None and not absolute_sources(sources[0]):
+        if missing:
+            return "unresolved", missing
+        return names_problem(path, frozen_text, relations[0], plan_path, task) or ("owned", None)
     parents, problem = anchored_parents(path, sources[0], document, task, frozen_copy)
     if problem:
         return problem
     problem = relation_problem(path, relations[0], parents, plan_path, task, frozen_copy)
     if problem:
         return problem
-    problem = frozen_artifact_problem(
-        path, paths, read, text, parents, plan_path, task, frozen_copy
-    )
+    if missing:
+        return "unresolved", missing
+    problem = membership_problem(path, frozen_text, parents, plan_path, task, frozen_copy)
     return problem or ("owned", None)
 
 
 def provenance(paths, read, plan_path, task, frozen_copy=None):
-    """Associate each record with its own retained task, anchored at its original source.
+    """Associate the record of a cycle snapshot with its own task: by its original source, by the
+    frozen copy the Document links, or by the names of the plan and the task (WAY-153).
 
-    A Document linking the task's frozen copy anchors records by that copy's text instead
-    (frozen_copy); False marks a linked copy the product repository cannot supply.
+    A Document linking the task's frozen copy anchors records by that copy's text instead of the
+    source (frozen_copy); False marks a linked copy the product repository cannot supply.
     """
     document = source_path(task.document, Path(plan_path).parent)
-    owned, unresolved, foreign = [], [], []
+    owned, unresolved, foreign, other = [], [], [], []
     for path in paths:
         kind, reason = record_provenance(path, paths, read, plan_path, task, frozen_copy, document)
         if kind == "owned":
@@ -431,13 +537,20 @@ def provenance(paths, read, plan_path, task, frozen_copy=None):
             unresolved.append(reason)
         elif kind == "foreign":
             foreign.append(reason)
+        elif kind == "other":
+            other.append(path)
     if foreign:
         return "foreign", owned, foreign
     if unresolved:
         return "unchecked", [], unresolved
-    if not owned:
-        return "unchecked", [], ["missing recorded task provenance in cycle snapshot"]
-    return "owned", owned, []
+    if len(owned) > 1:
+        return "unchecked", [], ["more than one record of the task: " + ", ".join(sorted(owned))]
+    if owned:
+        return "owned", owned, []
+    if other:
+        # A snapshot of another plan's task alone is no trace of this one, so it says nothing.
+        return "none", [], []
+    return "unchecked", [], ["missing recorded task provenance in cycle snapshot"]
 
 
 @dataclass
