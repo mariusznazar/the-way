@@ -7751,10 +7751,10 @@ marks each as unchecked with that reason. A screenshot left unchecked for the sa
 the description with the walk as one item, not two.
 
 A merge of the target branch asks for no walk, in a cycle or in a correction, also where resolving a
-conflict changed what a user sees, its look included: the description of the request then says, with
-no question, that no one has seen it in the running product, and names where to look, such as the
-screen and the place on it. It does not say this of a part that a case of the walk of a correction
-made after the merge checked.
+conflict changed what a user sees, its look included: the description of the request then says, under
+*You accept by merging* and with no question, that no one has seen it in the running product, and
+names where to look, such as the screen and the place on it. It does not say this of a part that a
+case of the walk of a correction made after the merge checked.
 
 - **Scope:** task-cycle
 - **Based on:** none
