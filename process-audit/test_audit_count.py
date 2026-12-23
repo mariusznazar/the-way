@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import weakref
 from decimal import Decimal
 from pathlib import Path
 
@@ -2506,6 +2507,43 @@ class Cost(AuditCountCase):
                 )
                 self.assertNotIn("incomplete", row[3])
                 self.assertEqual([], self.unknown_why("Complete cost"))
+
+    def test_no_cost_is_marked_where_a_cell_holds_as_many_files_as_the_report_keeps(self):
+        # decision: WAY-337 "The cost is incomplete where the copy of the record holds a file `reports/correction-<n>-remarks.md`"
+        # The stage report keeps at most 20 files of a message (the description at the head of
+        # `task-cycle/cycle_stages.py`), so the file of remarks may be the 21st of such a turn.
+        for count, cost in ((20, "0.011250"), (19, "0.011250 (incomplete)")):
+            with self.subTest(count):
+                self.fresh()
+                files = ", ".join([WHOLE] + [f"reports/note-{n}.md" for n in range(1, count)])
+                row, _ = self.share_of(
+                    one_fix_round(review_files=files),
+                    reports={
+                        "correction-1-remarks.md": "a\n",
+                        "fix_handoff.md": "a\n",
+                        "review_handoff.md": "a\n",
+                    },
+                )
+                self.assertEqual(cost, row[3])
+
+    def test_the_reader_of_handoffs_keeps_no_set_of_names_it_gave(self):
+        # A crafted copy may hold thousands of handoffs of 4 MiB of names each (WAY-48): what the
+        # reader kept of them would grow with their number.
+        sys.path.insert(0, str(HERE))
+        from audit_shared import Git
+        from record_reading import handoff_reader, tree_entries
+
+        product = self.repository()
+        added, _ = product.cycle(
+            "a-task", {"cycle.md": record(), "reports/fix_handoff.md": f"Fix {WHOLE}\n"}
+        )
+        git = Git(product.root)
+        names = handoff_reader(git, tree_entries(git, added), b"docs/task-cycles/a-task/")
+        given = names("reports/fix_handoff.md")
+        self.assertEqual({WHOLE}, given)
+        kept = weakref.ref(given)
+        del given
+        self.assertIsNone(kept())
 
     # invariant: audit-count-refuses-record-links
     def test_a_handoff_that_cannot_be_read_leaves_the_cost_unmarked(self):

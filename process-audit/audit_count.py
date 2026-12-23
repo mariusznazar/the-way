@@ -130,8 +130,8 @@ ones noted, and its values are read from the last copy, the most complete. For e
   *Unknown values* gives the reason with the file, and both shares are `unknown` with the same
   reason, before any tie of turns to rounds is judged. Nothing is marked where the files the
   turns were given are not all known: the older form, no column *Files named*, a cell that
-  reads `unknown` or cannot be read, or a handoff file that a turn names and the copy does not
-  give. A cycle whose cost is withdrawn, because it changed the script that measures it, has no
+  reads `unknown` or cannot be read, a cell of 20 files, the most the stage report keeps of a
+  message, or a handoff file that a turn names and the copy does not give. A cycle whose cost is withdrawn, because it changed the script that measures it, has no
   mark.
 
 The process versions (WAY-339): each cycle is grouped by the version of the-way its

@@ -18,7 +18,6 @@ import sys
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from decimal import Decimal
-from functools import cache
 from pathlib import Path
 
 from audit_shared import MAX_BYTES, Git, GitError, is_separator, table_cells
@@ -51,6 +50,7 @@ from record_items import (  # noqa: E402  the reading of the items of a record
     refresh_only_remarks,
     review_rounds,
 )
+from stage_transcripts import MAX_FILES_NAMED  # noqa: E402  the files a cell keeps at most
 
 RECORDS = "docs/task-cycles/"
 # A commit as a record writes it: 7 to 40 hexadecimal characters, a digit among them, so that an
@@ -725,11 +725,12 @@ def unseen_corrections(
 ) -> list[str]:
     """The files of `remarks` that no subagent turn was given, by its message or by its
     handoff file (WAY-337). None of them where the files the turns were given are not all
-    known: nobody then established that a correction is missing."""
+    known: nobody then established that a correction is missing. A turn with as many files
+    as the stage report keeps may have been given more."""
     if not remarks:
         return []
     turns, _ = subagent_turns(rows, costs)
-    if turns is None or any(files is None for files, _ in turns):
+    if turns is None or any(files is None or len(files) >= MAX_FILES_NAMED for files, _ in turns):
         return []
     given = frozenset().union(*(files for files, _ in turns))
     unseen = set(remarks) - given
@@ -994,9 +995,9 @@ def handoff_reader(
     git: Git, entries: dict, prefix: bytes
 ) -> Callable[[str], frozenset[str] | None]:
     """What gives the files of `reports/` that the handoff `path` of the copy names, or None
-    where it cannot be read, a failure of git included; each handoff is read once."""
+    where it cannot be read, a failure of git included. Nothing it gave is kept, since a
+    crafted copy may hold any number of large handoffs (WAY-48)."""
 
-    @cache
     def names(path: str) -> frozenset[str] | None:
         try:
             text, _ = read_file(git, entries, prefix + path.encode("ascii"))
