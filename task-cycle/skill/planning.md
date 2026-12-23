@@ -36,7 +36,8 @@ task, spec and plan its *Read* names, and the reviewer of a slice the same selec
 the plan's review (step 8).
 Where the slice's *Change* alters what a user sees in the running product and its executor walks
 through that change, or through the part of it that its *Goal* leaves to no later slice (WAY-406),
-its handoff says that this walk runs the product as `task-cycle/change/walkthrough.md` gives. A
+its handoff says that this walk runs the product as `task-cycle/change/walkthrough.md` gives; in
+the-way itself no slice has a walk (WAY-437). A
 limit the handoff sets on running checks, such as the full gate held back for memory or for a start
 signal, names the checks it holds back and does not hold back the walk, since an executor may read
 a limit that stays silent on the walk as holding back its browser too.

@@ -46,7 +46,13 @@ correction with `make-change` (`task-cycle/change/SKILL.md`), resuming the autho
 agent of the correction, and the one of its review, name the file of the remarks,
 `reports/correction-<n>-remarks.md`, by its path in `reports/`, as the message of a fix names its
 findings file, so that the audit ties their turns to the round (WAY-337); the review ends as "The
-end of a code review" gives. A new open design choice, a reserved choice or an oversized attempt follows the
+end of a code review" gives. The agent of the correction walks through the part of the running product that its correction
+changed, as `task-cycle/change/walkthrough.md` gives, and the review of the correction checks that
+walk in its report (WAY-406); the description then states the walk as it states the author's, for
+the state after the correction. A merge of the target branch asks for no walk; what the description
+says of a part that resolving a conflict changed stands in item 4 of
+`task-cycle/skill/request_template.md`.
+A new open design choice, a reserved choice or an oversized attempt follows the
 recovery "Design and execution choice" gives, with its reset base recorded and its reason written
 under *Discarded attempt* as `task-cycle/record_template.md` gives it (WAY-405). Repeat only what the
 remarks touch — the return step included — run the gate on the corrected tree on your own system

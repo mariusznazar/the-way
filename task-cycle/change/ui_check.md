@@ -8,7 +8,8 @@ What the own-work check adds when a change alters what a screen shows.
   that reason. Where the settled route fails, report the failed or unperformed check
   itself, not the missing-route reason. Reading code shows no rendered appearance. States beyond
   the default are easy to omit, and looking at both the states and the screenshot catches
-  different faults before review.
+  different faults before review. In a correction for the human's remarks that alters the look
+  alone, this check stands in place of a walk with cases (WAY-406).
 - A screenshot you show the human lies in the place the product's foundation settles for screenshots,
   outside the product's repository, never in a file of the repository or of the cycle's record, and
   your report names where it lies, so that the request can embed it as an image (WAY-316). A

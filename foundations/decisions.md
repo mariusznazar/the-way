@@ -163,35 +163,40 @@ scripts, and the decisions of the-way that bind its work, all come from that com
 version of the process enters a product only in one commit of the product that moves the pin,
 made when a task of the product needs a change of the process, as the first commit of that task's
 branch, under which the task's whole cycle works, or in a step of its own that takes several
-changes of the-way at once.
+changes of the-way at once, or one change where the human wants it.
 
 - **Scope:** decisions, invariants, glossary, part-map, environment-facts, relation-model,
   installation, instruction-files, task-cycle
 - **Based on:** none
 - **Relations:** none
-- **Verification:** an agent compares the change with the decision; the invariants of this decision
-  belong to each product's foundation, since no commit of the-way decides them:
+- **Verification:** No invariant and no test of the-way checks any part of this decision: its
+  invariants belong to each product's foundation, since no commit of the-way decides them. An agent
+  compares a change with it:
   - complies: a product's foundation holds the invariants "this repository pins a commit of
     the-way" and "CI runs only that commit's scripts"; a task that needs a newer skill moves the
     pin in its branch's first commit, before its route is judged, the entry points, the agent type
     definitions and the guidance the installer rewrote included, and carries what the newer version
     changes for the product;
   - violates: a product's CI fetches the latest the-way on every run; a skill in a product session
-    comes from a copy of the-way other than the pinned commit; a product moves its pin after every
-    change of the-way, though none of its tasks needs one; a task cycle moves the pin after its
-    route is chosen, or between its slices.
+    comes from a copy of the-way other than the pinned commit; a product moves its pin for one
+    change of the-way that none of its tasks needs, with no word of the human that asks for it; a
+    task cycle moves the pin after its route is chosen, or between its slices.
 - **Origin:** none
 
 *Rationale:* a pinned commit turns a change of the process into a change in each product, taken
 in there before it binds, so one change cannot stop every product's checks at once. The price:
 products lag behind the process, and moving a pin is work, like updating a dependency. Moving the
 pin first keeps a task's cycle under one version, so its request is read against the rules it was
-made under.
+made under. A step of its own for one change, which the human may ask for, keeps the product from
+falling behind, and its price is a separate request and a separate run of the product's tests for
+almost every change of the-way.
 *Rejected:* every product on the newest the-way — results change with no change in the product;
-templates and scripts copied into each product — the copies drift; a move after every change of
-the-way — it interrupts the product's own work for changes none of its tasks needs; a rule naming
-which version binds a cycle after a move made partway through it — a move made first leaves no
-cycle under two versions.
+templates and scripts copied into each product — the copies drift; a duty to move after every change
+of the-way - it interrupts the product's own work for changes none of its tasks needs; no step of
+its own for one change, with the practice changed instead, so that a product moves for a task that
+needs a newer version or for several changes at once - the product falls behind; a rule naming which
+version binds a cycle after a move made partway through it — a move made first leaves no cycle under
+two versions.
 
 ### WAY-100 — When does a method or practice borrowed from elsewhere bind a product?
 
@@ -6019,9 +6024,10 @@ comes to light after the work that needed it.
 
 Project refinement resumes from the plan, task documents and one ignored conversation file per task
 at `.runs/project-refinement/<task-name>.md`, through which fresh parallel refiners, the answering
-agent and the project orchestrator take serialized turns on each file; the project orchestrator
-hands agents only its path and routing, never relays its contents, and each refiner ends its turn as
-`questions`, `waits for task <n>`, `ready for approval`, `plan change` or `obstacle`.
+agent where the round runs one, and the project orchestrator take serialized turns on each file; the
+project orchestrator hands agents only its path and routing, never relays its contents, and each
+refiner ends its turn as `questions`, `waits for task <n>`, `ready for approval`, `plan change` or
+`obstacle`.
 
 Only a refiner changes the task document's body and transfers settled answers with their sources and
 the ways the human did not choose (WAY-134) into Questions to settle, and it writes besides what the
@@ -6048,7 +6054,8 @@ again when the named prerequisite is done.
 - **Based on:** none
 - **Relations:** derives from WAY-124 · derives from WAY-142 · derives from
   WAY-144 · derives from WAY-147 · derives from WAY-107
-- **Verification:** an agent compares the turns, task documents, plan and backlog with the decision:
+- **Verification:** No invariant and no test checks any part of this decision. An agent compares the
+  turns, task documents, plan and backlog with it:
   - complies: parallel refiners write separate documents, and each, in its first turn that creates
     its document, also writes its task's line, with the dependencies of the plan's row, while the
     others do the same; a refiner whose first turn ended on a question about the task place's rules
@@ -6101,24 +6108,37 @@ separate task — one more full cycle, and until then they are added by hand.
 
 ### WAY-155 — What may the answering agent settle during a refinement round?
 
-The answering agent answers a refinement question only with a quotation and source from the
-definition, plan, foundation or other task documents, or with a factual code observation naming
-file and line; a question about how the product is to be is answered only from a document, never
-from code or the agent's inference. It reads the round's conversations, makes an unanswered
-choice a question of decision to the human, as WAY-113 gives it, and brings the same
-question to the human once while preserving its affected tasks; in the area of the choices a
-refinement round leaves unanswered, this decision prevails over WAY-114, under which a question
-goes to the human only where the agent has no recommendation. The project orchestrator
-presents one round package of these questions, candidate settlements, placement of Human actions
-and complete wording, together with every quotation answer as question, quotation and source; a
-quotation answer the human strikes becomes a question to the human, whose answers return to the
-conversations before fresh refiner turns.
+The answering agent runs in a refinement round from the moment the round has more than one task to
+the round's end, also where questions remain in one task only, and where the human adds a second
+task it runs from the next turn. It answers a refinement question only with a quotation and source
+from the definition, plan, foundation or other task documents, or with a factual code observation
+naming file and line. It reads the round's conversations, makes an unanswered choice a question of
+decision to the human, as WAY-113 gives it, and brings the same question to the human once while
+preserving its affected tasks.
+
+In a round of one task no answering agent runs: the refiner writes each question to the human in
+full, as WAY-113 gives it, and says with each where it looked for an answer, which the project
+orchestrator and the critic read and the human is not shown. The refiner checks in the source each
+statement about the product and each quotation that the question holds and records the
+contradictions between sources, and the critic verifies them. The project orchestrator checks that
+the questions are complete and that no source was passed over, searches for no answer itself and
+returns a question that fails this to the refiner.
+
+In a round of either kind a question about how the product is to be is answered only from a
+document, never from code or an agent's inference. In the area of the choices a refinement round
+leaves unanswered, this decision prevails over WAY-114, under which a question goes to the human
+only where the agent has no recommendation. The project orchestrator presents one round package of
+these questions, candidate settlements, placement of Human actions and complete wording, together
+with every quotation answer as question, quotation and source; a quotation answer the human strikes
+becomes a question to the human, whose answers return to the conversations before fresh refiner
+turns.
 
 - **Scope:** project-level
 - **Based on:** none
 - **Relations:** derives from WAY-113 · derives from WAY-134 · derives from
   WAY-140 · narrows WAY-114
-- **Verification:** an agent compares questions, answers, sources and the human package:
+- **Verification:** No invariant and no test checks any part of this decision. An agent compares
+  questions, answers, sources and the human package with it:
   - complies: a code observation settles current behavior, a documented choice settles intended
     behavior, and a rejected quotation returns once as a human question for all affected tasks;
   - violates: code or an inference supplies a requirement, a quotation answer is hidden from the
@@ -6128,10 +6148,25 @@ conversations before fresh refiner turns.
 *Rationale:* an answer grounded in a source saves the human from restating an existing settlement,
 while distinguishing observation from prescription prevents accidental behavior becoming a rule.
 Showing quotation answers costs attention but lets the human reject an answer that fails its
-question; one shared question avoids repeated decisions.
+question; one shared question avoids repeated decisions. In a round of one task there is no second
+task to share a question with, and the refiner has searched the same documents first: on the
+69 questions and items of seven preserved conversations, the product's own measurement, whose record
+is not open to a reader of this repository, the answering agent found a quotation for 4 of them,
+each for a part of its question only. The price: the human at times gets a question that a source
+already answers. Questions with a false statement that reach the human in several rounds of one task
+in a row are a reason to return to this; the answering agent does not come back by itself, only by a
+change of this decision.
 *Rejected:* free inference by the answering agent — a plausible conclusion appears settled;
 code as authority for intended behavior — an accident becomes a requirement; hiding quotation
-answers until final approval — the human cannot inspect the basis of the refined tasks.
+answers until final approval — the human cannot inspect the basis of the refined tasks; counting
+over the next rounds first - until the result every round pays for the agent; counting only the
+tasks that still have unanswered questions - the orchestrator counts before each turn, and the
+questions of one round go now one way, now the other; no agent until the end of a round to which the
+human added a second task - the same question can reach the human once from each task, which this
+decision forbids; in a round of one task the project orchestrator searching for the answers and
+writing the questions - the work stays, only in the longest-living and dearest session; the project
+orchestrator recording each question with a false statement and starting the agent by itself after
+three such rounds in a row - a standing record and one more step in every round.
 
 ### WAY-355 — Which task fixes a defect found after a merge?
 
@@ -7692,6 +7727,16 @@ product shows — and the author or the executor judges whether its change is on
 report. The walk follows the method that the author's skill names, which takes its steps and the
 rules of the walk from the practices this decision's rationale names.
 
+A correction for the human's remarks that changes behaviour a user sees in the running product
+passes through that product in the part it changed: its agent walks through, after the code and
+before the review of the correction, the behaviour there that the tests do not cover, by the
+author's method, with the author's report and correcting what falls wrong as the author does, with
+cases drawn from the remarks and from the requirements of the task that the changed code touches. A
+correction of the look alone has no walk with cases and is checked by the states of the changed
+elements and a screenshot, as the author's skill gives it; one that changes no behaviour says so in
+one sentence of its report, and one that only merges the target branch has no walk. The fix of a
+review's findings does not repeat the walk, also after the review of a correction.
+
 A slice of a plan leaves the walk of requirements of the task to a later slice only where the
 running product does not show its change before that later slice is made; its *Goal* then names the
 slice that takes the walk over and the requirements it leaves to it, and the executor of that slice
@@ -7699,21 +7744,23 @@ draws the cases from them and walks through them with the cases of its own slice
 change the running product already shows walks through it itself. The review of the whole change
 checks that each slice that took a walk over walked through the requirements left to it.
 
-Where the audit of the process shows an error that the author or the executor let through at the
-walk, the walk moves to a stage of its own with a new agent; the fix of a review's findings does not
-repeat the walk.
-
 Where the foundation of the product settles no way to the running product, the walk is not
 performed, with that reason in the report and in the description of the request, and the cycle does
 not stop; the author or the executor still draws up the cases from the requirements of the task and
 marks each as unchecked with that reason. A screenshot left unchecked for the same reason stands in
 the description with the walk as one item, not two.
 
+A merge of the target branch asks for no walk, in a cycle or in a correction, also where resolving a
+conflict changed what a user sees, its look included: the description of the request then says, under
+*You accept by merging* and with no question, that no one has seen it in the running product, and
+names where to look, such as the screen and the place on it. It does not say this of a part that a
+case of the walk of a correction made after the merge checked.
+
 - **Scope:** task-cycle
 - **Based on:** none
 - **Relations:** derives from WAY-164 · derives from WAY-100 · derives from WAY-136
-- **Verification:** an agent compares the author's or executor's report, the plan, the review and
-  the request with the decision:
+- **Verification:** No invariant and no test checks any part of this decision. An agent compares the
+  author's or executor's report, the plan, the review and the request with it:
   - complies: the author of a change that alters what an API answers walks through the running
     product by the way its foundation settles, with cases drawn from the requirements of the task
     and a last case for what it notices on the way, and reports the verdict of each case; where the
@@ -7758,18 +7805,21 @@ sees only that the plan names the requirements, and one that the taking executor
 nowhere as unchecked. Where no way to the running product is settled, an agent can still draw up the
 cases, so the description carries a list and the steps for a check by hand, and stopping the cycle
 would punish the product for a gap the human sees in the request. The fix does not repeat the walk
-because it answers findings of the review that has read the walk. The return of the walk to a stage
-of its own waits for an error the audit shows, since such a stage costs one more agent at every
-change a user sees.
-The method takes from a practice of testing one task that a team of the human who owns this process
-uses, its skill `test-run`, which is in a team repository not open to a reader of this repository
-(WAY-27): the preparation (the task, the change, the way to the product and whether the product
-runs), what the change alters for the user and what shared code it touches, a scope of the
-requirements of the task set against what the tests cover, a plan of cases with a column of what
-checks each and a last row for what is noticed on the way, a widening of the plan only on a hard
-signal from the run, a verdict for each case that names the layer where it decides, a step of what
-was not checked, and the check that two measurements are comparable before a difference is called a
-regression. From the
+because it answers findings of the review that has read the walk. The walk is a part of the author's
+work and no stage of its own, since such a stage costs one more agent at every change a user sees,
+and a condition that moves the walk there after an error slips through it holds only where someone
+counts such errors. A correction for the human's remarks changes behaviour that no walk has seen,
+and its review only reads, so the agent that has the remarks and the code fresh walks the part it
+changed. A merge asks for no walk: looking at what resolving a conflict changed would take one more
+rule and at times one more agent, while a human who is told where to look can check it. The method
+takes from a practice of testing one task that a team of the human who owns this process uses, its
+skill `test-run`, which is in a team repository not open to a reader of this repository (WAY-27):
+the preparation (the task, the change, the way to the product and whether the product runs), what
+the change alters for the user and what shared code it touches, a scope of the requirements of the
+task set against what the tests cover, a plan of cases with a column of what checks each and a last
+row for what is noticed on the way, a widening of the plan only on a hard signal from the run, a
+verdict for each case that names the layer where it decides, a step of what was not checked, and the
+check that two measurements are comparable before a difference is called a regression. From the
 lessons of two courses, also not open to a reader of this repository, it takes a block of effects
 outside the product that cost or cannot be undone unless the product settles a stand-in, a sentence
 in the report of where behaviour that depends on a platform was checked, a measurement in code in
@@ -7805,7 +7855,13 @@ server and its search of logs; the record of a run kept in a file in a user's di
 reports of the cycle replace; the column that names who executes a case and the interactive mode;
 the pause for the approval of the plan; the closers — a bug report, an update of end-to-end tests,
 the documents of the repository; the question to the human whether a symptom is known; the cleanup,
-which WAY-373 gives.
+which WAY-373 gives. For the later parts of this decision: a question in the audit of the process
+about errors the walk let through - the audit grows all the same; the agent of a correction also
+looking at what resolving a conflict changed - a new rule and at times one more agent, and in a
+cycle with no correction no one would look at it still; an item with a question about a screen that
+resolving a conflict changed - one more question the human likely answers by letting it through, and
+a round of correction where the answer is to look. What else was weighed for the walk of a
+correction is unknown.
 
 ### WAY-407 — Who approves the cases of the walk through the running product before it is made?
 
@@ -8100,6 +8156,43 @@ shape, since a short function every file of a kind is to hold looks like one; wh
 purpose held as a rule of its guidelines — a rule needs a test a script can run, too heavy to add in
 the middle of a change; held in a new column of the table of the kind's files — the form of the
 table changes in the template and in every product, and a list of code sits badly in a cell.
+
+### WAY-437 — What checks a change to the-way in place of the walk through the running product?
+
+A change to the-way has no walk through a running product, one through its scripts and what they
+print included, since its tests are enough: neither the author nor the agent of a correction draws
+up cases or marks a case or a check by hand as unchecked, the report says in one sentence that
+the-way has no walk, and the request says nothing of it.
+
+The author of a change to a script that reads the records of cycles, the records of sessions or the
+register of problems, or the agent of a correction that changes such a script, runs it once on a
+real record and gives the result in the report, with no table of cases and no question in the
+request, and the fix of a review's findings does not repeat the run. Where there is no real record,
+the report says that the script was not run and why, and the request says it in one sentence in its
+*Checks*, with no question.
+
+These rules bind the-way alone and no product. In the area of the walk this decision prevails over
+WAY-406 and WAY-407.
+
+- **Scope:** task-cycle
+- **Based on:** none
+- **Relations:** narrows WAY-406 · narrows WAY-407
+- **Verification:** No invariant and no test checks any part of this decision. An agent compares a
+  change with it:
+  - complies: the author of a change to what a script prints when it counts the records of cycles
+    runs it once on a real record, reports the result and one sentence that the-way has no walk, and
+    the request names no walk;
+  - violates: the author of a change to a script of the-way draws up a table of cases, marks a trial
+    of a command by hand as unchecked or puts a question about it before the human.
+- **Origin:** none
+
+*Rationale:* what the-way offers is texts that agents follow and scripts they run, and a test runs a
+script on prepared input and reads what it prints, so a walk through the same command mostly repeats
+the test. A script that reads records meets what agents and earlier versions of the process wrote,
+which prepared inputs may not hold, so one run on a real record can show what the tests do not. The
+price: a printout that misleads its reader while its tests pass can reach the main branch.
+*Rejected:* treating the scripts of the-way as a running product and walking through them by a
+command in a terminal - the tests often check the same printout already, so the gain is small.
 
 ## Review of a change
 

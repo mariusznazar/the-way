@@ -66,7 +66,7 @@ with the code; a detail that changes with every change of the code lives in the 
 A product uses one pinned commit of this repository, so a new version of the process reaches the
 product only when the product moves the pin: one command of the installer and one commit, made when
 a task of the product needs a change of the process, or in a step of its own that takes several
-changes at once; `installation/README.md` describes how.
+changes at once, or one change where you want it; `installation/README.md` describes how.
 
 ## The five files of a foundation
 

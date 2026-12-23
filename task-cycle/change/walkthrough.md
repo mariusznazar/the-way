@@ -2,16 +2,31 @@
 
 What the own-work check adds when a change alters behaviour that a user sees in the running
 product: a screen, an answer of an API, a command in a terminal, data the product shows. You make
-the walk after the code and before you return, as the one author of a change or as the executor of
-a slice, against the passages of the task your handoff gives; the fix of a review's findings does
-not repeat it (WAY-406). The walk finds what the tests of the change leave out. It does not
-replace the tests, the own-work check of `SKILL.md` or the screenshot of `ui_check.md`, which stand
-beside it.
+the walk after the code and before you return, as the one author of a change, as the executor of a
+slice against the passages of the task your handoff gives, or as the agent of a correction for the
+human's remarks; the fix of a review's findings does not repeat it, also after the review of a
+correction (WAY-406). The walk finds what the tests of the change leave out. It does not replace the
+tests, the own-work check of `SKILL.md` or the screenshot of `ui_check.md`, which stand beside it.
 
 As the executor of a slice whose *Goal* leaves the walk of some requirements of the task to a later
 slice, name those requirements in your report as left to that slice, and walk the rest. The
 requirements that an earlier slice left to your slice belong to your walk: you draw cases from them
 as from the requirements of your own slice (WAY-406).
+
+In the-way itself there is no walk, through its scripts and what they print included, since its
+tests are enough (WAY-437): draw up no cases, mark no case or check by hand as unchecked, and say in
+one sentence in your report that the-way has no walk. Where you make the whole change, a slice of it
+or a correction, and your work alters a script that reads the records of cycles, the records of
+sessions or the register of problems, run it once on a real record and give the result in your
+report. Where there is no real record, the report says that you did not run the script and why. The
+rest of this file is for a product.
+
+As the agent of a correction, walk through the part your correction changed. Draw the cases from the
+human's remarks and from those requirements of the task that the changed code touches. A correction
+of the look alone has no walk with cases: check it as `ui_check.md` gives. A correction that changes
+no behaviour says so in one sentence of its report. A correction that only merges the target branch
+has no walk, and no merge of the target branch asks for one, also where resolving a conflict changed
+what a user sees (WAY-406).
 
 Judge first whether the change alters such behaviour, and say so in your report either way. A change
 that only rebuilds code, with no change of what a user sees, has no walk: the report says that and
@@ -20,7 +35,8 @@ gives the one sentence why.
 ## 1. Prepare
 
 - The task: the whole of it as the one author, the passages your handoff gives as the executor of a
-  slice. The change: your diff.
+  slice, the human's remarks and the requirements your changed code touches as the agent of a
+  correction. The change: your diff.
 - The way to the running product, which the foundation of the product settles: its logs, its
   interface, its development data and the place of its screenshots. Read the decisions that settle
   them. A skill of the product may hold the steps of operation and cites the decision, so search the
