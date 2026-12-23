@@ -1,7 +1,7 @@
 """Tests of process-audit/series_summary.py: the cells of the image of a series of cycles, from a
 list of cycles built here by hand, with each input and each expected value written out (WAY-339,
-WAY-417). The same images in the result of the count, and the Q1 of the rows of the versions, are
-tested in process-audit/test_process_versions.py.
+WAY-417). The same images in the result of the count, and the rows of the versions, are tested in
+process-audit/test_process_versions.py.
 
 Run from the root of the-way: python -B gate/run_tests.py process-audit
 """
@@ -25,7 +25,6 @@ from series_summary import (  # noqa: E402
     mechanism_image,
     median_of,
     plan_sums,
-    q1_text,
 )
 
 CALLS = "Calls in all"
@@ -119,32 +118,6 @@ class CostImage(unittest.TestCase):
         )
 
 
-class Q1Numbers(unittest.TestCase):
-    def test_the_numbers_are_those_of_the_cycles_answering_each(self):
-        # Five cycles: two yes, two no and one unknown.
-        cycles = [
-            cycle(contradiction="yes"),
-            cycle(contradiction="no"),
-            cycle(contradiction=None),
-            cycle(contradiction="yes"),
-            cycle(contradiction="no"),
-        ]
-        self.assertEqual("yes 2 · no 2 · unknown 1", q1_text(cycles))
-
-    def test_one_cycle_that_answers_yes_does_not_make_the_group_yes(self):
-        # Break caught: a word taken from the cycles, `yes` where any one of them says yes.
-        cycles = [cycle(contradiction="yes"), cycle(contradiction="no"), cycle(contradiction="no")]
-        self.assertEqual("yes 1 · no 2 · unknown 0", q1_text(cycles))
-
-    def test_a_cycle_that_did_not_answer_is_counted_apart_and_not_as_no(self):
-        cycles = [cycle(contradiction="no"), cycle(contradiction=None)]
-        self.assertEqual("yes 0 · no 1 · unknown 1", q1_text(cycles))
-
-    def test_a_group_of_one_cycle(self):
-        self.assertEqual("yes 0 · no 0 · unknown 1", q1_text([cycle()]))
-        self.assertEqual("yes 1 · no 0 · unknown 0", q1_text([cycle(contradiction="yes")]))
-
-
 class Q2Sums(unittest.TestCase):
     def test_the_sums_of_all_the_plans_give_the_answer(self):
         # 4 + 2 planned, 3 + 0 too large: 3 times 3 is 9, above 6, so yes.
@@ -182,33 +155,24 @@ def tuple_of(sums):
 
 
 class CountImage(unittest.TestCase):
-    def test_the_image_gives_q1_as_numbers_and_the_sums_of_q2(self):
-        # Four cycles of two versions: yes, no, unknown and no; the plans 4 (3 too large), 2 (0),
-        # none (the one-author route) and 3 (0) read: 9 planned, 3 too large, 9 is not above 9.
+    def test_the_image_gives_the_plans_read_and_the_sums_of_q2(self):
+        # Four cycles: the plans 4 (3 too large), 2 (0), none (the one-author route) and 3 (0)
+        # read: 9 planned, 3 too large, 9 is not above 9, so no.
         cycles = [
-            cycle(contradiction="yes", planned=4, too_large=3),
-            cycle(contradiction="no", planned=2, too_large=0),
-            cycle(contradiction=None, plan_left_out=True),
-            cycle(contradiction="no", planned=3, too_large=0),
+            planned(4, 3),
+            planned(2, 0),
+            cycle(plan_left_out=True),
+            planned(3, 0),
         ]
-        self.assertEqual(
-            [["4", "yes 1 · no 2 · unknown 1", "3 of 3", "9", "3", "no"]], count_image(cycles)
-        )
+        self.assertEqual([["4", "3 of 3", "9", "3", "no"]], count_image(cycles))
 
     def test_a_plan_not_read_makes_q2_unknown_in_the_image(self):
-        cycles = [
-            cycle(contradiction="no", planned=4, too_large=4),
-            cycle(contradiction="no", planned=None, too_large=None),
-        ]
-        self.assertEqual(
-            [["2", "yes 0 · no 2 · unknown 0", "1 of 2", "4", "4", "unknown"]], count_image(cycles)
-        )
+        cycles = [planned(4, 4), cycle()]
+        self.assertEqual([["2", "1 of 2", "4", "4", "unknown"]], count_image(cycles))
 
     def test_a_series_of_one_cycle(self):
-        cycles = [cycle(contradiction="yes", planned=3, too_large=2)]
-        self.assertEqual(
-            [["1", "yes 1 · no 0 · unknown 0", "1 of 1", "3", "2", "yes"]], count_image(cycles)
-        )
+        cycles = [planned(3, 2)]
+        self.assertEqual([["1", "1 of 1", "3", "2", "yes"]], count_image(cycles))
 
 
 class MechanismImage(unittest.TestCase):
@@ -386,23 +350,17 @@ class CostComparison(unittest.TestCase):
 
 
 class CountComparison(unittest.TestCase):
-    def test_each_side_gives_q1_as_numbers_and_the_sums_of_q2_and_no_answer(self):
+    def test_each_side_gives_the_plans_read_and_the_sums_of_q2_and_no_answer(self):
         # Before: yes with 4 slices of which 3 too large, and no with 2 and 0: 6 planned, 3 too
         # large, 9 is above 6: Q2 yes. After: unknown on the one-author route (no plan), and no
         # with 3 slices and none too large: 1 plan of 1 read, 3 planned, 0 too large: Q2 no.
-        before = [
-            cycle(contradiction="yes", planned=4, too_large=3),
-            cycle(contradiction="no", planned=2, too_large=0),
-        ]
-        after = [
-            cycle(contradiction=None, plan_left_out=True),
-            cycle(contradiction="no", planned=3, too_large=0),
-        ]
+        before = [planned(4, 3), planned(2, 0)]
+        after = [cycle(plan_left_out=True), planned(3, 0)]
         result = count_comparison("slow", FIX, before, after)
         self.assertEqual(
             [
-                ["slow", FIX, "before", "2", "yes 1 · no 1 · unknown 0", "2 of 2", "6", "3", "yes"],
-                ["slow", FIX, "after", "2", "yes 0 · no 1 · unknown 1", "1 of 1", "3", "0", "no"],
+                ["slow", FIX, "before", "2", "2 of 2", "6", "3", "yes"],
+                ["slow", FIX, "after", "2", "1 of 1", "3", "0", "no"],
             ],
             result.rows,
         )

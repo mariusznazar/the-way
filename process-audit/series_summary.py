@@ -3,8 +3,8 @@
 The figures that depend on the cycles of a group alone, as `process-audit/version_analysis.py` and
 the image of a series both need them (WAY-339, WAY-417): the median (`median_of`, `median_text`,
 `money`), the values of a mechanism measure over a group (`measure_values`, each the number
-`measure_number` gives), Q1 as the numbers of the cycles that answer each way (`q1_text`) and Q2 as
-the sums of the slices of the plans (`plan_sums`). The image of a series is made of those figures
+`measure_number` gives) and Q2 as the sums of the slices of the plans (`plan_sums`). The image of a
+series is made of those figures
 over all the cycles of the series, as the cells of its table: `cost_image`, `count_image` and
 `mechanism_image`, each taking the list of cycles of one series of its kind. An image sets no two
 groups against each other, so it carries no answer Q3 and no fall. The image of a series of the
@@ -69,15 +69,6 @@ def measure_values(cycles: list[Cycle], label: str) -> list[Decimal]:
     return [
         measure_number(label, cycle.measures[label]) for cycle in cycles if label in cycle.measures
     ]
-
-
-def q1_text(cycles: list[Cycle]) -> str:
-    """Q1 of a group of cycles: the number of its cycles whose own answer is `yes`, the number
-    whose answer is `no` and the number whose answer is unknown, never one word taken from them
-    (WAY-417)."""
-    yes = sum(1 for cycle in cycles if cycle.contradiction == "yes")
-    no = sum(1 for cycle in cycles if cycle.contradiction == "no")
-    return f"yes {yes} · no {no} · unknown {len(cycles) - yes - no}"
 
 
 @dataclass
@@ -151,14 +142,13 @@ def cost_image(cycles: list[Cycle]) -> list[list[str]]:
 
 
 def count_image(cycles: list[Cycle]) -> list[list[str]]:
-    """The image of a series of the count of remarks: its cycles, Q1 as the numbers of the cycles
-    that answer each way, *Plans read*, the sums of the slices planned and returned too large over
-    the plans that are read, and the answer Q2 those sums give. One row."""
+    """The image of a series of the count of remarks: its cycles, *Plans read*, the sums of the
+    slices planned and returned too large over the plans that are read, and the answer Q2 those
+    sums give. One row."""
     sums = plan_sums(cycles)
     return [
         [
             str(len(cycles)),
-            q1_text(cycles),
             sums.plans_read,
             str(sums.planned),
             str(sums.too_large),
@@ -249,8 +239,8 @@ def cost_comparison(name: str, fix: str, before: list[Cycle], after: list[Cycle]
 
 def count_comparison(name: str, fix: str, before: list[Cycle], after: list[Cycle]) -> Comparison:
     """The comparison of the count of remarks for a fix: the pair of rows of the issue, where
-    cycles stand on both sides, each side as the image of a series of the count gives it, Q1 as the
-    numbers of its cycles and the sums of Q2. It has no answer of its own, only the two sides."""
+    cycles stand on both sides, each side as the image of a series of the count gives it, with the
+    sums of Q2. It has no answer of its own, only the two sides."""
     if not before or not after:
         return Comparison()
     return Comparison(

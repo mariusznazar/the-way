@@ -55,7 +55,6 @@ COST_HEADER = [
 COST_IMAGE_HEADER = ["Repository", "Cycles", "Cycles with a known cost", "Median cost (USD)"]
 COUNT_IMAGE_HEADER = [
     "Cycles",
-    "Q1: contradiction only after code",
     "Plans read",
     "Slices planned",
     "Slices returned too large",
@@ -66,7 +65,6 @@ COUNT_HEADER = [
     "Version (commit)",
     "Committed",
     "Cycles",
-    "Q1: contradiction only after code",
     "Plans read",
     "Q2: more than a third of slices too large",
 ]
@@ -157,7 +155,7 @@ def versions_lines(versions: Versions) -> list[str]:
         "the two files of the script that measures the cost, and at no "
         "other change: not at a change of the instructions of the reviewer.",
         "",
-        "A series of the count of remarks holds the answers Q1 and Q2. It begins wherever a "
+        "A series of the count of remarks holds the answer Q2. It begins wherever a "
         "series of the cost begins, and also at a date of *Added* or *Withdrawn* of the "
         "register's list of classes, and at any change of the files that give the form of a "
         "stage report or the instructions of the reviewer: those under `task-cycle/change`, "
@@ -174,12 +172,10 @@ def versions_lines(versions: Versions) -> list[str]:
         "for each version (in a series of the cost, a row for each repository on each version). "
         "The image of a series of the cost gives, for each repository that has "
         "cycles in the series, its cycles, those with a known cost and their median cost; the "
-        "image of a series of the count of remarks gives Q1 and Q2. "
-        "Q1 of a group of cycles, a version or a whole series, is the number of its cycles that "
-        "answer `yes`, the number that answer `no` and the number that answer `unknown` "
-        "(`yes n · no n · unknown n`); each cycle answers for itself. Q2 of a group is the "
-        "answer, `yes`, `no` or `unknown`, that the sum of the slices planned and the sum of the "
-        "slices returned too large over the cycles whose plans are read (*Plans read*) give: "
+        "image of a series of the count of remarks gives the plans read and Q2. "
+        "Q2 of a group is the answer, `yes`, `no` or `unknown`, that the sum of the slices planned "
+        "and the sum of the slices returned too large over the cycles whose plans are read "
+        "(*Plans read*) give: "
         "`unknown` where a plan of the group is not read, or no plan holds a slice. The image and "
         "each side of a comparison show the two sums beside the answer, and the row of a version "
         "shows *Plans read* and the answer. Q3 is `yes`, `no` or `unknown`, and stands only where "
@@ -188,7 +184,7 @@ def versions_lines(versions: Versions) -> list[str]:
         "row of the previous version, `unknown` where that version has no cycle of it), and "
         "beside the side after of a comparison; an image sets no two groups against "
         "each other, so it holds no Q3. *Unknown values* says why the answer of a version or the "
-        "verdict of a comparison is unknown, a cycle's Q1 included; the reason of an unknown "
+        "verdict of a comparison is unknown; the reason of an unknown "
         "answer of an image or of a side follows from the lines of its versions. The reason each "
         "series begins where it does stands under its heading.",
         "",

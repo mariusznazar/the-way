@@ -9,7 +9,6 @@ from decimal import Decimal
 from pathlib import Path
 
 from test_audit_count import (
-    GATE,
     GIT_ENV,
     MEASURES,
     MEASURE_LABELS,
@@ -21,8 +20,6 @@ from test_audit_count import (
     TEST_PRICES,
     AuditCountCase,
     Repository,
-    gate_file,
-    gate_row,
     issue_row,
     measures_file,
     older_row,
@@ -37,14 +34,6 @@ HERE = Path(__file__).resolve().parent
 
 
 NL = chr(10)
-
-# Q1 of a group is the number of its cycles that answer yes, the number that answer no and the
-# number that answer unknown, never one word (WAY-417, row 3 of the settlements of the task). These
-# are the cell of a version of one cycle that answers yes, no and unknown; a version of several
-# cycles shows each count written out.
-Q1_YES = "yes 1 · no 0 · unknown 0"
-Q1_NO = "yes 0 · no 1 · unknown 0"
-Q1_UNKNOWN = "yes 0 · no 0 · unknown 1"
 
 
 def process_record(
@@ -162,8 +151,7 @@ class ProcessVersions(VersionsCase):
         return self.section("Cost", number)
 
     def count_series(self, number) -> list[list[str]]:
-        """The rows of a series of the count of remarks: version, day, cycles, Q1, plans read and
-        Q2."""
+        """The rows of a series of the count of remarks: version, day, cycles, plans read and Q2."""
         return self.section("Count of remarks", number)
 
     def test_the_cost_is_compared_inside_a_series_of_the_cost_across_a_new_class(self):
@@ -202,19 +190,14 @@ class ProcessVersions(VersionsCase):
             self.cost_series(1),
         )
         self.assertNotIn("### Cost, series 2", self.latest())
-        # The expected Q1 changes with the requirement (WAY-417, row 3): the cell of a version is
-        # the numbers of its cycles that answer yes, no and unknown, where it was the word `no`
-        # for a version whose cycles all answer no. v1 has two such cycles, v2 and v3 one each.
         self.assertEqual(
             [
-                [v1, "2025-10-09", "2", "yes 0 · no 2 · unknown 0", "0 of 0", "unknown"],
-                [v2, "2025-10-10", "1", Q1_NO, "0 of 0", "unknown"],
+                [v1, "2025-10-09", "2", "0 of 0", "unknown"],
+                [v2, "2025-10-10", "1", "0 of 0", "unknown"],
             ],
             self.count_series(1),
         )
-        self.assertEqual(
-            [[v3, "2026-03-01", "1", Q1_NO, "0 of 0", "unknown"]], self.count_series(2)
-        )
+        self.assertEqual([[v3, "2026-03-01", "1", "0 of 0", "unknown"]], self.count_series(2))
         self.assertIn("### No version", self.latest())
         self.assertIn("## Process versions", self.latest())
         self.assertIn(
@@ -225,8 +208,8 @@ class ProcessVersions(VersionsCase):
 
     def test_no_row_of_a_series_of_one_kind_holds_a_figure_of_the_other(self):
         # decision: WAY-339 "The audit compares each measure only within a series"
-        # A table of the cost holds the median and Q3 and none of Q1 and Q2; a table of the count
-        # of remarks holds Q1 and Q2 and none of the cost.
+        # A table of the cost holds the median and Q3 and none of Q2; a table of the count of
+        # remarks holds Q2 and none of the cost.
         way = self.the_way()
         v1 = self.version_at(way, self.FIRST)
         product = self.repository()
@@ -241,7 +224,7 @@ class ProcessVersions(VersionsCase):
         for name in ("Median cost (USD)", "Q3: cost falls"):
             self.assertIn(name, cost)
             self.assertNotIn(name, count)
-        for name in ("Q1: contradiction only after code", "Q2: more than a third", "Plans read"):
+        for name in ("Q2: more than a third", "Plans read"):
             self.assertIn(name, count)
             self.assertNotIn(name, cost)
 
@@ -268,14 +251,8 @@ class ProcessVersions(VersionsCase):
             self.cost_series(1),
         )
         self.assertNotIn("### Cost, series 2", self.latest())
-        # The expected Q1 changes with the requirement (WAY-417, row 3): the numbers of the one
-        # cycle of each version, which answers no, where the cell was the word `no`.
-        self.assertEqual(
-            [[v1, "2025-10-09", "1", Q1_NO, "0 of 0", "unknown"]], self.count_series(1)
-        )
-        self.assertEqual(
-            [[v2, "2025-10-10", "1", Q1_NO, "0 of 0", "unknown"]], self.count_series(2)
-        )
+        self.assertEqual([[v1, "2025-10-09", "1", "0 of 0", "unknown"]], self.count_series(1))
+        self.assertEqual([[v2, "2025-10-10", "1", "0 of 0", "unknown"]], self.count_series(2))
 
     def test_a_change_under_the_review_starts_a_series_of_the_count_and_none_of_the_cost(self):
         # decision: WAY-339 "A new series of the cost of cycles, the numbers of WAY-337"
@@ -403,11 +380,7 @@ class ProcessVersions(VersionsCase):
                 self.assertEqual(
                     [["the-way", version, day, "1", known, cost, "unknown"]], self.cost_series(1)
                 )
-                # The expected Q1 changes with the requirement (WAY-417, row 3): the numbers of
-                # the one cycle, which answers no, where the cell was the word `no`.
-                self.assertEqual(
-                    [[version, day, "1", Q1_NO, "0 of 0", "unknown"]], self.count_series(1)
-                )
+                self.assertEqual([[version, day, "1", "0 of 0", "unknown"]], self.count_series(1))
                 self.assertNotIn("### Cost, series 2", self.latest())
 
     # Each path, with whether a change of the file starts a series of the cost and of the count of
@@ -638,14 +611,9 @@ class ProcessVersions(VersionsCase):
             ],
         )
         self.run_versions(way, product)
-        # Q1 is yes for reading-a, from its discarded attempt, and no for the other two: the cell
-        # gives the three numbers, where it gave the word `yes` for the one yes (WAY-417, row 3,
-        # the cause of this expected value). Q2 is unknown: reading-c's doubled item is not read,
-        # and its slices could change the share of the other two plans.
-        self.assertEqual(
-            [[v1, "2025-10-09", "3", "yes 1 · no 2 · unknown 0", "2 of 3", "unknown"]],
-            self.count_series(1),
-        )
+        # Q2 is unknown: reading-c's doubled item is not read, and its slices could change the
+        # share of the other two plans.
+        self.assertEqual([[v1, "2025-10-09", "3", "2 of 3", "unknown"]], self.count_series(1))
         # The table gains the repository as its first cell (the task's To do 6, WAY-339).
         self.assertEqual(
             [["product", v1, "2025-10-09", "3", "3", "2.000000", "unknown"]], self.cost_series(1)
@@ -682,7 +650,7 @@ class ProcessVersions(VersionsCase):
         )
         self.run_versions(way, product)
         # 4 + 1 too large of 11 + 3 planned: 15 > 14, so yes; the one-author cycle has no plan.
-        self.assertEqual(["2 of 2", "yes"], self.count_series(1)[0][4:6])
+        self.assertEqual(["2 of 2", "yes"], self.count_series(1)[0][3:5])
 
     def test_the_count_of_slices_is_the_figure_just_before_the_word(self):
         way = self.the_way()
@@ -710,7 +678,7 @@ class ProcessVersions(VersionsCase):
             ],
         )
         self.run_versions(way, product)
-        self.assertEqual("1 of 2", self.count_series(1)[0][4])
+        self.assertEqual("1 of 2", self.count_series(1)[0][3])
         self.assertEqual(
             ["the item `Plan` does not give one count of slices before the word `slices`"],
             [row[3] for row in self.rows("Unknown values") if row[2] == "Plan"],
@@ -728,228 +696,6 @@ class ProcessVersions(VersionsCase):
             )
         return versions
 
-    def q1_of_each_version(self, texts, rounds="none"):
-        """Q1 of the series of the count of remarks, version by version, where the cycle of each
-        version has the text `texts[n]` as its item *Discarded attempt* and `rounds` as its item
-        *Review rounds*; `rounds` may be a list of one text for each version."""
-        way = self.the_way()
-        versions = self.versions(way, len(texts))
-        product = self.repository()
-        self.add_cycles(
-            product,
-            [
-                (
-                    f"cycle-{number}",
-                    process_record(
-                        version,
-                        discarded=texts[number],
-                        rounds=rounds[number] if isinstance(rounds, list) else rounds,
-                    ),
-                    1_000,
-                )
-                for number, version in enumerate(versions)
-            ],
-        )
-        self.run_versions(way, product)
-        return [row[3] for row in self.count_series(1)]
-
-    def test_the_marker_of_a_discarded_attempt_gives_q1(self):
-        # decision: WAY-405 "The reason of a discarded attempt stands at the start of the record's item"
-        # The form of `task-cycle/record_template.md`: the marker first, in backticks, then the time,
-        # the report and the rest, which holds `none` in its other parts.
-        rest = "; 10:32, report reports/x.md; foundation entries none; reset to abc1234"
-        answers = self.q1_of_each_version(
-            [
-                "reason: `open design choice`" + rest,
-                "reason: `reserved choice`" + rest,
-                "reason: `size`" + rest,
-                "none",
-                NL + "  - reason: `open design choice`" + rest + NL + "  - reason: `size`; 14:05",
-                NL + "  - reason: `size`; 14:05" + NL + "  - reason: `reserved choice`" + rest,
-                NL + "  reason: `open design choice`" + rest + NL + "  - reason: `size`; 14:05",
-                NL + "  reason: `open design choice`" + rest + NL + "  - report reports/x.md",
-            ]
-        )
-        # Each version holds one cycle, so its cell shows that cycle's answer as three numbers,
-        # where it showed the word (WAY-417, row 3, the cause of these expected values).
-        self.assertEqual([Q1_YES, Q1_NO, Q1_NO, Q1_NO, Q1_YES, Q1_NO, Q1_UNKNOWN, Q1_YES], answers)
-
-    def test_the_four_denials_of_review_100_leave_q1_unknown(self):
-        # decision: WAY-405 "The audit of the process takes from this item, for its answer whether"
-        # The texts are the four examples of remark 6 of the review of the foundation of 2026-11-14:
-        # each names an open design choice in words and none carries the marker, so none is a yes.
-        texts = (
-            "open design choice not found",
-            "an open design choice did not apply",
-            "no sign whatsoever that this was an open design choice",
-            "No attempt was discarded for a reserved choice, an oversized change or an open "
-            "design choice",
-        )
-        way = self.the_way()
-        v1 = self.version_at(way, self.FIRST)
-        product = self.repository()
-        self.add_cycles(
-            product,
-            [
-                (f"denial-{number}", process_record(v1, discarded=text), 1_000)
-                for number, text in enumerate(texts)
-            ],
-        )
-        self.run_versions(way, product)
-        # The four cycles stand in one version, none answers: the cell counts them as unknown, and
-        # no cycle is a no (WAY-417, row 3, the cause of this expected value).
-        self.assertEqual("yes 0 · no 0 · unknown 4", self.count_series(1)[0][3])
-        [pair] = [row for row in self.pair_rows() if row[0] == "Discarded attempt"]
-        self.assertEqual("4", pair[1])
-        self.assertIn("opens with no marker of its reason", pair[2])
-
-    def test_a_marker_that_is_not_at_the_start_or_not_in_its_form_is_not_read(self):
-        # decision: WAY-405 "The audit of the process takes from this item, for its answer whether"
-        texts = [
-            "10:32; reason: `open design choice`",
-            "reason: open design choice",
-            "none — reason: `size`",
-            "reason: `size`; reason: `open design choice`",
-        ]
-        # One cycle in each version: the cell gives that cycle's answer as three numbers (WAY-417,
-        # row 3, the cause of this expected value).
-        self.assertEqual([Q1_UNKNOWN] * 4, self.q1_of_each_version(texts))
-
-    def test_a_second_reason_in_a_detail_or_at_the_margin_is_not_read_and_gives_the_first_one(self):
-        # decision: WAY-405 "Where the lines are sub-items at one indent alone and nothing stands beside the colon"
-        # decision: WAY-405 "The item reads down to the next line at the left margin"
-        # The shapes the rule names as not read: a marker in a deeper line of a sub-item, a second
-        # attempt in other words than the marker among the details of the first, and a line at the
-        # left margin. Each gives the answer of the first attempt, `size`, which is no contradiction.
-        odc = "reason: `open design choice`"
-        texts = [
-            NL + "  - reason: `size`; 14:05" + NL + "    " + odc,
-            NL + "  reason: `size`; 10:32" + NL + "  - reason: open design choice",
-            " reason: `size`; 10:32" + NL + "  - report reports/x.md",
-            NL + "  - reason: `size`; 14:05" + NL + odc,
-        ]
-        # One cycle in each version: the cell gives that cycle's answer as three numbers (WAY-417,
-        # row 3, the cause of this expected value).
-        self.assertEqual([Q1_NO] * 4, self.q1_of_each_version(texts))
-
-    def test_the_crafted_discarded_attempts_break_no_cell_and_no_pattern(self):
-        sys.path.insert(0, str(HERE))
-        sys.path.insert(0, str(HERE.parent / "task-cycle"))
-        import remarks_check
-        from record_items import read_contradiction
-
-        crafted = (
-            ("very long", "reason: `open design choice` " + "x " * 100_000),
-            ("very long before", "no " * 200_000 + "reason: `open design choice`"),
-            ("long without clause marks", "x" * 500_000 + " reason: `open design choice`"),
-            ("control characters", "\x1b[2J reason: `open design choice` \x00\x07 | no | x"),
-            ("many markers", "reason: `size` " * 50_000),
-            ("a bar", "reason: `open design choice` a | b | c"),
-        )
-        for label, text in crafted:
-            with self.subTest(label):
-                lines = remarks_check.split_lines(f"- Discarded attempt: {text}\n")
-                answer, why = read_contradiction(lines, remarks_check.fenced_flags(lines))
-                self.assertIn(answer, ("yes", None))
-                self.assertEqual(answer is None, why is not None)
-        # Run whole: no cell of the result holds a bar or a control character from the item.
-        way = self.the_way()
-        v1 = self.version_at(way, self.FIRST)
-        product = self.repository()
-        self.add_cycles(
-            product,
-            [
-                (f"crafted-{number}", process_record(v1, discarded=text.replace("\n", " ")), 1_000)
-                for number, (_, text) in enumerate(crafted)
-            ],
-        )
-        self.run_versions(way, product)
-        self.assertEqual(
-            [], [char for char in self.latest() if not char.isprintable() and char != "\n"]
-        )
-        # Of the six crafted items two open with the marker `open design choice` and answer yes (the
-        # very long one and the one with a bar); the other four give no answer that they state, so
-        # the cell counts them as unknown (WAY-417, row 3, the cause of this expected value).
-        self.assertEqual("yes 2 · no 0 · unknown 4", self.count_series(1)[0][3])
-
-    def test_a_round_marked_as_a_contradiction_gives_yes_and_an_unmarked_round_unknown(self):
-        # decision: WAY-404 "The cycle writes the mark into the sub-item of the round in the record's item"
-        # Four cycles, each in a version of its own; the item *Discarded attempt* reads `none`. The
-        # sub-item of the fourth is the form from before the mark, the third one has a mark that is
-        # none of the two: both give the one reason.
-        marked = "\n  - findings `reports/a_findings.md`, contradiction {}: the whole change"
-        rounds = [
-            marked.format("yes"),
-            marked.format("no") + "\n  - review `reports/r.md`, PASS: the return step",
-            marked.format("maybe"),
-            "\n  - findings `reports/a_findings.md`: the whole change, range a1b2c3d..e4f5a6b",
-        ]
-        # One cycle in each version: the cell gives that cycle's answer as three numbers (WAY-417,
-        # row 3, the cause of these expected values).
-        self.assertEqual(
-            [Q1_YES, Q1_NO, Q1_UNKNOWN, Q1_UNKNOWN], self.q1_of_each_version(["none"] * 4, rounds)
-        )
-        [pair] = [row for row in self.pair_rows() if row[0] == "Discarded attempt"]
-        self.assertEqual("2", pair[1])
-        self.assertEqual(
-            "the sub-item of a round does not say whether there was a contradiction", pair[2]
-        )
-
-    def test_crafted_sub_items_of_review_rounds_break_no_cell_and_give_no_answer_they_do_not_state(
-        self,
-    ):
-        # decision: WAY-404 "The cycle writes the mark into the sub-item of the round in the record's item"
-        # A sub-item that is in none of its forms, a path with a control
-        # character, a bar or a `..`, a mark
-        # that runs on, and forty thousand sub-items give Q1 unknown, or the answer the sub-items
-        # state (the mark that runs on is none); no text of a sub-item reaches a cell of the result, which names only fixed reasons.
-        many = "".join(
-            f"\n  - findings `reports/f{number}.md`, contradiction no: x"
-            for number in range(40_000)
-        )
-        rounds = [
-            "\n  - findings `reports/a\x1b[2J.md`, contradiction yes: x",
-            "\n  - findings `reports/a|b.md`, contradiction yes: x",
-            "\n  - review `reports/../a.md`, PASS: x",
-            "\n  - findings `reports/a.md`, contradiction yes | no: x" + "x" * 300_000,
-            many,
-        ]
-        answers = self.q1_of_each_version(["none"] * len(rounds), rounds)
-        # One cycle in each version: the cell gives that cycle's answer as three numbers (WAY-417,
-        # row 3, the cause of these expected values).
-        self.assertEqual([Q1_UNKNOWN] * 4 + [Q1_NO], answers)
-        self.assertEqual(
-            [], [char for char in self.latest() if not char.isprintable() and char != "\n"]
-        )
-
-    def test_a_record_without_the_item_discarded_attempt_or_review_rounds_gives_q1_unknown(self):
-        # decision: WAY-344 "Each reading of a file that the rule covers has one test"
-        # A record of an earlier form lacks the items, as the records the count reads from history
-        # do: Q1 is unknown, the reason names the item, and the exit code stays 0 (run_versions
-        # asserts it), as for the other items of the record.
-        way = self.the_way()
-        v1 = self.version_at(way, self.FIRST)
-        v2 = self.version_at(way, self.LATER, parent=v1)
-        product = self.repository()
-        no_discarded = process_record(v1).replace("- Discarded attempt: none\n", "")
-        no_rounds = process_record(v2).replace("- Review rounds: none\n", "")
-        self.add_cycles(
-            product, [("no-discarded", no_discarded, 1_000), ("no-rounds", no_rounds, 1_000)]
-        )
-        self.run_versions(way, product)
-        # One cycle in each of the two versions: the cell gives that cycle's answer as three
-        # numbers (WAY-417, row 3, the cause of this expected value).
-        self.assertEqual([Q1_UNKNOWN] * 2, [row[3] for row in self.count_series(1)])
-        reasons = {row[2] for row in self.pair_rows() if row[0] == "Discarded attempt"}
-        self.assertEqual(
-            {
-                "the record holds no item `Discarded attempt`",
-                "the item `Review rounds` does not give its sub-items, so whether a "
-                "review round found a contradiction is not known",
-            },
-            reasons,
-        )
-
     def test_a_third_is_not_above_a_third(self):
         # One slice too large of three planned is exactly a third, which is not above it: no.
         way = self.the_way()
@@ -960,11 +706,11 @@ class ProcessVersions(VersionsCase):
             [("exact", process_record(v2, plan="3 slices", too_large="\n  - slice 1"), 1_000_000)],
         )
         self.run_versions(way, product)
-        self.assertEqual(["1 of 1", "no"], self.count_series(1)[0][4:6])
+        self.assertEqual(["1 of 1", "no"], self.count_series(1)[0][3:5])
 
     def test_unknown_reads_stay_unknown(self):
-        # The prose discarded attempt makes Q1 unknown; the cycle whose plan has no figure just
-        # before the word `slices` makes Q2 unknown with its reason, and does not stall the run.
+        # The cycle whose plan has no figure just before the word `slices` makes Q2 unknown with
+        # its reason, and does not stall the run.
         way = self.the_way()
         v2 = self.version_at(way, self.LATER)
         product = self.repository()
@@ -982,18 +728,12 @@ class ProcessVersions(VersionsCase):
         )
         self.run_versions(way, product)
         [row] = self.count_series(1)
-        # Q1 is the numbers of the three cycles: exact and crawling answer no, prose answers
-        # unknown, where the cell was the word `unknown` for the one that did not answer (WAY-417,
-        # row 3, the cause of this expected value).
-        self.assertEqual(
-            [v2, "2025-10-10", "3", "yes 0 · no 2 · unknown 1", "1 of 2", "unknown"], row
-        )
+        self.assertEqual([v2, "2025-10-10", "3", "1 of 2", "unknown"], row)
         # The table gains the repository as its first cell (the task's To do 6, WAY-339).
         self.assertEqual(
             [["product", v2, "2025-10-10", "3", "3", "2.000000", "unknown"]], self.cost_series(1)
         )
         unknown = self.rows("Unknown values")
-        self.assertEqual(1, len([row for row in unknown if row[2] == "Discarded attempt"]))
         self.assertEqual(
             ["the item `Plan` does not give one count of slices before the word `slices`"],
             [row[3] for row in unknown if row[2] == "Plan"],
@@ -1127,18 +867,6 @@ class ProcessVersions(VersionsCase):
         self.assertEqual({7}, {len(row) for row in self.cost_series(1)})
 
 
-def gate_run(second, others, total, *directories, code=0) -> str:
-    """The rows of one run of gate_times.md: its start differs with `second`, so that runs stay
-    apart; each directory is (name, seconds), and a run with none has the one row with dashes;
-    `code` is the exit code written."""
-    started = f"2026-11-11 10:00:{second:02}.000"
-    if not directories:
-        return gate_row(started, code, total, others)
-    return "".join(
-        gate_row(started, code, total, others, name, seconds) for name, seconds in directories
-    )
-
-
 class MeasureVersions(VersionsCase):
     """The series of the mechanism measures, each by the change of its own script alone, and the
     median of each measure of each version, apart for each repository (WAY-339). The helpers are
@@ -1156,19 +884,16 @@ class MeasureVersions(VersionsCase):
         return self.FIRST + number * 86400
 
     def add_measured(self, product, specs) -> None:
-        """Each cycle as (folder, pin, values, runs), chained so that all stay in the history:
-        `values` maps a label of mechanism_measures.md to its value, the other labels keeping the
-        value of MEASURE_VALUES, and is None for a copy with no such file; `runs` is the rows of
-        gate_times.md, None for a copy with no such file."""
+        """Each cycle as (folder, pin, values), chained so that all stay in the history: `values`
+        maps a label of mechanism_measures.md to its value, the other labels keeping the value of
+        MEASURE_VALUES, and is None for a copy with no such file."""
         parent = product.commit({"README.md": "a product\n"}, "Start")
-        for folder, pin, values, runs in specs:
+        for folder, pin, values in specs:
             files = {"cycle.md": process_record(pin)}
             if values is not None:
                 files[MEASURES] = measures_file(
                     [(label, values.get(label, default)) for label, default in MEASURE_VALUES]
                 )
-            if runs is not None:
-                files[GATE] = gate_file(rows=runs)
             _, parent = product.cycle(folder, files, parent=parent, branch=None)
         product.branch("main", parent)
 
@@ -1198,10 +923,10 @@ class MeasureVersions(VersionsCase):
         self.add_measured(
             product,
             [
-                ("one", v1, {"Calls in all": "10"}, gate_run(1, 0, "100.000")),
-                ("two", v2, {"Calls in all": "8"}, gate_run(2, 0, "90.000")),
-                ("three", v3, {"Calls in all": "9"}, gate_run(3, 0, "80.000")),
-                ("four", v4, {"Calls in all": "5"}, gate_run(4, 0, "70.000")),
+                ("one", v1, {"Calls in all": "10"}),
+                ("two", v2, {"Calls in all": "8"}),
+                ("three", v3, {"Calls in all": "9"}),
+                ("four", v4, {"Calls in all": "5"}),
             ],
         )
         self.run_versions(way, product)
@@ -1230,12 +955,29 @@ class MeasureVersions(VersionsCase):
 
     def test_a_copy_holding_a_gate_file_gives_no_series_or_row_of_gate_times(self):
         # decision: WAY-350 "The times of the gate stay in the records of the cycles, and the audit of the process neither reads nor compares them."
-        # The one cycle holds both files; its mechanism measure stands, and the gate times of its
-        # copy give no series, no row and no line of *Measure versions*.
+        # The one cycle holds both files; its mechanism measure stands, and the file of the gate
+        # times of its copy, which the audit does not read, gives no series, no row and no line of
+        # *Measure versions*.
         way = self.the_way()
         v1 = self.version_at(way, self.day(0))
         product = self.repository()
-        self.add_measured(product, [("one", v1, {"Calls in all": "10"}, gate_run(1, 0, "100.000"))])
+        parent = product.commit({"README.md": "a product\n"}, "Start")
+        _, parent = product.cycle(
+            "one",
+            {
+                "cycle.md": process_record(v1),
+                MEASURES: measures_file(
+                    [
+                        (label, "10" if label == "Calls in all" else default)
+                        for label, default in MEASURE_VALUES
+                    ]
+                ),
+                "gate_times.md": "not read\n",
+            },
+            parent=parent,
+            branch=None,
+        )
+        product.branch("main", parent)
         self.run_versions(way, product)
         calls = "Calls in all"
         self.assertEqual([["product", v1, calls, "1", "10", "unknown"]], self.measure(1, calls))
@@ -1246,10 +988,10 @@ class MeasureVersions(VersionsCase):
 
     def test_a_changed_tool_of_a_measure_gives_no_value_to_the_median_of_its_version(self):
         # decision: WAY-339 "The audit compares each measure only within a series"
-        # One own cycle with both files, in the version it ran on. Where it changed the script of
-        # the measures, its version gives no value of them; where it changed the test runner or the
-        # script of the gate times, the mechanism measures stand; where it changed none, they give
-        # their one value (12 calls).
+        # One own cycle with its file of measures, in the version it ran on. Where it changed the
+        # script of the measures, its version gives no value of them; where it changed the test
+        # runner or the script of the gate times, the mechanism measures stand; where it changed
+        # none, they give their one value (12 calls).
         calls = "Calls in all"
         for changed, mechanism in (
             ({"task-cycle/cycle_measures.py": "two\n"}, False),
@@ -1259,7 +1001,7 @@ class MeasureVersions(VersionsCase):
         ):
             with self.subTest(sorted(changed)):
                 self.fresh()
-                files = {MEASURES: measures_file(), GATE: gate_file(rows=gate_run(1, 0, "100.000"))}
+                files = {MEASURES: measures_file()}
                 _, version = self.own_cycle(files, changed, process_record(PIN))
                 done = self.run_with_prices()
                 self.assertEqual(0, done.returncode, done.stderr)
@@ -1328,10 +1070,10 @@ class MeasureVersions(VersionsCase):
         self.add_measured(
             product,
             [
-                ("one", v1, {"Calls in all": "10"}, gate_run(1, 0, "100.000")),
-                ("two", v2, {"Calls in all": "9"}, gate_run(2, 0, "90.000")),
-                ("three", v3, {"Calls in all": "8"}, gate_run(3, 0, "80.000")),
-                ("four", v4, {"Calls in all": "7"}, gate_run(4, 0, "70.000")),
+                ("one", v1, {"Calls in all": "10"}),
+                ("two", v2, {"Calls in all": "9"}),
+                ("three", v3, {"Calls in all": "8"}),
+                ("four", v4, {"Calls in all": "7"}),
             ],
         )
         self.register.write_text(
@@ -1398,16 +1140,16 @@ class MeasureVersions(VersionsCase):
         self.add_measured(
             product,
             [
-                ("a", v1, {"Calls in all": "10", share: "12.5%"}, None),
-                ("b", v1, {"Calls in all": "4", share: "13.0%"}, None),
-                ("c", v1, {"Calls in all": "7", share: "unknown"}, None),
-                ("d", v2, {"Calls in all": "6", share: "12.0%"}, None),
-                ("e", v2, {"Calls in all": "9", share: "unknown"}, None),
-                ("f", v3, {"Calls in all": "2", share: "12.0%"}, None),
-                ("g", v3, {"Calls in all": "8", share: "12.5%"}, None),
-                ("h", v3, {"Calls in all": "5", share: "unknown"}, None),
-                ("i", v3, {"Calls in all": "6", share: "unknown"}, None),
-                ("stray", "none", {"Calls in all": "1"}, None),
+                ("a", v1, {"Calls in all": "10", share: "12.5%"}),
+                ("b", v1, {"Calls in all": "4", share: "13.0%"}),
+                ("c", v1, {"Calls in all": "7", share: "unknown"}),
+                ("d", v2, {"Calls in all": "6", share: "12.0%"}),
+                ("e", v2, {"Calls in all": "9", share: "unknown"}),
+                ("f", v3, {"Calls in all": "2", share: "12.0%"}),
+                ("g", v3, {"Calls in all": "8", share: "12.5%"}),
+                ("h", v3, {"Calls in all": "5", share: "unknown"}),
+                ("i", v3, {"Calls in all": "6", share: "unknown"}),
+                ("stray", "none", {"Calls in all": "1"}),
             ],
         )
         self.run_versions(way, product)
@@ -1467,20 +1209,20 @@ class MeasureVersions(VersionsCase):
         self.add_measured(
             product,
             [
-                ("p1", v1, {"Calls in all": "10"}, None),
-                ("p2", v2, {"Calls in all": "8"}, None),
-                ("p3", v3, {"Calls in all": "9"}, None),
+                ("p1", v1, {"Calls in all": "10"}),
+                ("p2", v2, {"Calls in all": "8"}),
+                ("p3", v3, {"Calls in all": "9"}),
             ],
         )
         self.add_measured(
             loop2,
             [
-                ("l1", v1, {"Calls in all": "100"}, None),
-                ("l2", v2, None, None),
-                ("l3", v3, {"Calls in all": "90"}, None),
+                ("l1", v1, {"Calls in all": "100"}),
+                ("l2", v2, None),
+                ("l3", v3, {"Calls in all": "90"}),
             ],
         )
-        self.add_measured(new, [("n3", v3, {"Calls in all": "1"}, None)])
+        self.add_measured(new, [("n3", v3, {"Calls in all": "1"})])
         self.run_versions(way, product, loop2=loop2, new=new)
         calls = "Calls in all"
         self.assertEqual(
@@ -1521,9 +1263,9 @@ class MeasureVersions(VersionsCase):
         self.add_measured(
             product,
             [
-                ("one", v1, {"Calls in all": "10"}, gate_run(1, 0, "100.000")),
-                ("two", v2, None, None),
-                ("three", v3, {"Calls in all": "9"}, gate_run(3, 0, "90.000")),
+                ("one", v1, {"Calls in all": "10"}),
+                ("two", v2, None),
+                ("three", v3, {"Calls in all": "9"}),
             ],
         )
         self.run_versions(way, product)
@@ -1596,8 +1338,8 @@ class CostFalls(unittest.TestCase):
 
 
 class SeriesImages(VersionsCase):
-    """The image of each series of each of the four kinds, in the result of the count, and Q1 of
-    the row of a version as numbers (WAY-339, WAY-350, WAY-417). The helpers are those of
+    """The image of each series of each of the four kinds, in the result of the count, and the
+    row of a version of the count (WAY-339, WAY-350, WAY-417). The helpers are those of
     ProcessVersions."""
 
     FIRST = ProcessVersions.FIRST
@@ -1613,11 +1355,8 @@ class SeriesImages(VersionsCase):
     CALLS = "Calls in all"
     # The four cycles, in the order of their versions: cycle a and b run on the first version and
     # c and d on the second. The cost is that of 1,000,000 tokens of model-a at 2 dollars; cycle d
-    # has no stage report, so no known cost, and no file of measures. Q1: a yes (an open design
-    # choice), b no, c unknown (an overrun in prose), d no. Plans: a has 4 slices and 1 too large,
-    # b 2 and 0, c 3 and 0, and d, on the one-author route, none. The calls: 10, 4 and 7. The runs:
-    # a and b alone and passed (total 100 and 110, gate/a 60.0 and 70.0); c one with company (200,
-    # gate/a 120.0) and one that failed (5.000, gate/b 1.0); d one whose exit code is unknown (300).
+    # has no stage report, so no known cost, and no file of measures. Plans: a has 4 slices and 1
+    # too large, b 2 and 0, c 3 and 0, and d, on the one-author route, none. The calls: 10, 4 and 7.
     SPECS = (
         (
             "a",
@@ -1627,52 +1366,22 @@ class SeriesImages(VersionsCase):
             "\n  - slice 1",
             1_000_000,
             {"Calls in all": "10"},
-            gate_run(1, 0, "100.000", ("gate/a", "60.0")),
         ),
-        (
-            "b",
-            0,
-            "none",
-            "2 slices",
-            "none",
-            2_000_000,
-            {"Calls in all": "4"},
-            gate_run(2, 0, "110.000", ("gate/a", "70.0")),
-        ),
-        (
-            "c",
-            1,
-            "a time overrun",
-            "3 slices",
-            "none",
-            500_000,
-            {"Calls in all": "7"},
-            gate_run(3, 1, "200.000", ("gate/a", "120.0"))
-            + gate_run(4, 0, "5.000", ("gate/b", "1.0"), code=2),
-        ),
-        (
-            "d",
-            1,
-            "none",
-            "none on the one-author route",
-            "none",
-            None,
-            None,
-            gate_run(5, 0, "300.000", code="unknown"),
-        ),
+        ("b", 0, "none", "2 slices", "none", 2_000_000, {"Calls in all": "4"}),
+        ("c", 1, "a time overrun", "3 slices", "none", 500_000, {"Calls in all": "7"}),
+        ("d", 1, "none", "none on the one-author route", "none", None, None),
     )
 
     def add_images(self, product, versions, specs) -> None:
         """Each spec as (folder, number of its version in `versions`, discarded attempt, plan,
         slices too large, tokens of its stage report or None for no report, values of the
-        measures or None for no file, rows of the gate times), chained in the history."""
+        measures or None for no file), chained in the history."""
         parent = product.commit({"README.md": "a product\n"}, "Start")
-        for folder, number, discarded, plan, too_large, tokens, values, runs in specs:
+        for folder, number, discarded, plan, too_large, tokens, values in specs:
             files = {
                 "cycle.md": process_record(
                     versions[number], discarded=discarded, plan=plan, too_large=too_large
                 ),
-                GATE: gate_file(rows=runs),
             }
             if tokens is not None:
                 files["stages.md"] = self.stages_of(tokens)
@@ -1698,9 +1407,9 @@ class SeriesImages(VersionsCase):
         # decision: WAY-339 "The count gives each series as an image of all its cycles"
         # decision: WAY-417 "The image of a series, which sets no two groups against each other"
         # Every figure by hand from the description of SPECS. Cost: the cycles 4, the known costs 3
-        # (2, 4 and 1 dollars), median 2. Count: Q1 of the four cycles, yes 1, no 2, unknown 1;
-        # the plans of a, b and c read (3 of 3: d is on the one-author route), 4 + 2 + 3 = 9
-        # slices planned and 1 too large, three times 1 is not above 9, so no. The calls in all:
+        # (2, 4 and 1 dollars), median 2. Count: the plans of a, b and c read (3 of 3: d is on the
+        # one-author route), 4 + 2 + 3 = 9 slices planned and 1 too large, three times 1 is not
+        # above 9, so no. The calls in all:
         # 10, 4 and 7 of three cycles (d gives none), median 7; the share: 12.5% in each of the
         # three.
         self.two_versions(self.SPECS)
@@ -1708,7 +1417,7 @@ class SeriesImages(VersionsCase):
         # WAY-339).
         self.assertEqual([["product", "4", "3", "2.000000"]], self.image("Cost", 1))
         self.assertEqual(
-            [["4", "yes 1 · no 2 · unknown 1", "3 of 3", "9", "1", "no"]],
+            [["4", "3 of 3", "9", "1", "no"]],
             self.image("Count of remarks", 1),
         )
         mechanism = {row[1]: row for row in self.image("Mechanism measures", 1)}
@@ -1721,14 +1430,14 @@ class SeriesImages(VersionsCase):
         for kind in ("Cost", "Count of remarks", "Mechanism measures"):
             self.assertNotIn(f"### {kind}, series 2", self.latest())
 
-    def test_the_rows_of_the_versions_stay_and_give_q1_as_numbers_of_their_cycles(self):
-        # The tables per version stay beside the image. v1 has a (yes) and b (no); v2 has c
-        # (unknown) and d (no): the old cell would read `yes` for v1 and `unknown` for v2.
+    def test_the_rows_of_the_versions_stay_and_give_the_plans_read_and_q2_of_their_cycles(self):
+        # The tables per version stay beside the image: each row gives the plans read of its
+        # cycles and the answer Q2 of their sums.
         v1, v2 = self.two_versions(self.SPECS)
         self.assertEqual(
             [
-                [v1, "2025-10-09", "2", "yes 1 · no 1 · unknown 0", "2 of 2", "no"],
-                [v2, "2025-10-10", "2", "yes 0 · no 1 · unknown 1", "1 of 1", "no"],
+                [v1, "2025-10-09", "2", "2 of 2", "no"],
+                [v2, "2025-10-10", "2", "1 of 1", "no"],
             ],
             self.count_series(1),
         )
@@ -1741,18 +1450,6 @@ class SeriesImages(VersionsCase):
             self.cost_series(1),
         )
 
-    def test_a_version_has_no_reason_for_its_q1_and_each_cycle_keeps_its_own(self):
-        # v2 holds c, whose Q1 is unknown, and d: the version no longer has an answer of its own
-        # to be unknown, so *Unknown values* holds no line for the Q1 of a version, and the reason
-        # of cycle c, that its discarded attempt opens with no marker, stays.
-        self.two_versions(self.SPECS)
-        unknown = self.rows("Unknown values")
-        self.assertEqual(
-            [], [row for row in unknown if row[2].startswith("contradiction only after code")]
-        )
-        [reason] = [row[3] for row in unknown if row[2] == "Discarded attempt"]
-        self.assertTrue(reason.startswith("the item `Discarded attempt` opens with no marker"))
-
     def test_the_image_stands_under_the_heading_of_the_series_before_its_table_per_version(self):
         # decision: WAY-339 "The count gives each series as an image of all its cycles"
         # The image carries no Q3 and no fall: its columns are those of its kind alone.
@@ -1764,13 +1461,12 @@ class SeriesImages(VersionsCase):
             "Count of remarks": (
                 [
                     "Cycles",
-                    "Q1: contradiction only after code",
                     "Plans read",
                     "Slices planned",
                     "Slices returned too large",
                     "Q2: more than a third of slices too large",
                 ],
-                6,
+                5,
             ),
             # The image of the mechanism measures gains the repository as its first column,
             # with the same requirement.
@@ -1792,30 +1488,22 @@ class SeriesImages(VersionsCase):
         # decision: WAY-339 "The count gives each series as an image of all its cycles"
         # A change of the stage script splits the series of the cost and of the count of remarks
         # between v1 (a and b) and v2 (c and d) and splits neither the mechanism measures. Cost: 2
-        # and 4 dollars, median 3; then 1 dollar, d's cost unknown. Q1: a yes
-        # and b no; then c unknown and d no. Plans: 6 slices, 1 too large; then 3 and 0, d being
-        # on the one-author route.
+        # and 4 dollars, median 3; then 1 dollar, d's cost unknown. Plans: 6 slices, 1 too large;
+        # then 3 and 0, d being on the one-author route.
         self.two_versions(self.SPECS, changed={"task-cycle/cycle_stages.py": "newer form\n"})
         # The image of the cost gains the repository as its first cell (the task's To do 6,
         # WAY-339).
         self.assertEqual([["product", "2", "2", "3.000000"]], self.image("Cost", 1))
         self.assertEqual([["product", "2", "1", "1.000000"]], self.image("Cost", 2))
-        self.assertEqual(
-            [["2", "yes 1 · no 1 · unknown 0", "2 of 2", "6", "1", "no"]],
-            self.image("Count of remarks", 1),
-        )
-        self.assertEqual(
-            [["2", "yes 0 · no 1 · unknown 1", "1 of 1", "3", "0", "no"]],
-            self.image("Count of remarks", 2),
-        )
+        self.assertEqual([["2", "2 of 2", "6", "1", "no"]], self.image("Count of remarks", 1))
+        self.assertEqual([["2", "1 of 1", "3", "0", "no"]], self.image("Count of remarks", 2))
         calls = [row for row in self.image("Mechanism measures", 1) if row[1] == self.CALLS]
         self.assertEqual([["product", self.CALLS, "3", "7"]], calls)
         self.assertNotIn("### Mechanism measures, series 2", self.latest())
 
     def test_a_series_of_one_cycle_has_an_image_of_that_cycle(self):
         # decision: WAY-417 "The image of a series, which sets no two groups against each other"
-        # Cycle b alone: cost 4 dollars, Q1 no, its plan of 2 slices read with none too large, 4
-        # calls.
+        # Cycle b alone: cost 4 dollars, its plan of 2 slices read with none too large, 4 calls.
         way = self.the_way()
         v1 = self.version_at(way, self.FIRST)
         product = self.repository()
@@ -1824,10 +1512,7 @@ class SeriesImages(VersionsCase):
         # The image of the cost gains the repository as its first cell (the task's To do 6,
         # WAY-339).
         self.assertEqual([["product", "1", "1", "4.000000"]], self.image("Cost", 1))
-        self.assertEqual(
-            [["1", "yes 0 · no 1 · unknown 0", "1 of 1", "2", "0", "no"]],
-            self.image("Count of remarks", 1),
-        )
+        self.assertEqual([["1", "1 of 1", "2", "0", "no"]], self.image("Count of remarks", 1))
         calls = [row for row in self.image("Mechanism measures", 1) if row[1] == self.CALLS]
         self.assertEqual([["product", self.CALLS, "1", "4"]], calls)
 
@@ -1852,11 +1537,9 @@ class SeriesComparisons(VersionsCase):
     SHARE = "Share of the context in calls above 200000 tokens"
     KINDS = ("Cost", "Count of remarks", "Mechanism measures")
     # Four cycles, a and b on the first version, which lacks the fix, c and d on the second, which
-    # holds it. Cost (1,000,000 tokens of model-a are 2 dollars): a 2, b 4, c 1, d unknown. Q1: a
-    # yes, b no, c unknown, d no. Plans: a 4 slices with 1 too large, b 2 and 0, c 3 and 0, d on the
-    # one-author route. Calls: a 10, b 4, c 3, d no file of measures. Runs: a and b alone and
-    # passed (total 100.000 and 110.000, gate/a 60.0 and 70.0); c one alone that passed (90.000,
-    # gate/a 80.0) and one that failed (5.000, gate/b 1.0); d one whose exit code is unknown (300).
+    # holds it. Cost (1,000,000 tokens of model-a are 2 dollars): a 2, b 4, c 1, d unknown. Plans:
+    # a 4 slices with 1 too large, b 2 and 0, c 3 and 0, d on the one-author route. Calls: a 10,
+    # b 4, c 3, d no file of measures.
     SPECS = (
         (
             "a",
@@ -1866,39 +1549,10 @@ class SeriesComparisons(VersionsCase):
             "\n  - slice 1",
             1_000_000,
             {"Calls in all": "10"},
-            gate_run(1, 0, "100.000", ("gate/a", "60.0")),
         ),
-        (
-            "b",
-            0,
-            "none",
-            "2 slices",
-            "none",
-            2_000_000,
-            {"Calls in all": "4"},
-            gate_run(2, 0, "110.000", ("gate/a", "70.0")),
-        ),
-        (
-            "c",
-            1,
-            "a time overrun",
-            "3 slices",
-            "none",
-            500_000,
-            {"Calls in all": "3"},
-            gate_run(3, 0, "90.000", ("gate/a", "80.0"))
-            + gate_run(4, 0, "5.000", ("gate/b", "1.0"), code=2),
-        ),
-        (
-            "d",
-            1,
-            "none",
-            "none on the one-author route",
-            "none",
-            None,
-            None,
-            gate_run(5, 0, "300.000", code="unknown"),
-        ),
+        ("b", 0, "none", "2 slices", "none", 2_000_000, {"Calls in all": "4"}),
+        ("c", 1, "a time overrun", "3 slices", "none", 500_000, {"Calls in all": "3"}),
+        ("d", 1, "none", "none on the one-author route", "none", None, None),
     )
 
     def history(self):
@@ -2001,8 +1655,8 @@ class SeriesComparisons(VersionsCase):
         self.run_specs(way, [v1, v2], self.SPECS)
         self.assertEqual(
             [
-                ["slow", fix, "before", "2", "yes 1 · no 1 · unknown 0", "2 of 2", "6", "1", "no"],
-                ["slow", fix, "after", "2", "yes 0 · no 1 · unknown 1", "1 of 1", "3", "0", "no"],
+                ["slow", fix, "before", "2", "2 of 2", "6", "1", "no"],
+                ["slow", fix, "after", "2", "1 of 1", "3", "0", "no"],
             ],
             self.comparison("Count of remarks", 1),
         )

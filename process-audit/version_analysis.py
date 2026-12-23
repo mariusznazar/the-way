@@ -5,10 +5,10 @@ WAY-350): whether the checkout of the-way holds a commit (`Ancestry`), the regis
 counted against the cycles (`analyse`), the versions, their series and the boundaries between them,
 the row of each version in its series (`process_versions`, `measure_versions`) and the values of a
 cycle that changed the tool that wrote them (`note_changed_tools`), as `process-audit/audit_count.py`
-counts them. The row of a version holds its medians, its answer Q1 as the numbers of its cycles that
-answer yes, no and unknown, its answer Q2 from the sums of its slices and its answer Q3 or its fall
-against the previous version of its series; in a series of the cost and in one of the mechanism
-measures the rows of a version stand for each repository that has cycles on it, its Q3 or its fall
+counts them. The row of a version holds its medians, its answer Q2 from the sums of its slices and
+its answer Q3 or its fall against the previous version of its series; in a series of the cost and
+in one of the mechanism measures the rows of a version stand for each repository that has cycles on
+it, its Q3 or its fall
 set against the same repository's row of the previous version (WAY-339). Each series holds besides
 the image of all its cycles,
 which `process-audit/series_summary.py` makes (WAY-417), and the comparison before and after each
@@ -64,7 +64,6 @@ from series_summary import (
     median_text,
     money,
     plan_sums,
-    q1_text,
 )
 from stage_pricing import TEXT_CAP, UNKNOWN, Prices
 
@@ -602,8 +601,8 @@ class Series:
 @dataclass
 class Versions:
     # The two kinds of series of the process versions (WAY-339): the series of the cost, the
-    # median cost and Q3 are compared in; and the series of the count of remarks, Q1 and Q2 are
-    # compared in, which ends wherever a series of the cost ends and at more changes.
+    # median cost and Q3 are compared in; and the series of the count of remarks, Q2 is compared
+    # in, which ends wherever a series of the cost ends and at more changes.
     cost: list[Series] = field(default_factory=list)
     count: list[Series] = field(default_factory=list)
     no_version: list[Cycle] = field(default_factory=list)
@@ -969,10 +968,9 @@ def process_versions(
 
 
 def count_rows(block: Series, unknown: list[tuple[str, str, str, str]]) -> None:
-    """The rows of a series of the count of remarks: for each version its Q1, the numbers of its
-    cycles that answer yes, no and unknown, and its answer Q2 with the reason in `unknown` where it
-    is not known; and the image of the series, the same over all its cycles. No number of the cost
-    stands in them."""
+    """The rows of a series of the count of remarks: for each version its cycles, *Plans read* and
+    its answer Q2 with the reason in `unknown` where it is not known; and the image of the series,
+    the same over all its cycles. No number of the cost stands in them."""
     block.image = count_image(block.cycles())
     for version in block.versions:
         sums = plan_sums(version.cycles)
@@ -983,7 +981,6 @@ def count_rows(block: Series, unknown: list[tuple[str, str, str, str]]) -> None:
                 version.commit,
                 version.day,
                 str(len(version.cycles)),
-                q1_text(version.cycles),
                 sums.plans_read,
                 sums.answer,
             ]
