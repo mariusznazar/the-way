@@ -43,7 +43,6 @@ from problem_register import (
 )
 from audit_shared import THE_WAY, Git, GitError
 from record_reading import (
-    GATE_FILE,
     MEASURE_LABELS,
     MEASURES_FILE,
     SHARE_LABEL,
@@ -99,16 +98,11 @@ ISSUE_VALUE = re.compile(r"^(the fix|waiting) of issue `.*`$")
 FIX_ISSUE = re.compile(r" after the fix of issue `[^`]*`")
 VERSION_SUFFIX = re.compile(r"\bversion \S+$")
 # The script whose change starts a series of the mechanism measures, and nothing else does (WAY-339).
-# The gate's scripts are named for the values of the gate that a cycle changing one of them gives as
-# unknown (TOOL_GROUPS below); no series of the gate times starts at them.
 MEASURES_SCRIPT = "task-cycle/cycle_measures.py"
-GATE_SCRIPT = "task-cycle/gate_times.py"
-GATE_TEST_RUNNER = "gate/run_tests.py"
-GATE_SCRIPTS = (GATE_SCRIPT, GATE_TEST_RUNNER)
-# The three groups of tools that write the files of a cycle's copy, each as the file and the paths
-# of the tools that wrote it: the paths are those that start the series of what they measure
-# (COST_SCRIPTS, MEASURES_SCRIPT and GATE_SCRIPTS above), not a second list. A cycle of the-way
-# whose own change changes one of them gives the values of that file as unknown (WAY-339).
+# The two groups of tools that write the files of a cycle's copy, each as the file and the paths of
+# the tools that wrote it: the paths are those that start the series of what they measure
+# (COST_SCRIPTS and MEASURES_SCRIPT above), not a second list. A cycle of the-way whose own change
+# changes one of them gives the values of that file as unknown (WAY-339).
 STAGES_FILE = "stages.md"
 WORKING_NAME = "Working time without waiting for tools"
 WAITING_NAME = "Waiting for tools"
@@ -116,7 +110,6 @@ STAGES_VALUES = (WORKING_NAME, WAITING_NAME, "Cost", "Fix rounds share")
 TOOL_GROUPS = (
     (STAGES_FILE, COST_SCRIPTS),
     (MEASURES_FILE, (MEASURES_SCRIPT,)),
-    (GATE_FILE, GATE_SCRIPTS),
 )
 
 
@@ -661,16 +654,11 @@ def withdraw_values(cycle: Cycle, file: str, reason: str) -> None:
         cycle.working = cycle.waiting = cycle.cost = cycle.share = None
         names = STAGES_VALUES
         cycle.missing = []
-    elif file == MEASURES_FILE:
+    else:
         cycle.measures = {}
         names = ("Mechanism measures",)
         cycle.unknown = [pair for pair in cycle.unknown if pair[0] not in MEASURE_LABELS]
         cycle.missing_in = [pair for pair in cycle.missing_in if pair[0] != MEASURES_FILE]
-    else:
-        cycle.gate_runs, cycle.gate_timed = [], []
-        names = ("Gate runs",)
-        cycle.unknown = [pair for pair in cycle.unknown if not pair[0].startswith("Gate runs")]
-        cycle.missing_in = [pair for pair in cycle.missing_in if pair[0] != GATE_FILE]
     cycle.unknown = [pair for pair in cycle.unknown if pair[0] not in names]
     cycle.unknown += [(name, reason) for name in names]
 

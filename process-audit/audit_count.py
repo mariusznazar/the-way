@@ -206,47 +206,32 @@ previous version of the same series, yes where lower, unknown where there is non
 before and after a fix, the
 median of the repository's side after against that of its side before, with the same answers.
 
-The measure versions (WAY-339, WAY-350): the same versions, in their own series, one kind of
-series for each instrument. As the series above, each opens with an image of all its cycles, which
-has no *Falls*, and has under it, for each fixed issue of the register with cycles on both sides of
-its fix, a comparison before and after it, with *Falls* beside the side after (for the mechanism
-measures, for each repository with cycles on both sides, where a cycle of either side gives a value
-of any measure; for the gate times, where runs compared stand on both sides of the total of at least
-one repository); the rows per version follow. The mechanism measures stand apart for each
+The measure versions (WAY-339): the same versions, in their own series, one kind of series for the
+mechanism measures. As the series above, each opens with an image of all its cycles, which has no
+*Falls*, and has under it, for each fixed issue of the register with cycles on both sides of its
+fix, a comparison before and after it, with *Falls* beside the side after, for each repository with
+cycles on both sides, where a cycle of either side gives a value of any measure; the rows per
+version follow. The mechanism measures stand apart for each
 repository, as the cost does, since no median joins the cycles of two products (WAY-339): their
 tables start with the repository, a comparison sets a repository's side after against its own side
 before, and in the rows per version a repository's fall is set against its own row of the previous
 version of the series, `unknown`, with its reason, where that version has no cycle of it or no
-value. The total time of the run stands once for each repository whose runs the series holds,
-named `Total time of the run (<repository>)`, the totals first, in the order of the repositories'
-keys, and then the directories, each directory keeping its one row: no median joins the runs of two
-products, which check other directories (WAY-339). A total's fall is set against the same
-repository's total, of the side before in a comparison and of the previous version of the series in
-the rows per version, `unknown`, with its reason, where that has no run compared. The count reads
-these measures and shows them with a median and a comparison for each version. The numbers lie in
-the records of cycles, and the session of the audit opens those only for what an activity of the
-cycle gave (WAY-435). A comparison of before and after made by hand cannot say that a change to the
-process worked. A series of the
-mechanism measures of `mechanism_measures.md` begins at a version whose
-`task-cycle/cycle_measures.py` differs from the previous version's, and a series of the gate times
-of `gate_times.md` at one whose `task-cycle/gate_times.py` or `gate/run_tests.py` differs, by the
-same test as the series of the cost (`git diff --quiet`; exit 1, or any failure,
-counts as changed). No other change splits them: not the price list, a date of the register's list
-of classes, a change under `task-cycle/change`, `task-cycle/plan`, `task-cycle/review` or
-`task-cycle/spec`, nor one of `task-cycle/agent-types/the-way-stage.md`,
+value. The count reads these measures and shows them with a median and a comparison for each
+version. The numbers lie in the records of cycles, and the session of the audit opens those only for
+what an activity of the cycle gave (WAY-435). A comparison of before and after made by hand cannot
+say that a change to the process worked. A series of the mechanism measures of
+`mechanism_measures.md` begins at a version whose `task-cycle/cycle_measures.py` differs from the
+previous version's, by the same test as the series of the cost (`git diff --quiet`; exit 1, or any
+failure, counts as changed). No other change splits them: not the price list, a date of the
+register's list of classes, a change under `task-cycle/change`, `task-cycle/plan`,
+`task-cycle/review` or `task-cycle/spec`, nor one of `task-cycle/agent-types/the-way-stage.md`,
 `task-cycle/cycle_stages.py` or `task-cycle/stage_transcripts.py`, and neither script splits a
-series of the cost. The section
-*Measure versions* gives, for each version of a series, each repository and each cycle-level
-measure, the number of cycles that give a value, their median (the rule of the median of the cost)
-and whether it falls against the previous version of the series, and for the gate times the total of
-the run of each repository and each directory any run of the version has: the median and *Falls*
-take only the runs that passed (exit code 0) during which no other gate run was going, and the runs
-not compared, those with another gate, with an unknown count, that failed or whose exit code is
-unknown, are counted and their median shown apart, never compared (WAY-350). A version in which no
-run passed alone, and a repository none of whose cycles on a version gives a value, have no
-comparison; such a repository, and a version no run of which gives a time, have one row, with `—`
-for the measure, and a value in *Unknown values*. The values are kept as `Decimal` and a median that
-is a half is written with its decimal.
+series of the cost. The section *Measure versions* gives, for each version of a series, each
+repository and each cycle-level measure, the number of cycles that give a value, their median (the
+rule of the median of the cost) and whether it falls against the previous version of the series. A
+repository none of whose cycles on a version gives a value has no comparison, and has one row, with
+`—` for the measure, and a value in *Unknown values*. The values are kept as `Decimal` and a median
+that is a half is written with its decimal.
 
 A value a record or a `stages.md` does not give — an earlier form, a missing, doubled or malformed
 line, a file that is no regular file, too large or not UTF-8 — is `unknown`, never zero, and the
@@ -282,8 +267,7 @@ its other values as they stand, under the version it ran on (WAY-339). The tools
 start the series of what they measure: `task-cycle/cycle_stages.py` and the module
 `task-cycle/stage_transcripts.py` that it imports for the times, the cost and the
 share of the cost in fix rounds, read from `stages.md`; `task-cycle/cycle_measures.py` for
-`mechanism_measures.md`; `task-cycle/gate_times.py` and `gate/run_tests.py` for `gate_times.md`. The
-cycle changed a tool where its files differ between the version it ran on and the commit of the last
+`mechanism_measures.md`. The cycle changed a tool where its files differ between the version it ran on and the commit of the last
 copy of its record in the-way's own history (`git diff --quiet`; exit 1, or any other failure,
 counts as changed). Only a cycle of `the-way` is read so: the change of a cycle of another
 repository lies in that repository, which holds none of these tools. A copy that holds no such file
@@ -291,27 +275,13 @@ is of an earlier form and a cycle whose version does not resolve has none to com
 put in doubt. The file of a changed tool is not read for the cycle, so no field of it is missing,
 and the number of fix rounds, which the record gives, stands.
 
-The two other files of a copy are read in the form their scripts write, `mechanism_measures.md` by
-`task-cycle/cycle_measures.py` (WAY-339) and `gate_times.md` by `task-cycle/gate_times.py`.
-A copy that holds neither is of an earlier cycle or of one whose script failed, and a copy
-with no `gate_times.md` may also be of a cycle whose final gate ran in CI (WAY-160), and the
-record's *Verification* says which: their values are `unknown`, with that reason, and no error. A
-`gate_times.md` of zero bytes, as a run of the gate stopped before it wrote a row leaves it, is
-read as a copy with none: the values of its runs are `unknown`, with the reason that the file is
-empty, and no error; one that holds any byte, white space alone included, is read from its table
-(WAY-416). `mechanism_measures.md` is read by the cycle-level lines it opens with, each
-by its label; a label it lacks is a missing field, and then every value of the file is `unknown`. A
-label written twice, a value that is not what its label gives and a value `unknown` are `unknown`
-with a reason, and the count goes on. `gate_times.md` is read from its table of runs: the table
-itself and each of its columns `Started (UTC)`, `Exit code`, `Total seconds`, `Other gate runs at
-the same time`, `Directory` and `Directory seconds` are fields, and a file lacking one gives no
-runs and is a missing field. A row of the table is a run, its consecutive rows of the same four
-first cells being the directories of that run; a row of the wrong number of cells is a run of its
-own with every value `unknown`, and a cell of the form its column does not give is `unknown` with a
-reason. At most 500 runs of a file, 50 directories of a run and 200 characters of a directory are
-read, and a row after a line that is no row of the table is not read; each says so in *Unknown
-values*. Both are under the check of WAY-344, since their reading is new, and they end the run
-with exit 1 and an `Error:` line that names the file and the field (WAY-416), as `stages.md` does.
+The file of a copy that the count reads, `mechanism_measures.md`, is read in the form its script
+writes, `task-cycle/cycle_measures.py` (WAY-339). A copy that lacks it is of an earlier cycle or of
+one whose script failed: its values are `unknown`, with that reason, and no error. The audit reads
+no other file of a copy, and no `gate_times.md`, whatever it holds (WAY-339). `mechanism_measures.md`
+is read by the cycle-level lines it opens with, each by its label; a label it lacks is a missing
+field, and then every value of the file is `unknown`. A label written twice, a value that is not
+what its label gives and a value `unknown` are `unknown` with a reason, and the count goes on.
 
 The register of problems is read as untrusted input, in the form `process-audit/problem_register.md`
 gives: five tables, *Classes*, *Weights*, *Costs of an occurrence*, *Issues* and *Problems*, found
@@ -365,15 +335,14 @@ the cycles' records in the history of git. The values about an issue or a versio
 count from the register and from those copies, and have no list of their own. A section *Cost*, a
 table of one row per cycle with its price list's date (the series the cost belongs to), its cost in
 USD, its number of fix rounds and the share of the cost in them. A section *Mechanism measures*, a
-table of one row per cycle with its measures, and a section *Gate runs*, a table of one row per run
-of its gate times; the section *Measure versions* gives them per version. The sections *Problems by
-cycle*, *Fixed
+table of one row per cycle with its measures; the section *Measure versions* gives them per version.
+The sections *Problems by cycle*, *Fixed
 issues*, *Open issues*, *Dropped issues* and *Cost of an occurrence by issue* give the register's
 counts, and sit before *Unknown values*. On stdout it names the two files and the counts.
 
 Exit code: 0 with the result written; 1 with the result written but a repository that could not be
-read, a table of the register refused as a whole, or a field missing in a `stages.md`, a
-`mechanism_measures.md` or a `gate_times.md`, named in the
+read, a table of the register refused as a whole, or a field missing in a `stages.md` or a
+`mechanism_measures.md`, named in the
 result and in an `Error:` line on stderr, which for a table of levels of the register names the
 level it lacks or writes twice; 2 with `Error: <message>` on stderr and nothing written,
 when an argument is wrong, the locations file, the price list, the register or a key it needs is
@@ -413,7 +382,6 @@ from stage_pricing import (  # noqa: E402  the price of a stage's rows, in the d
     Prices,
 )
 from record_reading import (  # noqa: E402  the reading of a cycle's record, in the directory of this file
-    GATE_FILE,
     MEASURES_FILE,
     RECORDS,
     WRITE_1H_COLUMN,
@@ -429,7 +397,6 @@ from record_reading import (  # noqa: E402  the reading of a cycle's record, in 
     process_pin,
     process_questions,
     read_file,
-    read_gate,
     read_measures,
     remarks_count,
     stages_time,
@@ -701,13 +668,9 @@ def fill(cycle: Cycle, git: Git, commit: str, folder: bytes, own: bool, prices: 
         reason = f"git could not read the copy: {display(error)}"
         record = stages = None
         record_reason = stages_reason = reason
-        measures = gate = (None, reason)
+        measures = (None, reason)
     else:
-        # Each of the two optional files stands in a `try` of its own: a git failure on one leaves
-        # the files that were read.
-        measures, gate = (
-            guarded_optional(git, entries, prefix, name) for name in (MEASURES_FILE, GATE_FILE)
-        )
+        measures = guarded_optional(git, entries, prefix, MEASURES_FILE)
     record_lines = record_fenced = None
     if record is None:
         cycle.unknown += [("Process pin", record_reason), ("Remarks", record_reason)]
@@ -723,17 +686,12 @@ def fill(cycle: Cycle, git: Git, commit: str, folder: bytes, own: bool, prices: 
     process_questions(cycle, record_lines, record_fenced, record_reason)
     cycle.held = {
         name
-        for name, text in (
-            (STAGES_FILE, stages),
-            (MEASURES_FILE, measures[0]),
-            (GATE_FILE, gate[0]),
-        )
+        for name, text in ((STAGES_FILE, stages), (MEASURES_FILE, measures[0]))
         if text is not None
     }
-    # The two files after the record's own values, so that the rows of *Unknown values* of a
-    # cycle keep their order.
+    # The file after the record's own values, so that the rows of *Unknown values* of a cycle keep
+    # their order.
     read_measures(cycle, *measures)
-    read_gate(cycle, *gate)
     if stages is None:
         cycle.unknown += [(name, stages_reason) for name in STAGES_VALUES]
         return
@@ -886,7 +844,7 @@ def main(argv: list[str] | None = None) -> int:
         for cycle in read.cycles
         for name in cycle.missing
     ]
-    # The fields of mechanism_measures.md and gate_times.md are named the same way.
+    # The fields of mechanism_measures.md are named the same way.
     lacking += [
         (read, cycle, missing_reason(name, file))
         for read in reads

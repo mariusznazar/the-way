@@ -2,9 +2,9 @@
 
 The values of a `Cycle` read from the copy of a record that a commit holds: the record `cycle.md`
 (its *Process pin*, its process remarks and the items the questions of a process version read),
-`stages.md` (the times, the cost and the share of the fix rounds), `mechanism_measures.md` and
-`gate_times.md` (WAY-337, WAY-339, WAY-350), as `process-audit/audit_count.py` counts them; the
-classes the reading fills (`Cycle`, `GateRun`, `Read`). The git it runs to read only, the error of the
+`stages.md` (the times, the cost and the share of the fix rounds) and `mechanism_measures.md`
+(WAY-337, WAY-339), as `process-audit/audit_count.py` counts them; the classes the reading fills
+(`Cycle` and `Read`). The git it runs to read only, the error of the
 command and the cells of a table stand in `audit_shared.py`. A record and each file of a copy are
 untrusted input (WAY-48). It is imported, never run, and runs nothing when imported. Standard
 library only.
@@ -110,21 +110,13 @@ SLICES_WORD = re.compile(r"slices", re.I)
 # The count of slices written just before the word, as `8 slices`: a figure standing alone, no
 # letter or digit before it, so `F1a` and `F1–F4` give none. Every repetition is bounded.
 SLICES_COUNT = re.compile(r"(?<![A-Za-z0-9])([0-9]{1,6})[ \t]{1,8}slices(?![A-Za-z0-9])", re.I)
-# The two files of a cycle's record that the count reads (WAY-339), each written by its
-# script: `mechanism_measures.md` by task-cycle/cycle_measures.py, `gate_times.md` by
-# task-cycle/gate_times.py. A copy that holds neither is of an earlier cycle or of one whose script
-# failed; the causes are named in ABSENCE_CAUSES below.
+# The file of a cycle's record that the count reads (WAY-339): `mechanism_measures.md`, written by
+# task-cycle/cycle_measures.py. A copy that lacks it is of an earlier cycle or of one whose script
+# failed; the cause is named in ABSENCE_CAUSES below.
 MEASURES_FILE = "mechanism_measures.md"
-GATE_FILE = "gate_times.md"
-# The causes of a copy's lacking the file of a script. `gate_times.md` is written only by a gate
-# run on the cycle's own system, so a cycle whose final gate ran in CI may hold none (WAY-160).
 ABSENCE_CAUSES = {
     MEASURES_FILE: "an earlier cycle, or a script that failed",
-    GATE_FILE: "an earlier cycle, a final gate that ran in CI, or a script that failed",
 }
-# Why a `gate_times.md` of zero bytes gives no runs: a run of the gate stopped before it wrote a
-# row leaves such a file in the record (WAY-416).
-EMPTY_GATE_REASON = f"`{GATE_FILE}` of the copy is empty: a run stopped before it wrote a row"
 MEASURE_LABELS = (
     "Calls in all",
     "Calls of the orchestrator",
@@ -145,41 +137,9 @@ MEASURE_LABELS = (
 SHARE_LABEL = "Share of the context in calls above 200000 tokens"
 MEASURE_WHOLE = re.compile(r"[0-9]{1,15}")
 MEASURE_SHARE = re.compile(r"([0-9]{1,3}\.[0-9])%")
-GATE_COLUMNS = [
-    "Started (UTC)",
-    "Exit code",
-    "Total seconds",
-    "Other gate runs at the same time",
-    "Directory",
-    "Directory seconds",
-]
-GATE_RUN_COLUMNS = GATE_COLUMNS[:4]
-GATE_TABLE_FIELD = "table of the runs"
-GATE_STARTED = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{3}")
-GATE_CODE = re.compile(r"[0-9]{1,10}")
-GATE_TOTAL = re.compile(r"[0-9]{1,9}\.[0-9]{3}")
-GATE_OTHERS = re.compile(r"[0-9]{1,6}")
-GATE_SECONDS = re.compile(r"[0-9]{1,9}(?:\.[0-9]{1,9})?")
-# The runs and the directories of one run read from `gate_times.md`, the rest not read and said so.
-MAX_RUNS = 500
-MAX_DIRECTORIES = 50
-GATE_NONE = "—"
-DIRECTORY_SEPARATOR = " · "
 
 
 # Reading a cycle
-
-
-@dataclass
-class GateRun:
-    """A run of `gate_times.md` as numbers, for the medians of a version: the count of other gate
-    runs at the same time, the total seconds, the seconds of each directory and the exit code, each
-    None where the file gives it as unknown or in a form that is not its column's."""
-
-    others: int | None
-    total: Decimal | None
-    directories: list[tuple[str, Decimal | None]] = field(default_factory=list)
-    code: int | None = None  # the exit code of the run, None where the file gives it as unknown
 
 
 @dataclass
@@ -213,15 +173,12 @@ class Cycle:
     # The values of `mechanism_measures.md` by label, each as the file writes it; a label not here
     # is unknown.
     measures: dict[str, str] = field(default_factory=dict)
-    # The runs of `gate_times.md`, each as the cells after the repository and the record.
-    gate_runs: list[list[str]] = field(default_factory=list)
-    # The same runs as numbers, one for each of `gate_runs`, in the same order (WAY-350).
-    gate_timed: list[GateRun] = field(default_factory=list)
-    # The fields of the two files that the copy lacks, as (file, field), for the `Error:` line.
+    # The fields of `mechanism_measures.md` that the copy lacks, as (file, field), for the
+    # `Error:` line.
     missing_in: list[tuple[str, str]] = field(default_factory=list)
-    # The files of the copy that held a text to read (`stages.md`, `mechanism_measures.md`,
-    # `gate_times.md`), an empty text included: a copy that holds no such file is of an earlier
-    # form and is not put in doubt by a change of the tool that would write it.
+    # The files of the copy that held a text to read (`stages.md` and `mechanism_measures.md`), an
+    # empty text included: a copy that holds no such file is of an earlier form and is not put in
+    # doubt by a change of the tool that would write it.
     held: set[str] = field(default_factory=set)
 
 
@@ -790,21 +747,14 @@ def read_optional(
     git: Git, entries: dict, prefix: bytes, name: str
 ) -> tuple[str | None, str | None]:
     """The text of a file of the copy that an earlier form lacks, or None with the reason: the
-    copy may be of an earlier cycle or of one whose script failed, and for `gate_times.md` of one
-    whose final gate ran in CI. A `gate_times.md` of zero bytes is given as the text "" together
-    with a reason: the copy holds the file, so a change of its tool is still told, and there is
-    nothing in it to read."""
+    copy may be of an earlier cycle or of one whose script failed."""
     path = prefix + name.encode("ascii")
     if path not in entries:
         return None, (
             f"the copy holds no `{name}`: {ABSENCE_CAUSES[name]} "
             "(the record's *Verification* says which)"
         )
-    text, reason = read_file(git, entries, path)
-    # The size git gives, not the text: a file of the byte order mark alone decodes to no text too.
-    if name == GATE_FILE and text is not None and entries[path][3] == "0":
-        return text, EMPTY_GATE_REASON
-    return text, reason
+    return read_file(git, entries, path)
 
 
 def guarded_optional(
@@ -862,205 +812,3 @@ def read_measures(cycle: Cycle, text: str | None, reason: str | None) -> None:
             cycle.unknown.append(
                 (label, f"`{MEASURES_FILE}` gives it in a form that is not what its label gives")
             )
-
-
-def gate_value(
-    reasons: list[tuple[str, str]], column: str, value: str, pattern: re.Pattern, why: str
-) -> str:
-    """A cell of a run in `gate_times.md` as written where it has the form of its column, else
-    `unknown` with the reason kept in `reasons` under the value `Gate runs: <column>`."""
-    if pattern.fullmatch(value):
-        return value
-    reasons.append(
-        (f"Gate runs: {column}", f"`{GATE_FILE}` gives it as unknown" if value == UNKNOWN else why)
-    )
-    return UNKNOWN
-
-
-def gate_header(cycle: Cycle, lines: list[str], fenced: list[bool]) -> tuple[int, list[str]] | None:
-    """The index of the header row of the table of `gate_times.md` and its cells, or None where
-    the file lacks the table or one of its six columns: each is a missing field (WAY-416), put on
-    the cycle for the `Error:` line, and the runs are not read."""
-    header = next(
-        (
-            index
-            for index, (line, inside) in enumerate(zip(lines, fenced))
-            if not inside and line.startswith("|")
-        ),
-        None,
-    )
-    if header is None:
-        cycle.missing_in.append((GATE_FILE, GATE_TABLE_FIELD))
-        cycle.unknown.append(("Gate runs", missing_reason(GATE_TABLE_FIELD, GATE_FILE)))
-        return None
-    names = table_cells(lines[header])
-    absent = [name for name in GATE_COLUMNS if name not in names]
-    for name in absent:
-        field_name = f"column {name} of the table"
-        cycle.missing_in.append((GATE_FILE, field_name))
-        cycle.unknown.append(("Gate runs", missing_reason(field_name, GATE_FILE)))
-    if absent:
-        return None
-    return header, names
-
-
-def gate_table_runs(
-    lines: list[str],
-    fenced: list[bool],
-    header: int,
-    names: list[str],
-    reasons: list[tuple[str, str]],
-) -> list[tuple[list[str] | None, list[tuple[str, str]]]]:
-    """The runs of the table under its header row, each as its four run cells, or None for a row
-    of the wrong number of cells, and its directories as (name, seconds). The runs and the
-    directories beyond the limits, and the rows after a line that is no row of the table, are not
-    read, and the reason of each is added to `reasons`."""
-    at = {name: names.index(name) for name in GATE_COLUMNS}
-    runs: list[tuple[list[str] | None, list[tuple[str, str]]]] = []
-    last: list[str] | None = None
-    cut_directories = False
-    table_end = len(lines)
-    for index in range(header + 1, len(lines)):
-        if fenced[index] or not lines[index].startswith("|"):
-            table_end = index
-            break
-        cells = table_cells(lines[index])
-        if is_separator(cells):
-            continue
-        # A row of the wrong number of cells is a run of its own, and the limit counts it too.
-        wide = len(cells) != len(names)
-        key = None if wide else [cells[at[name]] for name in GATE_RUN_COLUMNS]
-        if wide or last is None or key != last:
-            if len(runs) >= MAX_RUNS:
-                reasons.append(
-                    (
-                        "Gate runs",
-                        f"`{GATE_FILE}` holds more than {MAX_RUNS} runs: the rest are not read",
-                    )
-                )
-                break
-            if wide:
-                reasons.append(
-                    (
-                        "Gate runs",
-                        f"a row of the table in `{GATE_FILE}` has "
-                        f"{len(cells)} cells, not {len(names)}",
-                    )
-                )
-                runs.append((None, []))
-                last = None
-                continue
-            runs.append((key, []))
-            last = key
-        directory, seconds = cells[at["Directory"]], cells[at["Directory seconds"]]
-        if directory == GATE_NONE and seconds == GATE_NONE:
-            continue
-        directories = runs[-1][1]
-        if len(directories) >= MAX_DIRECTORIES:
-            cut_directories = True
-            continue
-        directories.append((directory, seconds))
-    if any(
-        not fenced[index] and lines[index].startswith("|") for index in range(table_end, len(lines))
-    ):
-        reasons.append(
-            (
-                "Gate runs",
-                f"`{GATE_FILE}` holds a row after a line that is not a row of "
-                "the table: the rows after it are not read",
-            )
-        )
-    if cut_directories:
-        reasons.append(
-            (
-                "Gate runs: Directories",
-                f"a run in `{GATE_FILE}` lists more than "
-                f"{MAX_DIRECTORIES} directories: the rest are "
-                "not listed",
-            )
-        )
-    return runs
-
-
-def add_gate_run(
-    cycle: Cycle,
-    key: list[str] | None,
-    directories: list[tuple[str, str]],
-    reasons: list[tuple[str, str]],
-) -> None:
-    """Add one run of the table to the cycle, as the cells of the table of runs and as the numbers
-    for the medians of a version (WAY-350). A cell of the wrong form is `unknown`, with its reason
-    added to `reasons`; a row of the wrong number of cells (`key` None) gives a run with every
-    value unknown."""
-    if key is None:
-        cycle.gate_runs.append([UNKNOWN] * 5)
-        cycle.gate_timed.append(GateRun(None, None))
-        return
-    started, code, total, others = [
-        gate_value(reasons, column, value, pattern, why)
-        for column, value, pattern, why in zip(
-            GATE_RUN_COLUMNS,
-            key,
-            (GATE_STARTED, GATE_CODE, GATE_TOTAL, GATE_OTHERS),
-            (
-                "a start is not written YYYY-MM-DD HH:MM:SS.mmm",
-                "an exit code is not a whole number",
-                "a total is not written as seconds to three decimals",
-                "a count of other gate runs is not a whole number",
-            ),
-        )
-    ]
-    listed = []
-    # The numbers of the run: a directory written twice in it counts once, at its first time.
-    timed = GateRun(
-        None if others == UNKNOWN else int(others),
-        None if total == UNKNOWN else Decimal(total),
-        code=None if code == UNKNOWN else int(code),
-    )
-    named: set[str] = set()
-    for name, seconds in directories:
-        seconds = gate_value(
-            reasons,
-            "Directory seconds",
-            seconds,
-            GATE_SECONDS,
-            "the seconds of a directory are not a number",
-        )
-        listed.append(f"{name[:TEXT_CAP]} " + (seconds if seconds == UNKNOWN else seconds + " s"))
-        if name[:TEXT_CAP] in named:
-            reasons.append(
-                (
-                    "Gate runs: Directories",
-                    f"a run in `{GATE_FILE}` lists a directory twice: only its first "
-                    "time is counted in the medians",
-                )
-            )
-            continue
-        named.add(name[:TEXT_CAP])
-        timed.directories.append(
-            (name[:TEXT_CAP], None if seconds == UNKNOWN else Decimal(seconds))
-        )
-    cycle.gate_runs.append(
-        [started, code, total, others, DIRECTORY_SEPARATOR.join(listed) or GATE_NONE]
-    )
-    cycle.gate_timed.append(timed)
-
-
-def read_gate(cycle: Cycle, text: str | None, reason: str | None) -> None:
-    """Read the runs of `gate_times.md` from its table. A `reason` says why there is nothing to
-    read: the copy holds no such file, it cannot be read, or it is empty, and no field is missing
-    then. A table lacking one of its six columns, or lacking the table, is a missing field, and the
-    runs are not read; a row of the wrong number of cells is a run of its own with unknown values;
-    the runs and the directories beyond the limits are not read, and the reason is given."""
-    if reason is not None:
-        cycle.unknown.append(("Gate runs", reason))
-        return
-    lines = remarks_check.split_lines(text)
-    fenced = remarks_check.fenced_flags(lines)
-    found = gate_header(cycle, lines, fenced)
-    if found is None:
-        return
-    reasons: list[tuple[str, str]] = []
-    for key, directories in gate_table_runs(lines, fenced, *found, reasons):
-        add_gate_run(cycle, key, directories, reasons)
-    cycle.unknown.extend(dict.fromkeys(reasons))

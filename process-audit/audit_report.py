@@ -341,31 +341,6 @@ def measures_lines(cycles: list[Cycle]) -> list[str]:
     return lines + table(["Repository", "Record", *MEASURE_LABELS], rows)
 
 
-def gate_lines(cycles: list[Cycle]) -> list[str]:
-    """The section *Gate runs*: one row per run, a cycle with no run having none."""
-    lines = [
-        "## Gate runs",
-        "",
-        "Written by `task-cycle/gate_times.py` into each cycle's record as `gate_times.md`, one row "
-        "per run of the gate; times are seconds, and `unknown` is never zero. *Directories* lists "
-        "each directory the gate printed with its seconds, and `—` where it printed none.",
-        "",
-    ]
-    rows = [[cycle.repository, cycle.record, *run] for cycle in cycles for run in cycle.gate_runs]
-    return lines + table(
-        [
-            "Repository",
-            "Record",
-            "Started (UTC)",
-            "Exit code",
-            "Total seconds",
-            "Other gate runs at the same time",
-            "Directories",
-        ],
-        rows,
-    )
-
-
 def intro_lines(reads: list[Read]) -> list[str]:
     """The opening of the result: its description and the section *Repositories*."""
     lines = [
@@ -450,12 +425,10 @@ def cost_lines(cycles: list[Cycle], prices: Prices) -> list[str]:
 def measures_and_versions_lines(
     cycles: list[Cycle], versions: Versions, measured: MeasureVersions
 ) -> list[str]:
-    """The sections *Mechanism measures*, *Gate runs*, *Process versions* and *Measure versions*."""
+    """The sections *Mechanism measures*, *Process versions* and *Measure versions*."""
     lines = [
         "",
         *measures_lines(cycles),
-        "",
-        *gate_lines(cycles),
         "",
         *versions_lines(versions),
         "",

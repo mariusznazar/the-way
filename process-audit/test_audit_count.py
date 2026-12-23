@@ -27,14 +27,15 @@ GIT_ENV = dict(
 
 PIN = "0123456789abcdef0123456789abcdef01234567"
 BASE = "89abcdef0123456789abcdef0123456789abcdef"
-# The four tools that write a file of a cycle's copy and whose change by a cycle the count notes.
+# The two tools that write a file of a cycle's copy and whose change by a cycle the count notes.
 STAGE_SCRIPT = "task-cycle/cycle_stages.py"
 # The module the stage script imports: the script that measures the cost spans both files (WAY-339).
 STAGE_MODULE = "task-cycle/stage_transcripts.py"
 MEASURES_SCRIPT = "task-cycle/cycle_measures.py"
+# The tools of the gate, which write no file the count reads: a change of them changes no value.
 GATE_SCRIPT = "task-cycle/gate_times.py"
 GATE_RUNNER = "gate/run_tests.py"
-TOOLS = (STAGE_SCRIPT, MEASURES_SCRIPT, GATE_SCRIPT, GATE_RUNNER)
+TOOLS = (STAGE_SCRIPT, MEASURES_SCRIPT)
 CHANGED_WHY = "the cycle changed the tool that wrote them"
 
 # The register of problems, as the template gives it; the tests add rows under its headers.
@@ -640,13 +641,11 @@ class Times(AuditCountCase):
 
     # What the stage script writes into a copy, as the cost row and the times of the fix-round
     # stage report of Cost give them: 0.011250 dollars, one fix round, 28.9 % of the cost in it, and
-    # the times of STAGES_HEADER. The other two files are given too, to show they are read as
-    # before.
+    # the times of STAGES_HEADER. The other file is given too, to show it is read as before.
     def stage_files(self) -> dict:
         return {
             "stages.md": one_fix_round(),
             MEASURES: measures_file(),
-            GATE: gate_file(rows=gate_row(STARTED, 0, "100.000", 0, "gate/a", "100.0")),
         }
 
     STAGE_VALUES = ["0.011250", "1", "28.9%"]
@@ -675,10 +674,6 @@ class Times(AuditCountCase):
             [["the-way", added, *[value for _, value in MEASURE_VALUES]]],
             self.rows("Mechanism measures"),
         )
-        self.assertEqual(
-            [["the-way", added, STARTED, "0", "100.000", "0", "gate/a 100.0 s"]],
-            self.rows("Gate runs"),
-        )
         unknown = self.rows("Unknown values")
         for name in self.STAGE_NAMES:
             reason = self.reasons_of(unknown, name)
@@ -687,7 +682,7 @@ class Times(AuditCountCase):
             self.assertEqual(1, [row[2] for row in unknown].count(name), name)
 
     def test_a_changed_stage_module_gives_the_times_the_cost_and_the_share_unknown_too(self):
-        # decision: WAY-339 "A new series of the cost of cycles, the two numbers of WAY-337"
+        # decision: WAY-339 "A new series of the cost of cycles, the numbers of WAY-337"
         # The script that measures the cost spans `cycle_stages.py` and the module
         # `stage_transcripts.py` it imports: a cycle that changes only the module changes the tool
         # that wrote `stages.md`, and the reason names the module that changed.
@@ -702,8 +697,8 @@ class Times(AuditCountCase):
             self.assertNotIn("`task-cycle/cycle_stages.py`", reason, name)
 
     def test_a_cycle_that_changed_none_of_the_stage_tools_gives_the_stage_values_as_before(self):
-        # The cycle changes the other three tools and another file, which the stage script does not
-        # write: the times and the cost are read as written.
+        # The cycle changes the other tools and another file, which the stage script does not write:
+        # the times and the cost are read as written.
         changed = {
             MEASURES_SCRIPT: "two\n",
             GATE_SCRIPT: "two\n",
@@ -2343,7 +2338,6 @@ GATE_TABLE = (
     "| Started (UTC) | Exit code | Total seconds | Other gate runs at the same time "
     "| Directory | Directory seconds |\n| --- | --- | --- | --- | --- | --- |\n"
 )
-STARTED = "2026-11-11 10:00:00.000"
 
 
 def measures_file(values=MEASURE_VALUES) -> str:
@@ -2369,8 +2363,8 @@ def gate_file(table=GATE_TABLE, rows="") -> str:
 
 
 class MeasuresCase(AuditCountCase):
-    """The two files of a cycle's record the count reads: a copy holding
-    neither is an earlier form, and a file lacking a field it needs is an error (WAY-416)."""
+    """The files of a cycle's record that the count reads: a copy holding none is an earlier form,
+    and a file lacking a field it needs is an error (WAY-416)."""
 
     def count(self, files, folder="a-task"):
         product = self.repository()
@@ -2394,22 +2388,16 @@ class MeasuresCase(AuditCountCase):
         self.latest()
 
     def unknown_rows(self, *values) -> list[list[str]]:
-        """The rows of *Unknown values* whose value is one of `values` or starts with `Gate runs`."""
-        return [
-            row
-            for row in self.rows("Unknown values")
-            if row[2] in values or row[2].startswith("Gate runs")
-        ]
+        """The rows of *Unknown values* whose value is one of `values`."""
+        return [row for row in self.rows("Unknown values") if row[2] in values]
 
     def own_files(self) -> dict:
-        """The three files of a copy that the three groups of tools write, each with a value worked
-        out by hand: the times 0:20:00 and 0:05:00 and the cost of 100 input and 10 output tokens of
-        model-a, 100*2 + 10*10 = 300 millionths of a dollar; the values of MEASURE_VALUES; one run
-        of 100.000 seconds with the directory gate/a."""
+        """The two files of a copy that the two groups of tools write, each with a value worked out
+        by hand: the times 0:20:00 and 0:05:00 and the cost of 100 input and 10 output tokens of
+        model-a, 100*2 + 10*10 = 300 millionths of a dollar; the values of MEASURE_VALUES."""
         return {
             "stages.md": older_stages(older_row("model-a", 100, 0, 10)),
             MEASURES: measures_file(),
-            GATE: gate_file(rows=gate_row(STARTED, 0, "100.000", 0, "gate/a", "100.0")),
         }
 
     def own_run(self, changed, files=None) -> str:
@@ -2438,32 +2426,13 @@ class MeasuresCase(AuditCountCase):
             self.rows("Mechanism measures"),
         )
 
-    def assert_runs_stand(self, added) -> None:
-        self.assertEqual(
-            [["the-way", added, STARTED, "0", "100.000", "0", "gate/a 100.0 s"]],
-            self.rows("Gate runs"),
-        )
-
-
 class MechanismMeasures(MeasuresCase):
-    def test_both_files_give_the_values_and_the_runs_of_the_cycle_worked_out_by_hand(self):
-        runs = (
-            gate_row(STARTED, 0, "100.000", 0, "gate/b", "59.9")
-            + gate_row(STARTED, 0, "100.000", 0, "gate/a", "40.1")
-            + gate_row("2026-11-11 11:00:00.000", 1, "20.000", 2)
-        )
-        done, added = self.count({MEASURES: measures_file(), GATE: gate_file(rows=runs)})
+    def test_the_file_gives_the_values_of_the_cycle_worked_out_by_hand(self):
+        done, added = self.count({MEASURES: measures_file()})
         self.assertEqual(0, done.returncode, done.stderr)
         self.assertEqual(
             [["product", added, *[value for _, value in MEASURE_VALUES]]],
             self.rows("Mechanism measures"),
-        )
-        self.assertEqual(
-            [
-                ["product", added, STARTED, "0", "100.000", "0", "gate/b 59.9 s · gate/a 40.1 s"],
-                ["product", added, "2026-11-11 11:00:00.000", "1", "20.000", "2", "—"],
-            ],
-            self.rows("Gate runs"),
         )
 
     def test_a_copy_without_the_files_gives_unknown_values_with_their_reasons_and_no_error(self):
@@ -2477,7 +2446,7 @@ class MechanismMeasures(MeasuresCase):
             [["product", added, *["unknown"] * len(MEASURE_LABELS)]],
             self.rows("Mechanism measures"),
         )
-        self.assertEqual([], self.rows("Gate runs"))
+        self.assertNotIn("Gate runs", self.latest())
         self.assertIn(
             [
                 "product",
@@ -2488,33 +2457,17 @@ class MechanismMeasures(MeasuresCase):
             ],
             self.rows("Unknown values"),
         )
-        # Where no gate ran on the cycle's own system, the final gate ran in CI and `gate_times.md`
-        # is not written (WAY-160): the reason names that cause as the task's row 6 gives.
-        self.assertIn(
-            [
-                "product",
-                added,
-                "Gate runs",
-                "the copy holds no `gate_times.md`: an earlier cycle, a final gate that ran "
-                "in CI, or a script that failed (the record's *Verification* says which)",
-            ],
-            self.rows("Unknown values"),
-        )
 
     def test_the_last_copy_is_read_where_a_later_copy_differs(self):
         product = self.repository()
         first, removed = product.cycle(
             "a-task",
-            {
-                "cycle.md": record(),
-                MEASURES: measures_file(),
-                GATE: gate_file(rows=gate_row(STARTED, 0, "1.000", 0)),
-            },
+            {"cycle.md": record(), MEASURES: measures_file()},
         )
         later = [("Calls in all", "99"), *MEASURE_VALUES[1:]]
         again, _ = product.cycle(
             "a-task",
-            {"cycle.md": record(), MEASURES: measures_file(later), GATE: gate_file()},
+            {"cycle.md": record(), MEASURES: measures_file(later)},
             parent=removed,
         )
         self.write_locations(self.places(product=product))
@@ -2525,7 +2478,6 @@ class MechanismMeasures(MeasuresCase):
             [["product", first, *[value for _, value in later]]], self.rows("Mechanism measures")
         )
         self.assertEqual(again, self.cycles()[0]["Later copies"])
-        self.assertEqual([], self.rows("Gate runs"))
 
     def test_a_measures_file_without_a_label_gives_every_value_unknown_and_exits_one(self):
         # decision: WAY-416 "The command that counts the audit, in a file of a cycle's record"
@@ -2602,13 +2554,11 @@ class MechanismMeasures(MeasuresCase):
         self.assertEqual(
             1, [row[2] for row in self.rows("Unknown values")].count("Mechanism measures")
         )
-        # What the other two scripts wrote is read as before.
+        # What the stage script wrote is read as before.
         self.assert_stage_values_stand(added)
-        self.assert_runs_stand(added)
-        self.assertNotIn("Gate runs", [row[2] for row in self.rows("Unknown values")])
 
     def test_a_cycle_that_changed_none_of_the_measures_tools_gives_its_measures_as_before(self):
-        # The cycle changes the other three tools, which write other files, and another file.
+        # The cycle changes the other tools, which write other files, and another file.
         added = self.own_run(
             {
                 STAGE_SCRIPT: "two\n",
@@ -2648,329 +2598,45 @@ class MechanismMeasures(MeasuresCase):
         self.assertNotIn(CHANGED_WHY, self.latest())
 
 
-class GateRunsMeasures(MeasuresCase):
-    def test_a_changed_tool_of_the_gate_gives_its_runs_unknown_and_the_rest_as_before(self):
-        # decision: WAY-339 "The audit compares each measure only within a series"
-        # Either tool of the gate: the script that records the times, and the test runner whose
-        # output gives the time of each directory.
-        for path in (GATE_SCRIPT, GATE_RUNNER):
-            with self.subTest(path):
-                self.fresh()
-                added = self.own_run({path: "version two\n"})
-                self.assertEqual([], self.rows("Gate runs"))
-                reason = self.reasons_of(self.rows("Unknown values"), "Gate runs")
-                self.assertIn(CHANGED_WHY, reason)
-                self.assertIn(f"`{path}`", reason)
-                self.assertEqual(
-                    1, [row[2] for row in self.rows("Unknown values")].count("Gate runs")
-                )
-                self.assert_stage_values_stand(added)
-                self.assert_measures_stand(added)
+class GateTimesNotRead(MeasuresCase):
+    """The audit reads no `gate_times.md` (WAY-339, WAY-350): the file of the gate, however it is
+    written, gives neither an error nor an exit code 1 nor a row of *Unknown values*."""
 
-    def test_a_cycle_that_changed_none_of_the_tools_of_the_gate_gives_its_runs_as_before(self):
-        added = self.own_run(
-            {STAGE_SCRIPT: "two\n", MEASURES_SCRIPT: "two\n", "README.md": "two\n"}
-        )
-        self.assert_runs_stand(added)
-        self.assertEqual("", self.reasons_of(self.rows("Unknown values"), "Gate runs"))
+    NO_EXIT_CODE = (
+        "| Started (UTC) | Total seconds | Other gate runs at the same time | Directory "
+        "| Directory seconds |\n| --- | --- | --- | --- | --- |\n"
+    )
 
-    def test_changing_every_tool_gives_all_three_groups_unknown_with_their_own_reasons(self):
-        # decision: WAY-339 "The audit compares each measure only within a series"
-        added = self.own_run({path: "version two\n" for path in TOOLS})
-        self.assertEqual([], self.rows("Gate runs"))
-        self.assertEqual(
-            [["the-way", added, *["unknown"] * len(MEASURE_LABELS)]],
-            self.rows("Mechanism measures"),
-        )
-        self.assertEqual("unknown", self.cycles()[0]["Waiting for tools"])
-        self.assertEqual("unknown", self.rows("Cost")[0][3])
-        unknown = self.rows("Unknown values")
-        for name, path in (
-            ("Gate runs", GATE_SCRIPT),
-            ("Mechanism measures", MEASURES_SCRIPT),
-            ("Cost", STAGE_SCRIPT),
-        ):
-            reason = self.reasons_of(unknown, name)
-            self.assertIn(CHANGED_WHY, reason, name)
-            self.assertIn(f"`{path}`", reason, name)
-
-    def test_a_cycle_of_the_way_whose_pin_does_not_resolve_is_not_put_in_doubt(self):
-        # The version the cycle ran on is not in the-way's history, so no change of a tool can be
-        # told: the values stand as the copy gives them, and the pin is unknown as before.
-        way = self.repository("the-way")
-        work = way.commit({"README.md": "the-way\n", **{path: "two\n" for path in TOOLS}}, "Task")
-        added, _ = way.cycle(
-            "a-task",
-            {"cycle.md": record(), **self.own_files()},
-            base_files={"README.md": "the-way\n"},
-            parent=work,
-        )
-        self.write_locations(self.places(**{"the-way": way}))
-        done = self.run_with_prices()
-        self.assertEqual(0, done.returncode, done.stderr)
-        self.assert_measures_stand(added)
-        self.assert_runs_stand(added)
-        self.assertNotIn(CHANGED_WHY, self.latest())
-
-    def test_a_cycle_that_changed_no_tool_gives_the_values_of_all_three_groups_as_before(self):
-        added = self.own_run({})
-        self.assert_runs_stand(added)
-        self.assert_measures_stand(added)
-        self.assert_stage_values_stand(added)
-
-    def test_a_cycle_corrected_after_the_tool_changed_is_judged_by_its_last_copy(self):
-        # The first copy of the record is added before the tool is changed, the last one after it:
-        # the change counts, since it lies between the version and the last copy.
-        way = self.repository("the-way")
-        base = {"README.md": "the-way\n", **{path: "version one\n" for path in TOOLS}}
-        version = way.commit(base, "The version the cycle ran on")
-        text = record().replace(PIN, version)
-        _, removed = way.cycle(
-            "a-task", {"cycle.md": text, **self.own_files()}, base_files=base, parent=version
-        )
-        changed = {**base, GATE_SCRIPT: "version two\n"}
-        work = way.commit(changed, "The task branch changes the script", removed)
-        way.cycle("a-task", {"cycle.md": text, **self.own_files()}, base_files=changed, parent=work)
-        self.write_locations(self.places(**{"the-way": way}))
-        done = self.run_with_prices()
-        self.assertEqual(0, done.returncode, done.stderr)
-        self.assertEqual([], self.rows("Gate runs"))
-        self.assertIn(CHANGED_WHY, self.reasons_of(self.rows("Unknown values"), "Gate runs"))
-        self.assert_measures_stand(self.cycles()[0]["Record"])
-
-    def test_a_gate_file_without_a_column_is_a_missing_field_and_exits_one(self):
-        # decision: WAY-416 "The command that counts the audit, in a file of a cycle's record"
-        table = (
-            "| Started (UTC) | Total seconds | Other gate runs at the same time | Directory "
-            "| Directory seconds |\n| --- | --- | --- | --- | --- |\n"
-        )
-        done, _ = self.count({GATE: gate_file(table=table)})
-        self.assert_missing(done, GATE, "column Exit code of the table")
-        self.assertEqual([], self.rows("Gate runs"))
-
-    def test_a_gate_file_without_a_table_is_a_missing_field_and_exits_one(self):
-        # decision: WAY-416 "The command that counts the audit, in a file of a cycle's record"
-        done, _ = self.count({GATE: gate_file(table="")})
-        self.assert_missing(done, GATE, "table of the runs")
-        self.assertEqual([], self.rows("Gate runs"))
-
-    # The requirement changed (the task's To do 1, its answers A1 and 1): a gate stopped before it
-    # wrote a row leaves a file of no byte in the record, which was a missing field with exit code
-    # 1 at every count, and is now read as a copy without the file, with a reason of its own.
-    def test_a_gate_file_of_no_byte_is_read_as_a_copy_without_it_and_says_it_is_empty(self):
-        # decision: WAY-416 "The command that counts the audit reads a `gate_times.md` of zero bytes"
-        done, added = self.count({GATE: ""})
+    def assert_no_gate_effect(self, files) -> None:
+        done, _ = self.count({MEASURES: measures_file(), **files})
         self.assertEqual(0, done.returncode, done.stderr)
         self.assertNotIn("Error:", done.stderr.decode("utf-8"))
-        self.assertEqual([], self.rows("Gate runs"))
-        self.assertEqual(
-            [
-                [
-                    "product",
-                    added,
-                    "Gate runs",
-                    "`gate_times.md` of the copy is empty: a run stopped before it wrote a row",
-                ]
-            ],
-            self.unknown_rows(),
-        )
+        self.assertNotIn("Gate runs", self.latest())
+        gate_rows = [
+            row for row in self.rows("Unknown values") if "gate" in (row[2] + row[3]).lower()
+        ]
+        self.assertEqual([], gate_rows)
 
-    def test_a_gate_file_that_holds_a_byte_and_no_table_is_still_a_missing_field(self):
-        # decision: WAY-416 "A `gate_times.md` that holds any byte, white space alone included"
-        # Only the file of no byte is empty (the task's answer 1): white space, and the mark of the
-        # encoding alone, which is read as no text, are both a file without its table.
-        for label, content in (
-            ("white space", b" \n\t\r\n"),
-            ("one line end", b"\n"),
-            ("the byte order mark alone", b"\xef\xbb\xbf"),
-        ):
-            with self.subTest(label):
+    def test_a_gate_file_gives_no_error_and_no_unknown_value_whatever_it_holds(self):
+        # Break caught: the audit reads `gate_times.md` again, and a missing column, an empty file
+        # or a missing file is reported as a missing field, an unknown value or exit code 1.
+        cases = {
+            "lacking a column": {GATE: gate_file(table=self.NO_EXIT_CODE)},
+            "empty": {GATE: ""},
+            "missing": {},
+        }
+        for name, files in cases.items():
+            with self.subTest(name):
                 self.fresh()
-                done, _ = self.count({GATE: content})
-                self.assert_missing(done, GATE, "table of the runs")
-                self.assertEqual([], self.rows("Gate runs"))
+                self.assert_no_gate_effect(files)
 
-    def test_an_empty_gate_file_of_a_cycle_that_changed_the_gate_says_the_tool_changed(self):
-        # The file of a changed tool is not read for the cycle (WAY-339), an empty one included:
-        # the reason that the cycle changed the tool stands, not the one of the empty file.
-        self.own_run({GATE_SCRIPT: "version two\n"}, {**self.own_files(), GATE: ""})
-        reason = self.reasons_of(self.rows("Unknown values"), "Gate runs")
-        self.assertIn(CHANGED_WHY, reason)
-        self.assertNotIn("is empty", reason)
-
-    def test_a_table_with_no_run_gives_no_rows_and_no_error(self):
-        done, _ = self.count({GATE: gate_file()})
-        self.assertEqual(0, done.returncode, done.stderr)
-        self.assertEqual([], self.rows("Gate runs"))
-
-    def test_a_row_of_the_wrong_number_of_cells_is_its_own_unknown_run(self):
-        rows = (
-            gate_row(STARTED, 0, "5.000", 0, "gate/a", "5.0")
-            + "| 2026-11-11 12:00:00.000 | 0 | 5.000 | 0 | gate/a |\n"
-        )
-        done, added = self.count({GATE: gate_file(rows=rows)})
-        self.assertEqual(0, done.returncode, done.stderr)
-        self.assertEqual(
-            [
-                ["product", added, STARTED, "0", "5.000", "0", "gate/a 5.0 s"],
-                ["product", added, "unknown", "unknown", "unknown", "unknown", "unknown"],
-            ],
-            self.rows("Gate runs"),
-        )
-        self.assertIn(
-            [
-                "product",
-                added,
-                "Gate runs",
-                "a row of the table in `gate_times.md` has 5 cells, not 6",
-            ],
-            self.rows("Unknown values"),
-        )
-
-    def test_an_unreadable_total_and_seconds_are_unknown_with_their_reasons(self):
-        rows = gate_row("2026-11-11 13:00:00.000", 0, "12,5", 0, "gate/a", "one")
-        done, added = self.count({GATE: gate_file(rows=rows)})
-        self.assertEqual(0, done.returncode, done.stderr)
-        self.assertEqual(
-            [["product", added, "2026-11-11 13:00:00.000", "0", "unknown", "0", "gate/a unknown"]],
-            self.rows("Gate runs"),
-        )
-        values = [row[2] for row in self.unknown_rows()]
-        self.assertIn("Gate runs: Total seconds", values)
-        self.assertIn("Gate runs: Directory seconds", values)
-
-    def test_bars_and_control_characters_in_a_directory_stay_in_one_cell(self):
-        rows = gate_row(STARTED, 0, "1.000", 0, "gate\\|x\x1b[2J\x07y", "1.0")
-        done, _ = self.count({GATE: gate_file(rows=rows)})
-        self.assertEqual(0, done.returncode, done.stderr)
-        text = self.latest()
-        self.assertEqual([], [char for char in text if not char.isprintable() and char != "\n"])
-        [row] = self.rows("Gate runs")
-        self.assertEqual(7, len(row))
-        self.assertIn("gate", row[6])
-
-    def test_a_long_directory_name_is_cut(self):
-        rows = gate_row(STARTED, 0, "1.000", 0, "d" * 500, "1.0")
-        done, _ = self.count({GATE: gate_file(rows=rows)})
-        self.assertEqual(0, done.returncode, done.stderr)
-        self.assertNotIn("d" * 201, self.latest())
-        self.assertIn("d" * 200, self.latest())
-
-    def test_runs_beyond_the_limit_are_not_read_and_say_so(self):
-        rows = "".join(
-            gate_row(f"2026-11-11 10:00:00.{index:03}", 0, "1.000", 0, "gate/a", "1.0")
-            for index in range(600)
-        )
-        done, _ = self.count({GATE: gate_file(rows=rows)})
-        self.assertEqual(0, done.returncode, done.stderr)
-        self.assertEqual(500, len(self.rows("Gate runs")))
-        self.assertTrue(any("more than 500 runs" in row[3] for row in self.unknown_rows()))
-
-    def test_a_flood_of_wrong_width_rows_after_a_valid_header_is_capped_too(self):
-        # Every row of the wrong number of cells is a run of its own, and the limit counts it:
-        # a crafted file of such rows costs bounded work and writes bounded rows.
-        rows = "| a | b |\n" * 600
-        done, _ = self.count({GATE: gate_file(rows=rows)})
-        self.assertEqual(0, done.returncode, done.stderr)
-        self.assertEqual(500, len(self.rows("Gate runs")))
-        self.assertTrue(any("more than 500 runs" in row[3] for row in self.unknown_rows()))
-
-    def test_an_exit_code_above_255_is_read_as_written(self):
-        # A gate that crashes on Windows ends with a code such as 0xC000013A, as an unsigned number.
-        rows = gate_row(STARTED, 3221225786, "5.000", 0, "gate/a", "5.0")
-        done, added = self.count({GATE: gate_file(rows=rows)})
-        self.assertEqual(0, done.returncode, done.stderr)
-        self.assertEqual(
-            [["product", added, STARTED, "3221225786", "5.000", "0", "gate/a 5.0 s"]],
-            self.rows("Gate runs"),
-        )
-        self.assertEqual([], [row for row in self.unknown_rows() if "Exit code" in row[2]])
-
-    def test_an_exit_code_that_is_not_a_whole_number_is_unknown(self):
-        rows = gate_row(STARTED, "-1", "5.000", 0, "gate/a", "5.0")
-        done, added = self.count({GATE: gate_file(rows=rows)})
-        self.assertEqual(0, done.returncode, done.stderr)
-        self.assertEqual(
-            [["product", added, STARTED, "unknown", "5.000", "0", "gate/a 5.0 s"]],
-            self.rows("Gate runs"),
-        )
-        self.assertIn(
-            "an exit code is not a whole number",
-            self.reasons_of(self.rows("Unknown values"), "Gate runs: Exit code"),
-        )
-
-    def test_a_row_after_a_line_that_ends_the_table_is_not_read_and_says_so(self):
-        rows = (
-            gate_row(STARTED, 0, "5.000", 0, "gate/a", "5.0")
-            + "\n"
-            + gate_row("2026-11-11 11:00:00.000", 0, "6.000", 0, "gate/b", "6.0")
-        )
-        done, added = self.count({GATE: gate_file(rows=rows)})
-        self.assertEqual(0, done.returncode, done.stderr)
-        self.assertEqual(
-            [["product", added, STARTED, "0", "5.000", "0", "gate/a 5.0 s"]], self.rows("Gate runs")
-        )
-        self.assertIn(
-            [
-                "product",
-                added,
-                "Gate runs",
-                "`gate_times.md` holds a row after a line that is not a row of the table: "
-                "the rows after it are not read",
-            ],
-            self.rows("Unknown values"),
-        )
-
-    def test_text_after_the_table_with_no_row_in_it_says_nothing(self):
-        rows = gate_row(STARTED, 0, "5.000", 0, "gate/a", "5.0") + "\nA closing note.\n"
-        done, _ = self.count({GATE: gate_file(rows=rows)})
-        self.assertEqual(0, done.returncode, done.stderr)
-        self.assertEqual(1, len(self.rows("Gate runs")))
-        self.assertEqual([], self.unknown_rows())
-
-    def test_a_git_failure_on_the_gate_file_leaves_the_files_that_were_read(self):
-        sys.path.insert(0, str(HERE))
-        import audit_count
-        from audit_shared import Git, GitError
-        from record_reading import Cycle
-        from stage_pricing import Prices
-
-        product = self.repository()
-        added, _ = product.cycle("a-task", {"cycle.md": record(), GATE: gate_file()})
-        gate_blob = product.git("rev-parse", f"{added}:docs/task-cycles/a-task/{GATE}")
-
-        class Failing(Git):
-            def run(self, *arguments):
-                if arguments[:2] == ("cat-file", "blob") and arguments[2] == gate_blob:
-                    raise GitError("git cat-file failed (128): made up")
-                return super().run(*arguments)
-
-        cycle = Cycle("product", "a-task", added, added)
-        audit_count.fill(
-            cycle,
-            Failing(product.root),
-            added,
-            b"a-task",
-            True,
-            Prices("2026-11-11", {}),
-        )
-        reasons = dict(cycle.unknown)
-        self.assertIn("git could not read the copy", reasons["Gate runs"])
-        # The record was read: its remarks are counted and no reason about git stands for them.
-        self.assertEqual(0, cycle.remarks)
-        self.assertNotIn("Remarks", reasons)
-
-    def test_directories_beyond_the_limit_of_one_run_are_not_listed_and_say_so(self):
-        rows = "".join(
-            gate_row(STARTED, 0, "1.000", 0, f"gate/d{index:02}", "1.0") for index in range(60)
-        )
-        done, _ = self.count({GATE: gate_file(rows=rows)})
-        self.assertEqual(0, done.returncode, done.stderr)
-        [row] = self.rows("Gate runs")
-        self.assertEqual(50, len(row[6].split(" · ")))
-        self.assertTrue(
-            any("more than 50 directories" in unknown[3] for unknown in self.unknown_rows())
-        )
+    def test_a_change_of_the_gate_tools_makes_no_value_unknown(self):
+        # Break caught: a cycle that changed `task-cycle/gate_times.py` or `gate/run_tests.py` gives
+        # its values as unknown with the reason that the cycle changed the tool that wrote them.
+        added = self.own_run({GATE_SCRIPT: "version two\n", GATE_RUNNER: "version two\n"})
+        self.assert_measures_stand(added)
+        self.assert_stage_values_stand(added)
+        self.assertNotIn(CHANGED_WHY, self.latest())
 
 
 class RegisterCount(AuditCountCase):
@@ -4255,7 +3921,7 @@ class Run(AuditCountCase):
 
 class PriceBoundary(unittest.TestCase):
     def test_a_new_price_list_starts_a_new_series_of_the_cost_and_of_the_count_of_remarks(self):
-        # decision: WAY-339 "A new series of the cost of cycles, the two numbers of WAY-337"
+        # decision: WAY-339 "A new series of the cost of cycles, the numbers of WAY-337"
         sys.path.insert(0, str(HERE))
         from problem_register import Register
         from version_analysis import Version, cost_boundary, count_boundary
