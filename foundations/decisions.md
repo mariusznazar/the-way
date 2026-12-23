@@ -5548,8 +5548,8 @@ document: the project orchestrator, reconciling progress, reads it for each row 
 
 A record that gives no absolute path of its source, for a task whose plan links no frozen copy of
 it, is tied to the task by the plan's file name and the task's name. Where more than one record of a
-snapshot matches a task, or the plan cannot be established, the reader leaves the task unchecked
-there and says why.
+snapshot matches a task, or the names of a record read this way do not establish the plan, the reader
+leaves the task unchecked there and says why.
 
 - **Scope:** project-level
 - **Based on:** none

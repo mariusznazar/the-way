@@ -68,7 +68,7 @@ acceptance of section 6 (WAY-412). A plan with no dropped task has nothing to pl
 and 4 do not apply.
 
 Before you ask about a dropped task's place, check whether the next project has already settled the
-task. Where
+task, so that the human does not decide it a second time and against the first answer. Where
 the product's place for projects does not show which project is next, ask the human. Where there is
 no next project, there is nothing to check. Otherwise read its note, its definition and its plan,
 those of them that exist. Where that plan assigns an open question about the task to one of its
@@ -167,7 +167,7 @@ question beside it, and each existing task document of section 3 with its questi
 In the preview ask one short question: which items of `In scope` were delivered only in part, and
 which measures of the definition's `Success` section are already known. "Not known yet" is an answer
 enough. Gather no evidence and judge nothing yourself. Put the answer, in the human's words, into the
-closing item and show the whole again.
+closing item, where whoever writes the next project finds it, and show the whole again.
 
 Ask the human to accept the whole. The choice of places in section 3 is no acceptance: write nothing
 until the human has accepted the whole (WAY-413). A change the human asks for is made in the preview,
