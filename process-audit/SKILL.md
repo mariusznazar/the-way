@@ -226,11 +226,12 @@ weighs it further, decides on a step, or sets it aside.
    and neither a findings file nor the human's remarks. A round whose sub-item opens with
    `reports/correction-<n>-remarks.md` counts after the human's remarks, and so does a turn that
    serves rounds of both kinds; every other turn of a round counts after a review. The share after
-   the human's remarks is `unknown` also where the copy of a record holds such a file of remarks
-   that no sub-item of a round opens with, unless the correction is given as `target-branch · none`
-   alone: the record of the cycle and the report of its stages do not agree. Both shares are
-   `unknown` where the
-   record's *Review rounds* is not in the form `task-cycle/record_template.md` gives (the round of a
+   a review is `unknown` where the record names such a round and no turn is left to count in it,
+   each also serving a correction. The share after the human's remarks is `unknown` also where the
+   copy of a record holds such a file of remarks that no sub-item of a round opens with, unless the
+   correction is given as `target-branch · none` alone: the record of the cycle and the report of
+   its stages do not agree. Both shares are `unknown` where the record's
+   *Review rounds* is not in the form `task-cycle/record_template.md` gives (the round of a
    spec's review, a sub-item opening with `spec`, is in that form and its findings file counts in the
    shares as any fix round's does, WAY-337), and in forms
    (a) and (c), which have no column *Files named*. A copy with no `mechanism_measures.md` is an

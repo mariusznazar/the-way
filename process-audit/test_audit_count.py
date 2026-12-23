@@ -2316,6 +2316,18 @@ class Cost(AuditCountCase):
         self.assertEqual(["0.012000", "1", "0.0%", "50.0%"], row[3:7])
         self.assertEqual([], why + self.remarks_why())
 
+    def test_a_review_round_whose_turns_all_count_after_the_remarks_gives_no_zero(self):
+        # decision: WAY-337 "A share is `0.0%` only where the record says that the cycle had no round of its kind"
+        # Turns 2 and 3 of four rows of 3000 serve the review round and the correction: both count
+        # after the remarks, 50 %, and nothing says what a review cost.
+        both = f"{WHOLE}, {CORRECTION}"
+        stages = equal_stages(both, both, "reports/other_handoff.md")
+        row, why = self.share_of(stages, fix_record(rounds=TWO_KINDS))
+        self.assertEqual(["0.012000", "2", "unknown", "50.0%"], row[3:7])
+        self.assertEqual(1, len(why), why)
+        self.assertIn("counted after the human's remarks", why[0])
+        self.assertEqual([], self.remarks_why())
+
     def test_a_file_of_remarks_that_no_round_opens_with_leaves_the_share_after_them_unknown(self):
         # decision: WAY-337 "Where the copy of the record holds a file `reports/correction-<n>-remarks.md` and no sub-item of a round opens with it, the share after the human's remarks is unknown"
         second = "reports/correction-2-remarks.md"

@@ -100,6 +100,10 @@ FIELD_OLDER_TABLE = f"table with the first cell {MODEL_COLUMN}"
 # The values of the two shares, as *Unknown values* names them.
 REVIEW_SHARE = "Share after a review"
 REMARKS_SHARE = "Share after the human's remarks"
+REVIEW_ALL_AFTER_REMARKS = (
+    "every turn of the rounds after a review also serves a correction, and is counted after the "
+    "human's remarks"
+)
 OLDER_NO_TURNS = (
     "`stages.md` is of the older form, whose table of tokens by model gives no turns, "
     "so no round is tied to the turns that served it"
@@ -659,6 +663,8 @@ def add_cost(
         unknown_shares(cycle, reason)
         return
     cycle.share_after_review, cycle.share_after_remarks = shares
+    if cycle.share_after_review is None:
+        cycle.unknown.append((REVIEW_SHARE, REVIEW_ALL_AFTER_REMARKS))
     opened = {entry.path for entry in rounds} | refresh_only_remarks(record_lines, record_fenced)
     unnamed = [path for path in copy_remarks if path not in opened]
     if unnamed:
@@ -681,11 +687,13 @@ def fix_rounds_shares(
     named: bool,
     rounds: list[FixRound],
     handoff_names: Callable[[str], frozenset[str]],
-) -> tuple[tuple[Decimal, Decimal] | None, str | None]:
+) -> tuple[tuple[Decimal | None, Decimal] | None, str | None]:
     """The shares of the cost spent in the fix rounds the record names, first after a review and
     second after the human's remarks: the cost of the subagent turns that serve a round (WAY-438),
     each turn once, over the cycle's cost, a turn of both kinds in the second (WAY-337). None with
-    the reason where they cannot be given."""
+    the reason where they cannot be given. The first alone is None where the record names a round
+    after a review and each turn of such rounds is counted in the second, since `0.0%` says that
+    the cycle had no such round."""
     if not named:
         return None, f"`stages.md` has no column `{FILES_COLUMN}`: an earlier form"
     if total == 0:
@@ -729,6 +737,9 @@ def fix_rounds_shares(
         sum((turns[index][1] for index in kind), Decimal(0)) / total * 100
         for kind in (serving - after_remarks, after_remarks)
     )
+    reviewed = any(not is_remarks_file(entry.path) for entry in rounds)
+    if reviewed and serving <= after_remarks:
+        review = None
     return (review, remarks), None
 
 

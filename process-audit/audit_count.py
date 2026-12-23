@@ -107,8 +107,10 @@ ones noted, and its values are read from the last copy, the most complete. For e
   sub-item's text gives and no findings file and no remarks of the human. A handoff that cannot be
   read in the copy names no file. The second share holds the turns of the rounds whose sub-item
   opens with `reports/correction-<n>-remarks.md`, a turn that serves rounds of both kinds
-  included; the first holds every other turn of a round, so the two add up to the cost of the fix
+  included; the first holds every other turn of a round, so the two split the cost of the fix
   rounds. A share is `0.0%` only where the record says that the cycle had no round of its kind.
+  The first share alone is `unknown` where the record names a round that does not open with such a
+  file and every turn of those rounds also serves a correction, and so is counted in the second.
   Both are `unknown`, with the reason, where the item is missing, doubled or names a round
   otherwise than by its findings file, where `stages.md` has no column *Files named* (an earlier
   form of the section), where `stages.md` is of the older form, whose table of tokens by model
