@@ -2192,28 +2192,56 @@ class Cost(AuditCountCase):
         # decision: WAY-438 "Where exactly one turn then points to a round, each later turn also counts whose message names a report given in the text of the round"
         remarks = "reports/correction-1-remarks.md"
         handoff_in_text = ONE_ROUND + "    handoff `reports/fix_handoff_2.md`\n"
-        for label, stages, rounds in (
+        slice_round_lacks_a_turn = (
+            f"- Review rounds:\n  - findings `{WHOLE}`: one\n"
+            f"  - findings `{SLICE}`: two, fixed in `reports/slice_fix.md`\n"
+        )
+        for label, stages, rounds, count in (
             (
                 "it names the human's remarks",
                 one_fix_round(review_files=f"reports/fix.md, {remarks}"),
                 ONE_ROUND,
+                "1",
+            ),
+            (
+                "it names a review's findings file",
+                equal_stages(WHOLE, WHOLE, SLICE, f"reports/slice_fix.md, {WHOLE}"),
+                slice_round_lacks_a_turn,
+                "2",
             ),
             (
                 "it names only a handoff of the text",
                 one_fix_round(review_files="reports/fix_handoff_2.md"),
                 handoff_in_text,
+                "1",
             ),
             (
                 "no turn points to the round",
                 one_fix_round(fix_files="reports/fix.md", review_files="reports/fix.md"),
                 ONE_ROUND,
+                "1",
             ),
         ):
             with self.subTest(label):
                 self.fresh()
                 row, why = self.share_of(stages, fix_record(rounds=rounds))
-                self.assertEqual(["1", "unknown", "unknown"], row[4:7])
+                self.assertEqual([count, "unknown", "unknown"], row[4:7])
                 self.assertTrue(any("subagent turn(s)" in reason for reason in why), why)
+
+    def test_a_later_turn_is_tied_by_a_report_also_where_it_names_what_opens_another_round(self):
+        # decision: WAY-438 "Where exactly one turn then points to a round, each later turn also counts whose message names a report given in the text of the round"
+        # The first round opens with a report with no `findings` in its name. The last turn names
+        # it and the fix report of the second round, which one turn points to: turns 2 to 5 of
+        # five rows of 3000 are 80 %.
+        opening = "reports/review_correction_report.md"
+        rounds = (
+            f"- Review rounds:\n  - findings `{opening}`: one\n"
+            f"  - findings `{SLICE}`: two, fixed in `reports/slice_fix.md`\n"
+        )
+        stages = equal_stages(opening, opening, SLICE, f"reports/slice_fix.md, {opening}")
+        row, why = self.share_of(stages, fix_record(rounds=rounds))
+        self.assertEqual(["0.015000", "2", "80.0%", "0.0%"], row[3:7])
+        self.assertEqual([], why)
 
     def test_a_round_that_two_turns_point_to_gains_none_by_a_handoff_or_a_report(self):
         # decision: WAY-438 "Where fewer than two turns point to a round, a turn also counts whose handoff file"
@@ -2276,6 +2304,7 @@ class Cost(AuditCountCase):
                 self.assertEqual(["1", "unknown", "unknown"], self.cost_row()[4:7])
                 why = self.unknown_why("Share after a review")
                 self.assertTrue(any("tied to 1 subagent turn(s)" in reason for reason in why), why)
+                self.assertTrue(any("`reports/fix_handoff.md`" in reason for reason in why), why)
 
     def test_a_git_failure_on_a_handoff_ties_no_turn_and_the_count_goes_on(self):
         sys.path.insert(0, str(HERE))
@@ -2317,7 +2346,9 @@ class Cost(AuditCountCase):
         self.assertIsNotNone(cycle.cost)
         self.assertIsNone(cycle.share_after_review)
         self.assertIsNone(cycle.share_after_remarks)
-        self.assertIn("tied to 1 subagent turn(s)", dict(cycle.unknown)["Share after a review"])
+        reason = dict(cycle.unknown)["Share after a review"]
+        self.assertIn("tied to 1 subagent turn(s)", reason)
+        self.assertIn("`reports/fix_handoff.md` could not be read", reason)
 
     def remarks_why(self) -> list[str]:
         return self.unknown_why("Share after the human's remarks")
@@ -2467,6 +2498,37 @@ class Cost(AuditCountCase):
                 self.assertIn(f"`{CORRECTION}`", reason)
                 self.assertEqual([reason], why)
                 self.assertEqual([reason], self.remarks_why())
+                rounds_why = self.unknown_why("Fix rounds")
+                self.assertEqual(1 if count == "unknown" else 0, len(rounds_why), rounds_why)
+
+    def test_the_reason_of_two_missing_corrections_names_the_first_and_counts_the_other(self):
+        row, _ = self.share_of(
+            one_fix_round(),
+            reports={
+                "correction-1-remarks.md": "a\n",
+                "correction-2-remarks.md": "a\n",
+                "fix_handoff.md": "a\n",
+                "review_handoff.md": "a\n",
+            },
+        )
+        self.assertEqual("0.011250 (incomplete)", row[3])
+        [reason] = self.unknown_why("Complete cost")
+        self.assertIn(f"`{CORRECTION}` and 1 more", reason)
+
+    def test_a_record_that_cannot_be_read_still_has_its_cost_marked_and_says_why_no_rounds(self):
+        # decision: WAY-337 "The cost is incomplete where the copy of the record holds a file `reports/correction-<n>-remarks.md`"
+        row, _ = self.share_of(
+            one_fix_round(),
+            b"\xff" + fix_record().encode("utf-8"),
+            reports={
+                "correction-1-remarks.md": "a\n",
+                "fix_handoff.md": "a\n",
+                "review_handoff.md": "a\n",
+            },
+        )
+        self.assertEqual(["0.011250 (incomplete)", "unknown", "unknown", "unknown"], row[3:7])
+        [reason] = self.unknown_why("Fix rounds")
+        self.assertIn("not UTF-8", reason)
 
     def test_a_correction_that_a_message_or_a_handoff_names_leaves_the_cost_complete(self):
         # decision: WAY-337 "The cost is incomplete where the copy of the record holds a file `reports/correction-<n>-remarks.md`"

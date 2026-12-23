@@ -220,31 +220,32 @@ weighs it further, decides on a step, or sets it aside.
    cache writes and not the other, is not a form but a missing field: the run ends with exit 1 and
    an `Error:` line that names the field. *Cost* gives two shares of each cycle's cost, in fixes
    after a review and in corrections after the human's remarks (WAY-337). A turn of an agent serves
-   a fix round (WAY-438) where its message names a findings file of the round; where fewer than two
-   turns point to a round, also where the turn's handoff file names a file of the round with
-   `findings` in its name or the file of the human's remarks that opens its sub-item; where exactly
-   one turn then points to it, also a later turn whose message names a report given in the text of the round
-   and neither a findings file nor the human's remarks. A round whose sub-item opens with
-   `reports/correction-<n>-remarks.md` counts after the human's remarks, and so does a turn that
-   serves rounds of both kinds; every other turn of a round counts after a review. The share after
-   a review is `unknown` where the record names such a round and no turn is left to count in it,
-   each also serving a correction. The share after the human's remarks is `unknown` also where the
-   copy of a record holds such a file of remarks that no sub-item of a round opens with, unless the
-   correction is given as `target-branch · none` alone: the record of the cycle and the report of
-   its stages do not agree. Both shares are `unknown` where the record's
-   *Review rounds* is not in the form `task-cycle/record_template.md` gives (the round of a
-   spec's review, a sub-item opening with `spec`, is in that form and its findings file counts in the
-   shares as any fix round's does, WAY-337), and in forms
-   (a) and (c), which have no column *Files named*. *Cost* marks an amount `(incomplete)` where the
-   copy of a record holds a file `reports/correction-<n>-remarks.md` that no turn of its stage
-   report names, in its message or its handoff file: the cycle cost at least that much, and the
-   value `Complete cost` of *Unknown values* names the file. Say so beside the amount wherever you
-   quote it. Such an amount enters no median of the cost, no Q3 and no comparison before and after
-   a fix (WAY-337): *Cycles with a known cost* counts the costs of the median alone, and the column
-   *Cycles left out, cost incomplete* beside each median counts the cycles left out, `0` where none
-   was. Where it is above `0`, say how many cycles the median does not cover. A copy with no `mechanism_measures.md` is an
-   earlier cycle or one whose measuring script failed; the record's *Verification* says which.
-   That is the state of those records, and no defect of the count.
+   a fix round (WAY-438) where its message names a findings file of the round or the file of the
+   human's remarks that opens its sub-item; where fewer than two turns point to a round, also where
+   the turn's handoff file names a file of the round with `findings` in its name or the file of the
+   human's remarks that opens its sub-item; where exactly one turn then points to it, also a later
+   turn whose message names a report given in the text of the round and neither a findings file nor
+   the human's remarks. A round whose sub-item opens with `reports/correction-<n>-remarks.md` counts
+   after the human's remarks, and so does a turn that serves rounds of both kinds; every other turn
+   of a round counts after a review. The share after a review is `unknown` where the record names a
+   round that counts after a review and no turn is left to count in it, each also serving a
+   correction. The share after the human's remarks is `unknown` also where the copy of a record
+   holds such a file of remarks that no sub-item of a round opens with, unless the correction is
+   given as `target-branch · none` alone: the record of the cycle and the report of its stages do
+   not agree. Both shares are `unknown` where the record's *Review rounds* is not in the form
+   `task-cycle/record_template.md` gives (the round of a spec's review, a sub-item opening with
+   `spec`, is in that form and its findings file counts in the shares as any fix round's does,
+   WAY-337), and in forms (a) and (c), which have no column *Files named*. *Cost* marks an amount
+   `(incomplete)` where the copy of a record holds a file `reports/correction-<n>-remarks.md` that
+   no turn of its stage report names, in its message or its handoff file: the cycle cost at least
+   that much, and the value `Complete cost` of *Unknown values* names the file. Say so beside the
+   amount wherever you quote it. Such an amount enters no median of the cost, no Q3 and no
+   comparison before and after a fix (WAY-337): *Cycles with a known cost* counts the costs of the
+   median alone, and the column *Cycles left out, cost incomplete* beside each median counts the
+   cycles left out, `0` where none was. Where it is above `0`, say how many cycles the median does
+   not cover. A copy with no `mechanism_measures.md` is an earlier cycle or one whose measuring
+   script failed; the record's *Verification* says which. That is the state of those records, and no
+   defect of the count.
 2. **What came back after a fix.** Each issue of *Fixed issues*: its problems in the cycles whose
    *Process pin* holds the fix, apart from those in the cycles whose pin lacks it, and the columns for
    a pin that is unknown or a cycle that is not read. Beside each, quote its row of *Cost of an

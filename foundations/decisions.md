@@ -9314,10 +9314,11 @@ product, and it does not reach a check outside the gate, such as a measurement a
 before a merge; a rule in that template about every long check required before a merge, with a
 ceiling under 30 minutes and the way to run it in parallel — each product fills in the rule also
 where it has no long check, a tool that is no test lands in the testing guidelines, and the rule is
-written once, often before anything grows long; counting only a run with no other run beside it - fewer alarms, but it misses the case in which
-the human waits longest; no alarm for a check of CI that has no result, which then stands only as
-one that did not run — it misses the very check that runs long; a stopped command shown twice, as a
-check that did not run and as an alarm — the human gets the same question twice.
+written once, often before anything grows long; counting only a run with no other run beside it -
+fewer alarms, but it misses the case in which the human waits longest; no alarm for a check of CI
+that has no result, which then stands only as one that did not run — it misses the very check that
+runs long; a stopped command shown twice, as a check that did not run and as an alarm — the human
+gets the same question twice.
 
 ## Private paths and notes
 

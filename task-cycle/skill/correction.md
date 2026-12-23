@@ -45,7 +45,7 @@ correction with `make-change` (`task-cycle/change/SKILL.md`), resuming the autho
 `review-change`, the remarks in place of a findings file; the message that dispatches or resumes the
 agent of the correction, and the one of its review, name the file of the remarks,
 `reports/correction-<n>-remarks.md`, by its path in `reports/`, as the message of a fix names its
-findings file, so that the audit ties their turns to the round (WAY-337); the review ends as "The
+findings file, so that the audit ties their turns to the round (WAY-438); the review ends as "The
 end of a code review" gives. The agent of the correction walks through the part of the running product that its correction
 changed, as `task-cycle/change/walkthrough.md` gives, and the review of the correction checks that
 walk in its report (WAY-406); the description then states the walk as it states the author's, for

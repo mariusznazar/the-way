@@ -44,7 +44,6 @@ class RoundSubItems(unittest.TestCase):
     """The sub-items of *Review rounds* that give the findings files of the fix rounds."""
 
     def test_a_findings_sub_item_is_a_fix_round_with_or_without_its_old_mark(self):
-        # decision: WAY-337 "A round whose sub-item opens with the file `reports/correction-<n>-remarks.md` is a correction after the human's remarks"
         # The same record with the old mark `, contradiction yes` or `, contradiction no` before the
         # colon, and without it, names the same findings file, so the share and the rounds are the same.
         for mark in ("", ", contradiction yes", ", contradiction no"):

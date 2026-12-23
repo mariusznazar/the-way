@@ -100,24 +100,25 @@ ones noted, and its values are read from the last copy, the most complete. For e
   corrections after the human's remarks: the cost of the subagent turns that serve a round the
   record names, each turn counted once, over the cycle's cost. A turn serves a round (WAY-438)
   where its cell *Files named* in that section of `stages.md` names a findings file of the round,
-  which is the file its sub-item opens with or a findings file that only the sub-item's text names.
-  Where fewer than two turns point to a round, a turn also serves it whose handoff, a file of
-  `reports/` with `handoff` in its name that the cell names, names a file of the round with
-  `findings` in its name or the file of the human's remarks that its sub-item opens with; a file of
-  another name that the sub-item opens with counts in no handoff. Where exactly one turn then points
-  to the round, also each later turn whose cell names a report that the sub-item's text gives and no
-  findings file and no remarks of the human. A handoff that cannot be read in the copy names no
-  file. The second share holds the turns of the rounds whose sub-item
-  opens with `reports/correction-<n>-remarks.md`, a turn that serves rounds of both kinds
-  included; the first holds every other turn of a round, so the two split the cost of the fix
-  rounds. A share is `0.0%` only where the record says that the cycle had no round of its kind.
-  The first share alone is `unknown` where the record names a round that does not open with such a
-  file and every turn of those rounds also serves a correction, and so is counted in the second.
-  Both are `unknown`, with the reason, where the item is missing, doubled or names a round
-  otherwise than by its findings file, where `stages.md` has no column *Files named* (an earlier
-  form of the section), where `stages.md` is of the older form, whose table of tokens by model
-  gives no turns (the number of fix rounds is still read from the record's item, as for the newer
-  form), where a cell of it is not a list of files of `reports/`, where the rows of one turn
+  which is the file its sub-item opens with or a findings file that only the sub-item's text names,
+  or the file of the human's remarks that its sub-item opens with. Where fewer than two turns
+  point to a round, a turn also serves it whose handoff, a file of `reports/` with `handoff` in
+  its name that the cell names, names a file of the round with `findings` in its name or the file
+  of the human's remarks that its sub-item opens with; a file of another name that the sub-item
+  opens with counts in no handoff. Where exactly one turn then points to the round, also each
+  later turn whose cell names a report that the sub-item's text gives and no findings file and no
+  remarks of the human. A handoff that cannot be read in the copy names no file, and the reason of
+  a round that lacks a turn says that it could not be read. The second share holds the turns of
+  the rounds whose sub-item opens with `reports/correction-<n>-remarks.md`, a turn that serves
+  rounds of both kinds included; the first holds every other turn of a round, so the two split the
+  cost of the fix rounds. A share is `0.0%` only where the record says that the cycle had no round
+  of its kind. The first share alone is `unknown` where the record names a round that does not
+  open with such a file and every turn of those rounds also serves a correction, and so is counted
+  in the second. Both are `unknown`, with the reason, where the item is missing, doubled or names
+  a round otherwise than by its findings file, where `stages.md` has no column *Files named* (an
+  earlier form of the section), where `stages.md` is of the older form, whose table of tokens by
+  model gives no turns (the number of fix rounds is still read from the record's item, as for the
+  newer form), where a cell of it is not a list of files of `reports/`, where the rows of one turn
   disagree in their stage or their files, where a subagent turn's cell reads `unknown`, since that
   turn may serve a round, where a round the record names is served by fewer than two subagent
   turns, the fix and the review of that fix, or where a turn was given a findings file the record
@@ -133,10 +134,11 @@ ones noted, and its values are read from the last copy, the most complete. For e
   reason, before any tie of turns to rounds is judged. Nothing is marked where the files the
   turns were given are not all known: the older form, no column *Files named*, a cell that
   reads `unknown` or cannot be read, a cell of 20 files, the most the stage report keeps of a
-  message, or a handoff file that a turn names and the copy does not give. A cycle whose cost is withdrawn, because it changed the script that measures it, has no
-  mark. An amount so marked enters no median of the cost, no Q3 and neither side of a comparison
-  before and after a fix, and the column *Cycles left out, cost incomplete* beside each median
-  cost counts the cycles left out, `0` where none was (WAY-337).
+  message, or a handoff file that a turn names and the copy does not give. A cycle whose cost is
+  withdrawn, because it changed the script that measures it, has no mark. An amount so marked
+  enters no median of the cost, no Q3 and neither side of a comparison before and after a fix, and
+  the column *Cycles left out, cost incomplete* beside each median cost counts the cycles left
+  out, `0` where none was (WAY-337).
 
 The process versions (WAY-339): each cycle is grouped by the version of the-way its
 *Process pin* resolves to, the full commit that `git rev-parse --disambiguate` names in the
@@ -265,20 +267,20 @@ its other values as they stand, under the version it ran on (WAY-339). The tools
 start the series of what they measure: `task-cycle/cycle_stages.py` and the module
 `task-cycle/stage_transcripts.py` that it imports for the times, the cost and the
 shares of the cost in fix rounds, read from `stages.md`; `task-cycle/cycle_measures.py` for
-`mechanism_measures.md`. The cycle changed a tool where its files differ between the version it ran on and the commit of the last
-copy of its record in the-way's own history (`git diff --quiet`; exit 1, or any other failure,
-counts as changed). Only a cycle of `the-way` is read so: the change of a cycle of another
-repository lies in that repository, which holds none of these tools. A copy that holds no such file
-is of an earlier form and a cycle whose version does not resolve has none to compare, so neither is
-put in doubt. The file of a changed tool is not read for the cycle, so no field of it is missing,
-and the number of fix rounds, which the record gives, stands.
+`mechanism_measures.md`. The cycle changed a tool where its files differ between the version it
+ran on and the commit of the last copy of its record in the-way's own history (`git diff --quiet`;
+exit 1, or any other failure, counts as changed). Only a cycle of `the-way` is read so: the change
+of a cycle of another repository lies in that repository, which holds none of these tools. A copy
+that holds no such file is of an earlier form and a cycle whose version does not resolve has none
+to compare, so neither is put in doubt. The file of a changed tool is not read for the cycle, so
+no field of it is missing, and the number of fix rounds, which the record gives, stands.
 
 The file of a copy that the count reads for the mechanism measures, `mechanism_measures.md`, is
 read in the form its script writes, `task-cycle/cycle_measures.py` (WAY-339). A copy that lacks it
 is of an earlier cycle or of one whose script failed: its values are `unknown`, with that reason,
 and no error. Beside `cycle.md`, `stages.md` and that file the audit reads of a copy the handoffs
 of its `reports/` alone, where a round lacks a turn (WAY-438), and no `gate_times.md`, whatever it
-holds (WAY-339). `mechanism_measures.md` is read by the cycle-level lines it opens with, each by
+holds (WAY-350). `mechanism_measures.md` is read by the cycle-level lines it opens with, each by
 its label; a label it lacks is a missing field, and then every value of the file is `unknown`. A
 label written twice, a value that is not what its label gives and a value `unknown` are `unknown`
 with a reason, and the count goes on.

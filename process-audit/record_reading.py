@@ -123,8 +123,8 @@ SLICES_WORD = re.compile(r"slices", re.I)
 # The count of slices written just before the word, as `8 slices`: a figure standing alone, no
 # letter or digit before it, so `F1a` and `F1–F4` give none. Every repetition is bounded.
 SLICES_COUNT = re.compile(r"(?<![A-Za-z0-9])([0-9]{1,6})[ \t]{1,8}slices(?![A-Za-z0-9])", re.I)
-# The file of a cycle's record that the count reads (WAY-339): `mechanism_measures.md`, written by
-# task-cycle/cycle_measures.py. A copy that lacks it is of an earlier cycle or of one whose script
+# The file of a cycle's record that the count reads for the mechanism measures (WAY-339):
+# `mechanism_measures.md`, written by task-cycle/cycle_measures.py. A copy that lacks it is of an earlier cycle or of one whose script
 # failed; the cause is named in ABSENCE_CAUSES below.
 MEASURES_FILE = "mechanism_measures.md"
 ABSENCE_CAUSES = {
@@ -660,9 +660,14 @@ def add_cost(
         unseen = unseen_corrections(table.rows, costs, wanted, handoff_names)
     if unseen:
         mark_incomplete(cycle, unseen)
+        rounds, reason = None, record_reason
         if record_lines is not None:
-            rounds, _ = review_rounds(record_lines, record_fenced)
-            cycle.rounds = None if rounds is None else len(rounds)
+            rounds, reason = review_rounds(record_lines, record_fenced)
+        if rounds is None:
+            # The reason of the shares is the missing correction, so the number needs its own.
+            cycle.unknown.append(("Fix rounds", reason))
+        else:
+            cycle.rounds = len(rounds)
         return
     if table.older:
         # The table of tokens by model ties no round to the turns that served it: the shares are
@@ -787,15 +792,26 @@ def fix_rounds_shares(
             f"the message of {unread} subagent turn(s) could not be read, so whether they "
             "serve a fix round is not known"
         )
-    serving, after_remarks, pointing = tied_turns(
-        [files for files, _ in turns], rounds, handoff_names
-    )
+    unread_handoffs = []
+
+    def noting(path: str) -> frozenset[str] | None:
+        named = handoff_names(path)
+        if named is None:
+            unread_handoffs.append(path)
+        return named
+
+    serving, after_remarks, pointing = tied_turns([files for files, _ in turns], rounds, noting)
     for entry, found in zip(rounds, pointing):
         if len(found) < 2:
+            unread_note = ""
+            if unread_handoffs:
+                unread_note = (
+                    f"; the handoff file {first_of(sorted(unread_handoffs))} could not be read"
+                )
             return None, (
                 f"the round of the findings file `{entry.path}` that the item `Review rounds` "
                 f"names is tied to {len(found)} subagent turn(s), and a round has a fix and the "
-                "review of that fix"
+                f"review of that fix{unread_note}"
             )
     review, remarks = (
         sum((turns[index][1] for index in kind), Decimal(0)) / total * 100
@@ -945,14 +961,11 @@ def tie_by_report(
             earliest[path] = min(first, earliest.get(path, first))
             if is_remarks_file(entry.path):
                 earliest_after_remarks[path] = min(first, earliest_after_remarks.get(path, first))
-    openings = {entry.path for entry in rounds}
     tied: set[int] = set()
     tied_after_remarks: set[int] = set()
     latest: dict[str, int] = {}
     for index, files in enumerate(turns):
-        if any(
-            path in openings or is_findings_file(path) or is_remarks_file(path) for path in files
-        ):
+        if any(is_findings_file(path) or is_remarks_file(path) for path in files):
             continue
         for path in files:
             if path in earliest:

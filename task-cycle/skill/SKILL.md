@@ -210,7 +210,7 @@ one of the review of that fix, names the findings file by its path in `reports/`
 `reports/<file>.md`, besides the handoff that names it, as do the message of a correction after
 the human's remarks and the one of its review, which name the file of the remarks,
 `reports/correction-<n>-remarks.md`, and no other message does: the audit of the process ties a turn
-to its fix round by that path (WAY-337). No handoff tells an agent to run
+to its fix round by that path (WAY-438). No handoff tells an agent to run
 the product's gate; its run is yours or CI's (step 10, WAY-160).
 
 In Claude Code, dispatch each stage agent as an agent of one of the pinned the-way's two types:

@@ -4,19 +4,18 @@ The version of the-way each cycle ran on and the series the versions are cut int
 WAY-350): whether the checkout of the-way holds a commit (`Ancestry`), the register's problems
 counted against the cycles (`analyse`), the versions, their series and the boundaries between them,
 the row of each version in its series (`process_versions`, `measure_versions`) and the values of a
-cycle that changed the tool that wrote them (`note_changed_tools`), as `process-audit/audit_count.py`
-counts them. The row of a version holds its medians, its answer Q2 from the sums of its slices and
-its answer Q3 or its fall against the previous version of its series; in a series of the cost and
-in one of the mechanism measures the rows of a version stand for each repository that has cycles on
-it, its Q3 or its fall
-set against the same repository's row of the previous version (WAY-339). Each series holds besides
-the image of all its cycles,
-which `process-audit/series_summary.py` makes (WAY-417), and the comparison before and after each
-fixed issue of the register, between the cycles on the versions that lack its fix and those on the
-versions that hold it, which `Ancestry.holds` decides and never a date (WAY-339). It holds the paths of the scripts whose
-change starts a series. The cycles it reads are those of `record_reading.py` and the register that
-of `problem_register.py`; no file outside the product is read here, and git runs only to read. It is
-imported, never run, and runs nothing when imported. Standard library only.
+cycle that changed the tool that wrote them (`note_changed_tools`), as
+`process-audit/audit_count.py` counts them. The row of a version holds its medians, its answer Q2
+from the sums of its slices and its answer Q3 or its fall against the previous version of its
+series; in a series of the cost and in one of the mechanism measures the rows of a version stand for
+each repository that has cycles on it, its Q3 or its fall set against the same repository's row of
+the previous version (WAY-339). Each series holds besides the image of all its cycles, which
+`process-audit/series_summary.py` makes (WAY-417), and the comparison before and after each fixed
+issue of the register, between the cycles on the versions that lack its fix and those on the
+versions that hold it, which `Ancestry.holds` decides and never a date (WAY-339). It holds the paths
+of the scripts whose change starts a series. The cycles it reads are those of `record_reading.py`
+and the register that of `problem_register.py`; no file outside the product is read here, and git
+runs only to read. It is imported, never run, and runs nothing when imported. Standard library only.
 """
 
 from __future__ import annotations
