@@ -6949,8 +6949,9 @@ log, with no method of the cycle keeping a log of its own beside it.
   § "Model tier (best-effort)", the executor prompt template — "Full description: {paste the
   Step's bullets from PLAN.md Implementation Plan}"; read 2026-10-23
 - **Relations:** derives from WAY-125 · derives from WAY-100
-- **Verification:** an agent compares the stage handoff, return, report and orchestrator's ruling
-  with the decision:
+- **Verification:** No invariant and no test checks any part of this decision. An agent compares
+  the stage handoff, return, report, orchestrator's ruling and the definitions of the agent types of
+  a task cycle with the decision:
   - complies: a short return names its report, commit range and failed or unchecked checks, and
     the record permits resumption from files; a slice's handoff holds its section of the plan
     copied word for word and names the plan's path; an agent's questions stand in its report and
