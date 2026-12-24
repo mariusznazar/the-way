@@ -52,7 +52,11 @@ line width of 100 and every other setting at its default. It covers the `.py` fi
 named above and no Python example in a Markdown file. Every such file stands as the formatter
 leaves it, and a comment `fmt: off`, `fmt: on`, `fmt: skip`, `yapf: disable` or `yapf: enable` in
 one is no way out: the test of the invariant fails on it. No command of the formatter stands beside
-the one command of the gate (WAY-16).
+the one command of the gate (WAY-16). Ruff is not on the system's path. It stands in
+`.runs/quality-venv` of the main checkout, the first path `git worktree list` prints. Do not install a
+copy of your own. `README.md` tells how to format a file with it, under "Installing the linter". From
+a worktree, put the path of the main checkout before `.runs`. The one command of the gate, run on one
+directory, checks the layout: `python -B gate/run_tests.py agent-instructions`.
 
 ### Dependency audit
 

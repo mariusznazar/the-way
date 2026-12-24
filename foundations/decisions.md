@@ -6929,6 +6929,11 @@ the cycle's record directory — other agents' handoffs, reports and findings �
 unless its handoff names them, and an answer or choice that binds an agent goes into that agent's
 handoff or the message that resumes it.
 
+The definition of each agent type of a task cycle tells an agent whose handoff file is missing or
+empty to wait for it and, until it has it, to read no other file of the cycle's record directory.
+The ban on those files that holds in general stays in the handoff, not in those definitions. An agent
+in Codex or in a session without those types gets no rule of waiting.
+
 The orchestrator records the event and relevant choices before dependent dispatch and reads
 authoritative sources and relevant report evidence before deciding a question, settling a finding,
 accepting a foundation meaning or verifying disputed or incomplete evidence, while routine
@@ -6944,8 +6949,9 @@ log, with no method of the cycle keeping a log of its own beside it.
   § "Model tier (best-effort)", the executor prompt template — "Full description: {paste the
   Step's bullets from PLAN.md Implementation Plan}"; read 2026-10-23
 - **Relations:** derives from WAY-125 · derives from WAY-100
-- **Verification:** an agent compares the stage handoff, return, report and orchestrator's ruling
-  with the decision:
+- **Verification:** No invariant and no test checks any part of this decision. An agent compares
+  the stage handoff, return, report, orchestrator's ruling and the definitions of the agent types of
+  a task cycle with the decision:
   - complies: a short return names its report, commit range and failed or unchecked checks, and
     the record permits resumption from files; a slice's handoff holds its section of the plan
     copied word for word and names the plan's path; an agent's questions stand in its report and
@@ -6984,7 +6990,10 @@ before it gives its own assessment assesses under its influence; a reviewer of a
 a game product read the log to see whether the orchestrator had already ruled on the designer's
 points, and found no ruling there, and no harm to the assessment was found. The handoff says it,
 because the handoff is the one text every stage agent reads in every harness, a stage dispatched
-without its type included, and the sentence then stands in one place.
+without its type included, and the sentence then stands in one place. An agent can start before its
+handoff is written, and then the handoff can tell it nothing. The definition of its type reaches it at
+the start, so the rule of waiting stands there. The price is that a stage without its type has no
+such rule.
 *Rejected:* the line of the check result dropped from the skill of the stage that plans — the
 orchestrator learns of a path left unchecked only from the full report, which routine progression
 does not read; the line asked only of a stage that checks the product — whether a stage gives it
@@ -7009,7 +7018,8 @@ reports of other agents — the handoffs of other agents stay open, and in them 
 writes its answers to their questions, the same reasoning the ban keeps from the agent; a change
 of the orchestrator's skill alone, with no change to this decision — the rule would stand in one
 sentence of a skill with no reason written beside it, and a later rewrite of that skill could lose
-it.
+it; the rule of waiting alone in those definitions, with no word on the other files of the record
+directory - an agent without its handoff can still read the cycle record.
 
 ### WAY-229 — On which class of model do the executor of a slice and the one author work?
 

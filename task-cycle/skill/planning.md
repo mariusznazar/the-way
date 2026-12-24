@@ -46,8 +46,11 @@ its range in the worktree as it stands then, since the foundation step and earli
 moved it, and an entry the foundation step wrote by its identifier and its new range; find a passage
 of the plan again by its heading where the plan changed, and a range of code or tests again where an
 earlier slice changed its file. Give the current ranges beside the copied section; where they differ
-from the plan's, the current ones hold. Where the plan's measure gave the slice
-`fits by ranges of <file>`, its handoff says so beside the copied section, naming the file.
+from the plan's, the current ones hold. A range the plan gives at a named commit, such as a range of
+code an earlier slice deleted, stays as the plan gives it. Where your search does not find an entry,
+look for its heading in every file of the foundation, the part map included, before you call it gone.
+Where it is gone, name its successor or the slice that writes it. Where the plan's measure gave the
+slice `fits by ranges of <file>`, its handoff says so beside the copied section, naming the file.
 Where the copied section names a row of the task's *Settlements to record* by its number — in its
 *Goal*, its *Read* or elsewhere, or through a row of the plan's *Foundation entries* whose *From*
 names it — or names a row of the plan's *Foundation entries*, give beside it the words of each such
