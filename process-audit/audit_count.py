@@ -278,8 +278,9 @@ The file of a copy that the count reads for the mechanism measures, `mechanism_m
 read in the form its script writes, `task-cycle/cycle_measures.py` (WAY-339). A copy that lacks it
 is of an earlier cycle or of one whose script failed: its values are `unknown`, with that reason,
 and no error. Beside `cycle.md`, `stages.md` and that file the audit reads of a copy the handoffs
-of its `reports/` alone, where a round lacks a turn (WAY-438), and no `gate_times.md`, whatever it
-holds (WAY-350). `mechanism_measures.md` is read by the cycle-level lines it opens with, each by
+of its `reports/` alone, where a round lacks a turn (WAY-438) or no turn's message names a file of
+the human's remarks that the copy holds (WAY-337), and no `gate_times.md`, whatever it holds
+(WAY-350). `mechanism_measures.md` is read by the cycle-level lines it opens with, each by
 its label; a label it lacks is a missing field, and then every value of the file is `unknown`. A
 label written twice, a value that is not what its label gives and a value `unknown` are `unknown`
 with a reason, and the count goes on.

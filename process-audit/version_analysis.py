@@ -1,7 +1,7 @@
 """The analysis of the versions of the process, moved out of `audit_count.py`.
 
-The version of the-way each cycle ran on and the series the versions are cut into (WAY-339,
-WAY-350): whether the checkout of the-way holds a commit (`Ancestry`), the register's problems
+The version of the-way each cycle ran on and the series the versions are cut into (WAY-339):
+whether the checkout of the-way holds a commit (`Ancestry`), the register's problems
 counted against the cycles (`analyse`), the versions, their series and the boundaries between them,
 the row of each version in its series (`process_versions`, `measure_versions`) and the values of a
 cycle that changed the tool that wrote them (`note_changed_tools`), as
@@ -927,8 +927,8 @@ def measure_versions(versions: Versions, ancestry: Ancestry) -> MeasureVersions:
 def process_versions(
     reads: list[Read], register: Register, ancestry: Ancestry, prices: Prices
 ) -> Versions:
-    """Group the cycles by their version, split the versions into series, and answer the three
-    questions of each version within its own series (WAY-339)."""
+    """Group the cycles by their version, split the versions into series, and answer Q2 and Q3
+    for each version within its own series (WAY-339)."""
     result = Versions()
     groups: dict[str, list[Cycle]] = {}
     for read in reads:

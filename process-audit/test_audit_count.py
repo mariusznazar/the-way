@@ -686,7 +686,7 @@ class Times(AuditCountCase):
 
     def own_values(self, changed) -> tuple[str, dict, list[list[str]]]:
         """The copy of an own cycle that changes the files of `changed`: its record, its row of the
-        cycle table and the rows of *Unknown values*; the files of the other two groups are read."""
+        cycle table and the rows of *Unknown values*; `mechanism_measures.md` is read."""
         added, _ = self.own_cycle(self.stage_files(), changed, fix_record())
         done = self.run_with_prices()
         self.assertEqual(0, done.returncode, done.stderr)
@@ -698,11 +698,11 @@ class Times(AuditCountCase):
         # decision: WAY-339 "The audit compares each measure only within a series"
         # The cycle changes `task-cycle/cycle_stages.py` between the version it ran on and its copy:
         # the figures that script wrote are unknown with the reason, and the number of fix rounds,
-        # which the record gives, and the two other files stand as before.
+        # which the record gives, and `mechanism_measures.md` stands as before.
         added, cycle, cost = self.own_values({STAGE_SCRIPT: "version two\n"})
         self.assertEqual(["unknown", "unknown"], [cycle[self.WORKING], cycle["Waiting for tools"]])
         self.assertEqual(["unknown", "1", "unknown", "unknown"], cost[3:7])
-        # The files of the other two groups are read as before.
+        # `mechanism_measures.md` is read as before.
         self.assertEqual(
             [["the-way", added, *[value for _, value in MEASURE_VALUES]]],
             self.rows("Mechanism measures"),
@@ -2168,6 +2168,18 @@ class Cost(AuditCountCase):
             stages, fix_record(rounds=rounds), reports={"fix_handoff.md": f"Fix {WHOLE}\n"}
         )
         self.assertEqual(["0.012000", "2", "75.0%", "0.0%"], row[3:7])
+        self.assertEqual([], why)
+
+    def test_every_turn_given_a_handoff_that_names_the_file_of_a_round_serves_it(self):
+        # decision: WAY-438 "Where fewer than two turns point to a round, a turn also counts whose handoff file"
+        # The fix and its review were both given one handoff, which alone names the findings file:
+        # turns 3 and 4 serve the round, 3250 of 11250.
+        handoff = "reports/fix_handoff.md"
+        row, why = self.share_of(
+            one_fix_round(fix_files=handoff, review_files=handoff),
+            reports={"fix_handoff.md": f"Fix the findings of {WHOLE}.\n"},
+        )
+        self.assertEqual(["1", "28.9%", "0.0%"], row[4:7])
         self.assertEqual([], why)
 
     def test_a_later_turn_naming_the_report_of_a_round_that_one_turn_points_to_serves_it(self):
