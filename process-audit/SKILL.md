@@ -284,12 +284,13 @@ weighs it further, decides on a step, or sets it aside.
    }' EARLIER LATEST
    ```
    The command prints before each row the heading of its series. It knows a series by its kind and
-   the version it begins at, the first in its table by version, and not by its number. It tells a
-   comparison by its series, repository, issue of the register, fix, side and measure, never by its
-   figures. Of the cost and of the mechanism measures it prints the row of the side after alone,
-   which holds the answer: show it with the row of the side before. Name the other series in one
-   sentence (WAY-436). Take the series of *Process versions* one at a time, with the line that says
-   why it begins where it does. Read and show three parts of each, in this order: the image of the
+   the version it begins at, the first in its table by version, and not by its number, since a cycle
+   counted later can add a series before others and renumber them. It tells a comparison by its
+   series, repository, issue of the register, fix, side and measure, never by its figures. Of the
+   cost and of the mechanism measures it prints the row of the side after alone, which holds the
+   answer: show it with the row of the side before. Name the other series in one sentence (WAY-436).
+   Take the series of *Process versions* one at a time, with the line that says why it begins where
+   it does. Read and show three parts of each, in this order: the image of the
    series, its new comparisons, and the rows of the versions that the new cycles ran on. In the count
    these parts stand as follows (WAY-339, WAY-417):
    - *The image* of a series is what its kind carries over all the cycles of the series. A series
@@ -370,9 +371,10 @@ weighs it further, decides on a step, or sets it aside.
      nothing or mostly false alarms there. Read then its window, the last 30 runs, in earlier cycles
      too where their version of the-way had the activity. A change of what the activity checks or
      produces, or of the condition under which it is done, starts the window anew: only the runs of
-     the cycles whose version of the-way holds that change count, whatever the date of the cycle. A
-     change of the wording of its description, of who carries it out or of the model does not break
-     the window. The number 30 is a starting value, assumed
+     the cycles whose version of the-way holds that change count, whatever the date of the cycle,
+     since the window judges what the activity does today. A change of the wording of its
+     description, of who carries it out or of the model does not break the window: a window that
+     broke at each change of the model would never fill. The number 30 is a starting value, assumed
      and not measured. Propose the candidate only where each of these holds:
      - The activity itself leaves its result in the cycle's record.
      - The window is full, and in it the activity gave nothing or mostly false alarms. An older find

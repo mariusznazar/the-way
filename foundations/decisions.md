@@ -10170,7 +10170,8 @@ lacks it, and also where that count gives it the answer `unknown` and the latest
 - **Scope:** process-audit
 - **Based on:** none
 - **Relations:** derives from WAY-339
-- **Verification:** an agent compares a change with the decision:
+- **Verification:** No invariant and no test checks any part of this decision. An agent compares a
+  change with it:
   - complies: the count gives every series, and the session shows the two that hold a cycle the
     earlier count lacks and names the rest in one sentence; an issue was fixed before the earlier
     audit, its comparison first stands in the new count, and the session shows it; a comparison had
