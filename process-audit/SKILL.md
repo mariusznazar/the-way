@@ -276,14 +276,19 @@ weighs it further, decides on a step, or sets it aside.
    }
    version && !/^\|-/ {
      for (j = 1; j <= n; j++) {
+       total[file]++
        key = kind $version id[j]
        if (file == 1) seen[key] = answer[j]
        else if (!(key in seen) || (seen[key] == "unknown" && answer[j] != "unknown")) print series, row[j]
      }
      n = version = 0
-   }' EARLIER LATEST
+   }
+   END { print "comparisons read: " total[1] + 0 " in the earlier count, " total[2] + 0 " in the latest" }
+   ' EARLIER LATEST
    ```
-   The command prints before each row the heading of its series. It knows a series by its kind and
+   The command prints before each row the heading of its series. Its last line gives the number of
+   comparisons it read from each of the two counts. Zero for either count means that the form of the
+   counts has changed and the command does not work, not that nothing is new. It knows a series by its kind and
    the version it begins at, the first in its table by version, and not by its number, since a cycle
    counted later can add a series before others and renumber them. It tells a comparison by its
    series, repository, issue of the register, fix, side and measure, never by its figures. Of the
