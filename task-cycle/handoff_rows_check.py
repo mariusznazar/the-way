@@ -22,7 +22,10 @@ any case of its letters, save as the next paragraph gives: the first number afte
 further number joined to it by `,`, `and`, `or` or `·`, a comma before `and` or `or` included, as in
 `1, 2, and 3`. A range `<first>-<last>` or `<first>–<last>`, with spaces around its hyphen or dash
 or with none, or written `<first> to <last>` or `<first> through <last>`, gives each number from its
-first to its last. A number counts only where the task's table holds a row with that number.
+first to its last. A hyphen or dash that opens a line is an item of a list and joins no numbers. A
+range whose last number is smaller than its first gives its first number alone, and its passage is
+warned of as the next paragraph gives. A number counts only where the task's table holds a row with
+that number.
 
 Where the numbers read after `row` or `rows` are followed by one more word or sign and a further
 number, the script passes that number over and prints on stdout, above the other output save the
@@ -106,14 +109,15 @@ MARKERS = {TASK_TABLE: MARKER, ENTRIES_TABLE: ENTRIES_MARKER}
 TABLE_NAMES = r"Foundation\s+entries|Coverage|Choices"
 DELIMITER_ROW = re.compile(r"[\s|:-]*-[\s|:-]*")
 HEADING = re.compile(r"#{1,3} ")
-RANGE_SIGN = r"(?:[-–]|\s+(?:[-–]|to|through)\s+)"
+# No line break before a spaced dash: a dash that opens a line is an item of a list.
+RANGE_SIGN = r"(?:[-–]|[^\S\n]+[-–]\s+|\s+(?:to|through)\s+)"
 NUMBER_TEXT = rf"\d+(?:{RANGE_SIGN}\d+)?"
 JOINER = r"(?:\s*,\s*(?:(?:and|or)\s+)?|\s+and\s+|\s+or\s+|\s*·\s*)"
 ROW_NAMES = re.compile(
     rf"(?:\b(?P<table>{TABLE_NAMES})\**(?:\s*,\s*|\s+))?"
     rf"\b(?i:(?:row|rows)\s+(?P<numbers>{NUMBER_TEXT}(?:{JOINER}{NUMBER_TEXT})*))"
 )
-NUMBER = re.compile(rf"(\d+)(?:{RANGE_SIGN}(\d+))?")
+NUMBER = re.compile(rf"(\d+)(?:{RANGE_SIGN}(\d+))?", re.IGNORECASE)
 # One more word or sign and a further number after the numbers read.
 PASSED_OVER = re.compile(r"(?:\s*[^\w\s]+|\s+[^\W\d_]+)\s*\d+")
 CELL_NUMBER = re.compile(r"\d+")
@@ -139,8 +143,8 @@ class Row(NamedTuple):
 
 class Reference(NamedTuple):
     """A group of numbers after `row` or `rows`: the name of the table of the plan it follows, none
-    where it follows no such name, its numbers as spans, and the passage with the further number
-    passed over, none where there is none."""
+    where it follows no such name, its numbers as spans, and the passage with a number passed
+    over, none where there is none."""
 
     table: str | None
     spans: list[range]
@@ -276,12 +280,15 @@ def row_references(text: str) -> Iterator[Reference]:
     """Each group of numbers after `row` or `rows`."""
     for found in ROW_NAMES.finditer(text):
         spans = []
+        descending = False
         for item in NUMBER.finditer(found["numbers"]):
-            low, high = item.groups()
-            spans.append(range(int(low), int(high or low) + 1))
+            first, last = int(item[1]), int(item[2] or item[1])
+            descending |= last < first
+            spans.append(range(first, max(first, last) + 1))
         table = normal(found["table"]) if found["table"] else None
         passed = PASSED_OVER.match(text, found.end())
-        passage = normal(text[found.start() : passed.end()]) if passed else None
+        end = passed.end() if passed else found.end()
+        passage = normal(text[found.start() : end]) if passed or descending else None
         yield Reference(table, spans, passage)
 
 

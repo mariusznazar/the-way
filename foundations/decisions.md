@@ -10489,8 +10489,8 @@ spec, plans, makes the change or reviews a part of it, for a slice through the *
 which the planner proposes and the orchestrator checks; the agent reads each file named whole, never
 excerpts of it or a review checklist in its place, while the reviewer of the whole change selects
 the guidelines of its own review. The orchestrator reads the header of every guideline file and the
-kind index, selects from them the files of the task's parts, and of a part the spec or plan adds
-when it adds it, opens a file whole only where a judgment or a question of the cycle turns on its
+kind index, selects from them the files of the task's parts and, when the spec or plan adds a part,
+those of that part, opens a file whole only where a judgment or a question of the cycle turns on its
 content, and names in each handoff the files of the parts that agent's work touches, with no record
 of its reasons, no check of the selection by the agent that receives it and no step of its own
 revisiting the selection at each handoff; an agent whose work reaches a part the selection did not

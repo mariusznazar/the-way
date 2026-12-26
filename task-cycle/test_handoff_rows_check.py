@@ -883,6 +883,59 @@ class CommandTest(unittest.TestCase):
                 code, out, err = self.check(handoff(section))
                 self.assertEqual((code, out, err), (0, "", ""))
 
+    def assert_one_row_and_a_warning(self, section: str, line: str, passage: str) -> None:
+        """A run on that section prints a warning that quotes the passage and then `line` alone."""
+        code, out, err = self.check_long(section)
+        self.assertEqual((code, err), (1, ""))
+        warning, rest = out.split("\n", 1)
+        self.assertTrue(warning.startswith("Warning: "), out)
+        self.assertIn(passage, warning)
+        self.assertEqual(rest, line)
+
+    def test_a_smaller_number_after_a_range_sign_keeps_the_first_row_and_is_warned_of(
+        self,
+    ) -> None:
+        # decision: WAY-429 "The script warns, naming the passage, where one more word or sign"
+        # The head of the script: such a range gives its first number alone.
+        line = MARKER + "\n- Settlements to record, row 5 — Settlement five.\n"
+        for passage in ("row 5 to 2", "row 5 through 2", "row 5 - 2", "row 5 – 2", "row 5-2"):
+            with self.subTest(passage=passage):
+                section = f"- **Goal:** carry {passage} files.\n"
+                self.assert_one_row_and_a_warning(section, line, passage)
+
+    def test_a_smaller_number_after_a_range_sign_keeps_the_row_of_the_entry(self) -> None:
+        # decision: WAY-429 "The script warns, naming the passage, where one more word or sign"
+        line = ENTRIES_MARKER + "\n- Foundation entries, row 2 — 2. A new decision\n"
+        passage = "Foundation entries, row 2 to 1"
+        self.assert_one_row_and_a_warning(f"- **Read:** {passage} files.\n", line, passage)
+
+    def test_a_dash_that_opens_a_line_joins_no_numbers(self) -> None:
+        # decision: WAY-429 "The script warns, naming the passage, where one more word or sign"
+        # The head of the script: such a dash is an item of a list and no sign of a range.
+        line = MARKER + "\n- Settlements to record, row 5 — Settlement five.\n"
+        for dash, number in (("-", 2), ("–", 2), ("-", 7)):
+            with self.subTest(dash=dash, number=number):
+                section = f"- **Goal:** row 5\n  {dash} {number} tests hold it.\n"
+                self.assert_one_row_and_a_warning(section, line, f"row 5 {dash} {number}")
+
+    def test_a_range_word_written_in_capitals_names_each_row(self) -> None:
+        # decision: WAY-429 "The script reads a range and a list of row numbers written in words"
+        for written in ("rows 3 To 8", "Rows 3 TO 8", "rows 3 Through 8"):
+            with self.subTest(written=written):
+                self.assert_rows_named(f"- **Goal:** {written}.\n", [3, 4, 5, 6, 7, 8])
+
+    def test_a_list_with_a_comma_before_or_names_each_row(self) -> None:
+        # decision: WAY-429 "The script reads a range and a list of row numbers written in words"
+        self.assert_rows_named("- **Goal:** rows 1, 2, or 3.\n", [1, 2, 3])
+
+    def test_a_number_passed_over_right_after_the_entries_table_is_warned_of(self) -> None:
+        # decision: WAY-429 "The script warns, naming the passage, where one more word or sign"
+        code, out, err = self.check_long("- **Read:** Foundation entries, row 2 till 4.\n")
+        self.assertEqual((code, err), (1, ""))
+        warning = out.split("\n")[0]
+        self.assertTrue(warning.startswith("Warning: "), out)
+        self.assertIn("Foundation entries, row 2 till 4", warning)
+
     def test_a_wrong_call_exits_two(self) -> None:
         handoff_file = str(self.write("handoff.md", handoff("- **Goal:** x.\n")))
         task_file, plan_file = str(self.task), str(self.plan)

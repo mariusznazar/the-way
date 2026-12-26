@@ -61,12 +61,12 @@ run, from the worktree's root (in a product, the path starts with `.the-way/`),
 the frozen task of the record and PLAN the record's plan, and with `--fix` where it reports missing
 lines; the script writes the rows' words under the copied section, in one block for the rows of
 *Settlements to record* and one for the rows of *Foundation entries*, and you add only the
-identifier to each line where the row's entry stands. Where the script warns of a passage with a
-number it does not read, you also check that passage and write by hand the line of each row it names
-that the blocks lack, since `--fix` does not write it. That holds for both blocks: a line of a row of
+identifier to each line where the row's entry stands. That holds for both blocks: a line of a row of
 *Foundation entries* whose entry the foundation step has written gets its identifier before you send
 the handoff, from that step's report, which gives each entry its row in the plan, and a line with no
-entry gets `no entry`. The script itself ends a line of the second block with the identifier that
+entry gets `no entry`. Where the script warns of a passage with a number it does not read, you also
+check that passage and write by hand the line of each row it names that the blocks lack, since
+`--fix` does not write it. The script itself ends a line of the second block with the identifier that
 begins the row's cell *Entry*, where one does, and prints a warning for each line of either block
 that counts for a row the section names and has nothing after its words but dashes, naming the line
 and what to write there. A reference to a row of the plan's *Foundation entries* that the plan does
