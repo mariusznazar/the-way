@@ -19,9 +19,9 @@ the checks of CI had a long run of the gate, it gives the longest run of each, t
 gives:
 
 - which check it is, in plain words, since the top part names no file;
-- how long that run lasted, such as "23 minutes", "stopped after 30 minutes" or, for a check of CI
-  still running when the cycle stopped waiting, "CI gave no result in 30 minutes; the check had run
-  18 minutes";
+- how long that run lasted, such as "23 minutes", for a command stopped at the limit that held for
+  it "stopped after 30 minutes" or "stopped after 50 minutes", or, for a check of CI still running
+  when the cycle stopped waiting, "CI gave no result in 30 minutes; the check had run 18 minutes";
 - how many other gate runs went beside it: for a run of the gate on your own system, the column
   *Other gate runs at the same time* of its row in `gate_times.md`, `unknown` said as not known; for
   any other run, that they were not counted, since only the script that runs the gate counts them.
@@ -59,12 +59,13 @@ adds no line to the backlog and changes none but the line of its own task (WAY-1
   out to do, with no path, note link or title of a note (WAY-308).
 - **A check that did not run** — where *For you to decide* already holds the check as one that did
   not run (item 4), it stands there once and takes no item 18 and no line in *How to merge*. That is
-  a command an agent stopped unfinished after 30 minutes, or a check of CI that had started and gave
-  no result in the time the cycle waits, where no later run of that command or of that check of CI
-  finished; where it is a check of CI that runs the gate's command, item 4 holds the gate's other
-  long runs as well. Item 4 then says "stopped after 30 minutes", or, for a check of CI, that CI
-  gave no result in 30 minutes and how long the check had run, in the words *Checks* uses, gives the
-  other gate runs as above, and carries the proposal as the task of its answer to make
-  one, with whether the check can run in parallel, or, in place of the proposal, the one line that
-  points to the open task. Among the ways of a stopped command it says that an agent that runs it
-  again stops it after 30 minutes again unless it ends sooner.
+  a command an agent stopped unfinished at the limit that held for it, or a check of CI that had
+  started and gave no result in the time the cycle waits, where no later run of that command or of
+  that check of CI finished; where it is a check of CI that runs the gate's command, item 4 holds
+  the gate's other long runs as well. Item 4 then says "stopped after" with that limit in minutes,
+  or, for a check of CI, that CI gave no result in 30 minutes and how long the check had run, in the
+  words *Checks* uses, gives the other gate runs as above, and carries the proposal as the task of
+  its answer to make one, with whether the check can run in parallel, or, in place of the proposal,
+  the one line that points to the open task. Among the ways of a stopped command it says that an
+  agent that runs it again stops it after 30 minutes again unless it ends sooner, or after the
+  longer limit that the stopped run gives, where it gives one (WAY-255).

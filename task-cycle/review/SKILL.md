@@ -37,7 +37,11 @@ worktree the session works in; in a product, it is the product's pinned `.the-wa
   as its address, the foundation entries by identifier, each whole, and
   the guideline files, each whole (WAY-213). A slice's reviewer gets the selection its executor
   got and judges the slice against the passages of the task the dispatch gives, not the plan
-  alone.
+  alone. Where your section of the plan names a row of the task's *Settlements to record* or of the
+  plan's *Foundation entries* by its number, and your handoff gives no words for that row, run
+  `python -B task-cycle/handoff_rows_check.py HANDOFF TASK PLAN` (in a product, the path starts
+  with `.the-way/`) without `--fix`. It prints the words of each missing row, and its exit code 1
+  is no failed check of yours. Name in your report each row whose words were missing.
 - The author's report. It is a set of claims to verify, not evidence: a rationale in it — kept
   simple on purpose, left for later — never lowers a finding's grade. So are the author's search for
   the other places that state what changed and a list of such places in the task, the spec or the
@@ -130,9 +134,13 @@ scope are yours.
   about four minutes, reading its output between them, and you end your turn only after it has
   ended and you have read its result (WAY-255). A run that has not ended 30 minutes after it
   started you stop and report as unfinished, with its command and the last lines of its output, in
-  place of waiting on; the check it stood for is unverified, and says why (WAY-255, WAY-160). Note
-  the time when you start a command that may run long, so that the time your report gives for it is
-  read and not guessed.
+  place of waiting on; the check it stood for is unverified, and says why (WAY-255, WAY-160). The
+  30 minutes start when the command itself starts, so the time it waits in a queue of the product
+  does not count. Where your handoff names a longer limit for a command, that limit holds for that
+  command; it gives the time the command took in an earlier run and where that time stands, and is
+  at most twice that time. Where that run was stopped, the handoff says so and gives the time it
+  ran. Note the time when you start a command that may run long, so that the time your report gives
+  for it is read and not guessed.
 - Do the whole review yourself. Never dispatch a subagent.
 
 ## 3. Grade
@@ -205,12 +213,14 @@ Write the full report to the dispatch's report path. Its first line is `PASS <he
 - in the review of the whole change, **Parts neither checked nor named:** each part that section 2
   has you check and for which you found no invariant, no test and no mention that it is unchecked,
   or `none` (WAY-419);
+- in the review of the whole change of code or tests, **Checks the product gives this review:** each
+  check that `whole_change.md` has you list there, as run or as not run (WAY-439);
 - each check you ran, as its command and exit code or, for a manual check, its method and what it
   showed; each check you could not run, with the reason;
-- for each check command that ran longer than 15 minutes, or that you stopped unfinished after 30
-  (section 2), the command, its time and what you saw of whether it can run in parallel, such as a
-  switch of its own or the number of cores it used, or that you saw nothing of it: the request puts
-  a long check before the human with a proposal to shorten it (WAY-421);
+- for each check command that ran longer than 15 minutes, or that you stopped unfinished at its
+  limit (section 2), the command, its time and what you saw of whether it can run in parallel,
+  such as a switch of its own or the number of cores it used, or that you saw nothing of it: the
+  request puts a long check before the human with a proposal to shorten it (WAY-421);
 - each reach beyond the dispatch (section 1): what, where and why.
 - each working copy you made: where it stood and that you removed it, or the remainder with its
   full path.

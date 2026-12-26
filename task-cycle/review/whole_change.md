@@ -43,6 +43,12 @@ report that it walked through the requirements left to it, each with a case and 
 reason it stayed unchecked (WAY-406); a requirement left to it with neither is a finding, since the
 review of the plan saw only that the plan names it.
 
+Where the change touches code or tests, read the product's `guidelines/testing.md` whole, and list
+under **Checks the product gives this review:** of your report each check that the guidelines you
+read give to the reviewer of the whole change: as run, with its result, or as not run, with the
+reason. Write `none` only where you read that file whole and found none. Where the product has no
+such file, write that it has none.
+
 ## The structure of the code the change leaves
 
 Judge, besides the task, what the change leaves in the structure of the code: the growth of a
