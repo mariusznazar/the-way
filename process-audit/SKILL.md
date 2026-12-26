@@ -266,20 +266,28 @@ weighs it further, decides on a step, or sets it aside.
    ```bash
    awk -F ' *[|] *' '
    FNR == 1 { file++ }
-   /^##/ { series = $0 }
-   !/^\|/ { last = 0 }
+   /^##/ { series = kind = $0; sub(/[0-9]+[^0-9]*$/, "", kind); n = 0 }
+   !/^\|/ { last = version = 0 }
    /^\|.* Side \|/ { for (i = 2; i < NF; i++) if ($i == "Side") last = $(i + 1) == "Measure" ? i + 1 : i; next }
+   /^\|.* Version \(commit\) \|/ { for (i = 2; i < NF; i++) if ($i == "Version (commit)") version = i; next }
    last && $(NF - 1) !~ /^(—|-+)$/ {
-     key = series
-     for (i = 2; i <= last; i++) key = key "|" $i
-     if (file == 1) seen[key] = $(NF - 1)
-     else if (!(key in seen) || (seen[key] == "unknown" && $(NF - 1) != "unknown")) print series, $0
+     row[++n] = $0; answer[n] = $(NF - 1); id[n] = ""
+     for (i = 2; i <= last; i++) id[n] = id[n] "|" $i
+   }
+   version && !/^\|-/ {
+     for (j = 1; j <= n; j++) {
+       key = kind $version id[j]
+       if (file == 1) seen[key] = answer[j]
+       else if (!(key in seen) || (seen[key] == "unknown" && answer[j] != "unknown")) print series, row[j]
+     }
+     n = version = 0
    }' EARLIER LATEST
    ```
-   The command prints before each row the heading of its series. It tells a comparison by its series,
-   repository, issue of the register, fix, side and measure, never by its figures. Of the cost and of
-   the mechanism measures it prints the row of the side after alone, which holds the answer: show it
-   with the row of the side before. Name the other series in one
+   The command prints before each row the heading of its series. It knows a series by its kind and
+   the version it begins at, the first in its table by version, and not by its number. It tells a
+   comparison by its series, repository, issue of the register, fix, side and measure, never by its
+   figures. Of the cost and of the mechanism measures it prints the row of the side after alone,
+   which holds the answer: show it with the row of the side before. Name the other series in one
    sentence (WAY-436). Take the series of *Process versions* one at a time, with the line that says
    why it begins where it does. Read and show three parts of each, in this order: the image of the
    series, its new comparisons, and the rows of the versions that the new cycles ran on. In the count
