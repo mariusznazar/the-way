@@ -241,12 +241,14 @@ group come in the order of their kinds.
 *Fix or let through*
 
 - **4.** *Skipped steps and unrun checks*, from the record's *Verification*, Events and *Return
-  step*: a stage the cycle skill requires for this change that did not run or was skipped — the
+  step*: a stage the cycle skill requires for this change that did not run or was skipped - the
   return step, a review, the reconciliation with the target branch, a slice not made, the gate; a
   check of the final gate run that failed or did not run, save one that fails on the base state too
   (`SKILL.md`, step 10), which stays in *Checks*; a
-  check the change needed that an author reports as not done — a screenshot unchecked, a
-  missing state check, a missing own-work check (WAY-164), or a walk through the running product
+  check that the reviewer of the whole change lists as not run under **Checks the product gives
+  this review:**; a check the change needed that an author reports as not done - a screenshot
+  unchecked, a missing state check, a missing own-work check (WAY-164), or a walk through the running
+  product
   not performed or a case of it left unchecked, each with its reason, as the report of the author,
   of the executor of a slice or of the agent of a correction gives it, for the state after the
   correction in a description after one (WAY-406); in the-way no walk is due, so none stands here
@@ -257,8 +259,8 @@ group come in the order of their kinds.
   because it stopped are kind 1's, not these. The answer "do it in this request" runs the step or
   the check that was left out. Where the check an author reports as not done is one the human can do
   by hand, the item carries the steps for it that "What an item carries" gives as its fifth part. A
-  check command that an agent stopped unfinished after 30 minutes (WAY-255) is one of these unrun
-  checks. An item for a run of CI that gave no result (step 12 of `SKILL.md`) says that CI did not
+  check command that an agent stopped unfinished at the limit that held for it (WAY-255) is one of
+  these unrun checks. An item for a run of CI that gave no result (step 12 of `SKILL.md`) says that CI did not
   answer. For a check that had started it says instead that CI gave no result in 30 minutes and how
   long the check had run, whether or not that is long. Where such a command, or a check of CI that
   had started and gave no result, is long (`SKILL.md`, "Long checks"), its item carries what

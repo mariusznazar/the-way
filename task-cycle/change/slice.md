@@ -9,6 +9,11 @@ and what it does when the plan and the code disagree.
   names, which the dispatch carries word for word, each with its file as its address; you open
   neither the whole plan nor the whole task. The task binds where the plan says less: the passages
   of the task your dispatch gives bind where your section says less.
+- Where your section of the plan names a row of the task's *Settlements to record* or of the plan's
+  *Foundation entries* by its number, and your handoff gives no words for that row, run
+  `python -B task-cycle/handoff_rows_check.py HANDOFF TASK PLAN` (in a product, the path starts with
+  `.the-way/`) without `--fix`. It prints the words of each missing row, and its exit code 1 is no
+  failed check of yours. Name in your report each row whose words were missing.
 - The dispatch gives the ranges of lines beside the copied passages and files, as they stand in the
   worktree when it is made. Where a range differs from the plan's, the dispatch's current range holds,
   as `task-cycle/skill/planning.md` ("A slice's handoff") gives the orchestrator.

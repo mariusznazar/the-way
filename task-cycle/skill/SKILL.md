@@ -64,11 +64,12 @@ with the evidence and stop.
    `.claude/skills/` and `.agents/skills/`, the `the-way-*.md` definitions of agent types in
    `.claude/agents/`, in `AGENTS.md` the block between its markers, and the
    removal of `.claude/rules/the-way.md` where an older pin installed it.
-   Read the foundation by "Reading the foundation" in `elements/common/way_of_working.md`, and the
-   product's guidelines by `product-guidelines/reading.md`, for the parts the task's required
-   behaviour changes: you select from them what each agent reads (WAY-150, WAY-213), and they serve
-   the judgments of step 4. A finding of the guidelines' reading takes the route the procedure
-   names.
+   Read the foundation by "Reading the foundation" in `elements/common/way_of_working.md`, and of
+   the product's guidelines what `product-guidelines/reading.md` gives the orchestrator: the header
+   of every file and the kind index, and a file whole only where a judgment or a question of the
+   cycle turns on its content. Both are for the parts the task's required behaviour changes: you
+   select from them what each agent reads (WAY-150, WAY-213), and they serve the judgments of step
+   4. A finding of the guidelines' reading takes the route the procedure names.
 3. Require a harness that can dispatch subagents, and the methods of the stages in the pinned
    the-way, four files: `task-cycle/spec/SKILL.md` (`write-spec`), `task-cycle/plan/SKILL.md`
    (`plan-task`), `task-cycle/change/SKILL.md` (`make-change`) and
@@ -252,9 +253,15 @@ questions and concerns, each reach beyond its handoff, its **Unread material** �
 names, or for the reviewer of the whole change its own selection, that stayed unread or was read in
 part, or `none` — and **Searches not found or unclear** — each thing looked for and not found or
 unclear, or `none` — stand in the report (WAY-148, WAY-260). A run that a report says its agent
-stopped as unfinished 30 minutes after it started (WAY-255) goes into the record's Events with its
-command, and the check it stood for is entered as one that did not run, which the request names and
-never reads as passed (WAY-160). A check whose report gives a time of more than 15 minutes goes into
+stopped as unfinished at the limit that held for it (WAY-255) goes into the record's Events with
+its command, and the check it stood for is entered as one that did not run, which the request names
+and never reads as passed (WAY-160). Where a command that a handoff names lasted more than 15
+minutes in an earlier run, name in that handoff a longer limit for it: at most twice the time of
+that run, with that time and the place where it stands (WAY-255). A run that an agent stopped counts
+with the time it ran, and only where its output shows that it moved forward until it was stopped,
+such as a growing number of checked mutants or of finished tests. The handoff then says that the run
+was stopped. A stopped run that shows no such progress gives no longer limit, and its check stays
+one that did not run. A check whose report gives a time of more than 15 minutes goes into
 the record's *Verification* with its command and that time ("Long checks"). In every report read
 its checks, reaches, unread material, searches and working copies, and in the report of a fix or a
 correction its **Defects left uncorrected**; read the rest of it where the status is other than
@@ -265,7 +272,10 @@ handoff of the next agent able to judge it, or record an autonomous choice sayin
 nothing the agent judged. Going on at the status alone would let an unread decision pass through a
 stage that looks complete, and an error hidden in it would reach the request. A decision the
 reviewer of the whole change knows from the index and did not open whole, as WAY-150 gives, is no
-gap. Under `make-change` the status is `done`, `done with concerns`, `questions`, `returned`,
+gap. Where the change touches code or tests, a report of the review of the whole change that lacks
+the list of the checks the product gives it, or that names `guidelines/testing.md` as unread or read
+in part, always goes back to its reviewer. Under `make-change` the status is `done`,
+`done with concerns`, `questions`, `returned`,
 `reserved` or `blocked`; under `plan-task` it is `done`, `done with concerns`, `questions`,
 `returned`, `reserved` or `blocked`; under `review-change` it is the report's first line, `PASS <sha>`,
 `FAIL <sha>` or `questions`; under `write-spec` the designer returns `questions`, `done` or
@@ -647,8 +657,9 @@ included, read `task-cycle/skill/blocked_stop.md` and follow it.
 ## Long checks
 
 A run of a check is long where it lasted more than 15 minutes, one slowed by other gate runs beside
-it included, or where an agent stopped it unfinished 30 minutes after it started (WAY-255): 15
-minutes is half of that limit, so the human learns of a check well before its result is lost. The
+it included, or where an agent stopped it unfinished at the limit that held for it (WAY-255): 15
+minutes is half of the usual limit of 30 minutes, so the human learns of a check well before its
+result is lost. The
 runs you read are each run of the gate on your own system, in `gate_times.md` of the record; each
 check of CI on a head you waited for, from its start to its end (step 12); and each check command
 whose time an agent's report gives, or that you ran yourself beside the gate, noting its start and

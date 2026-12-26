@@ -5,10 +5,11 @@ text for which the product has guidelines: in task refinement, in project breakd
 cycle (WAY-213). Read it from the checkout or pinned the-way the calling workflow uses.
 
 Who selects: outside the task cycle, the agent doing the work selects the guidelines of the parts
-its work touches. In the task cycle, the orchestrator of `implement-task` reads by this procedure
-the guidelines of the task's parts once, and those of a part the spec or plan adds when it adds
-it, and names in each other agent's handoff the files of the
-parts that agent's work touches — for a slice, through the *Read* of its plan, which the planner
+its work touches. In the task cycle, the orchestrator of `implement-task` reads the header of every
+guideline file and the kind index, selects from them the files of the task's parts, and opens a file
+whole only where a judgment or a question of the cycle turns on its content. It selects the files of
+a part the spec or plan adds when it adds it, and names in each other agent's handoff the files of
+the parts that agent's work touches - for a slice, through the *Read* of its plan, which the planner
 proposes and the orchestrator checks; the reviewer of the whole change selects for its own review.
 Every other agent of the cycle reads the files its handoff names (WAY-213). A guideline file goes
 to an agent whole: guidelines are short and hold together only as a whole. The selection is not
@@ -39,8 +40,10 @@ stays unclear, name the question rather than assume there is nothing to read.
 Inspect the header of every file of the product's guidelines and the complete kind index in
 `guidelines/coding.md`, where it exists. Read whole every file whose *Applies to* names an
 affected part; a file `guidelines/coding-<kind>.md` only where its index row's *When to read* also
-matches the work. The general coding file stays in the reading when no kind row matches; an
-unindexed kind does not remove it. Never replace a file with excerpts or a review checklist.
+matches the work. The orchestrator of `implement-task` selects by these conditions and opens a file
+whole only as "Who selects" gives. The general coding file stays in the reading when no kind row
+matches; an unindexed kind does not remove it. Never replace a file with excerpts or a review
+checklist.
 
 A current decision of the product's log that departs from a discipline's guidelines applies only
 to the parts and work it expressly covers: for them, an absent file of that discipline

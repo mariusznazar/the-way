@@ -176,7 +176,7 @@ the change, naming each check that fails there and passes on the base state (ste
 `task-cycle/skill/SKILL.md`): that is work the task carries. A run of failing checks on the base
 state has a row of its own, with that commit and the result of each check. An executed
 check is its command and exit code, with its result in one line; a check that its report gives as
-longer than 15 minutes, or as stopped after 30, stands with that time, and so does a check command
+longer than 15 minutes, or as stopped at its limit, stands with that time, and so does a check command
 the orchestrator runs and times itself that takes longer than 15 minutes: the orchestrator writes
 its time into the row of that command once it ends, so that a later session writing the description
 finds it. A report missing the command

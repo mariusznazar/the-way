@@ -19,9 +19,21 @@ divides no cells.
 
 A row number is every number in the copied section that stands after the word `row` or `rows`, in
 any case of its letters, save as the next paragraph gives: the first number after the word and each
-further number joined to it by `,`, `and`, `or` or `·`, or a range `<first>-<last>` or
-`<first>–<last>` with no space, a range giving each number from its first to its last. A number
-counts only where the task's table holds a row with that number.
+further number joined to it by `,`, `and`, `or` or `·`, a comma before `and` or `or` included, as in
+`1, 2, and 3`. A range `<first>-<last>` or `<first>–<last>`, with spaces around its hyphen or dash
+or with none, or written `<first> to <last>` or `<first> through <last>`, gives each number from its
+first to its last. A hyphen or dash that opens a line is an item of a list and joins no numbers. A
+range whose last number is smaller than its first gives its first number alone, and its passage is
+warned of as the next paragraph gives. A number counts only where the task's table holds a row with
+that number.
+
+Where the numbers read after `row` or `rows` are followed by one more word or sign and a further
+number, the script passes that number over and prints on stdout, above the other output save the
+warnings of a row that the plan lacks, a line `Warning: HANDOFF: ...` that quotes the passage and
+says to check it and to write by hand the line of each row the script did not read, since --fix does
+not write it. A passage after `Coverage` or `Choices` is not warned of. A passage in a cell `From`
+of an entry that the section names is warned of the same way, the line opening
+`Warning: PLAN row <n>:`. These warnings change no exit code.
 
 A number after `row` or `rows` that follows the name of another table of the plan, `Foundation
 entries`, `Coverage` or `Choices`, written with these capitals, plain or marked with `*`, and broken
@@ -53,7 +65,7 @@ so the script never checks an identifier.
 
 For each line of a block that counts for a row the section names and has nothing after its words but
 spaces and dashes, also once --fix has written it, the script prints on stdout, above the other
-output save the warnings of the paragraph above, a line `Warning: HANDOFF line <l>: ...` that names
+output save the warnings of the paragraphs above, a line `Warning: HANDOFF line <l>: ...` that names
 the table and the row and says to write the identifier of the entry or `no entry`. It changes no
 exit code.
 
@@ -97,13 +109,17 @@ MARKERS = {TASK_TABLE: MARKER, ENTRIES_TABLE: ENTRIES_MARKER}
 TABLE_NAMES = r"Foundation\s+entries|Coverage|Choices"
 DELIMITER_ROW = re.compile(r"[\s|:-]*-[\s|:-]*")
 HEADING = re.compile(r"#{1,3} ")
-NUMBER_TEXT = r"\d+(?:[-–]\d+)?"
-JOINER = r"(?:\s*,\s*|\s+and\s+|\s+or\s+|\s*·\s*)"
+# No line break before a spaced dash: a dash that opens a line is an item of a list.
+RANGE_SIGN = r"(?:[-–]|[^\S\n]+[-–]\s+|\s+(?:to|through)\s+)"
+NUMBER_TEXT = rf"\d+(?:{RANGE_SIGN}\d+)?"
+JOINER = r"(?:\s*,\s*(?:(?:and|or)\s+)?|\s+and\s+|\s+or\s+|\s*·\s*)"
 ROW_NAMES = re.compile(
     rf"(?:\b(?P<table>{TABLE_NAMES})\**(?:\s*,\s*|\s+))?"
     rf"\b(?i:(?:row|rows)\s+(?P<numbers>{NUMBER_TEXT}(?:{JOINER}{NUMBER_TEXT})*))"
 )
-NUMBER = re.compile(NUMBER_TEXT)
+NUMBER = re.compile(rf"(\d+)(?:{RANGE_SIGN}(\d+))?", re.IGNORECASE)
+# One more word or sign and a further number after the numbers read.
+PASSED_OVER = re.compile(r"(?:\s*[^\w\s]+|\s+[^\W\d_]+)\s*\d+")
 CELL_NUMBER = re.compile(r"\d+")
 BLOCK_LINE = re.compile(
     rf"- (?P<table>{'|'.join(MARKERS)}), row (?P<number>\d+) —(?: (?P<rest>.*))?"
@@ -125,12 +141,24 @@ class Row(NamedTuple):
     suffix: str
 
 
+class Reference(NamedTuple):
+    """A group of numbers after `row` or `rows`: the name of the table of the plan it follows, none
+    where it follows no such name, its numbers as spans, and the passage with a number passed
+    over, none where there is none."""
+
+    table: str | None
+    spans: list[range]
+    passage: str | None
+
+
 class Named(NamedTuple):
-    """The rows that a copied section names, by table and number, and the numbers of the rows of the
-    plan's table of entries that it names and the plan lacks."""
+    """The rows that a copied section names, by table and number, the numbers of the rows of the
+    plan's table of entries that it names and the plan lacks, and each passage with a number passed
+    over, with the row of the plan's table whose cell `From` holds it, none for the section."""
 
     rows: dict[str, dict[int, Row]]
     lacked: set[int]
+    passed: list[tuple[int | None, str]]
 
 
 def read_text(path: Path) -> str:
@@ -248,25 +276,40 @@ def block_end(lines: list[str], first: int) -> int:
     return len(lines)
 
 
-def row_references(text: str) -> Iterator[tuple[str | None, list[range]]]:
-    """Each group of numbers after `row` or `rows`, as spans, with the name of the table of the plan
-    that it follows, none where it follows no such name."""
+def row_references(text: str) -> Iterator[Reference]:
+    """Each group of numbers after `row` or `rows`."""
     for found in ROW_NAMES.finditer(text):
         spans = []
+        descending = False
         for item in NUMBER.finditer(found["numbers"]):
-            low, _, high = item.group(0).replace("–", "-").partition("-")
-            spans.append(range(int(low), int(high or low) + 1))
-        yield (normal(found["table"]) if found["table"] else None), spans
+            first, last = int(item[1]), int(item[2] or item[1])
+            descending |= last < first
+            spans.append(range(first, max(first, last) + 1))
+        table = normal(found["table"]) if found["table"] else None
+        passed = PASSED_OVER.match(text, found.end())
+        end = passed.end() if passed else found.end()
+        passage = normal(text[found.start() : end]) if passed or descending else None
+        yield Reference(table, spans, passage)
 
 
 def own_rows(text: str, table: dict[int, str]) -> set[int]:
     """The rows of the task's table that the text names with no name of a table of the plan before
     the word `row` or `rows`."""
     named: set[int] = set()
-    for plan_table, spans in row_references(text):
+    for plan_table, spans, _ in row_references(text):
         if plan_table is None:
             named.update(number for number in table if any(number in span for span in spans))
     return named
+
+
+def passed_over(text: str) -> list[str]:
+    """Each passage of the text with a number passed over, save after the name of a table of the plan
+    whose rows the script does not read."""
+    return [
+        reference.passage
+        for reference in row_references(text)
+        if reference.passage and reference.table in (None, ENTRIES_TABLE)
+    ]
 
 
 def named_in(section: str, entries: list[tuple[str, str]], table: dict[int, str]) -> Named:
@@ -275,20 +318,23 @@ def named_in(section: str, entries: list[tuple[str, str]], table: dict[int, str]
     settlements_named = own_rows(section, table)
     entries_named: set[int] = set()
     lacked: set[int] = set()
-    for plan_table, spans in row_references(section):
+    passed: list[tuple[int | None, str]] = [(None, passage) for passage in passed_over(section)]
+    for plan_table, spans, _ in row_references(section):
         if plan_table != ENTRIES_TABLE:
             continue
         for number in chain.from_iterable(spans):
             if 1 <= number <= len(entries):
                 entries_named.add(number)
-                settlements_named |= own_rows(entries[number - 1][1], table)
+                source = entries[number - 1][1]
+                settlements_named |= own_rows(source, table)
+                passed += [(number, passage) for passage in passed_over(source)]
             else:
                 lacked.add(number)
     rows = {
         TASK_TABLE: {number: Row(table[number], "") for number in sorted(settlements_named)},
         ENTRIES_TABLE: {n: entry_row(entries[n - 1][0]) for n in sorted(entries_named)},
     }
-    return Named(rows, lacked)
+    return Named(rows, lacked, passed)
 
 
 def blocks_under(lines: list[str], end: int) -> dict[str, int]:
@@ -389,6 +435,17 @@ def unidentified(handoff: Path, lines: list[str], named: list[Named]) -> str:
     return "".join(out)
 
 
+def passages(handoff: Path, plan: Path, named: list[Named]) -> str:
+    """The line printed for each passage with a number passed over, once for each place."""
+    found = dict.fromkeys(item for section in named for item in section.passed)
+    return "".join(
+        f"Warning: {handoff if row is None else f'{plan} row {row}'}: `{passage}` holds a number "
+        "that is not read; check the passage and write by hand the line of each row it names that "
+        "the blocks lack, since --fix does not write it\n"
+        for row, passage in found
+    )
+
+
 def warnings(plan: Path, lacked: set[int]) -> str:
     """The line printed for each row of the plan's table of entries that a section names and the
     plan lacks, in the order of their numbers."""
@@ -425,6 +482,7 @@ def main(argv: list[str] | None = None) -> int:
             if lacking:
                 handoff_path.write_bytes((bom + "\n".join(lines)).encode("utf-8"))
         sys.stdout.write(warnings(plan_path, set().union(*(section.lacked for section in named))))
+        sys.stdout.write(passages(handoff_path, plan_path, named))
         sys.stdout.write(unidentified(handoff_path, lines, named))
     except (CheckError, OSError) as error:
         print(f"Error: {error}", file=sys.stderr)

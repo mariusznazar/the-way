@@ -19,7 +19,7 @@ of the slice that makes it pass (WAY-136), the requirements whose walk through t
 a slice's *Goal* leaves to a later slice standing in the section and the *Read* of that later slice,
 the leaving slice changing something the running product does not show before the later one is made
 (WAY-406), and a size report in which every slice fits, by ranges of a file or not.
-Check each slice's *Read* against your own reading of step 2 and add to it in `plan.md` what the
+Check each slice's *Read* against your own selection of step 2 and add to it in `plan.md` what the
 slice needs and misses — a decision of a part it touches, an invariant it reaches (WAY-62), a
 guideline file — then run the size script on the plan again; a slice it now reports too large
 returns to the planner to be split. Check each slice's *Model* and *Risk*: a class other than the
@@ -64,7 +64,9 @@ lines; the script writes the rows' words under the copied section, in one block 
 identifier to each line where the row's entry stands. That holds for both blocks: a line of a row of
 *Foundation entries* whose entry the foundation step has written gets its identifier before you send
 the handoff, from that step's report, which gives each entry its row in the plan, and a line with no
-entry gets `no entry`. The script itself ends a line of the second block with the identifier that
+entry gets `no entry`. Where the script warns of a passage with a number it does not read, you also
+check that passage and write by hand the line of each row it names that the blocks lack, since
+`--fix` does not write it. The script itself ends a line of the second block with the identifier that
 begins the row's cell *Entry*, where one does, and prints a warning for each line of either block
 that counts for a row the section names and has nothing after its words but dashes, naming the line
 and what to write there. A reference to a row of the plan's *Foundation entries* that the plan does
@@ -91,3 +93,9 @@ settle each such place by the plan, which that agent does not see (WAY-420):
   you.
 
 No such place goes to the fix after a review, which reads its findings file and may never get it.
+
+Settle in the same way a part of the task that a report says its slice left undone, or asks whether a
+later slice makes: find it in the plan before you dispatch the review of that slice. Where a later
+slice makes it, write into the reviewer's handoff the part, the number of that slice and the words of
+its *Goal* that give it the part. Where no slice makes it, send the agent back or add the part to a
+slice of the plan.

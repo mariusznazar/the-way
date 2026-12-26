@@ -160,9 +160,10 @@ Write the plan in this form; the script reads the slice headings and the fields 
     and a new entry gets its identifier only when written. Wherever the slice's section names such a
     row — in *Goal*, *Read*, *Depends on* and every other field, since the handoff's script reads the
     whole copied section — it is named so; two rows as Foundation entries, rows <n> and <m>, or as a
-    range after the table's name; and the word `row` or `rows` never without that table's name right
-    before it, as in "row 8 and row 9". A quotation that *Goal* brings to an entry's new words takes
-    the entry's sentence, since the row's words only summarise it. An entry the
+    range after the table's name, as Foundation entries, rows <n>-<m>; and the word `row` or `rows`
+    never without that table's name right before it, as in "row 8 and row 9". A quotation that
+    *Goal* brings to an entry's new words takes the entry's sentence, since the row's words only
+    summarise it. An entry the
     slice changes, and the section of the log a new entry of the slice goes into, is named in
     *Read* by its range as well, so that its size is measured;
   - the guideline files of the parts it touches, each whole, as `product-guidelines/reading.md`

@@ -199,9 +199,13 @@ nothing of this and of the paragraph above applies.
   about four minutes, reading its output between them, and you end your turn only after it has
   ended and you have read its result (WAY-255). A run that has not ended 30 minutes after it
   started you stop and report as unfinished, with its command and the last lines of its output, in
-  place of waiting on; the check it stood for is a check that did not run (WAY-255, WAY-160). Note
-  the time when you start a command that may run long, so that the time your report gives for it is
-  read and not guessed.
+  place of waiting on; the check it stood for is a check that did not run (WAY-255, WAY-160). The
+  30 minutes start when the command itself starts, so the time it waits in a queue of the product
+  does not count. Where your handoff names a longer limit for a command, that limit holds for that
+  command; it gives the time the command took in an earlier run and where that time stands, and is
+  at most twice that time. Where that run was stopped, the handoff says so and gives the time it
+  ran. Note the time when you start a command that may run long, so that the time your report gives
+  for it is read and not guessed.
 
 ## 4. When the plan and the code disagree
 
@@ -246,10 +250,10 @@ Write the full report to the dispatch's report path:
 - the files changed, with added and removed line counts, and the commits;
 - each check you ran as its command and exit code, the failing run of each test written first and
   of each invariant's test included; each check you did not run, with the reason;
-- for each check command that ran longer than 15 minutes, or that you stopped unfinished after 30
-  (section 3), the command, its time and what you saw of whether it can run in parallel, such as a
-  switch of its own or the number of cores it used, or that you saw nothing of it: the request puts
-  a long check before the human with a proposal to shorten it (WAY-421);
+- for each check command that ran longer than 15 minutes, or that you stopped unfinished at its
+  limit (section 3), the command, its time and what you saw of whether it can run in parallel,
+  such as a switch of its own or the number of cores it used, or that you saw nothing of it: the
+  request puts a long check before the human with a proposal to shorten it (WAY-421);
 - the own-work check of section 3: the requirement, the check and what it showed; when a check
   failed and passed when run again, both runs as command and exit code, since the passing rerun
   alone would hide the failure from the orchestrator, which relies on the report instead of
