@@ -3,11 +3,11 @@
 The values of a `Cycle` read from the copy of a record that a commit holds: the record `cycle.md`
 (its *Process pin*, its process remarks and the items the questions of a process version read),
 `stages.md` (the times, the cost and the two shares of the fix rounds), the handoffs of `reports/`
-that tie a turn to its round (WAY-438) and `mechanism_measures.md` (WAY-337, WAY-339), as
-`process-audit/audit_count.py` counts them; the classes the reading fills (`Cycle` and `Read`). The
-git it runs to read only, the error of the command and the cells of a table stand in
-`audit_shared.py`. A record and each file of a copy are untrusted input (WAY-48). It is imported,
-never run, and runs nothing when imported. Standard
+that tie a turn to its round (WAY-438) or show whether the cost is incomplete (WAY-337) and
+`mechanism_measures.md` (WAY-337, WAY-339), as `process-audit/audit_count.py` counts them; the
+classes the reading fills (`Cycle` and `Read`). The git it runs to read only, the error of the
+command and the cells of a table stand in `audit_shared.py`. A record and each file of a copy are
+untrusted input (WAY-48). It is imported, never run, and runs nothing when imported. Standard
 library only.
 """
 

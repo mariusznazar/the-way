@@ -1,4 +1,4 @@
-"""Tests of the versions of the process: their series, their three questions and the measures
+"""Tests of the versions of the process: their series, their answers Q2 and Q3 and the measures
 of each version, moved here from process-audit/test_audit_count.py to keep that file readable;
 the fixtures they use are imported from it."""
 
@@ -101,7 +101,7 @@ class VersionsCase(AuditCountCase):
 
 
 class ProcessVersions(VersionsCase):
-    """The process versions, their series and the three questions (WAY-339)."""
+    """The process versions, their series and their answers Q2 and Q3 (WAY-339)."""
 
     FIRST = 1759968000  # 2025-10-09, UTC midnight
     LATER = 1760054400  # 2025-10-10
@@ -1349,8 +1349,8 @@ class CostFalls(unittest.TestCase):
 
 
 class SeriesImages(VersionsCase):
-    """The image of each series of each of the four kinds, in the result of the count, and the
-    row of a version of the count (WAY-339, WAY-350, WAY-417). The helpers are those of
+    """The image of each series of each of the three kinds, in the result of the count, and the
+    row of a version of the count (WAY-339, WAY-417). The helpers are those of
     ProcessVersions."""
 
     FIRST = ProcessVersions.FIRST
@@ -1714,9 +1714,9 @@ class SeriesComparisons(VersionsCase):
 
     def test_the_count_of_remarks_gives_the_two_sides_and_no_answer_of_its_own(self):
         # decision: WAY-417 "The answer Q2 of such a group"
-        # Before: a (yes) and b (no); plans 4 + 2 = 6 slices with 1 too large, which is not above
-        # a third. After: c (unknown) and d (no); the plan of c read, 3 slices and none too large,
-        # d on the one-author route.
+        # Before: a and b; plans 4 + 2 = 6 slices with 1 too large, which is not above a third.
+        # After: c and d; the plan of c read, 3 slices and none too large, d on the one-author
+        # route.
         way, v1, fix, v2 = self.history()
         self.fixed("slow", fix=fix)
         self.run_specs(way, [v1, v2], self.SPECS)

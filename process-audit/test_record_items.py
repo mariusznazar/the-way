@@ -166,6 +166,21 @@ class SpecRound(unittest.TestCase):
                 self.assertIn("names a findings file twice", why)
 
 
+class PathOfARound(unittest.TestCase):
+    """A fix round's sub-item names its findings file in `reports/`."""
+
+    def test_a_findings_sub_item_with_a_path_outside_reports_leaves_the_item_unread(self):
+        # The form of a sub-item of *Review rounds*, `task-cycle/record_template.md`: the word
+        # `findings` and `reports/<file>.md`.
+        for path in ("a_findings.md", "docs/a_findings.md", ".runs/t/reports/a_findings.md"):
+            with self.subTest(path):
+                rounds, why = record_items.review_rounds(
+                    *lines_of(f"- Review rounds:\n  - findings `{path}`: the change\n")
+                )
+                self.assertIsNone(rounds)
+                self.assertIn("names no findings file", why)
+
+
 class FixRounds(unittest.TestCase):
     """`review_rounds` gives the findings files of the fix rounds, and a review that passed with no
     fix is none."""

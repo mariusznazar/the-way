@@ -10160,32 +10160,43 @@ reduce.
 
 ### WAY-436 — Which series and comparisons of the count does the session of the audit show?
 
-The session of the audit shows each series that holds a cycle or a comparison before and after a fix
-which the count of the earlier audit lacks, and each such comparison. It names the other series in
-one sentence.
+The session of the audit shows each series that holds a new cycle or a new comparison before and
+after a fix, and each new comparison. It names the other series in one sentence.
+
+A cycle is new where the count of the earlier audit lacks it. A comparison is new where that count
+lacks it, and also where that count gives it the answer `unknown` and the latest count gives `yes` or
+`no`.
 
 - **Scope:** process-audit
 - **Based on:** none
 - **Relations:** derives from WAY-339
-- **Verification:** an agent compares a change with the decision:
+- **Verification:** No invariant and no test checks any part of this decision. An agent compares a
+  change with it:
   - complies: the count gives every series, and the session shows the two that hold a cycle the
     earlier count lacks and names the rest in one sentence; an issue was fixed before the earlier
-    audit, its comparison first stands in the new count, and the session shows it;
+    audit, its comparison first stands in the new count, and the session shows it; a comparison had
+    the answer `unknown` in the earlier count and has `no` in the latest one, and the session shows
+    it;
   - violates: the session goes through every series of the count, those with nothing new included; the
     count leaves out a series because it holds nothing new; the session passes over a new comparison
-    because its issue was fixed before the earlier audit or its series got no cycle.
+    because its issue was fixed before the earlier audit or its series got no cycle; the session
+    passes over a comparison whose answer was `unknown` in the earlier count and is `yes` in the
+    latest one.
 - **Origin:** none
 
 *Rationale:* the series grow in number with each change that begins one, and the session cannot read
 them all. A comparison stands in the count only once cycles stand on both sides of the fix, which can
-be long after the fix. A session that passed over it would give no sign of that, so one measure of
-what is new holds for cycles and comparisons. The price: the session searches the comparisons of
-every series, and one that the earlier count already held is not shown again when later cycles change
-its figures.
+be long after the fix. A session that passed over it would give no sign of that, so what the earlier
+count lacks is new for a comparison as for a cycle. An answer that was `unknown` and is now known is
+new too, since the earlier audit had no answer to weigh. The price: the session searches the
+comparisons of every series, and one that the earlier count already held is not shown again when
+later cycles change its figures, except where its answer was `unknown` and is now known.
 *Rejected:* the comparison only for an issue fixed since the earlier audit - one that first appears
-later is passed over with no sign, and that it is rare does not excuse it; reading the count by its sections with every series still shown - the matter of the
-versions would still take too much of the count to read; a smaller result of the count - a change of
-code and tests of its own, while the size does no harm to a session that reads selectively.
+later is passed over with no sign, and that it is rare does not excuse it; reading the count by its
+sections with every series still shown - the matter of the versions would still take too much of the
+count to read; a smaller result of the count - a change of code and tests of its own, while the size
+does no harm to a session that reads selectively. For a comparison whose answer was `unknown`:
+unknown.
 
 ### WAY-438 — Which turns of a cycle's agents serve a fix round?
 

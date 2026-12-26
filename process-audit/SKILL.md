@@ -148,11 +148,13 @@ waiting count to. Its exit code says:
 Then list the headings of `count-latest.md`. For each matter of step 3 read only the sections that
 its point names.
 
-A cycle, or a comparison before and after a fix, is new where the earlier count lacks it. The earlier
-count is the one that the newest note of an earlier day rests on. Look for a cycle by its *Record*.
-Look for a comparison by its *Issue* and its *Fix* in the series of the same kind that begins at the
-same version, and by its *Repository* too where the tables of both counts have that column. Where
-there is no earlier note, every cycle and every comparison is new.
+A cycle is new where the earlier count lacks it. A comparison before and after a fix is new where the
+earlier count lacks it, and also where the earlier count gives it the answer `unknown` and the latest
+count gives `yes` or `no`. The answer is the last column of its row: Q3 for the cost, Q2 for the
+count of remarks and *Falls* for the mechanism measures. The earlier count is the one that the newest
+note of an earlier day rests on. Look for a cycle by its *Record*. The command of step 3, point 4
+lists the new comparisons. Where there is no earlier note, every cycle and every comparison is new,
+and the command is not run.
 
 ## 3. Put the matters before the human
 
@@ -258,10 +260,42 @@ weighs it further, decides on a step, or sets it aside.
    *Cost of an occurrence by issue* with the header row of that table.
 4. **What each version of the process shows.** Read and show only the series of *Process versions*
    and *Measure versions* that hold a new cycle or a new comparison. A series holds a cycle where it
-   has a row for the version that is the cycle's *Process pin*. Find the comparisons of every series
-   by a search of both counts for the rows whose *Side* is `before`. Name the other series in one
-   sentence (WAY-436). Take the series of *Process versions* one at a time, with the line that says
-   why it begins where it does. Read and show three parts of each, in this order: the image of the
+   has a row for the version that is the cycle's *Process pin*. Where there is an earlier note, list
+   the new comparisons of every series with this command in a POSIX shell such as Git Bash, `EARLIER`
+   being the earlier count of step 2 and `LATEST` `count-latest.md`:
+   ```bash
+   awk -F ' *[|] *' '
+   FNR == 1 { file++ }
+   /^##/ { series = kind = $0; sub(/[0-9]+[^0-9]*$/, "", kind); n = 0 }
+   !/^\|/ { last = version = 0 }
+   /^\|.* Side \|/ { for (i = 2; i < NF; i++) if ($i == "Side") last = $(i + 1) == "Measure" ? i + 1 : i; next }
+   /^\|.* Version \(commit\) \|/ { for (i = 2; i < NF; i++) if ($i == "Version (commit)") version = i; next }
+   last && $(NF - 1) !~ /^(—|-+)$/ {
+     row[++n] = $0; answer[n] = $(NF - 1); id[n] = ""
+     for (i = 2; i <= last; i++) id[n] = id[n] "|" $i
+   }
+   version && !/^\|-/ {
+     for (j = 1; j <= n; j++) {
+       total[file]++
+       key = kind $version id[j]
+       if (file == 1) seen[key] = answer[j]
+       else if (!(key in seen) || (seen[key] == "unknown" && answer[j] != "unknown")) print series, row[j]
+     }
+     n = version = 0
+   }
+   END { print "comparisons read: " total[1] + 0 " in the earlier count, " total[2] + 0 " in the latest" }
+   ' EARLIER LATEST
+   ```
+   The command prints before each row the heading of its series. Its last line gives the number of
+   comparisons it read from each of the two counts. Zero for either count means that the form of the
+   counts has changed and the command does not work, not that nothing is new. It knows a series by its kind and
+   the version it begins at, the first in its table by version, and not by its number, since a cycle
+   counted later can add a series before others and renumber them. It tells a comparison by its
+   series, repository, issue of the register, fix, side and measure, never by its figures. Of the
+   cost and of the mechanism measures it prints the row of the side after alone, which holds the
+   answer: show it with the row of the side before. Name the other series in one sentence (WAY-436).
+   Take the series of *Process versions* one at a time, with the line that says why it begins where
+   it does. Read and show three parts of each, in this order: the image of the
    series, its new comparisons, and the rows of the versions that the new cycles ran on. In the count
    these parts stand as follows (WAY-339, WAY-417):
    - *The image* of a series is what its kind carries over all the cycles of the series. A series
@@ -340,7 +374,12 @@ weighs it further, decides on a step, or sets it aside.
      Give the remarks you read no class, weight or cost of an occurrence (WAY-330).
    - *Which activity to propose.* A candidate is an activity that ran in the new cycles and gave
      nothing or mostly false alarms there. Read then its window, the last 30 runs, in earlier cycles
-     too where their version of the-way had the activity. The number 30 is a starting value, assumed
+     too where their version of the-way had the activity. A change of what the activity checks or
+     produces, or of the condition under which it is done, starts the window anew: only the runs of
+     the cycles whose version of the-way holds that change count, whatever the date of the cycle,
+     since the window judges what the activity does today. A change of the wording of its
+     description, of who carries it out or of the model does not break the window: a window that
+     broke at each change of the model would never fill. The number 30 is a starting value, assumed
      and not measured. Propose the candidate only where each of these holds:
      - The activity itself leaves its result in the cycle's record.
      - The window is full, and in it the activity gave nothing or mostly false alarms. An older find

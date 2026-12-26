@@ -18,8 +18,10 @@ tests are enough (WAY-437): draw up no cases, mark no case or check by hand as u
 one sentence in your report that the-way has no walk. Where you make the whole change, a slice of it
 or a correction, and your work alters a script that reads the records of cycles, the records of
 sessions or the register of problems, run it once on a real record and give the result in your
-report. Where there is no real record, the report says that you did not run the script and why. The
-rest of this file is for a product.
+report. Run `audit_count.py` with `--locations` naming a copy of the locations file whose
+`audit_results` is a directory in `.runs/` of your working copy, so that a trial never writes into
+the real results. Where there is no real record, the report says that you did not run the script and
+why. The rest of this file is for a product.
 
 As the agent of a correction, walk through the part your correction changed. Draw the cases from the
 human's remarks and from those requirements of the task that the changed code touches. A correction
