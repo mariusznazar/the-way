@@ -7274,19 +7274,22 @@ row the section names and after whose words nothing but dashes stands, saying to
 identifier of the entry or `no entry`; a warning changes no exit code, and the script does not check
 what stands after the words.
 
+The script reads a range and a list of row numbers written in words. The script warns, naming the
+passage, where one more word or sign and a further number follow the numbers it read, saying to
+check the passage and to write by hand the line of a row it did not read; that warning changes no
+exit code.
+
+The executor or the reviewer of a slice whose handoff gives no words for a row that its section of
+the plan names by number runs the script itself, without `--fix`, and names in its report each such
+row, while the orchestrator's run of it before it sends the handoff stays its duty.
+
 - **Scope:** task-cycle
 - **Based on:** none
 - **Relations:** derives from WAY-148
-- **Verification:** tests: that the script that checks the blocks under a slice's section ends with
-  an error where a number of a row of *Settlements to record* that the section names after the word
-  `row`, or a row of *Foundation entries* that it names, has no line with the words of that row,
-  prints the lines missing, writes them into the blocks with its switch `--fix` and names in each
-  line its table; that it warns of a line of a named row with nothing after its words, naming what
-  to write there, with no change of the exit code, and takes what stands there for no part of the
-  check; that a number whose word `row` or `rows` stands right after the name of a table of the
-  plan, with or without a comma between, is by itself no number of *Settlements to record*, and that
-  where the section so names a row of *Foundation entries*, a number which the cell *From* of that
-  row gives is one. For the rest, an agent compares the slice's handoff with the decision:
+- **Verification:** No invariant and no test checks that the orchestrator runs the script before it
+  sends a handoff and writes the identifier or `no entry` after the words of a row, or that the
+  executor and the reviewer of a slice run it and name the rows in their reports. An agent compares
+  the slice's handoff with that part:
   - complies: before it sends a handoff whose section names row 11 of *Foundation entries*, the
     orchestrator writes after that line the identifier that the report of the foundation step gives
     for the row, or `no entry` where the row gives none, and leaves the section as the plan wrote
@@ -7313,7 +7316,12 @@ identifier of the entry say which one is meant, and the name of the table before
 the two numberings apart. A line with nothing after its words is warned of rather than refused,
 since a line may rightly have no identifier and an error would cost every handoff a second run; the
 warning names the line and what to write. The price: the warning stops nothing, so a row whose entry
-stands reaches the executor with its words alone where the orchestrator passes the warning over.
+stands reaches the executor with its words alone where the orchestrator passes the warning over. A
+plan may write a range in words, and a further number that the script passes over would drop a row
+with nothing that shows the lack, so the script reads those forms and warns of what it leaves; the
+warning stops nothing, since a number that follows may be no row. A handoff can reach an executor or
+a reviewer of a slice without the words of a row, and they do not open the task, so they run the
+script themselves only where a row has no words, and their report shows the orchestrator the lack.
 *Rejected:* the number of a row replaced by the identifier of its entry in the section of the plan
 that the handoff carries — the section would no longer be copied word for word, and the reviewer of
 the slice would get a text other than the plan's; the planner writing the words of the row beside
@@ -7337,7 +7345,12 @@ text to write the identifier was passed over, and the sentence removes no collis
 of the two tables; a line with nothing after its words as an error of the script — the tightest, but
 every correct handoff would pay for one more run; no signal for such a line, the rule standing in
 the orchestrator's instructions alone — a rule of text of that kind was passed over, and new entries
-would go on reaching the executor unnamed.
+would go on reaching the executor unnamed. For a range of rows written in words: a sentence in the
+skill of planning alone - a plan written otherwise would still give an incomplete handoff with no
+signal. For a handoff that lacks the words of a row: no step of the executor or the reviewer - they
+would go on getting numbers without words where the orchestrator forgets; a sentence telling the
+orchestrator that a handoff built by its own script goes through the check too - a rule of that kind
+has been passed over.
 
 ## The work of a cycle's agents
 
@@ -7404,18 +7417,23 @@ under about four minutes as well, since Claude Code falls back to five minutes w
 spends usage credits. Where the harness states no cache lifetime, the agent waits as the harness
 allows.
 
-An agent that waits for such a command stops it where it has not ended 30 minutes after it started,
-the same for every product, and reports it as unfinished with the command and the last lines of its
-output in place of waiting on; the orchestrator enters the check that command stood for as one that
-did not run.
+An agent that waits for such a command stops it where it has not ended 30 minutes after the command
+itself started, so that the time it waits in a queue of the product does not count, and reports it
+as unfinished with the command and the last lines of its output in place of waiting on; the
+orchestrator enters the check that command stood for as one that did not run. A dispatch may
+lengthen that limit for a command it names to at most twice the time of an earlier run of the
+command, giving that time and the place where it stands, and the limit is otherwise the same for
+every product. An earlier run that an agent stopped counts with the time it ran, only where its
+output shows that it moved forward until it was stopped, and the dispatch then says that the run was
+stopped.
 
 - **Scope:** task-cycle
 - **Based on:** claude-code-prompt-cache-expiry · claude-code-prompt-cache-ttls ·
   claude-code-subagent-cache-default · claude-code-subagent-cache-ttl ·
   claude-code-subagent-cache-ttl-credits
 - **Relations:** none
-- **Verification:** an agent compares an agent's waits in the cycle's transcripts with the
-  decision:
+- **Verification:** No invariant and no test checks any part of this decision. An agent compares an
+  agent's waits in the cycle's transcripts with the decision:
   - complies: a reviewer in Claude Code starts the mutation run its review needs in the background
     and reads its output every four minutes until it ends, and returns its report after reading the
     result; the one author, whose cache lives an hour, reads the output of a build it started in the
@@ -7445,12 +7463,16 @@ record is not open to a reader of this repository. A turn that ends while the co
 hands the orchestrator a note that the agent waits in place of the result the command was run to
 give, so the check it stood for stays undone; the turn therefore ends once the result is read. The
 tests an agent of the cycle starts are those of its own slice or change, so a run that outlasts 30
-minutes is taken for one that hangs and not for a long test, and one limit serves every product.
-The price: an hour that Claude Code ignores
-while a subscription spends usage credits leaves the author at five minutes, so its waits keep to
-four, and a run that was only slow costs the check it stood for, which the cycle names as not run.
-*Rejected:* one wait to the command's end — it writes the whole context again after every wait past
-the lifetime; a longer cache lifetime for every agent — it raises the price of each step to spare
+minutes is taken for one that hangs and not for a long test, unless an earlier run of the command
+shows that it takes that long. One usual limit serves every product, and only a measured time
+lengthens it for one command. The time a command waits in a queue of the product says nothing of the
+command, and a stopped run that moved forward until the end shows a command that is slow and not one
+that hangs. Twice the earlier time leaves room for a slower system and still stops a command that
+hangs. The price: an hour that Claude Code ignores while a subscription spends usage credits leaves
+the author at five minutes, so its waits keep to four, and a run that was only slow costs the check
+it stood for, which the cycle names as not run.
+*Rejected:* one wait to the command's end - it writes the whole context again after every wait past
+the lifetime; a longer cache lifetime for every agent - it raises the price of each step to spare
 the few that wait: counted on the session records of past cycles of one game product and of the-way
 (the count is this product's own, and the session records are not open to a reader of this
 repository), an hour for every subagent raises the cost of a game cycle by 4.7% and lowers that of a
@@ -7458,12 +7480,14 @@ cycle of the-way itself by 1.4%, while an hour for the one author alone lowers t
 and, where the author is not resumed, raises them by 0.7% and 2.2%; for the executor of a slice it
 raises the cost of a game cycle by 1.6%, and for the reviewer of the whole change by 0.4% in a game
 cycle and by 1.0% in a cycle of the-way itself; a limit that is a multiple of the time of the
-product's full tests — a first cycle of a new product has no time of its own to take it from, the
+product's full tests - a first cycle of a new product has no time of its own to take it from, the
 agent needs one more file, and the time of the full tests is the wrong scale for the tests of one
-slice that the agent starts; a limit of 30 minutes that a dispatch may lengthen for a named command
-— a sentence to add when the first such case comes; the criterion that the output has not grown for
-three waits — a healthy run of a directory prints nothing until it ends, so silence would stop sound
-runs.
+slice that the agent starts; the criterion that the output has not grown for three waits - a healthy
+run of a directory prints nothing until it ends, so silence would stop sound runs. For the limit and
+for what lengthens it: 60 minutes for every command - a test that hangs would hold the cycle twice
+as long; counting only a run that finished - a healthy command longer than 30 minutes and never
+measured would end in no cycle; counting every stopped run - a command that hangs would hold the
+cycle longer when it is run again.
 
 ### WAY-260 — What does each task-cycle stage report about what it could not find or understand?
 
@@ -8754,6 +8778,38 @@ with no test pass unnoticed, and the description of the tests at which such a ga
 gone; every part of a decision checked at each change of it - a task pays for old gaps in sentences
 it does not touch.
 
+### WAY-439 — Which checks that a product gives the reviewer of the whole change does its report list, and what happens where the list is missing?
+
+Where a change touches code or tests, the reviewer of the whole change lists in its report each
+check that the product's guidelines give to it, as run with its result or as not run with the
+reason. A report of such a change that lacks the list goes back to its reviewer. In a product that
+has no testing guidelines the reviewer writes that it has none, and the report does not go back for
+that.
+
+- **Scope:** task-cycle, product-guidelines
+- **Based on:** none
+- **Relations:** derives from WAY-10 · derives from WAY-160
+- **Verification:** No invariant and no test checks any part of this decision. An agent compares a
+  cycle with it:
+  - complies: the testing guidelines give the reviewer of the whole change a mutation run, and its
+    report lists the run with its result, or as not run with the reason; a report on a change of
+    code without the list returns to the reviewer; in a product with no testing guidelines the
+    report says so and stands; a change of texts alone gets no list;
+  - violates: the report of a change of code says nothing of a mutation run the guidelines give the
+    reviewer, and the cycle goes on; the orchestrator returns a report for a list on a change that
+    touches no code and no test.
+- **Origin:** none
+
+*Rationale:* a check that a product asks of the reviewer alone is run by nobody else, so a reviewer
+that passes it over leaves it unrun with nothing that shows it, and the request reads as better
+checked than it was. A list in the report shows each such check, run or not, and returning a report
+without it costs one message. The rule stands in the process rather than in one product's
+guidelines, so that it holds for every product and every later check of this kind. The price: a list
+to write at every review of code, also where the guidelines give no check.
+*Rejected:* a sentence in the guidelines of one product alone - it protects no other product and not
+the next check of this kind; a text with no case for a product without testing guidelines - a report
+in such a product would have no correct form.
+
 ## The request and the human
 
 Where the human meets a cycle's work, what a request's description puts before the human and in what
@@ -9258,11 +9314,11 @@ the author's check of a user-interface change refused for the way to the product
 ### WAY-421 — What does a task cycle do about a check before the merge that runs long?
 
 Where a run of the gate, a check of CI that has started or a check command of the cycle lasts longer
-than 15 minutes, one slowed by other runs beside it included, or is stopped unfinished after 30
-minutes, the description of the request shows it to the human with a proposal of a task that speeds
-it up, which says which check is long and whether it can run in parallel, or with one line that
-points to an open task of the backlog that already speeds it up. The cycle watches this itself, and
-the testing guidelines of a product hold no rule of it.
+than 15 minutes, one slowed by other runs beside it included, or is stopped unfinished at the limit
+that held for it, the description of the request shows it to the human with a proposal of a task
+that speeds it up, which says which check is long and whether it can run in parallel, or with one
+line that points to an open task of the backlog that already speeds it up. The cycle watches this
+itself, and the testing guidelines of a product hold no rule of it.
 
 The proposal stands in the section for the human's decisions as an item of *Fix or let through*, and
 the line that points to an open task stands in *How to merge* and asks nothing, save where the
@@ -9279,12 +9335,13 @@ cover the check.
 - **Based on:** github-check-run-times
 - **Relations:** derives from WAY-107 · derives from WAY-160 · derives from WAY-255 · derives from
   WAY-287
-- **Verification:** an agent compares a change, the cycle and its request with the decision:
+- **Verification:** No invariant and no test checks any part of this decision. An agent compares a
+  change, the cycle and its request with the decision:
   - complies: a request whose CI run holds a check that ran 22 minutes after it started proposes,
     under *Fix or let through*, a task that names the check and says whether it can run in parallel;
     a run of the gate of 19 minutes beside two other runs of it is shown all the same, with the two
     runs given; a check that waited 25 minutes in a queue and then ran 5 raises nothing; a
-    measurement an agent stopped after 30 minutes stands once, as a check that did not run, with the
+    measurement an agent stopped at its limit stands once, as a check that did not run, with the
     proposal; where an open task of the backlog already shortens the check, one line in *How to
     merge* points to it, asks nothing and no task is proposed; where the backlog cannot be read, the
     request proposes the task and says that the backlog was not checked; a line that sets out to run
@@ -9305,17 +9362,18 @@ so with nothing that shows it, so a product learns of it late, often only when a
 lengthen it or when it is cut off and counts as a check that did not run. Watching at every cycle
 finds it in every product and asks no product to fill in a rule, where a rule written once is often
 written before anything has grown long. The alarm comes at half the time after which a command of an
-agent is stopped, so that the human learns of the check well before its result is lost. A run slowed
-by other runs counts, since that is the time the human waits, and the single line where a task
-already stands holds the repetition down. That line asks nothing, so it stands with how to merge,
-and the section for the human's decisions can still say that nothing waits for a yes. The time in a
-queue or while the host of CI fails is no property of the check, so only the time after a check
-starts counts. The proposal says whether the check can run in parallel, since that is where a
-shorter wait is first looked for. A task is known from what its line sets out to do, so that one a
-human wrote in their own words counts, and doubt goes to a proposal, since a second proposal costs
-the human a glance while a wrong pointer silences the alarm. The price: a check that is long only on
-a loaded machine is shown at request after request until a task stands for it, and whether an open
-task speeds a check up rests on the judgment of the agent that reads the backlog.
+agent is stopped where no dispatch gives it a longer limit, so that the human learns of the check
+well before its result is lost. A run slowed by other runs counts, since that is the time the human
+waits, and the single line where a task already stands holds the repetition down. That line asks
+nothing, so it stands with how to merge, and the section for the human's decisions can still say
+that nothing waits for a yes. The time in a queue or while the host of CI fails is no property of
+the check, so only the time after a check starts counts. The proposal says whether the check can run
+in parallel, since that is where a shorter wait is first looked for. A task is known from what its
+line sets out to do, so that one a human wrote in their own words counts, and doubt goes to a
+proposal, since a second proposal costs the human a glance while a wrong pointer silences the alarm.
+The price: a check that is long only on a loaded machine is shown at request after request until a
+task stands for it, and whether an open task speeds a check up rests on the judgment of the agent
+that reads the backlog.
 *Rejected:* changing nothing — it costs nothing now, but each product finds the problem on its own,
 and a check longer than 30 minutes drops out as unchecked, so the problem goes on growing unseen; a
 rule in the template of the testing guidelines about the gate alone, how long a full run may last
@@ -9328,7 +9386,8 @@ written once, often before anything grows long; counting only a run with no othe
 fewer alarms, but it misses the case in which the human waits longest; no alarm for a check of CI
 that has no result, which then stands only as one that did not run — it misses the very check that
 runs long; a stopped command shown twice, as a check that did not run and as an alarm — the human
-gets the same question twice.
+gets the same question twice. For the limit at which a stopped command counts, what was weighed is
+unknown.
 
 ## Private paths and notes
 
@@ -10429,20 +10488,22 @@ the work — and names those files in the handoff of every other agent that writ
 spec, plans, makes the change or reviews a part of it, for a slice through the *Read* of its plan,
 which the planner proposes and the orchestrator checks; the agent reads each file named whole, never
 excerpts of it or a review checklist in its place, while the reviewer of the whole change selects
-the guidelines of its own review. The orchestrator reads the guidelines of the task's parts once,
-and those of a part the spec or plan adds when it adds it, and names in each handoff the files of
-the parts that agent's work touches, with no record of its reasons, no check of the selection by the
-agent that receives it and no step of its own revisiting the selection at each handoff; an agent
-whose work reaches a part the selection did not cover reads that part's guidelines itself and names
-the reach in its report.
-With the styleguide, the planner and the author working without a plan read the order of work the
-template gives, never as a rule — the environment and the library first, then the values in their
-source, then one screen, then its states — and follow it or explain departing from it.
+the guidelines of its own review. The orchestrator reads the header of every guideline file and the
+kind index, selects from them the files of the task's parts, and of a part the spec or plan adds
+when it adds it, opens a file whole only where a judgment or a question of the cycle turns on its
+content, and names in each handoff the files of the parts that agent's work touches, with no record
+of its reasons, no check of the selection by the agent that receives it and no step of its own
+revisiting the selection at each handoff; an agent whose work reaches a part the selection did not
+cover reads that part's guidelines itself and names the reach in its report. With the styleguide,
+the planner and the author working without a plan read the order of work the template gives, never
+as a rule — the environment and the library first, then the values in their source, then one screen,
+then its states — and follow it or explain departing from it.
 
 - **Scope:** task-cycle, product-guidelines
 - **Based on:** none
 - **Relations:** derives from WAY-167 · derives from WAY-150 · derives from WAY-36
-- **Verification:** an agent compares each agent's reading and work with the decision:
+- **Verification:** No invariant and no test checks any part of this decision. An agent compares
+  each agent's reading and work with the decision:
   - complies: the handoff of the author of a change touching screens and endpoints names the
     styleguide, the general coding guidelines and the matching kind guidelines, and the author
     reads each whole; an executor whose slice reaches a part its handoff did not cover reads that
@@ -10460,21 +10521,22 @@ source, then one screen, then its states — and follow it or explain departing 
 *Rationale:* shared guidance reaches the agents designing and making a change before review can find
 its absence. Reading by the parts the work touches bounds context without cutting the source into
 instructions detached from their meaning; guidelines are short and hold together only as a whole, so
-a file goes to an agent whole. The orchestrator reads the guidelines of the task's parts to select
-them, as it selects the foundation (WAY-150), which spares each agent a selection of its own; the
-price is that the orchestrator holds the guidelines of every part of the task through the cycle,
-which their shortness keeps small. An agent that reaches further reads for itself, and the reviewer
-of the whole change, selecting for itself, finds a file the selection missed. An order of steps ends
-with the piece of work it orders, so it binds no later work and stays an example (WAY-36).
-*Rejected:* guidance given only to the reviewer — mistakes are found after they are built;
-a review checklist — examples can become obligations and lose their context; excerpts of a
-guideline file — a rule loses the context that gives it its meaning; discovery left only to
-instruction pointers — with no shared procedure, a stage can miss a file the same parts lead
-another stage to; each agent of the cycle selecting for itself — every agent pays for the same
-selection again; a selection the orchestrator records with its reasons, each recipient checks and
-every handoff refreshes — it costs every dispatch a record and a check without widening or
-correcting the selection; the order of a plan as a binding rule — a rule of a plan, which a commit
-cannot make false.
+a file goes to an agent whole. The orchestrator selects the guidelines of the task's parts from
+their headers and the kind index, as it selects the foundation (WAY-150), which spares each agent a
+selection of its own; it mostly needs a file to name it to another agent, so it opens one whole only
+where its own judgment turns on what the file says. An agent that reaches further reads for itself,
+and the reviewer of the whole change, selecting for itself, finds a file the selection missed. An
+order of steps ends with the piece of work it orders, so it binds no later work and stays an example
+(WAY-36).
+*Rejected:* guidance given only to the reviewer — mistakes are found after they are built; a review
+checklist — examples can become obligations and lose their context; excerpts of a guideline file — a
+rule loses the context that gives it its meaning; discovery left only to instruction pointers — with
+no shared procedure, a stage can miss a file the same parts lead another stage to; each agent of the
+cycle selecting for itself — every agent pays for the same selection again; a selection the
+orchestrator records with its reasons, each recipient checks and every handoff refreshes — it costs
+every dispatch a record and a check without widening or correcting the selection; the order of a
+plan as a binding rule — a rule of a plan, which a commit cannot make false. For what the
+orchestrator reads of a guideline file, what was weighed is unknown.
 
 ### WAY-312 — Which sentences does a rule of a product's guidelines not hold?
 
