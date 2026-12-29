@@ -6809,7 +6809,8 @@ check of the slice where the check reports it on the slice's base too.
   2026-10-23
 - **Relations:** derives from WAY-13 · derives from WAY-69 · derives from
   WAY-126 · derives from WAY-134
-- **Verification:** an agent compares the cycle and any plan with the decision:
+- **Verification:** No invariant and no test checks any part of this decision. An agent compares
+  the cycle and any plan with it:
   - complies: the orchestrator selects one author from a settled task, including its foundation
     entries, without first writing a plan; the author does its return step and another agent's
     whole-change review checks task, settlement and projected-entry coverage; a reviewed spec is
@@ -7087,8 +7088,8 @@ step work on the strongest class available.
   is bounded: one rescue per Step, never above `capable`"; read 2026-10-23
 - **Relations:** derives from WAY-136 · derives from WAY-148 · derives from WAY-100 · derives from
   WAY-227
-- **Verification:** an agent compares the plan, the record of slices and the dispatches with the
-  decision:
+- **Verification:** No invariant and no test checks any part of this decision. An agent compares
+  the plan, the record of slices and the dispatches with it:
   - complies: the plan sets the default class for a slice that applies a pattern the spec settles
     and for one of ordinary implementation that takes decisions of its own, the orchestrator's
     class with its reason for a slice that joins several parts, and the strongest available with its
