@@ -20,8 +20,8 @@ CHECK = "python -B .the-way/elements/common/foundation_check.py"
 # Before every merge: a reference of guidelines to an entry the change removed, or a moved pin,
 # breaks guidelines whatever files the change touches.
 SENTENCE = (
-    f"Before a merge, run every test of this repository with its one command, which "
-    f"runs `{CHECK}` too,"
+    f"Before a merge, every test of this repository runs with its one command, which "
+    f"runs `{CHECK}` too:"
 )
 
 
