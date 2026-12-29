@@ -508,8 +508,9 @@ cannot choose a model, dispatch as it allows and record that the class was not a
         base and shows the cause in the code or by a probe. It gets no retry. Before the next slice
         is dispatched, edit the plan: add the test to this slice's *Goal* and to the *Checks* of the
         slice that repairs it, or add the file to this slice's *Change* and send the same executor
-        back; record the choice. A cause the report only presumes you check yourself first; where it
-        does not hold, the retry above applies.
+        back; record the choice. After the last slice, do this before the review of the whole change.
+        A cause the report only presumes you check yourself first; where it does not hold, the retry
+        above applies.
         An executor of the strongest class that fails, or a retry that fails, stops the cycle: read
         `task-cycle/skill/blocked_stop.md` and follow it;
      5. where the slice's *Risk* names a trust boundary or an operation that cannot be undone,

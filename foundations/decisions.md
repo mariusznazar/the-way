@@ -6797,9 +6797,9 @@ slice's *Goal* announces and the slice's own *Checks* hold, and a test that pass
 fails after the slice is a failing check of the slice, save one that the slice's own *Goal*
 announces it leaves failing with the slice that makes it pass, and save one that fails because the
 slice did what its *Goal* asks, its cause shown in the code or by a probe, which is a gap of the
-plan that the orchestrator closes by editing it before the next slice; its report gives the base
-result of each such test. An error of the check of the foundation is, like a failing test, no failing
-check of the slice where the check reports it on the slice's base too.
+plan that the orchestrator closes by editing it before the next slice or the whole-change review;
+its report gives the base result of each such test. An error of the check of the foundation is, like
+a failing test, no failing check of the slice where the check reports it on the slice's base too.
 
 - **Scope:** task-cycle
 - **Based on:**

@@ -210,7 +210,8 @@ Write the plan in this form; the script reads the slice headings and the fields 
   failing test is its slice's fault (`task-cycle/change/slice.md`), so the handoff lists no failing
   test; a test that no *Goal* names and that fails on the base, or fails because the slice did what
   its *Goal* asks, goes into the slice's report, and the orchestrator
-  gives it an owner by editing the plan before the next slice is dispatched.
+  gives it an owner by editing the plan before the next slice is dispatched. After the last slice,
+  it does so before the review of the whole change.
 - A slice that changes what a user sees in the running product leaves the walk of that change to a
   later slice only where the running product does not show the change before that later slice is
   made; a slice whose change the product already shows walks through it itself (WAY-406). The
