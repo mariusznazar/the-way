@@ -6915,14 +6915,14 @@ writes the code ahead — code written ahead still needs review; a whole-change 
 review of a plan's only slice — it reads the same range again; an outgrown attempt kept and
 completed — its division would be written around unfinished work; slices made side by side — each
 needs a worktree of its own and a ruling on their dependencies and shared state before it runs, a
-cost the change meets without gaining a check, and the time they would save is at most what this
-measurement gives - on three finished tasks of one game product, with 23, 26 and 27 slices, the
-whole cycle took 12:48, 13:25 and 7:37 in hours and minutes, while the most that splitting the work
-once into two chains of slices and joining it once would have saved was 2:42, 2:41 and 1:40,
-computed from their plans and measured times, a chain counted as independent where neither changes a
-file that the other changes or reads, the chains assumed not to slow each other and the time of
-merging them not taken off (the measurement is this product's own, and its record is not open to a
-reader of this repository); a review of every slice as a rule — its cost grows
+cost the change meets without gaining a check, and the time they would save is small beside the
+whole cycle - on three finished tasks of one game product, with 23, 26 and 27 slices, the whole
+cycle took 12:48, 13:25 and 7:37 in hours and minutes, while the most that splitting the work once
+into two chains of slices and joining it once would have saved was 2:42, 2:41 and 1:40, computed
+from their plans and measured times, a chain counted as independent where neither changes a file
+that the other changes or reads, the chains assumed not to slow each other and the time of merging
+them not taken off (the measurement is this product's own, and its record is not open to a reader of
+this repository); a review of every slice as a rule — its cost grows
 with the number of slices, most of which carry settled matters into code, while the review of the
 whole change still reads every slice that one reviewer can compare with its sources; a criterion
 for the reviews of groups of slices taken from a measure of the slices' size, such as the sum of
@@ -7418,10 +7418,9 @@ every dependency.
 
 The planner does not join a slice that touches a trust boundary or holds an operation that cannot be
 undone with any other, nor slices between which something has to happen that no slice does, such as
-merging the main branch with another task's change into the task's branch, or an action of a human.
-It also does not join a slice that moves a part of a file or of a function out because of the rule
-of size with a slice that then adds to it, nor the parts of a slice that proved too large, with each
-other or with a neighbour.
+joining the main branch with another task or an action of a human. It also does not join a slice
+that moves a part of a file or of a function out because of the rule of size with a slice that then
+adds to it, nor the parts of a slice that proved too large, with each other or with a neighbour.
 
 - **Scope:** task-cycle
 - **Based on:** none
