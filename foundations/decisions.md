@@ -2974,10 +2974,14 @@ whoever makes the change runs the command before it. Where CI gives no result wi
 the push, because the run did not start, waits in a queue, has not ended or the host does not answer,
 whoever makes the change runs the command and says that CI gave no result in that time.
 
+In a task cycle the orchestrator runs the command where CI does not run or gives no result
+(WAY-160).
+
 - **Scope:** invariants, agent-instructions, task-cycle, gate, installation
 - **Based on:** github-required-status-checks · github-ruleset-bypass · foundations-branch-ruleset
 - **Relations:** derives from WAY-34
-- **Verification:** invariants: ci-checking-commands · gate-exit-code. For the same command for
+- **Verification:** invariants: ci-checking-commands · gate-exit-code. No invariant and no test
+  checks which agent of a task cycle runs the command. For the same command for
   everyone and for its run in CI, an agent compares the change with the decision:
   - complies: the instructions for agents name that one command as the way to check a change; the
     CI file of the-way runs `python -B gate/run_tests.py` on every pull request into `foundations`,
@@ -3026,7 +3030,8 @@ file - at a merge made locally, without a request, no one runs them; where CI gi
 on the machine of the work, the change reported as unchecked for a human to decide - while the CI
 fails the change stands or is merged untested, and an agent in a task cycle and one outside it act
 differently; a wait with no limit for a run that started and still goes - it differs from the limit
-of the task cycle (WAY-160), and one rule for both matters more.
+of the task cycle (WAY-160), and one rule for both matters more. What was weighed for which agent
+of a task cycle runs the command is `unknown`.
 
 ### WAY-38 — In what are the scripts of the-way written?
 

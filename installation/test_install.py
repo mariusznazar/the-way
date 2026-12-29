@@ -86,8 +86,9 @@ BLOCK = (
     "runs the one command on every merge request, with `.the-way` at the commit this repository "
     "pins, and its result is a check this repository requires before a merge, which the "
     "repository's owner may bypass. That run, on the last commit pushed to the request, is the "
-    "full run before the merge: wait for its result and report it. No full run is required on the "
-    "machine where the change is made. Where it gives no result within 30 minutes of the push, "
+    "full run before the merge: wait for its result and report it. Then no full run is required on "
+    "the machine where the change is made. Where that CI run gives no result within 30 minutes of "
+    "the push, "
     "because it did not start, waits in a queue, has not ended or the host does not answer, run "
     "the command yourself and report that CI gave no result in that time. While this repository "
     "has no CI file, nothing but you runs the tests before a merge, and you say so when you "
@@ -406,8 +407,8 @@ class InstallTest(unittest.TestCase):
             "in CI where CI runs on the merge request, and by you where it does not",
             "That run, on the last commit pushed to the request, is the full run before "
             "the merge: wait for its result and report it",
-            "No full run is required on the machine where the change is made",
-            "Where it gives no result within 30 minutes of the push, because it did not "
+            "Then no full run is required on the machine where the change is made",
+            "Where that CI run gives no result within 30 minutes of the push, because it did not "
             "start, waits in a queue, has not ended or the host does not answer, run the "
             "command yourself and report that CI gave no result in that time",
             "While this repository has no CI file, nothing but you runs the tests before "
