@@ -129,12 +129,14 @@ Write the plan in this form; the script reads the slice headings and the fields 
   work.
 - Do not join:
   - a slice whose *Risk* is other than `none` with any other;
-  - slices between which something has to happen that no slice does, such as joining the main
-    branch with another task or an action of a human;
+  - slices between which something has to happen that no slice does, such as merging the main
+    branch with another task's change into the task's branch, or an action of a human;
   - a slice that moves a part of a file or of a function out because of the rule of size with a
     slice that then adds to that file or function (WAY-365);
   - the parts of a slice that proved too large, with each other or with a neighbour
-    (`too_large.md`).
+    (`too_large.md`);
+  - all the slices back into one, in a plan made after an attempt at the whole change proved too
+    large (`too_large.md`).
 - A slice holds its goals, the files they change and checks that run when it is made. Where the
   change is divided, cut along what a reviewer can judge alone. A slice's section is what its agent
   gets of the plan: the orchestrator copies it into the handoff word for word, and the agent does

@@ -6915,14 +6915,14 @@ writes the code ahead — code written ahead still needs review; a whole-change 
 review of a plan's only slice — it reads the same range again; an outgrown attempt kept and
 completed — its division would be written around unfinished work; slices made side by side — each
 needs a worktree of its own and a ruling on their dependencies and shared state before it runs, a
-cost the change meets without gaining a check, and the time they would save is small beside the
-whole cycle - on three finished tasks of one game product, with 23, 26 and 27 slices, the whole
-cycle took 12:48, 13:25 and 7:37 in hours and minutes, while the most that splitting the work once
-into two chains of slices and joining it once would have saved was 2:42, 2:41 and 1:40, computed
-from their plans and measured times, a chain counted as independent where neither changes a file
-that the other changes or reads, the chains assumed not to slow each other and the time of merging
-them not taken off (the measurement is this product's own, and its record is not open to a reader of
-this repository); a review of every slice as a rule — its cost grows
+cost the change meets without gaining a check - in a measurement of three finished tasks of one game
+product, with 23, 26 and 27 slices, the whole cycle took 12:48, 13:25 and 7:37 in hours and minutes,
+and the saving computed for splitting the work once into two chains of slices and joining it once
+was 2:42, 2:41 and 1:40, computed from their plans and measured times, a chain counted as
+independent where neither changes a file that the other changes or reads, the chains assumed not to
+slow each other and the time of merging them not taken off (the measurement is this product's own,
+and its record is not open to a reader of this repository); a review of every slice as a rule — its
+cost grows
 with the number of slices, most of which carry settled matters into code, while the review of the
 whole change still reads every slice that one reviewer can compare with its sources; a criterion
 for the reviews of groups of slices taken from a measure of the slices' size, such as the sum of
@@ -7418,9 +7418,11 @@ every dependency.
 
 The planner does not join a slice that touches a trust boundary or holds an operation that cannot be
 undone with any other, nor slices between which something has to happen that no slice does, such as
-joining the main branch with another task or an action of a human. It also does not join a slice
-that moves a part of a file or of a function out because of the rule of size with a slice that then
-adds to it, nor the parts of a slice that proved too large, with each other or with a neighbour.
+merging the main branch with another task's change into the task's branch, or an action of a human.
+It also does not join a slice that moves a part of a file or of a function out because of the rule
+of size with a slice that then adds to it, nor the parts of a slice that proved too large, with each
+other or with a neighbour. In a plan made after an attempt at the whole change proved too large, it
+does not join all the slices back into one, also where that one would fit the limit.
 
 - **Scope:** task-cycle
 - **Based on:** none
@@ -7433,7 +7435,8 @@ adds to it, nor the parts of a slice that proved too large, with each other or w
     a trust boundary stands alone beside a neighbour it would fit with;
   - violates: two neighbours that fit together stay apart because each has one goal or because their
     classes differ; a slice that holds an operation that cannot be undone is joined with another;
-    the parts of a slice returned as too large are joined again.
+    the parts of a slice returned as too large are joined again; after a failed attempt at the whole
+    change, the plan joins every slice back into one.
 - **Origin:** none
 
 *Rationale:* each slice has an agent of its own, which reads again much of what the one before it
@@ -7446,7 +7449,8 @@ product the planner, asked to join, went from 42 slices to 26 and the size check
 joining neighbours without a new order would have given 38, so most of the gain comes from setting
 side by side slices that read the same files. These measurements are the product's own, and their
 record is not open to a reader of this repository. The price is that a larger slice costs more to
-repeat when it fails.
+repeat when it fails. The size of a slice counts only what is read and how many files change, so it
+can let through a change that an author has already failed to hold.
 *Rejected:* for the joining: two chains of slices made at once besides it - the second chain brings
 a new script, a second working copy and more rules for a gain that the cost of merging the chains
 and the contention for one computer cut into (the measurement stands under *Rejected* of WAY-136); a
@@ -7456,8 +7460,8 @@ but almost nothing is joined: in one plan of a game product, joining neighbours 
 way and 38 without the limit to one class (the measurement is that product's own, and its record is
 not open to a reader of this repository). For the order: only the order the planner wrote first
 counts - simpler, but most of the gain is lost. For the slices that are not joined because of a move
-made for the rule of size or because they are the parts of a slice that proved too large, what was
-weighed is unknown.
+made for the rule of size, because they are the parts of a slice that proved too large or because an
+attempt at the whole change proved too large, what was weighed is unknown.
 
 ## The work of a cycle's agents
 
