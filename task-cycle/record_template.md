@@ -72,7 +72,9 @@ not authorize running it.
   opens its sub-item as ``findings `reports/correction-<n>-remarks.md`: …``,
   the file being the human's remarks. The second form serves each review that passed with no fix
   that the cycle lists. The third serves the round of the review of a spec, a revision and its
-  review. `none` has no sub-item>
+  review. A fix after a run or a measurement that the orchestrator ordered, which only the review of
+  the whole change judges, is no fix round: it stands in *Events* alone
+  (`task-cycle/skill/ordered_runs.md`). `none` has no sub-item>
   - findings `reports/<file>.md`: <the findings file the fix and the review of that fix were
     given, by its path in `reports/`, opening the sub-item as written here; then, for a code review
     whose findings blocked - of the whole change, of the return step, of the reconciliation with the
@@ -179,7 +181,10 @@ check is its command and exit code, with its result in one line; a check that it
 longer than 15 minutes, or as stopped at its limit, stands with that time, and so does a check command
 the orchestrator runs and times itself that takes longer than 15 minutes: the orchestrator writes
 its time into the row of that command once it ends, so that a later session writing the description
-finds it. A report missing the command
+finds it. Each run of all the product's tests
+and each measurement that the orchestrator ordered before the final gate has a row: the link to it in
+place of the command, the commit it ran on, its result and its time (WAY-441). None of these rows is
+the final gate. A report missing the command
 or the exit code returns to its agent for repair, and a claim that tests passed does not replace
 them. A manual check records its method, actor, observed result and evidence, with `not applicable`
 for the command and exit code. Focused checks are not rerun merely to advance the cycle. The final

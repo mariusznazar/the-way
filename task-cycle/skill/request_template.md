@@ -260,7 +260,8 @@ group come in the order of their kinds.
   the check that was left out. Where the check an author reports as not done is one the human can do
   by hand, the item carries the steps for it that "What an item carries" gives as its fifth part. A
   check command that an agent stopped unfinished at the limit that held for it (WAY-255) is one of
-  these unrun checks. An item for a run of CI that gave no result (step 12 of `SKILL.md`) says that CI did not
+  these unrun checks. So is a measurement the orchestrator ordered that gave no result before the
+  request opened (WAY-441). An item for a run of CI that gave no result (step 12 of `SKILL.md`) says that CI did not
   answer. For a check that had started it says instead that CI gave no result in 30 minutes and how
   long the check had run, whether or not that is long. Where such a command, or a check of CI that
   had started and gave no result, is long (`SKILL.md`, "Long checks"), its item carries what

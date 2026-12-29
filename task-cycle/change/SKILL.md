@@ -188,8 +188,22 @@ nothing of this and of the paragraph above applies.
 - A working copy you make to check something — a worktree, a clone, a script, a prepared input —
   stands in your directory for working copies that the dispatch names, and goes before you return,
   as the dispatch's paragraph on working copies gives.
-- Run the focused checks of your change: the slice's *Checks*, the tests you wrote and the tests of
-  the code you touched. Run them after `git add` of every file your change creates: many checks,
+- Run the focused checks of your change. Of the product's tests, you run on the cycle's own system
+  only those named by their file (WAY-441):
+  - the test files you change, those you write among them;
+  - the files that your slice's *Checks* names;
+  - a test that failed in a run of CI and that you are to fix;
+  - where you have no *Checks*, as the one author, the agent of a fix or of a correction or the agent
+    of the return step, also the test files of the code you change.
+
+  Run no directory of tests and no pattern that takes a whole directory, such as `tests/sim/*`. This
+  holds for the state before your change too. Only where the product's own rules give a directory as
+  the smallest selection of tests may you run one, as `python -B gate/run_tests.py <directory>` in
+  the-way. Where a plan's *Checks* or your handoff names a directory in another product, do not run
+  it, and report that as a mismatch. An agent that merges the target branch into the task branch runs
+  the test files in which it resolved a conflict and the test files of the code in which it resolved
+  one.
+- Run your checks after `git add` of every file your change creates: many checks,
   the foundation check among them, list only the files git tracks, and a run before that passes
   without seeing the new file. The full suite is the cycle's run, its own before the request or CI's
   on the request; do not run it, also
@@ -206,6 +220,12 @@ nothing of this and of the paragraph above applies.
   at most twice that time. Where that run was stopped, the handoff says so and gives the time it
   ran. Note the time when you start a command that may run long, so that the time your report gives
   for it is read and not guessed.
+- Do not wait for a long measurement on whose result your next change does not depend (WAY-441). A
+  measurement is long where it runs longer than your harness keeps its prompt cache, as in the point
+  above. Leave it to the orchestrator, also where your slice's *Checks* names it: do not start it, and
+  write its command and what its result has to show into your report. Where you tune numbers by
+  the result, run the measurement yourself and wait for it as the point above gives. Do the same where
+  the product gives no place in which the orchestrator can order it.
 
 ## 4. When the plan and the code disagree
 
@@ -254,6 +274,8 @@ Write the full report to the dispatch's report path:
   limit (section 3), the command, its time and what you saw of whether it can run in parallel,
   such as a switch of its own or the number of cores it used, or that you saw nothing of it: the
   request puts a long check before the human with a proposal to shorten it (WAY-421);
+- each long measurement you left to the orchestrator (section 3): its command and what its result has
+  to show (WAY-441);
 - the own-work check of section 3: the requirement, the check and what it showed; when a check
   failed and passed when run again, both runs as command and exit code, since the passing rerun
   alone would hide the failure from the orchestrator, which relies on the report instead of

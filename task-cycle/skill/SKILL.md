@@ -472,6 +472,8 @@ cannot choose a model, dispatch as it allows and record that the class was not a
         command and exit code, and for each failing test it names the result on the slice's base,
         its **Unread material**, its **Searches not found or unclear**, its **Other places that
         state what changed** and its own-work check.
+        A long measurement that the report leaves to you has no exit code, and that is no gap of the
+        report (WAY-441).
         Uncommitted work returns to the executor to commit, and a check without
         its command or exit code, a failing test named without its result on the base, or a report
         missing one of these sections, returns the report for
@@ -527,6 +529,18 @@ cannot choose a model, dispatch as it allows and record that the class was not a
         review of its own, and records the grouping and its reason.
 
      A plan of one slice skips the review of the slice: the review of the whole change is its one.
+
+     On a plan of more than one slice, you order all the product's tests in CI, where the product
+     lets them be started there by hand on a branch and says how: after each merge of the target
+     branch between slices, without waiting for the result, and after the last slice, with a wait
+     before the review of the whole change (WAY-441). At the first such merge, or after the last slice
+     where there was none, read `task-cycle/skill/ordered_runs.md` and follow it, a red result
+     included.
+
+   On either route, where a report lists a long measurement that its agent left to you, read
+   `task-cycle/skill/ordered_runs.md` too, and order the measurement and take its result as it gives
+   (WAY-441). The report of a fix or of a correction made after the review of the whole change counts
+   as well.
 
    Then the review of the whole change: a fresh reviewer that made none of it, on the strongest
    class available, the model the probe fixed (WAY-229), with
@@ -715,6 +729,9 @@ human with a way to shorten it (WAY-421); where no run is long, the description 
     model the row names is the one the table gives for that agent's stage, never the name asked
     for, and where the two differ the row gives both, as `asked for <model>, worked on <model>`
     (WAY-229); where the file stays missing, the rows keep the model asked for, marked so.
+    Where a measurement you ordered (`task-cycle/skill/ordered_runs.md`) had no result when its review
+    started, look for the result once more now, before the request opens, and do with it as that file
+    gives (WAY-441).
     Write and check the description by `task-cycle/skill/request_template.md` as step 13 gives, and open the request from it as a draft by the pull or merge request route the
     user already chose. Write its URL into the record, then take "The record before it is
     committed" below: it copies the whole record directory to `docs/task-cycles/<task-slug>/` on

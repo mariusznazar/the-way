@@ -1,0 +1,79 @@
+# Runs and measurements the orchestrator orders
+
+Read by the orchestrator of `implement-task` where step 9 of its skill names this file: on a plan of
+more than one slice, for the runs of all the product's tests in CI; on either route, for a long
+measurement that a report leaves to the orchestrator. The other agents run only tests named by their
+file and do not wait for such a measurement (WAY-441). No run and no measurement ordered here
+replaces the final gate of step 10 (WAY-160).
+
+## All the tests in CI
+
+Order these runs only where the product lets all its tests be started in CI by hand on a branch and
+says how. In any other product order none: its agents still run only named files, and the final gate
+is the first run of all the tests.
+
+- **After each merge of the target branch between slices:** push the task branch, start the run and
+  dispatch the next slice at once. Whoever makes the merge runs only the test files that section 3 of
+  `task-cycle/change/SKILL.md` gives for a merge.
+- **After the last slice of a plan of more than one slice:** push the task branch, start the run and
+  wait for its result before the review of the whole change, for at most 30 minutes from the push.
+  Where there is no result by then, start the review and write into the record that there was no run.
+  That is no unrun check of the request, since the final gate runs the same tests.
+
+Give the reviewer of the whole change, in its handoff, the link, the commit and the result of the run
+after the last slice, so that it repeats no test that the run gave on the same commit.
+
+## A red run
+
+A test here is any check of the run, the linter and the check of the foundation included. Take up a
+red result once the slice under way has passed through its sub-steps of step 9, and before you
+dispatch the next one. After the last slice, take it up before the review of the whole change. Go
+through the failing tests in this order:
+
+1. A test that the *Goal* of a slice announces as failing until a later slice is no error while that
+   later slice is not made.
+2. Run every other failing test on the last commit of the target branch that the task branch already
+   holds, as step 10 gives for the final gate. A test that fails there too is not fixed.
+3. Run again a test that lies outside the task's scope. Where it passes, no agent is dispatched for
+   it, and the red result stays in the record (WAY-261).
+4. One agent fixes all the others.
+
+Dispatch that agent with `make-change`, in its variant "the fix of a review's findings", on the class
+that "The end of a code review" gives for the fix of findings on the planned route. Its handoff
+gives, in place of a findings file, each failing test with the words of the run's log. The fix has no
+review of its own: the review of the whole change judges it, and the handoff of that review gives the
+range and the report of the fix. Order no new run because of the fix. Its agent runs the test that
+failed, and the final gate checks the rest.
+
+Record the fix in *Events* and not under *Review rounds*, and give no file of it a name that holds
+`findings`. The audit of the process looks for two turns in each fix round, the fix and its review,
+and this fix has one (WAY-438).
+
+A result that comes after the review of the whole change has started goes into the record alone.
+
+## A long measurement
+
+Where the product gives no place in which you can order the measurement, resume the agent that listed
+it to run it and wait for it.
+
+- **Order.** Order the measurement after the last slice that changes what it measures, or, without a
+  plan, after the author returns. Push the task branch and start the measurement where the product
+  says. Join the measurements that several reports list into one where the command allows it.
+- **Wait.** Wait for the result before the review of the whole change. For a measurement that a fix or
+  a correction made after that review lists, wait before the review of that fix or correction. Wait
+  at most twice as long as an earlier such measurement ran, or 30 minutes where you do not know that
+  time, counted from the start of the measurement.
+- **No result.** Start the review. Look for the result once more before you open the request, or, in a
+  correction, before you edit its description. Where there is still none, the description names the
+  measurement as a check that did not run.
+- **A result that does not meet a requirement of the task.** Give it to one agent to fix, as "A red
+  run" gives for a failing test; without a plan that agent is the author, resumed. The agent tunes
+  numbers, so it repeats the measurement itself and waits for it.
+- **The same result, read after the review has started.** The review no longer judges the fix, so the
+  fix gets a review of its own, as "The end of a code review" gives, with a findings file that holds
+  the result. Where the return step has already run, it compares the range of this fix too.
+
+## The record
+
+Write each run and each measurement you order into *Verification* of the record: its link, the commit
+it ran on, its result and its time.
