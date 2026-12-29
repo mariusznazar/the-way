@@ -476,8 +476,9 @@ cannot choose a model, dispatch as it allows and record that the class was not a
         its command or exit code, a failing test named without its result on the base, or a report
         missing one of these sections, returns the report for
         repair (WAY-148, WAY-164, WAY-260); any other mismatch goes as
-        information to the review that judges the slice and does not return it; a test that its
-        report shows failing on the base too, and that no *Goal* names, and a place outside the
+        information to the review that judges the slice and does not return it; a test that no *Goal*
+        names and that its report shows failing on the base too, or failing because the slice did
+        what its *Goal* asks, and a place outside the
         slice's *Change* that its report names as stating what the slice altered, or a repeat it
         could not merge within its *Change*, are handled as
         `task-cycle/skill/planning.md` gives, and a file outside *Change* that a report names as
@@ -502,6 +503,14 @@ cannot choose a model, dispatch as it allows and record that the class was not a
         gives (WAY-410). The question of a move where no part can be split off (WAY-365), returned
         with `blocked`, calls for no retry either; an executor that returns it and also reports a
         failing check of its slice gets the retry above (WAY-229).
+        A test that passes on the slice's base and fails because the slice did what its *Goal* asks
+        is a gap of the plan, not a failed slice, where the executor's report gives its result on the
+        base and shows the cause in the code or by a probe. It gets no retry. Before the next slice
+        is dispatched, edit the plan: add the test to this slice's *Goal* and to the *Checks* of the
+        slice that repairs it, or add the file to this slice's *Change* and send the same executor
+        back; record the choice. After the last slice, do this before the review of the whole change.
+        A cause the report only presumes you check yourself first; where it does not hold, the retry
+        above applies.
         An executor of the strongest class that fails, or a retry that fails, stops the cycle: read
         `task-cycle/skill/blocked_stop.md` and follow it;
      5. where the slice's *Risk* names a trust boundary or an operation that cannot be undone,
@@ -619,18 +628,23 @@ finding of a slice review that the report does not list is not, and stays in the
 these Minor findings from the report in the reviewer's words, and write them into the findings file
 after the blocking findings, if any.
 
-A `FAIL` gets one fix and one review of that fix (WAY-162); you never overrule a blocking finding or
-skip its fix. The author or executor whose work the findings concern fixes them with `make-change`,
-given the findings file, runs the affected checks again and answers with evidence a finding it holds
-wrong; where the harness cannot resume it, or the findings concern several slices, a fresh agent on
-the same branch, given the task and the findings, fixes them. The fix of a slice's findings runs on
-the class of the executor whose work stands, of findings in several slices on the highest of their
-classes, of a planned change's finding of no slice on yours, and of the one author's findings on the
-one author's class (WAY-229). A Minor finding names no slice, so it changes neither the agent nor
-the class that the blocking findings set. The same reviewer, or a fresh one given its report where
-it cannot be resumed, reviews the fix range once. A new Critical or Important finding in the fix
-counts as one that remains; a Minor finding that remains after the fix, or that the review of the
-fix finds new, does not block, and goes to the request's list.
+Dispatching a fix is acting on the status of the review, after a `FAIL` and after a `PASS` with
+Minor findings alike. Where the reviewer's report names material that stayed unread, settle that gap
+first, in one of the ways "Start and record" gives, and put the findings of a completed reading into
+the same findings file, for the same one fix. The handoff of the fix, or of the review of that fix,
+is no place to carry the gap to. A `FAIL` gets one fix and one review of that fix (WAY-162); you
+never overrule a blocking finding or skip its fix. The author or executor whose work the findings
+concern fixes them with `make-change`, given the findings file, runs the affected checks again and
+answers with evidence a finding it holds wrong; where the harness cannot resume it, or the findings
+concern several slices, a fresh agent on the same branch, given the task and the findings, fixes
+them. The fix of a slice's findings runs on the class of the executor whose work stands, of findings
+in several slices on the highest of their classes, of a planned change's finding of no slice on
+yours, and of the one author's findings on the one author's class (WAY-229). A Minor finding names
+no slice, so it changes neither the agent nor the class that the blocking findings set. The same
+reviewer, or a fresh one given its report where it cannot be resumed, reviews the fix range once. A
+new Critical or Important finding in the fix counts as one that remains; a Minor finding that
+remains after the fix, or that the review of the fix finds new, does not block, and goes to the
+request's list.
 
 A `PASS` of the review of the whole change that lists Minor findings within the task gets one fix
 for them alone and one review of that fix (WAY-161, WAY-162). The one author, resumed, fixes them
