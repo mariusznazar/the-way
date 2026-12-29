@@ -8405,6 +8405,60 @@ price: a printout that misleads its reader while its tests pass can reach the ma
 *Rejected:* treating the scripts of the-way as a running product and walking through them by a
 command in a terminal - the tests often check the same printout already, so the gain is small.
 
+### WAY-441 — Who runs which tests and long measurements of a task cycle before its final gate, and where?
+
+Before the final gate (WAY-160), the agent that makes a change, the agent that merges the target
+branch and the reviewer of either run on the cycle's own system only tests named by their file, and
+no directory of tests, save in a product whose own rules give a directory as the smallest selection
+of tests. On a plan of more than one slice, the orchestrator orders all the product's tests in CI,
+where the product lets them be started there by hand on a branch: after each merge of the target
+branch between slices, without waiting for the result, and after the last slice, with a wait before
+the review of the whole change. Where the product has no such start, the first sentence holds all the
+same, and the final gate alone runs all the tests.
+
+No agent that makes a change waits for a long measurement on whose result its next change does not
+depend: its report names the measurement, and the orchestrator orders it where the product says and
+takes its result before the review of the whole change. An agent that tunes numbers by the result
+waits for it as WAY-255 gives, and so does an agent in a product that gives no place where the
+orchestrator can order the measurement.
+
+- **Scope:** task-cycle
+- **Based on:** none
+- **Relations:** derives from WAY-148 · derives from WAY-160
+- **Verification:** No invariant and no test checks any part of this decision. An agent compares a
+  cycle with it:
+  - complies: an executor runs the two test files that its slice changes and the one that its
+    *Checks* names; after a merge of the target branch between two slices the orchestrator starts the
+    run of all the tests in CI and dispatches the next slice at once; an author
+    whose change is ready names a measurement of 40 minutes in its report, and the orchestrator
+    orders it; in the-way an author runs the tests of one directory, the smallest selection its rules
+    give;
+  - violates: an executor runs every test of a directory by a pattern, because the ban names only the
+    full tests; a reviewer lists each file of a directory in one command; the reviewer of a merge
+    repeats all the tests on the cycle's own system; the review of the whole change starts while the
+    run after the last slice still goes and its wait has not passed; an agent waits 40 minutes for a
+    measurement and then goes on to a change that the result does not touch.
+- **Origin:** none
+
+*Rationale:* the full tests run in CI before the merge in any case, so whole directories of them on
+the cycle's own system hold the cycle for a result that comes again. In three large tasks of one game
+product, waiting for tools took 72 to 83% of the time, and whole directories of tests took 138, 105
+and 60 minutes of it, though the *Checks* of no plan asked for them. In one of those tasks most of
+these runs ended with failures, so the check is of use, and only its place and the wait for it are
+not. The measurement is this product's own, and its record is not open to a reader of this
+repository. CI gives the same check while the next slice is made. After the last slice the cycle
+waits, so that the review of the whole change judges code whose failures are already fixed. A
+measurement that settles nothing for the next change goes the same way. A directory stays allowed
+where a product's rules know no smaller selection, since the agent could otherwise run no test. The
+price: a failure outside the named files shows a slice later than it arose, and a measurement that
+misses its requirement sends the work back to numbers on which later slices already stand.
+*Rejected:* for the tests: the ban alone, with all the tests run only once the request is open - the
+errors of many slices come out together at the end, after the review of the whole change, so it
+stays only where a product has no start by hand; no change - about one to two hours of waiting in
+every large task. For the measurement: an agent that waits as before - it gains nothing, though it
+carries no risk of going back to the numbers when later slices already stand. For the exception of a
+directory as the smallest selection, what was weighed is unknown.
+
 ## Review of a change
 
 Who reviews a change, which findings are fixed or block, and how a reviewer grades a finding on the

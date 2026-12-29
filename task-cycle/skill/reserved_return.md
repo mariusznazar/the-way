@@ -63,8 +63,8 @@ A remark on this request is no correction, and the cycle does not continue on it
 Where the agent of a correction returns `reserved` and the check above stops the work, the request's
 code stands and only that correction's commits go: reset the branch to the head the request held
 when the correction began, the correction's merge of the target branch included, none of them being
-pushed yet, and record that reset base. The tree is then the one the request already holds, so
-neither the gate nor a review runs on it.
+pushed to the request's branch yet, and record that reset base. The tree is then the one the request
+already holds, so neither the gate nor a review runs on it.
 
 Set *Reserved choice* in the record and repeat the record's pair of commits as `correction.md`
 gives. Rewrite the description by the template's variant for a correction that met a reserved

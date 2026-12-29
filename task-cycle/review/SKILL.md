@@ -129,6 +129,13 @@ scope are yours.
   names, when they need files changed; never change the reviewed worktree, its index or branch. The
   full suite is the cycle's own run before the request; do not repeat it. A check you could not run
   is unverified, and says why.
+- Of the product's tests, run only files that you name (WAY-441): the test files the change touches,
+  the files that the *Checks* of the plan's slices name and the files you choose to check a particular
+  suspicion. Run no directory of tests and no pattern that takes a whole directory, and do not list
+  the files of a directory one by one in its place. Only where the product's own rules give a
+  directory as the smallest selection of tests may you run one, as `python -B gate/run_tests.py
+  <directory>` in the-way. Do not repeat a test whose result a run of CI already gave on the same
+  commit. All this binds the reviewer of a merge of the target branch too.
 - A command that may run longer than your harness keeps its prompt cache — five minutes by default
   for a subagent in Claude Code — runs in the background, and you wait for it in stretches of under
   about four minutes, reading its output between them, and you end your turn only after it has
