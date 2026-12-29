@@ -6795,9 +6795,11 @@ fault of its slice by a measure on the slice's base, running there only the test
 it: a test that fails on the base too is no failing check of the slice, save a test that an earlier
 slice's *Goal* announces and the slice's own *Checks* hold, and a test that passes on the base and
 fails after the slice is a failing check of the slice, save one that the slice's own *Goal*
-announces it leaves failing with the slice that makes it pass; its report gives the base result of
-each such test. An error of the check of the foundation is, like a failing test, no failing check of
-the slice where the check reports it on the slice's base too.
+announces it leaves failing with the slice that makes it pass, and save one that fails because the
+slice did what its *Goal* asks, its cause shown in the code or by a probe, which is a gap of the
+plan that the orchestrator closes by editing it before the next slice; its report gives the base
+result of each such test. An error of the check of the foundation is, like a failing test, no failing
+check of the slice where the check reports it on the slice's base too.
 
 - **Scope:** task-cycle
 - **Based on:**
@@ -6823,12 +6825,13 @@ the slice where the check reports it on the slice's base too.
     reason recorded; a slice leaves a test file failing that a later slice makes pass, its *Goal*
     names the file and that slice and the *Checks* of that slice hold the tests of that file; the
     executor of a slice runs on its base the tests that failed for it, reports a test that fails
-    there too as no failing check of its slice, reports a test that passes there and fails after its change as
-    one, save a test its own *Goal* announces it leaves failing, and reports a test that an earlier
-    slice's *Goal* announced and its own *Checks* hold, which fails after its change, as a failing
-    check although it failed on the base too, giving the base result of each, and reports an error of
-    the check of the foundation that the check shows on its base too as no failing check of its
-    slice;
+    there too as no failing check of its slice, reports a test that passes there and fails after its
+    change as one, save a test its own *Goal* announces it leaves failing and save a test that fails
+    because the slice did what its *Goal* asks, its cause shown by the report or by the
+    orchestrator's check, and reports a test that an earlier slice's *Goal* announced and its own
+    *Checks* hold, which fails after its change, as a failing check although it failed on the base
+    too, giving the base result of each, and reports an error of the check of the foundation that the
+    check shows on its base too as no failing check of its slice;
   - violates: a small task needs a plan merely because it writes foundation entries or follows a
     spec; the orchestrator writes a plan to decide whether to omit it; an author reviews its own
     work, or its whole-change review omits the coverage checks because there was no plan; an
@@ -6838,12 +6841,16 @@ the slice where the check reports it on the slice's base too.
     whether it comes from a slice; the route of a task that moves the pin is judged before the
     move, or without the checks it breaks; reviews of groups of slices are dispatched with no
     grouping and reason recorded, or by a measure in place of the orchestrator's judgment; a slice
-    leaves a test failing that no *Goal* of the plan names, or a *Goal* names a test that the
-    *Checks* of the slice that makes it pass lack; the executor of a slice takes a test that fails
-    on its base too for a failing check of its slice, save a test that an earlier slice's *Goal*
-    announces and its own *Checks* hold, and is retried for it, or takes a test that passes on its
-    base and fails after its change, which no *Goal* of its own slice announces, for no failing
-    check; its report gives no base result of a test it excuses; the executor of a slice takes an
+    leaves a test failing that no *Goal* of the plan names, a test that fails on its base too
+    included, and the work goes on to the next slice, or after the last slice to the review of the
+    whole change, with the plan not edited; a test that fails by the slice's fault is taken for a
+    gap of the plan; a *Goal* names a test that the *Checks* of the slice that makes it pass lack;
+    the executor of a slice takes a test that fails on its base too for a failing check of its
+    slice, save a test that an earlier slice's *Goal* announces and its own *Checks* hold, and is
+    retried for it, or takes a test that passes on its base and fails after its change, which no
+    *Goal* of its own slice announces, for no failing check, save a test that fails because the
+    slice did what its *Goal* asks, its cause shown by the report or by the orchestrator's check;
+    its report gives no base result of a test it excuses; the executor of a slice takes an
     error of the check of the foundation that the check shows on its base too for a failing check
     of its slice, and is retried for it; the dispatch of a slice carries a list of the tests the plan leaves failing.
 - **Origin:** none
@@ -6912,7 +6919,14 @@ once; four conditions in the planning rules for a test to join the list — they
 that went unapplied, and the condition that a test was not run would be met almost always; a repair
 of an announced test left to the final gate, with no change of the text — an unfinished repair then
 shows only after all the slices, with no slice named, and the cost of the fix grows with each slice
-built on the red test.
+built on the red test; the rule left as it was, so that a test the plan did not name is a failing
+check also where the slice did what its *Goal* asks - needless repairs and unrecorded departures from
+the rule would come back; a report that must hold a probe showing that the test passes after the
+work of another slice - such a probe was missing in two of four slices looked at (the measurement is
+this product's own, and its record is not open to a reader of this repository); an executor that
+names the slice that repairs the test - the executor does not see the whole plan; the test kept a
+failing check, with an exemption from the retry alone - this decision would still call a breach what
+the orchestrator is then to do.
 
 ### WAY-148 — How do task-cycle stages pass their work to the orchestrator?
 
@@ -7047,7 +7061,9 @@ An executor that returns `blocked` for a fact or permission no source supplies, 
 check of its slice, or fails the orchestrator's mechanical check (no commit in its range, or a
 repair it was sent back for left undone) gets one retry: a fresh executor one class higher, from the
 slice's base, given the failed executor's report and what failed; and an executor of the strongest
-class available that fails, or a retry that fails, stops the cycle.
+class available that fails, or a retry that fails, stops the cycle. A test that passes on the
+slice's base and fails because the slice did what its *Goal* asks is a gap of the plan and no failing
+check of the slice (WAY-136), so it gets no retry.
 
 The fix of a slice's findings runs on the class of the executor whose work stands, of findings in
 several slices on the highest of their classes and of a planned change's finding of no slice on the
@@ -7088,7 +7104,9 @@ step work on the strongest class available.
     worked on another — and the record giving each try with the model its agent worked on, and for
     each other agent the model it worked on;
   - violates: a plan names a model by its product name; a class other than the default stands
-    without its reason; a failed executor is retried on the same class or a second time; an
+    without its reason; a failed executor is retried on the same class or a second time; a slice is
+    retried for a test alone that passes on its base and fails because the slice did what its *Goal*
+    asks, its cause shown in the code or by a probe; an
     executor of the strongest class available gets a retry; a review or the spec runs on a class
     cheaper than the orchestrator's; the review of the whole change or of the return step runs on a
     class below the strongest available; the strongest class is dispatched with no probe before it,
@@ -7137,7 +7155,14 @@ names no model.
 Classes in general terms survive the release of new models and fit any harness. The decision takes
 from the skills of Open Mercato for planning and dispatching an executor a class of model for each
 step of the work and one retry a class higher before the stop (WAY-100).
-*Rejected:* every slice on the orchestrator's model — it pays the strongest price for transcription;
+*Rejected:* a retry also for a test that fails because the slice did what its *Goal* asks, the rule
+left as it was - needless repairs and unrecorded departures from the rule would come back; a report
+that must hold a probe showing that the test passes after the work of another slice - such a probe
+was missing in two of four slices looked at (the measurement is this product's own, and its record
+is not open to a reader of this repository); an executor that names the slice that repairs the test -
+the executor does not see the whole plan; the test kept a failing check, with an exemption from the
+retry alone - WAY-136 would still call a breach what the orchestrator is then to do; every slice
+on the orchestrator's model — it pays the strongest price for transcription;
 the orchestrator's class for ordinary implementation, or for the one author by inheritance — it pays
 the strongest price for code whose decisions the task, the spec and the plan already bound; the
 class chosen by the orchestrator at each dispatch of a slice — it judges again what the planner

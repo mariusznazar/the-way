@@ -74,9 +74,9 @@ not hold gives no line and stops nothing: the script prints a warning that names
 row, which you see in its output as you dispatch the handoff.
 
 The handoff of a slice lists no failing test: its executor measures each test that fails for it on
-its slice's base (`task-cycle/change/slice.md`). Where a report shows a test failing on the base
-too, and no *Goal* names it, give it an owner by editing the plan before the next slice is
-dispatched.
+its slice's base (`task-cycle/change/slice.md`). Where a report shows a test that no *Goal* names
+failing on the base too, or failing because the slice did what its *Goal* asks, give it an owner by
+editing the plan before the next slice is dispatched.
 
 A report of a slice's executor, or of the agent of the plan's *Foundation entries*, for which the
 files it writes the entries in take the place of a *Change*, may name places outside its *Change*

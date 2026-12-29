@@ -32,7 +32,9 @@ copy of it in your directory for working copies, only the tests that failed for 
   *Checks* hold: it is a failing check of your slice, though it failed on the base too.
 - A test that passes on the base and fails after your change is a failing check of your slice,
   unless your slice's own *Goal* announces that the slice leaves it failing and names the slice that
-  repairs it.
+  repairs it. Where it fails because the slice did what its *Goal* asks, say so in the report and
+  show the cause; the orchestrator decides which slice repairs it. It is then no failing check of
+  your slice.
 - Your report gives, for each such test, its result on the base.
 
 ## When the plan and the code disagree
