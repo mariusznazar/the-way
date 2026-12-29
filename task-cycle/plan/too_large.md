@@ -16,4 +16,5 @@ slice proved too large.
   there is no completed slice to preserve from that attempt.
 - After a slice proved too large: its code is gone (WAY-136). Split that slice in the plan, keep
   the slices already made, and run the script again; the report of the slice's agent
-  says where the size lay.
+  says where the size lay. Do not join the parts of that slice again, neither with each other nor
+  with a neighbour (WAY-440).
