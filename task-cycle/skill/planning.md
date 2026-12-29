@@ -19,6 +19,10 @@ of the slice that makes it pass (WAY-136), the requirements whose walk through t
 a slice's *Goal* leaves to a later slice standing in the section and the *Read* of that later slice,
 the leaving slice changing something the running product does not show before the later one is made
 (WAY-406), and a size report in which every slice fits, by ranges of a file or not.
+Check too that the plan holds no neighbouring slices left to join and no *Depends on* that is only
+the order of the slices, both as `task-cycle/plan/SKILL.md` gives them; a plan with either returns
+to the planner. Two neighbours that the size report gives as `fits`, whose tokens and whose files
+summed stand within the limits of `task-cycle/slice_size.py`, fit together.
 Check each slice's *Read* against your own selection of step 2 and add to it in `plan.md` what the
 slice needs and misses — a decision of a part it touches, an invariant it reaches (WAY-62), a
 guideline file — then run the size script on the plan again; a slice it now reports too large

@@ -118,12 +118,30 @@ Write the plan in this form; the script reads the slice headings and the fields 
   slices whose code needs it. An invariant's row names its check too; one agent may write the
   sentence, its test and the code the test covers (WAY-69). Write `none` under the table where the
   change writes no entry. The plan names entries; it never words them.
-- A slice is narrow: one goal, the files that goal changes, and checks that run when it is made. Cut
-  along what a reviewer can judge alone. Its section is what its agent gets of the plan: the
-  orchestrator copies it into the handoff word for word, and the agent does not open the plan
+- A plan has as few slices as the limit of a slice's size allows (WAY-440), the limit that section 4
+  checks. Slices, two or more, that stand one after another in the plan and together fit the limit
+  are one slice, also where their goals differ. Its *Goal* gives each of those goals, and its
+  *Checks* hold the checks of them all. A test that one of its parts would have left failing for a
+  later one passes once the slice is made. Its *Model* is the highest of the classes of its parts,
+  with the reason of that class. Set slices that do not depend on each other side by side, so that
+  they can be joined; the order still keeps every dependency. If the selected planning route yields
+  only one useful slice, keep it as one; never add a slice for its own sake or divide inseparable
+  work.
+- Do not join:
+  - a slice whose *Risk* is other than `none` with any other;
+  - slices between which something has to happen that no slice does, such as merging the main
+    branch with another task's change into the task's branch, or an action of a human;
+  - a slice that moves a part of a file or of a function out because of the rule of size with a
+    slice that then adds to that file or function (WAY-365);
+  - the parts of a slice that proved too large, with each other or with a neighbour
+    (`too_large.md`);
+  - all the slices back into one, in a plan made after an attempt at the whole change proved too
+    large (`too_large.md`).
+- A slice holds its goals, the files they change and checks that run when it is made. Where the
+  change is divided, cut along what a reviewer can judge alone. A slice's section is what its agent
+  gets of the plan: the orchestrator copies it into the handoff word for word, and the agent does
+  not open the plan
   (WAY-148); write it so that the agent can make the slice from that section and its *Read* alone.
-  If the selected planning route yields only one useful
-  slice, keep it as one; never add a slice for its own sake or divide inseparable work.
 - A slice's *Goal* is understood by an executor who reads only its section: where it rests on a
   choice under *Choices*, it gives beside the reference the value or the ready wording of that
   choice, copied word for word, and where it rests on what another slice does, it states in its
@@ -245,7 +263,9 @@ Write the plan in this form; the script reads the slice headings and the fields 
   Where the product's guidelines hold no rule of size, or the rule reads `none —`, this bullet
   asks nothing.
 - Order the slices so that each comes after what it depends on; the slices are made one after
-  another in that order. Two slices change the same file only where one depends on the other.
+  another in that order. *Depends on* names a slice only where this slice uses what that one
+  leaves; the order in the plan alone is no dependency. A change of a file that the other slice
+  changes is such a use. Two slices change the same file only where one depends on the other.
 - No code: no function body, no test body, no text a file will hold. Name what is to exist — a
   file, a function, a command, a field — and what it is to do, and leave the making to the slice's
   agent.
@@ -266,6 +286,12 @@ slice the script lets through
 can still be too large for its agent: it measures only what is read and how many files change.
 Since *Read* is the whole reading of the slice's agent, the size it reports is what that agent
 reads besides its section of the plan.
+
+Then check whether neighbours would fit together. For every two slices that stand one after another
+and that section 3 lets you join, write them as one slice and run the script again. Keep the join
+where it reports that slice `fits` or `fits by ranges of <file>`, and otherwise restore the two
+slices. Go on until no two neighbours that may be joined fit together, and run the script once more
+on the plan as it then stands.
 Keep the last report beside the plan as `plan-size.md`.
 
 ## 5. Return
