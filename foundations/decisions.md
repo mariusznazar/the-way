@@ -6922,11 +6922,12 @@ shows only after all the slices, with no slice named, and the cost of the fix gr
 built on the red test; the rule left as it was, so that a test the plan did not name is a failing
 check also where the slice did what its *Goal* asks - needless repairs and unrecorded departures from
 the rule would come back; a report that must hold a probe showing that the test passes after the
-work of another slice - such a probe was missing in two of four slices looked at (the measurement is
-this product's own, and its record is not open to a reader of this repository); an executor that
-names the slice that repairs the test - the executor does not see the whole plan; the test kept a
-failing check, with an exemption from the retry alone - this decision would still call a breach what
-the orchestrator is then to do.
+work of another slice - such a probe was missing in two of four slices looked at, taken from two
+planned changes of one game product, each slice having left a test failing that its plan did not
+announce (the measurement is this product's own, and its record is not open to a reader of this
+repository); an executor that names the slice that repairs the test - the executor does not see the
+whole plan; the test kept a failing check, with an exemption from the retry alone - this decision
+would still call a breach what the orchestrator is then to do.
 
 ### WAY-148 — How do task-cycle stages pass their work to the orchestrator?
 
@@ -7158,10 +7159,12 @@ step of the work and one retry a class higher before the stop (WAY-100).
 *Rejected:* a retry also for a test that fails because the slice did what its *Goal* asks, the rule
 left as it was - needless repairs and unrecorded departures from the rule would come back; a report
 that must hold a probe showing that the test passes after the work of another slice - such a probe
-was missing in two of four slices looked at (the measurement is this product's own, and its record
-is not open to a reader of this repository); an executor that names the slice that repairs the test -
-the executor does not see the whole plan; the test kept a failing check, with an exemption from the
-retry alone - WAY-136 would still call a breach what the orchestrator is then to do; every slice
+was missing in two of four slices looked at, taken from two planned changes of one game product,
+each slice having left a test failing that its plan did not announce (the measurement is this
+product's own, and its record is not open to a reader of this repository); an executor that names
+the slice that repairs the test - the executor does not see the whole plan; the test kept a failing
+check, with an exemption from the retry alone - WAY-136 would still call a breach what the
+orchestrator is then to do; every slice
 on the orchestrator's model — it pays the strongest price for transcription;
 the orchestrator's class for ordinary implementation, or for the one author by inheritance — it pays
 the strongest price for code whose decisions the task, the spec and the plan already bound; the
