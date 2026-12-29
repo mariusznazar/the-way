@@ -700,7 +700,10 @@ human with a way to shorten it (WAY-421); where no run is long, the description 
 
 12. A cycle that stops in a blocked request by `task-cycle/skill/blocked_stop.md` follows that file
     instead.
-    Otherwise fetch, and where the log of the remote target branch holds a number that a new
+    Otherwise, where a measurement you ordered (`task-cycle/skill/ordered_runs.md`) had no result when
+    its review started, look for the result once more first, and do with it as that file gives
+    (WAY-441). A fix that it calls for is then made and reviewed before the rest of this step.
+    Then fetch, and where the log of the remote target branch holds a number that a new
     decision of the task branch bears, renumber the task's decisions first, as "The renumbering of
     the task's decisions" below gives (WAY-403). Then merge the remote target branch into the task
     branch; where that changes the reviewed code, have a fresh reviewer review the merge, and the
@@ -729,9 +732,6 @@ human with a way to shorten it (WAY-421); where no run is long, the description 
     model the row names is the one the table gives for that agent's stage, never the name asked
     for, and where the two differ the row gives both, as `asked for <model>, worked on <model>`
     (WAY-229); where the file stays missing, the rows keep the model asked for, marked so.
-    Where a measurement you ordered (`task-cycle/skill/ordered_runs.md`) had no result when its review
-    started, look for the result once more now, before the request opens, and do with it as that file
-    gives (WAY-441).
     Write and check the description by `task-cycle/skill/request_template.md` as step 13 gives, and open the request from it as a draft by the pull or merge request route the
     user already chose. Write its URL into the record, then take "The record before it is
     committed" below: it copies the whole record directory to `docs/task-cycles/<task-slug>/` on

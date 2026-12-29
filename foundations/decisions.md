@@ -8428,8 +8428,8 @@ orchestrator can order the measurement.
 - **Verification:** No invariant and no test checks any part of this decision. An agent compares a
   cycle with it:
   - complies: an executor runs the two test files that its slice changes and the one that its
-    *Checks* names; after a merge of the target branch between two slices the orchestrator pushes the
-    branch, starts the run of all the tests in CI and dispatches the next slice at once; an author
+    *Checks* names; after a merge of the target branch between two slices the orchestrator starts the
+    run of all the tests in CI and dispatches the next slice at once; an author
     whose change is ready names a measurement of 40 minutes in its report, and the orchestrator
     orders it; in the-way an author runs the tests of one directory, the smallest selection its rules
     give;

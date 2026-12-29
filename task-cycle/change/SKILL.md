@@ -192,7 +192,7 @@ nothing of this and of the paragraph above applies.
   only those named by their file (WAY-441):
   - the test files you change, those you write among them;
   - the files that your slice's *Checks* names;
-  - a test that failed in a run of CI and that you are to fix;
+  - a test that failed in a run of CI or of the gate and that you are to fix;
   - where you have no *Checks*, as the one author, the agent of a fix or of a correction or the agent
     of the return step, also the test files of the code you change.
 
