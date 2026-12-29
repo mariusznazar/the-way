@@ -118,9 +118,9 @@ Write the plan in this form; the script reads the slice headings and the fields 
   slices whose code needs it. An invariant's row names its check too; one agent may write the
   sentence, its test and the code the test covers (WAY-69). Write `none` under the table where the
   change writes no entry. The plan names entries; it never words them.
-- A plan has as few slices as the limit of a slice's size allows (WAY-440), the limit that section 4
-  checks. Slices, two or more, that stand one after another in the plan and together fit the limit
-  are one slice, also where their goals differ. Its *Goal* gives each of those goals, and its
+- A plan has as few slices as the limit of a slice's size allows, the limit that section 4 checks.
+  Slices, two or more, that stand one after another in the plan and together fit the limit are one
+  slice, also where their goals differ. Its *Goal* gives each of those goals, and its
   *Checks* hold the checks of them all. A test that one of its parts would have left failing for a
   later one passes once the slice is made. Its *Model* is the highest of the classes of its parts,
   with the reason of that class. Set slices that do not depend on each other side by side, so that
@@ -129,12 +129,12 @@ Write the plan in this form; the script reads the slice headings and the fields 
   work.
 - Do not join:
   - a slice whose *Risk* is other than `none` with any other;
-  - slices between which something has to happen that no slice does, such as joining the main
-    branch with another task or an action of a human;
+  - slices between which something has to happen that no slice does, such as merging the main
+    branch with another task's change into the task's branch, or an action of a human;
   - a slice that moves a part of a file or of a function out because of the rule of size with a
     slice that then adds to that file or function (WAY-365);
-  - the parts of a slice that proved too large, with each other or with a neighbour
-    (`too_large.md`).
+  - the parts of a slice that proved too large, with each other or with a neighbour, as
+    `too_large.md` gives (WAY-440).
 - A slice holds its goals, the files they change and checks that run when it is made. Where the
   change is divided, cut along what a reviewer can judge alone. A slice's section is what its agent
   gets of the plan: the orchestrator copies it into the handoff word for word, and the agent does
