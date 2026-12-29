@@ -28,7 +28,9 @@ slice needs and misses — a decision of a part it touches, an invariant it reac
 guideline file — then run the size script on the plan again; a slice it now reports too large
 returns to the planner to be split. Check each slice's *Model* and *Risk*: a class other than the
 default `cheaper` carries its reason (WAY-229), its *Checks* name focused checks and no run of
-the gate (WAY-160), and a slice whose files the part map names as a trust boundary, or that holds
+the gate (WAY-160), and those *Checks* name tests by their file, and a directory of tests only where
+the product's own rules give no smaller selection (WAY-441). Check too that a
+slice whose files the part map names as a trust boundary, or that holds
 an operation that cannot be undone, is marked so — none where both answers of step 4 are no. Copy
 its *Choices* into the questions table and record your go-ahead as provisional.
 

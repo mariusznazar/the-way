@@ -15,11 +15,15 @@ recovery may still reset the task branch, back to its base or, in a correction, 
 request held. The remote task branch then holds none of the discarded commits, so the next push of
 the task branch needs no force and brings no discarded code into the request.
 
-Once you have read the result, or no longer wait for it, delete that branch by its full name:
-`git push origin --delete <task branch>-run-<n>`. At the latest, delete it before the request opens
-or, in a correction, before you edit the description. A stop in a blocked request deletes it too. A
-deletion that fails stops nothing: write the name of the branch into *Events* and into *Checks* of
-the description.
+Delete that branch only once its run or measurement has ended or been cancelled, since one that
+still goes may need the branch. Delete it by its full name:
+`git push origin --delete <task branch>-run-<n>`. Where you stop waiting for a run that has not
+ended, leave the branch until you have read the result. At the latest, delete it before the request
+opens, before you edit the description in a correction, or in a stop in a blocked request. Where the
+run has still not ended there, cancel it first, as its host gives it (on GitHub,
+`gh run cancel <run id>`), and delete the branch once the run has stopped. A run that you cannot
+cancel keeps its branch. Neither that nor a deletion that fails stops the cycle: write the name of
+the branch into *Events* and into *Checks* of the description.
 
 ## All the tests in CI
 
