@@ -207,19 +207,26 @@ def product_guidance() -> str:
         f"Until the part map has its first parts, `{SUBMODULE}/elements/common/foundation_check.py` "
         "reports every file git tracks as claimed by no part; that is expected, and it is not a "
         "pass. The first map is written with `the-way-update-part-map`.\n\n"
-        "Before a merge, run every test of this repository with its one command, which "
-        f"runs `python -B {SUBMODULE}/elements/common/foundation_check.py` too, and report "
-        "what failed and what stayed unchecked. The one command runs "
+        "Before a merge, every test of this repository runs with its one command, which "
+        f"runs `python -B {SUBMODULE}/elements/common/foundation_check.py` too: in CI where "
+        "CI runs on the merge request, and by you where it does not. Report what failed and "
+        "what stayed unchecked. The one command runs "
         f"`python -B {SUBMODULE}/instruction-files/check_instructions.py` too; an error that "
         "script reports stops the tests, and a warning does not. While the one command does "
         "not run one of these two checks, run it on its own and report the check as left "
         "unchecked by the one command. A check that did not run is never a pass. Where this "
         "repository has a CI file, CI runs the one command on every merge request, with "
         f"`{SUBMODULE}` at the commit this repository pins, and its result is a check this "
-        "repository requires before a merge, which the repository's owner may bypass. While "
-        "it has none, nothing but you runs the tests before a merge, and you say so when you "
-        f'report. `{SUBMODULE}/installation/README.md`, section "Run the one command in '
-        'CI", says what the CI file of this repository holds.\n'
+        "repository requires before a merge, which the repository's owner may bypass. That "
+        "run, on the last commit pushed to the request, is the full run before the merge: "
+        "wait for its result and report it. Then no full run is required on the machine "
+        "where the change is made. Where that CI run gives no result within 30 minutes of the push, "
+        "because it did not start, waits in a queue, has not ended or the host does not "
+        "answer, run the command yourself and report that CI gave no result in that time. "
+        "While this repository has no CI file, nothing but you runs the tests before a "
+        "merge, and you say so when you report. "
+        f'`{SUBMODULE}/installation/README.md`, section "Run the one command in CI", says '
+        "what the CI file of this repository holds.\n"
     )
 
 

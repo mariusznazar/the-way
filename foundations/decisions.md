@@ -2968,10 +2968,20 @@ request and on every system the product runs on, with `.the-way` at the commit t
 gives, and the installer writes none. The result of each such run is a check the repository requires
 before a merge, and the owner of the repository may bypass it.
 
+Where CI runs on a merge request, its run is the full run before the merge, and no full run before
+the merge is required on the machine where the change is made. Where CI does not run for a merge,
+whoever makes the change runs the command before it. Where CI gives no result within 30 minutes of
+the push, because the run did not start, waits in a queue, has not ended or the host does not answer,
+whoever makes the change runs the command and says that CI gave no result in that time.
+
+In a task cycle the orchestrator runs the command where CI does not run or gives no result
+(WAY-160).
+
 - **Scope:** invariants, agent-instructions, task-cycle, gate, installation
 - **Based on:** github-required-status-checks · github-ruleset-bypass · foundations-branch-ruleset
 - **Relations:** derives from WAY-34
-- **Verification:** invariants: ci-checking-commands · gate-exit-code. For the same command for
+- **Verification:** invariants: ci-checking-commands · gate-exit-code. No invariant and no test
+  checks which agent of a task cycle runs the command. For the same command for
   everyone and for its run in CI, an agent compares the change with the decision:
   - complies: the instructions for agents name that one command as the way to check a change; the
     CI file of the-way runs `python -B gate/run_tests.py` on every pull request into `foundations`,
@@ -2994,7 +3004,11 @@ differ from theirs; a result the repository requires cannot be merged red by ove
 owner's bypass leaves the owner able to merge while the CI itself is broken. The run is made on each
 system the product works on because its result is the final gate of the product's task cycle
 (WAY-160): a system left out is checked by no one at the end of the cycle. The product writes its
-own CI file because the installer knows nothing of the product's environment.
+own CI file because the installer knows nothing of the product's environment. The run in CI is the
+full run before a merge because a second one on the machine of the work takes that machine's time
+and memory for the same tests. The condition is that CI runs on the request, since a merge made
+without a request would otherwise be tested by no one. A limit on the wait keeps the work going
+where CI gives no result.
 *Rejected:* a gate taking its checks from the methods written in the entries and running those a
 change calls for — a second runner beside the product's tests, and a choice of tests that can
 leave out the one a change breaks; separate commands for an agent, a human and whatever runs the
@@ -3011,7 +3025,13 @@ red request can be merged by oversight; CI on one system alone — the tests tha
 system run nowhere, and an error that shows only on that system shows only in use (in the-way, an
 error of the installer with junctions on Windows); CI on one system and, on the machine of the work,
 only the directories of tests that need the other system — the time of that run is unmeasured and
-part of the load of the machine stays.
+part of the load of the machine stays; who runs the tests decided by whether the repository has a CI
+file - at a merge made locally, without a request, no one runs them; where CI gives no result, no run
+on the machine of the work, the change reported as unchecked for a human to decide - while the CI
+fails the change stands or is merged untested, and an agent in a task cycle and one outside it act
+differently; a wait with no limit for a run that started and still goes - it differs from the limit
+of the task cycle (WAY-160), and one rule for both matters more. What was weighed for which agent
+of a task cycle runs the command is `unknown`.
 
 ### WAY-38 — In what are the scripts of the-way written?
 

@@ -75,18 +75,25 @@ BLOCK = (
     "Until the part map has its first parts, `.the-way/elements/common/foundation_check.py` "
     "reports every file git tracks as claimed by no part; that is expected, and it is not a pass. "
     "The first map is written with `the-way-update-part-map`.\n\n"
-    "Before a merge, run every test of this repository with its one command, which runs "
-    "`python -B .the-way/elements/common/foundation_check.py` too, and report what failed and what "
-    "stayed unchecked. The one command runs "
+    "Before a merge, every test of this repository runs with its one command, which runs "
+    "`python -B .the-way/elements/common/foundation_check.py` too: in CI where CI runs on the merge "
+    "request, and by you where it does not. Report what failed and what stayed unchecked. The one "
+    "command runs "
     "`python -B .the-way/instruction-files/check_instructions.py` too; an error that script "
     "reports stops the tests, and a warning does not. While the one command does not run one of "
     "these two checks, run it on its own and report the check as left unchecked by the one "
     "command. A check that did not run is never a pass. Where this repository has a CI file, CI "
     "runs the one command on every merge request, with `.the-way` at the commit this repository "
     "pins, and its result is a check this repository requires before a merge, which the "
-    "repository's owner may bypass. While it has none, nothing but you runs the tests before a "
-    'merge, and you say so when you report. `.the-way/installation/README.md`, section "Run the '
-    'one command in CI", says what the CI file of this repository holds.\n'
+    "repository's owner may bypass. That run, on the last commit pushed to the request, is the "
+    "full run before the merge: wait for its result and report it. Then no full run is required on "
+    "the machine where the change is made. Where that CI run gives no result within 30 minutes of "
+    "the push, "
+    "because it did not start, waits in a queue, has not ended or the host does not answer, run "
+    "the command yourself and report that CI gave no result in that time. While this repository "
+    "has no CI file, nothing but you runs the tests before a merge, and you say so when you "
+    'report. `.the-way/installation/README.md`, section "Run the one command in CI", says what '
+    "the CI file of this repository holds.\n"
     "<!-- the-way:end -->\n"
 )
 # The names of the skills in the sentence of an entry point about the other skills, joined as the
@@ -378,6 +385,9 @@ class InstallTest(unittest.TestCase):
                 text = install.skill_wrapper(path, name, self.commit)
                 self.assertEqual(text, self.entry_point(path, name))
 
+    # decision: WAY-16 "Where CI runs on a merge request, its run is the full run"
+    # decision: WAY-16 "Where CI does not run for a merge, whoever makes the change"
+    # decision: WAY-16 "Where CI gives no result within 30 minutes of the push"
     def test_guidance_names_no_commit_and_covers_the_product_rules(self) -> None:
         guidance = install.product_guidance()
         self.assertIsNone(re.search(r"\b[0-9a-f]{7,40}\b", guidance), guidance)
@@ -394,8 +404,15 @@ class InstallTest(unittest.TestCase):
             "merge request, with `.the-way` at the commit this repository pins, and "
             "its result is a check this repository requires before a merge, which "
             "the repository's owner may bypass",
-            "While it has none, nothing but you runs the tests before a merge, and "
-            "you say so when you report",
+            "in CI where CI runs on the merge request, and by you where it does not",
+            "That run, on the last commit pushed to the request, is the full run before "
+            "the merge: wait for its result and report it",
+            "Then no full run is required on the machine where the change is made",
+            "Where that CI run gives no result within 30 minutes of the push, because it did not "
+            "start, waits in a queue, has not ended or the host does not answer, run the "
+            "command yourself and report that CI gave no result in that time",
+            "While this repository has no CI file, nothing but you runs the tests before "
+            "a merge, and you say so when you report",
             "claimed by no part",
             "`the-way-update-part-map`",
             "never a pass",
