@@ -186,7 +186,9 @@ Write the plan in this form; the script reads the slice headings and the fields 
     *Read* by its range as well, so that its size is measured;
   - the guideline files of the parts it touches, each whole, as `product-guidelines/reading.md`
     selects them (WAY-213);
-  - a file of code or tests the slice needs, whole or as a range.
+  - a file of code or tests the slice needs, whole or as a range; beside a range stands, written
+    without backticks, the name of the function, type or test it covers, since an earlier slice
+    may move its lines.
 
   The orchestrator checks *Read* in its review of the plan and may add to it. Paths are relative to
   the repository root; none, written without backticks, stands for an empty field.
