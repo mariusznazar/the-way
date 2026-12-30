@@ -18,6 +18,7 @@ or one file it names, and reports the places that break a rule.
 | `task-cycle/private_paths_check.py` | `copy` | — |
 | `task-cycle/remarks_check.py` | `copy` | — |
 | `task-cycle/request_check.py` | `do not copy` | — |
+| `task-cycle/unread_material_check.py` | `copy` | — |
 | `project-level/readiness_check.py` | `copy` | — |
 | `project-level/plan_check.py` | `copy` | — |
 | `elements/common/foundation_check.py` | `copy` | — |

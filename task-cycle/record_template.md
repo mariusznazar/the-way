@@ -115,6 +115,11 @@ column is the one the executor worked on, read from the session record, and wher
 the model asked for, the column gives both. A slice without a review
 of its own reads `judged by the whole-change review` in the last column.
 
+The slice's row also holds your decision where a report of its executor or of that executor's retry
+names unread material (WAY-442), written in this form:
+`unread material, reports/<file>.md: <what stayed unread>; <resumed | carried to <handoff> | bears on nothing, since <reason>>`.
+One entry for each report is enough, and files left unread for one reason share it.
+
 ## Events
 
 | Time | Stage | Actor and model | Handoff, skill and inputs | Output or full report | Short result and next step |
@@ -136,6 +141,9 @@ number and the new one it now bears, as `task-cycle/skill/SKILL.md` ("The renumb
 decisions") gives. Record the evidence
 read for a question or finding in the questions table, rather than loading every stage's full
 report and sources again. This record is the cycle's only log; no method keeps one beside it.
+Your decision on the unread material that a report of any other agent names, a reviewer of a slice
+and the agent of a fix among them, stands in *Events*, in the form the paragraph under *Slices*
+gives (WAY-442).
 During work this file, the frozen task, `stages.md` (step 12), `mechanism_measures.md` (step 12),
 `gate_times.md` (created by the first gate run on the cycle's own system, step 2's where the pin
 moved; each later such run appends to it, and a cycle with no such run has none), `spec.md`, `plan.md`,

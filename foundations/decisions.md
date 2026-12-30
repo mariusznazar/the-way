@@ -8459,6 +8459,45 @@ every large task. For the measurement: an agent that waits as before - it gains 
 carries no risk of going back to the numbers when later slices already stand. For the exception of a
 directory as the smallest selection, what was weighed is unknown.
 
+### WAY-442 — How does the cycle make sure that material an agent left unread gets the orchestrator's decision?
+
+For each report of a cycle whose **Unread material** is not empty, the cycle record holds the
+orchestrator's decision on what stayed unread: an agent reads it on resumption, the gap goes into the
+handoff of a later agent, or it bears on nothing, with the reason. A script of the-way lists each
+report that lacks its entry, before the next dispatch and before every commit that adds the record to
+the repository, and writes nothing. A report in which the script finds no such section is listed on a
+line of its own, with no error and no change of the exit code, which narrows WAY-344.
+
+The section counts as empty where its first entry begins with `none`, and the report of the reviewer
+of the whole change, which opens it with the number of decisions read, needs an entry like any other.
+
+- **Scope:** task-cycle
+- **Based on:** none
+- **Relations:** derives from WAY-148 · narrows WAY-344
+- **Verification:** No invariant and no test checks that the orchestrator runs the script at those
+  times, nor that the reason it records holds. An agent compares a cycle with this part:
+  - complies: a report names a guidelines file as unread; the orchestrator records that it bears on
+    nothing, since the agent changed no file that the guidelines cover, and runs the script before
+    the next dispatch;
+  - violates: the orchestrator goes on at the status of that report and runs the script only once
+    the request is open.
+- **Origin:** none
+
+*Rationale:* the orchestrator was already to decide about each gap, but the decision seldom left a
+trace, so whoever merges the change could not tell whether the gap was closed. In four cycles of one
+product, 17 to 33 reports of slices in each named unread material and the record mentioned it for at
+most two slices; the numbers are an upper bound, since they count harmless gaps too, and the
+measurement is this product's own, whose record is not open to a reader of this repository. A script
+reads every report to its end where a reader's care failed. The decision whether a gap is harmless
+stays with the orchestrator, because the agent that did not read is no judge of it. The price: an
+entry for each report with unread material, harmless gaps included.
+*Rejected:* the agent marks a gap as harmless itself and the script passes it over - the one who did
+not read judges, where the rule of the cycle gives that judgement to the orchestrator; an entry for
+every section with no exception for `none` - about five empty entries more in each cycle; any row
+that holds the word "unread" counted as the entry - with several reports of one slice nobody knows
+which one it speaks of; a report without the section passed over without a word - a missing section
+stays unnoticed; the script run only before the next dispatch - the last report stays unchecked.
+
 ## Review of a change
 
 Who reviews a change, which findings are fixed or block, and how a reviewer grades a finding on the

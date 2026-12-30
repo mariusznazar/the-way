@@ -252,6 +252,32 @@ def label_end(lines: list[str], fenced: list[bool], start: int, indent: int, is_
     return end
 
 
+def section_end(lines: list[str], fenced: list[bool], start: int, level: int) -> int:
+    """The index of the heading that ends the section a heading of `level` opens on line `start`."""
+    end = start + 1
+    while end < len(lines):
+        other = None if fenced[end] else HEADING.fullmatch(lines[end])
+        if other and len(other.group(1)) <= level:
+            break
+        end += 1
+    return end
+
+
+def label_body(
+    lines: list[str], fenced: list[bool], start: int, label: re.Match[str]
+) -> tuple[list[tuple[str, bool]], int]:
+    """The lines of the section the label matched on line `start` opens, the rest of that line
+    among them, and the index of the line that ends it. `label` has the groups `indent`, `marker`
+    and `rest`."""
+    end = label_end(
+        lines, fenced, start, len(label.group("indent")), label.group("marker") is not None
+    )
+    body = list(zip(lines[start + 1 : end], fenced[start + 1 : end]))
+    if label.group("rest").strip():
+        body.insert(0, (label.group("rest"), False))
+    return body, end
+
+
 def section_items(text: str) -> list[str]:
     """The items other than `none`'s of every **Searches not found or unclear** section of a
     report's text, each as one line."""
@@ -265,24 +291,13 @@ def section_items(text: str) -> list[str]:
             continue
         heading = HEADING.fullmatch(lines[index])
         if heading and names_section(heading.group(2) or ""):
-            level = len(heading.group(1))
-            end = index + 1
-            while end < len(lines):
-                other = None if fenced[end] else HEADING.fullmatch(lines[end])
-                if other and len(other.group(1)) <= level:
-                    break
-                end += 1
+            end = section_end(lines, fenced, index, len(heading.group(1)))
             found += split_items(list(zip(lines[index + 1 : end], fenced[index + 1 : end])))
             index = end
             continue
         label = LABEL.fullmatch(lines[index])
         if label and (label.group("marker") is not None or opens_paragraph(lines, fenced, index)):
-            end = label_end(
-                lines, fenced, index, len(label.group("indent")), label.group("marker") is not None
-            )
-            body = list(zip(lines[index + 1 : end], fenced[index + 1 : end]))
-            if label.group("rest").strip():
-                body.insert(0, (label.group("rest"), False))
+            body, end = label_body(lines, fenced, index, label)
             found += split_items(body)
             index = end
             continue
@@ -455,23 +470,31 @@ def read(path: Path) -> str:
         ) from error
 
 
-def check(record: Path) -> Result:
-    """The items of the reports of `record` that its process remarks do not hold."""
+def record_cycle(record: Path) -> Path:
     cycle = record / "cycle.md"
     if not cycle.is_file():
         raise RemarksCheckError(
             f"{display(record)} holds no cycle.md; give the cycle-record directory"
         )
+    return cycle
+
+
+def report_names(record: Path) -> list[str]:
+    """The names of the reports of `record`, in order; none where it has no `reports/`."""
+    reports_dir = record / "reports"
+    if not reports_dir.is_dir():
+        return []
+    return sorted(path.name for path in reports_dir.glob("*.md") if is_report(path))
+
+
+def check(record: Path) -> Result:
+    """The items of the reports of `record` that its process remarks do not hold."""
+    cycle = record_cycle(record)
     remarks = collapse(BLOCK_SEPARATOR.join(map(held_remarks, remark_blocks(read(cycle)))))
     result = Result()
     reports_dir = record / "reports"
-    names = (
-        sorted(path.name for path in reports_dir.glob("*.md") if is_report(path))
-        if reports_dir.is_dir()
-        else []
-    )
     given = []
-    for name in names:
+    for name in report_names(record):
         result.reports += 1
         given += [(name, item) for item in section_items(read(reports_dir / name))]
     result.items = len(given)

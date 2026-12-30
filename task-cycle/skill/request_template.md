@@ -554,7 +554,8 @@ screenshot evidence, a screenshot unchecked for no settled way or the failure of
 included; the form check's last run; the check of private paths' last run on the description and its
 last run on the copy of the record, each with its command and exit code (WAY-309); the image check's
 last run on the copy of the record, with its command and exit code (WAY-316); the remarks check's
-last run on the original and on the copy (WAY-294); each working copy an agent could not remove,
+last run on the original and on the copy (WAY-294); the last run of the check of unread material on
+the original (WAY-442); each working copy an agent could not remove,
 with its agent and its path from the repository's root; each directory of an earlier task that the
 script of step 4 of `SKILL.md` left standing, with its name, its branch and its reason, and no
 absolute path; each long run of a check (`SKILL.md`, "Long checks"), as
