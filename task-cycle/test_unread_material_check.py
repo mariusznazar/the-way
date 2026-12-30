@@ -116,7 +116,7 @@ class SectionTest(RecordTest):
                 self.assertEqual(self.outcome(report), PASSED)
 
     def test_the_count_of_decisions_read_that_opens_the_section_needs_an_entry(self) -> None:
-        # decision: WAY-442 "The section counts as empty where its first entry begins with `none`"
+        # The task's To do 1: the report of the reviewer of the whole change has no exception.
         report = "**Unread material:** I read 12 decisions of the index whole; none unread.\n"
         self.assertEqual(self.outcome(report), LISTED)
 

@@ -8462,25 +8462,19 @@ directory as the smallest selection, what was weighed is unknown.
 ### WAY-442 — How does the cycle make sure that material an agent left unread gets the orchestrator's decision?
 
 For each report of a cycle whose **Unread material** is not empty, the cycle record holds the
-orchestrator's decision on what stayed unread: an agent reads it on resumption, the gap goes into the
-handoff of a later agent, or it bears on nothing, with the reason. A script of the-way lists each
-report that lacks its entry, before the next dispatch and before every commit that adds the record to
-the repository, and writes nothing. A report in which the script finds no such section is listed on a
-line of its own, with no error and no change of the exit code, which narrows WAY-344.
+orchestrator's decision on what stayed unread. A script of the-way lists each report that lacks its
+entry, before the next dispatch and before every commit that adds the record to the repository, and
+writes nothing. A report in which the script finds no such section is listed on a line of its own,
+with no error and no change of the exit code, which narrows WAY-344.
 
-The section counts as empty where its first entry begins with `none`, and the report of the reviewer
-of the whole change, which opens it with the number of decisions read, needs an entry like any other.
+The section counts as empty where its first entry begins with `none`, and whether any other gap is
+harmless is for the orchestrator to decide, with the reason.
 
 - **Scope:** task-cycle
 - **Based on:** none
 - **Relations:** derives from WAY-148 · narrows WAY-344
 - **Verification:** No invariant and no test checks that the orchestrator runs the script at those
-  times, nor that the reason it records holds. An agent compares a cycle with this part:
-  - complies: a report names a guidelines file as unread; the orchestrator records that it bears on
-    nothing, since the agent changed no file that the guidelines cover, and runs the script before
-    the next dispatch;
-  - violates: the orchestrator goes on at the status of that report and runs the script only once
-    the request is open.
+  times, nor that the orchestrator's decision and its reason hold.
 - **Origin:** none
 
 *Rationale:* the orchestrator was already to decide about each gap, but the decision seldom left a
