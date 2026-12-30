@@ -908,6 +908,19 @@ class LanguageTest(unittest.TestCase):
         self.assertEqual(share, 0)
         self.assertEqual(words, 5)
 
+    def test_a_fenced_block_indented_under_a_list_item_is_not_counted(self) -> None:
+        share, words = request_check.english_share(
+            "- Zdanie po polsku:\n\n      ```\n      the and of the\n      ```\n\nZdanie dalej.\n"
+        )
+        # Five Polish words, counted by hand.
+        self.assertEqual((share, words), (0, 5))
+
+    def test_an_unclosed_indented_block_takes_the_rest_of_the_text(self) -> None:
+        share, words = request_check.english_share(
+            "Zdanie po polsku.\n    ~~~\nthe and of the\nZdanie dalej.\n"
+        )
+        self.assertEqual((share, words), (0, 3))
+
 
 def run_main(arguments: list[str]) -> tuple[int, str, str]:
     stdout, stderr = io.StringIO(), io.StringIO()

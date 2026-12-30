@@ -212,7 +212,9 @@ one of the review of that fix, names the findings file by its path in `reports/`
 the human's remarks and the one of its review, which name the file of the remarks,
 `reports/correction-<n>-remarks.md`, and no other message does: the audit of the process ties a turn
 to its fix round by that path (WAY-438). No handoff tells an agent to run
-the product's gate; its run is yours or CI's (step 10, WAY-160).
+the product's gate; its run is yours or CI's (step 10, WAY-160). Where the handoff of the review of
+the whole change limits the checks to run, it names each check the product gives that reviewer that
+the limit holds back, and says who runs it and when.
 
 In Claude Code, dispatch each stage agent as an agent of one of the pinned the-way's two types:
 `the-way-author` for the one author of a change without a plan, resumed or replaced on the same
@@ -270,7 +272,10 @@ follow. Where a report says that something its handoff names stayed unread or wa
 in part, decide before you act on its status: resume the agent to read it, carry the gap into the
 handoff of the next agent able to judge it, or record an autonomous choice saying why it bears on
 nothing the agent judged. Going on at the status alone would let an unread decision pass through a
-stage that looks complete, and an error hidden in it would reach the request. A decision the
+stage that looks complete, and an error hidden in it would reach the request. Write that decision,
+with what stayed unread, in the slice's row of *Slices*, or for any other
+agent in *Events*, and run the check of unread material before the next dispatch, as
+"The check of unread material" gives (WAY-442). A decision the
 reviewer of the whole change knows from the index and did not open whole, as WAY-150 gives, is no
 gap. Where the change touches code or tests, a report of the review of the whole change that lacks
 the list of the checks the product gives it, or that names `guidelines/testing.md` as unread or read
@@ -739,7 +744,7 @@ human with a way to shorten it (WAY-421); where no run is long, the description 
     and push, so that the request's changed files show only the change and the target branch never
     holds the record. Never force-push: a rejected push is investigated. Put the link to the
     record, by the SHA of the commit that adds it, never by branch name, into the description, and
-    in the same edit fill in under *Checks* the runs of the three checks on the record; check it again
+    in the same edit fill in under *Checks* the runs of the checks on the record; check it again
     by the template's checks, which include the check of private paths, and edit the request with
     it. Where CI runs on the request, which is open for review or waits only for human actions in
     the cycle, its run on the head you pushed last is the final gate (step 10): wait for it, as the
@@ -874,6 +879,24 @@ and run it again.
 Without `--apply` the script writes no file. It lists each missing item as `<report path>: <item>`
 and ends with exit code 1. Run it so on the cleaned copy, `docs/task-cycles/<task-slug>`.
 
+## The check of unread material
+
+The script lists each report of the cycle whose **Unread material** holds something and has no entry
+of your decision in *Slices* or *Events*, in the form `task-cycle/record_template.md` gives
+(WAY-442). The reports are those of "The process remarks check". Run it from the worktree's root (in
+a product, the path starts with `.the-way/`):
+
+```
+python -B task-cycle/unread_material_check.py .runs/task-cycles/<task-slug>
+```
+
+It writes no file and judges no reason. Exit 0 means that no report lacks its entry. Exit 1 lists
+each that does as `<report path>: no entry in Slices or Events`: decide on each as the paragraph on
+the reports of agents gives, write the entry and run it again. A report in which it finds no section
+of unread material stands on a line of its own and changes no exit code; a stage report that lacks
+the section goes back to its agent, as that paragraph gives. Exit 2 means that nothing was checked:
+fix the call, or the file the message names, and run it again.
+
 ## The record before it is committed
 
 The record's copy stays in the repository's history, and the repository may be read by anyone.
@@ -888,7 +911,8 @@ the worktree's root (in a product, the path starts with `.the-way/`):
 1. Run the process remarks check with `--apply` on the original, as "The process remarks check"
    gives. It runs on the original first, because the original holds the words the reports
    gave: each item reaches the remarks once, before any word is changed, and the cleaning below
-   meets it in both places.
+   meets it in both places. Then run the check of unread material on the original, as "The check of
+   unread material" gives, and write each entry it lists as missing before the copy is made.
 2. Remove an earlier copy, by its path written out in full, then copy the whole record directory
    to `docs/task-cycles/<task-slug>/` on the task branch and rewrite its links to the committed
    copies.
@@ -951,7 +975,7 @@ the worktree's root (in a product, the path starts with `.the-way/`):
    no second sub-item for it, since step 1 has the remarks hold it already (WAY-309 gives this run
    its place beside WAY-294). After any correction of the copy, run the checks of steps 4 and 5 and
    this check again until all three exit 0.
-7. Record the run of step 1 and the last run of each of the three checks on the copy, its command
+7. Record the runs of step 1 and the last run of each of the three checks on the copy, its command
    and exit code, with the number of runs, under *Verification* of the original record; the
    description names them under *Checks*.
 
