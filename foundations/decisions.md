@@ -8474,7 +8474,7 @@ harmless is for the orchestrator to decide, with the reason.
 - **Based on:** none
 - **Relations:** derives from WAY-148 · narrows WAY-344
 - **Verification:** No invariant and no test checks that the orchestrator runs the script at those
-  times, nor that the orchestrator's decision and its reason hold.
+  times, that the decision is the orchestrator's own, or that it and its reason are right.
 - **Origin:** none
 
 *Rationale:* the orchestrator was already to decide about each gap, but the decision seldom left a
