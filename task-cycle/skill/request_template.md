@@ -44,7 +44,7 @@ it without reading the rest.
 6. Publish the file that passed, with `gh pr create --body-file` or `gh pr edit --body-file`, or the
    host's equivalent. Each later edit of the description — the record's link by its SHA, a
    correction — is checked again by both checks before it is published. The edit that adds the
-   record's link also fills in *Checks* with the runs of the three checks on the record and its copy,
+   record's link also fills in *Checks* with the runs of the checks on the record and its copy,
    which did not exist when the description was first written. Record the last run of
    each, command and exit code, with the number of runs, in the record's *Request handoff*
    (*Description*). Make each later edit as an edit of the part that changes, not a rewrite of the

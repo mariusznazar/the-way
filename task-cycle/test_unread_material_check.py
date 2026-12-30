@@ -116,13 +116,27 @@ class SectionTest(RecordTest):
                 self.assertEqual(self.outcome(report), PASSED)
 
     def test_the_count_of_decisions_read_that_opens_the_section_needs_an_entry(self) -> None:
-        # The task's To do 1: the report of the reviewer of the whole change has no exception.
+        # decision: WAY-442 "The section counts as empty where its first entry begins with `none`"
         report = "**Unread material:** I read 12 decisions of the index whole; none unread.\n"
         self.assertEqual(self.outcome(report), LISTED)
 
     def test_a_second_section_that_holds_something_needs_an_entry(self) -> None:
         report = NOTHING + "\n## Unread material (revision)\n\n- the spec\n"
         self.assertEqual(self.outcome(report), LISTED)
+
+    def test_lines_above_the_first_label_under_a_heading_of_unread_material_alone_count(
+        self,
+    ) -> None:
+        # The description of the script: under a heading that joins no parts, "the lines above the
+        # first label count as well".
+        report = "## Unread material\n\n- the spec\n\n**Unread material:** none\n"
+        self.assertEqual(self.outcome(report), LISTED)
+
+    def test_a_bare_bold_label_inside_a_paragraph_opens_no_section(self) -> None:
+        # The description of the script: a bold label with neither colon nor full stop "stands at
+        # the start of a paragraph or of a list item".
+        report = "The handoff asks for a part named\n**Unread material** in every report.\n"
+        self.assertEqual(self.outcome(report), NO_SECTION)
 
     def test_a_report_without_the_section_is_listed_with_exit_zero(self) -> None:
         # decision: WAY-442 "A report in which the script finds no such section is listed on a line"
