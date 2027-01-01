@@ -85,6 +85,14 @@ failing on the base too, or failing because the slice did what its *Goal* asks, 
 editing the plan before the next slice is dispatched. After the last slice, do so before the review
 of the whole change.
 
+Where an answer, a message or a merge changes a fact that the section of a slice not yet made states,
+such as a number, a name or a command, correct that section in `plan.md`, its heading and its *Goal*
+included, before you build the slice's handoff, and record the change in *Events*. Do not hand over
+the old words with a note that something else holds. Correct facts only, never what the slice makes.
+Ranges of lines are the exception: give the current ones beside the copied section, as above. The
+slice's agent does not open the plan, and two accounts of one fact in its handoff leave it to guess
+which holds.
+
 A report of a slice's executor, or of the agent of the plan's *Foundation entries*, for which the
 files it writes the entries in take the place of a *Change*, may name places outside its *Change*
 that still state what it altered, and repeats of code it added that it could not merge within its
