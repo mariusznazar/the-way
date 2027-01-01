@@ -79,7 +79,8 @@ not authorize running it.
     given, by its path in `reports/`, opening the sub-item as written here; then, for a code review
     whose findings blocked - of the whole change, of the return step, of the reconciliation with the
     target branch, of a correction - its range and report, the blocking findings, the fix range and
-    the review of that fix, and any blocking finding that remained after it; for the fix of the
+    the review of that fix, and any blocking finding that remained after it, with whether the return
+    step took it over (WAY-162); for the fix of the
     whole-change review's Minor findings within the task, whether it ran alone or with a blocking
     fix, its review and, where the cycle reverted it, the revert commit and the new finding; for a
     slice's round, the slice, whose row of Slices holds the rest>
@@ -246,6 +247,9 @@ appearance.
 - Rows of *Settlements to record* written: <row number and identifier for each row, or for a row
   that goes to a skill, a guidelines file or the code of the product, its place in place of the
   identifier; or none>
+- Findings taken over from the review of the fix: <each finding, its required outcome, and gone,
+  remains or the code is wrong, as the review of the return step gives it, or, where the return
+  step's one fix ran for it, fixed or remains, as the review of that fix gives it; or none>
 
 The return step corrects in the same change whatever no longer matches. It writes an invariant
 only for a rule the task, a decision or the human sets, never for behaviour merely because no

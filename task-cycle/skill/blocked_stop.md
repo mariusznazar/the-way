@@ -40,8 +40,13 @@ description.
 - **The question of a move where no part can be split off** (WAY-365). The same as for a question
   about a test.
 - **A blocking finding that remains after the review of its fix**, in any code review of the cycle, a
-  slice's included (WAY-162). Run no third round and do not rule on the finding. After the human's
-  decision, the correction runs what has not run on the code that passed review or that the human
-  accepted despite the finding.
+  slice's included (WAY-162). This is no cause where the return step takes over every finding that
+  remains, as "The end of a code review" of `implement-task` gives. Run no third round and do not
+  rule on the finding. After the human's decision, the correction runs what has not run on the code
+  that passed review or that the human accepted despite the finding.
+- **The code is wrong at a finding that the return step took over** (WAY-162). The return step, its
+  reviewer or the agent of its fix found it. Stop at once: run no fix, also where the same review has
+  other blocking findings. The commits of the return step stay, and the request says what of them no
+  review has judged. After the human's decision, the correction goes on as for the cause above.
 - **A reserved choice** (WAY-269). `task-cycle/skill/reserved_return.md` gives what differs: the
   attempt is discarded, no gate runs, and the request opens before the record's removal.

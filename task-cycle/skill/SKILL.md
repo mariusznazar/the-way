@@ -16,7 +16,8 @@ intermediate choices to you; never label your answer as that person's approval.
 The cycle has one ordinary human contact: the request. Do not pause for design, spec, plan,
 implementation or review questions. Stop early only when the required outcome cannot be made under
 the available evidence, capabilities and binding rules, when a blocking finding survives the one
-fix a code review allows ("The end of a code review"), when a slice's executor fails after its
+fix a code review allows and the return step does not take it over, or the code proves wrong at a
+finding it took over ("The end of a code review"), when a slice's executor fails after its
 one retry (step 9), when an agent's question about a test that contradicts the requirement, or
 that it cannot pass by code that meets the requirement for every input, is settled by no source
 (WAY-410), or when the question of a move made for the rule of size, where no part can be split off,
@@ -306,10 +307,11 @@ the sentence of an invariant, quoting the passage that settles it in the answer 
 the smallest reversible reading never answers it. Where none of the four settles it, the code
 cannot proceed without the human: read `task-cycle/skill/blocked_stop.md` and stop the cycle by it.
 
-`blocked` is for a missing fact or
-permission, for a question the foundation step leaves to the human, and for the question of a move
-made for the rule of size where no part can be split off (WAY-365): supply the fact or
-permission where a source gives it and resume the agent; for a slice's executor that no source can
+`blocked` is for a missing fact or permission, for a question the foundation step leaves to the
+human, for the question of a move made for the rule of size where no part can be split off
+(WAY-365), and for code that proves wrong at a finding the return step took over, which stops the
+cycle as "The end of a code review" gives (WAY-162): supply the fact or permission where a source
+gives it and resume the agent; for a slice's executor that no source can
 help, step 9 gives one retry and then its stop; otherwise open the blocked draft request, the
 question or the missing fact or permission in its section for the human's decisions, as step 13
 gives. The question of a move, which is neither a fact nor a permission, gets no retry of its own,
@@ -619,11 +621,14 @@ cannot choose a model, dispatch as it allows and record that the class was not a
     that will fix it, or proposes that task where none exists (WAY-261).
 11. Take the return step: the author resumes for it, on its class (WAY-229), or on the planned route
     a fresh agent with `make-change` takes it, on no class cheaper than yours. What it compares and
-    writes stands in `task-cycle/skill/return_step.md`, which its handoff names. Where the
-    return step commits anything, a fresh reviewer on the strongest class available, the model the
-    probe fixed (WAY-229), reviews its range with `review-change`, against the
-    task and the entries the return step writes or corrects. Record the result under *Return
-    step*.
+    writes stands in `task-cycle/skill/return_step.md`, which its handoff names. Where the return step
+    takes over findings ("The end of a code review"), copy each into that handoff in the reviewer's
+    words, with its line **For the return step:**. Put them in the handoff itself and in no findings
+    file, since the audit reads the path of such a file as a fix round (WAY-438). Where the return
+    step commits anything, or took over a finding, a fresh reviewer on the strongest class
+    available, the model the probe fixed (WAY-229), reviews its range with `review-change`, against
+    the task, the entries the return step writes or corrects and the findings it took over, which
+    the handoff of this review gives word for word too. Record the result under *Return step*.
 
 ## The end of a code review
 
@@ -685,7 +690,19 @@ report's words and its place, once where the list holds it already, and step 13 
 unfixed finding (WAY-420, WAY-289).
 
 When a blocking finding remains after the review of its fix, in any of these reviews, a slice's
-included, read `task-cycle/skill/blocked_stop.md` and follow it.
+included, read `task-cycle/skill/blocked_stop.md` and follow it, save in this one case (WAY-162). In
+the review of the fix after a `FAIL` of the review of the whole change, look under each blocking
+finding that remains or is new for the line that begins **For the return step:**. Where the line
+stands under every one of them, the cycle goes on and the return step takes them over (step 11). One
+finding without the line stops the cycle. You look only whether the line stands there, and judge
+neither the line nor the finding.
+
+The review of the return step gives each finding taken over as gone or remains. One that remains
+blocks, and gets the one fix and the one review of that fix as above. Its findings file gives the
+finding with its line **For the return step:**. Where the return step or the agent of its fix returns
+`blocked` because the code is wrong at such a finding, or the review of the return step writes under
+one the line that begins **The code is wrong here:**, dispatch no fix: read
+`task-cycle/skill/blocked_stop.md` and follow it at once.
 
 ## Long checks
 

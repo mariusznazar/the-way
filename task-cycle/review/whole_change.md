@@ -34,8 +34,8 @@ a comparison with the base: Important, within the task's scope, since the produc
 at no warning.
 
 Check the parts of binding sentences that section 2 of `SKILL.md` gives over the whole range, also
-where the return step wrote nothing and so no review of its commits runs. List under **Parts neither
-checked nor named:** of your report each part for which you found no invariant, no test and no
+where no review of the return step runs, since it wrote nothing and took over no finding. List
+under **Parts neither checked nor named:** of your report each part for which you found no invariant, no test and no
 mention that it is unchecked, and write `none` where you found none.
 
 For each slice whose section takes a walk over from an earlier slice, check in its executor's

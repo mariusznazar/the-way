@@ -8622,10 +8622,28 @@ return step's commits, of the reconciliation with the target branch and of a cha
 human's remarks on the request — the findings that block, as WAY-161 grades them, get one fix and
 one review of that fix, and a new Critical or Important finding in the fix itself counts as one
 that remains. Where a blocking finding remains after that review of the fix, no third round runs,
-the orchestrator does not rule on it, no further slice is made, and the cycle opens a draft request
+the orchestrator does not rule on it, no further slice is made, and, save where the return step
+takes the finding over as the next paragraph gives, the cycle opens a draft request
 marked `blocked` that lists each remaining blocking finding with its place in the code and its
 reason, what the fix tried, and the time, models and tokens the cycle has used so far, from its
 record of stages, with the number of review rounds.
+
+Where a fix answers blocking findings of the review of the whole change, the return step takes over
+the blocking findings that remain after it or are new in it, and the cycle goes on, when the
+reviewer of the fix has marked every one of them with a fixed line, which says that the working code
+is right and stays as it is, what the required outcome is, and whether naming a part as unchecked
+may stand in place of a test. The reviewer gives the line only where a test, an invariant, a
+decision, a description or a comment is enough, a sentence of an instruction, a skill or a template
+that only repeats out of date a rule stated elsewhere being a description, and a change of what an
+agent is to do counting as a change of the code. One such finding without the line stops the cycle
+as above.
+
+The return step gets those findings in the reviewer's words and gives each its required outcome,
+and the reviewer of the return step says of each whether it is gone, one for which the step changed
+nothing counting as one that remains. One that remains blocks and gets the one fix and the one
+review of that fix that every code review has. Where the code proves wrong at such a finding,
+neither the return step nor its fix changes that code, no round of fixes runs for it, and the cycle
+at once opens the draft request marked `blocked` with the error described.
 
 Where the review of the whole change leaves no blocking finding and lists Minor findings that
 WAY-161 has the cycle fix, one fix takes them in and one review of that fix follows, and where that
@@ -8640,11 +8658,13 @@ fix, the findings that do not block go unfixed to the request's lists as WAY-161
 - **Based on:** none
 - **Relations:** derives from WAY-161 · derives from WAY-136 · derives from
   WAY-227
-- **Verification:** an agent compares the cycle and its request with the decision:
-  - complies: after the review of the fix of a one-author change an Important finding stays open,
-    and the cycle runs no further fix and opens a draft request marked `blocked` with that
-    finding's place and reason, what the fix tried and the cycle's cost so far; a slice whose fix
-    leaves a blocking finding ends the cycle the same way, and its later slices are not made; a
+- **Verification:** No invariant and no test checks any part of this decision. An agent compares the
+  cycle and its request with it:
+  - complies: after the review of the fix of a one-author change an Important finding stays open
+    without the fixed line, and the cycle runs no further fix and opens a draft request marked
+    `blocked` with that finding's place and reason, what the fix tried and the cycle's cost so far;
+    a slice whose fix leaves a blocking finding ends the cycle the same way, and its later slices
+    are not made; a
     Minor finding of the review of the reconciliation with the target branch is listed in the
     request; the review of a one-author change returns two Minor findings only, one fix takes them
     in, the review of that fix finds an Important finding in the fix, and the cycle reverts the fix
@@ -8652,14 +8672,27 @@ fix, the findings that do not block go unfixed to the request's lists as WAY-161
     opens a request that is
     not blocked and lists the two Minor findings and the Important finding with its grade; a fix
     that ran for an Important finding and carried a Minor one ends with a blocked request when the
-    review of the fix finds a new Important finding;
+    review of the fix finds a new Important finding that it does not mark with the fixed line; the
+    fix of an Important finding adds a sentence to a decision, the reviewer of the fix grades as
+    Important that one part of it has no test, marks the finding with the fixed line and asks for a
+    test of a named case, the return step writes that test, its reviewer says that the finding is
+    gone, and the request opens not blocked; the return step finds that the code breaks the sentence
+    it was to test, leaves the code as it is, and the cycle opens the request marked `blocked` with
+    that error and no round of fixes;
   - violates: the orchestrator rules on a finding left after the review of the fix and marks the
     request ready; a third round of fixes runs, on a slice or on the whole change; a new Important
     finding in the fix is left out of the blocked request because the findings it set out to fix
     were fixed; a Minor finding of a later code review stands only in that review's report; a
     request opens blocked for a new Important finding in a fix made for Minor findings alone; the
     commits of such a fix are taken off the branch by a reset instead of a revert, or part of the
-    fix is kept; the new finding of a reverted fix is left out of the request's lists.
+    fix is kept; the new finding of a reverted fix is left out of the request's lists; the
+    orchestrator sends to the return step a finding that the reviewer left without the fixed line;
+    two blocking findings remain, one without the line, and the cycle goes on with the other; a
+    reviewer marks with the line a finding that changes what a skill has an agent do; the return
+    step names a part as unchecked where the line asks for a test and does not allow that; the
+    return step changes code that proves wrong at a finding it took over; a new Important finding in
+    a fix made for Minor findings alone goes to the return step; a finding for which the return step
+    changed nothing is reported as gone.
 - **Origin:** none
 
 *Rationale:* one fix and one review of it settle an ordinary piece of work; a finding that survives
@@ -8678,6 +8711,14 @@ what was ready without it; giving the fix up whole, by a revert that leaves it i
 the request to the code that was accepted at the price of the fix's work, and the Minor findings and
 the new finding reach the human in the request's lists, who can make a task of them. A Minor
 finding that remains after a fix leaves the change as acceptable as it was, so it does not block.
+A finding that needs no change of the working code is of another kind than the one a further round
+fails to close. The return step corrects what no longer matches the code and looks for the check of
+each part of a sentence in any case, so it can close such a finding, and a change that works does
+not wait for the human. The reviewer says that the code is right and what has to come of the
+finding. The orchestrator wants the cycle closed, and a return step left to choose could hide a real
+gap by naming it as unchecked. A change of what an agent is to do alters behaviour as a change of
+code does. Code that changed in the return step would have only a narrow review after the review of
+the whole change, so an error found there goes to the human at once.
 *Rejected:* a request blocked by the new serious finding in a fix made for Minor findings alone —
 polish turns a request that was ready into a blocked one, and the decision and a turn of
 conversation fall on the human; the cycle keeping the part of such a fix that the review accepted
@@ -8691,7 +8732,16 @@ judges the cycle's work, and a report in conversation is lost with the session; 
 code reviews after the review of the whole change — the orchestrator would rule on the remaining
 findings after all; the findings of those later reviews that do not block kept in their reports,
 which the record links — a list the request only links to is a list nobody reads; one more round
-for a finding the fix introduced — a fix could trade one blocking finding for another without end.
+for a finding the fix introduced — a fix could trade one blocking finding for another without end;
+a second round of fixes for a finding about a test or a description - it treats the symptom, and the
+dispute over what is small breeds further exceptions; such a finding stopping the cycle as any
+other - each case is settled by an exception to the rule or by the human; every change of an
+instruction counting as a change of the code - in a repository made of instructions the rule would
+hardly ever apply; every Markdown file counting as a description - a change of what agents do passes
+as a trifle; the return step choosing the outcome itself - a real gap can disappear behind a mere
+entry; the one fix of the return step repairing code that proves wrong - the code changes after the
+review of the whole change, and only a narrow review judges it; the return step taking over a
+finding of a fix made for Minor findings alone - when it fails, it blocks a request that was ready.
 
 ### WAY-263 — Which foundation mismatches are Important findings?
 

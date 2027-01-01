@@ -37,6 +37,20 @@ request does not write is neither proposed nor listed for later, and the review 
 request are no foundation entries. A term used against its entry takes the use corrected and no
 entry.
 
+Where the handoff gives findings that the step takes over (WAY-162), it gives each the outcome that
+the finding's line **For the return step:** requires. The findings stand in the handoff in the
+reviewer's words.
+
+- It names a part as unchecked in place of a test only where the line says `yes`.
+- A finding for which it changes nothing remains, and the review of the step says so.
+- Where the working code proves wrong at such a finding, it does not change that code. It commits
+  what it has made and returns the status `blocked`, and its report describes the error: what the
+  code does, what it is to do and where it shows. The cycle then opens a blocked request with no
+  round of fixes.
+
+The report gives under **Findings taken over:** each such finding with what the step changed for it
+and the check that shows the outcome, or `none`.
+
 The report of the step names the place each settlement it writes went to, as the record's
 *Return step* gives it. Under **Parts and their checks:** it gives, beside each part it checked as
 above, the invariant or the test that holds it, or that it is unchecked, or `none` where the change
