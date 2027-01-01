@@ -248,7 +248,8 @@ appearance.
   that goes to a skill, a guidelines file or the code of the product, its place in place of the
   identifier; or none>
 - Findings taken over from the review of the fix: <each finding, its required outcome, and gone,
-  remains or the code is wrong, as the review of the return step gives it; or none>
+  remains or the code is wrong, as the review of the return step gives it, or, where the return
+  step's one fix ran for it, fixed or remains, as the review of that fix gives it; or none>
 
 The return step corrects in the same change whatever no longer matches. It writes an invariant
 only for a rule the task, a decision or the human sets, never for behaviour merely because no

@@ -39,7 +39,8 @@ a sentence without its check therefore draws a new blocking finding.
 ## A finding that the return step took over
 
 A finding in your file that carries the line **For the return step:** is one the return step took
-over (WAY-162). Give it the outcome that the line requires. Where the working code proves wrong at
+over (WAY-162). Give it the outcome that the line requires. Name a part as unchecked for it only
+where the line says `yes`, whatever the section above allows. Where the working code proves wrong at
 it, do not change that code: commit what you have and return the status `blocked`, with the error in
 your report.
 

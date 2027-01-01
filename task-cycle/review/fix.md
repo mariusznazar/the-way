@@ -27,6 +27,10 @@ place that still states what the fix itself altered, and that the fix left uncha
 issue, also outside the diff: the fix was to change it (WAY-420), so it is a finding in the fix,
 graded as any other, and a new Critical or Important one counts as one that remains.
 
+In the review of the fix of the return step's findings, a finding that carries the line
+**For the return step:** remains where the fix named a part as unchecked and the line does not say
+`yes` (WAY-162).
+
 ### A finding the return step takes over
 
 This holds only for the review of the fix after the review of the whole change, and only where the
