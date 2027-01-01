@@ -22,7 +22,7 @@ Your dispatch says which of these you make; read for it as its row gives.
 |---|---|
 | the whole change as the one author | As the one author of a change without a plan, the frozen task document whole, and the spec where the cycle wrote one: you make the whole change. |
 | a slice, or the retry of a slice | `slice.md`, for how to read the plan and the task, how to read the failed executor's report, how to decide by a measure on the slice's base whether a failing test is the slice's fault, and what to do when the plan and the code disagree. |
-| the fix of a review's findings | `fix.md`, for the findings file, what is not yours to fix, the walk through the running product that a handoff asks of it, a finding of a reserved choice, and what the report of a fix holds. |
+| the fix of a review's findings | `fix.md`, for the findings file, what is not yours to fix, the walk through the running product that a handoff asks of it, the check of each part of a decision's sentence that the fix writes or alters, a finding of a reserved choice or one the return step took over, and what the report of a fix holds. |
 | a correction for the human's remarks | For a correction, the human's remarks on the request; each remark binds. Where it alters behaviour a user sees in the running product, `walkthrough.md`, or `ui_check.md` where it alters the look alone. For a correction, the report holds each remark as made, and how. |
 
 Read what your dispatch names; the orchestrator has selected it for your work (WAY-150).
@@ -324,5 +324,6 @@ answer, do not guess: commit what you have, write every question you can already
 report in one batch, each with the answer you recommend, return with the status `questions`, and
 wait to be resumed with the answers. The questions stand in the report, so they survive an
 interrupted session. The status `blocked` is for a missing fact or permission (section 5), for a
-question the cycle's foundation step leaves to the human and for the question of a move where no
-part can be split off (section 1).
+question the cycle's foundation step leaves to the human, for the question of a move where no
+part can be split off (section 1) and for code that proves wrong at a finding the return step took
+over (WAY-162).

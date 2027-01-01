@@ -531,6 +531,9 @@ in the block like the rest of *How to merge*. Where the line stands, or the coun
 
 **Technical changes.** What changed and why, by commit or by group of files; the fix for Minor
 findings among them, and where the cycle reverted it, its commits and the revert commit (WAY-162).
+Each blocking finding that the return step took over and fixed has one line here: what was wrong, its
+place and what the return step made for it, such as the test it wrote (WAY-162). The line asks the
+human nothing, and the finding takes no item in *For you to decide*.
 
 **Checks.** The gate's command and exit code — where the final gate is the CI run on the last head,
 that run, said to be the final gate, and no command of the cycle's own — and, where the gate ran on
@@ -571,9 +574,13 @@ each kept row tied to an entry already stated, with that entry (WAY-134); each i
 change alters (WAY-03), each surface it alters and each *Violated* mark it sets or clears (WAY-51).
 Each invariant that the foundation check lists for a corrected sentence stands here too, as the top
 part's *You accept by merging* gives it, and each test that holds a sentence of a decision by a line
-`decision:`, where the change adds, drops or alters the test or its line (WAY-03, WAY-12). A
-guidelines rule with no decision that the cycle found itself stands here too, named as a rule whose
-*Decision* reads `none` (WAY-172).
+`decision:`, where the change adds, drops or alters the test or its line (WAY-03, WAY-12).
+Under each decision stand its unchecked parts: each part of a binding sentence that the change wrote
+or altered, or whose invariant it took away, and that no invariant and no test checks (WAY-419). Take
+them from **Parts and their checks:** of the reports of the return step and of any later fix. Where no
+return step ran, take them from the decision's *Verification*. They ask the human nothing and take
+no item in *For you to decide*. A guidelines rule with no decision that the cycle found itself
+stands here too, named as a rule whose *Decision* reads `none` (WAY-172).
 
 **Minor findings.** The Minor findings that no fix made — those of the review of the whole change
 that its fix left or did not take in, those of every later review, and those a reverted fix tried —
@@ -605,7 +612,10 @@ here; what in it waits on a yes also stands in *For you to decide*.
 - **Plan:** the plan's link and its slices, where one was written.
 - **Choices:** the number of the cycle's other choices, with the link to the questions table.
 - **Blocking findings left:** each blocking finding left after the review of its fix, with its
-  place in the code, its reason and what the fix tried (WAY-162).
+  place in the code, its reason and what the fix tried (WAY-162). A finding that the return step took
+  over and fixed is not among them; its line stands in *Technical changes*. Each error in the code at
+  a finding the return step took over stands here, and so does each finding taken over that no
+  review gave as gone.
 - **Record:** the link to the record by the SHA of the commit that adds it.
 
 ## The variants
@@ -617,6 +627,7 @@ reads `none` under its heading.
 | Variant | First line | *For you to decide* | Lower part |
 |---|---|---|---|
 | A blocking finding remains (`blocked_stop.md`, WAY-162) | `**State: blocked** — a review finding remained after its one fix` | in *Needed from you*, each remaining finding in plain words, with "Fix it as the finding says, or keep the code despite it?"; what has not run on that code — the return step, the reconciliation, the slices not made | **Blocking findings left**: each with its place, reason and what the fix tried; *Cost* the cost so far with the rounds; *Checks* naming what has not run |
+| The code is wrong at a finding the return step took over (`blocked_stop.md`, WAY-162) | `**State: blocked** — the code is wrong where a review had found it right` | in *Needed from you*, the error in plain words: what the code does, what it is to do and who will feel it, with "Fix it, or keep the code despite it?"; what has not run on that code: the rest of the return step, its review, the reconciliation | **Blocking findings left**: the error with its place, and each other finding taken over that no review gave as gone; *Cost* the cost so far with the rounds; *Checks* naming what has not run |
 | A slice failed twice (step 9.4) | `**State: blocked** — a slice failed with two agents` | in *Needed from you*, what failed, in plain words, and what the cycle needs to go on; the stages not run — the review of the whole change, the return step, the reconciliation | **Route**: both failures with the classes tried, each slice made that no review judged |
 | A reserved choice (`reserved_return.md`, WAY-269) | `**State: blocked** — the cycle met a technology choice only you make` | in *Needed from you*, the choice, by what the product needs it for; the ways seen, marked as not researched, with no recommendation; what happens next: close the request, and refinement takes the choice as its note | *Technical changes* `none`; *Foundation entries* `none`; *Checks*: each stage not run with why, the gate among them; **Route**: where it showed (stage, task item), the limb of the rule, what was searched, the discarded attempt and its report; *How to merge*: do not merge, close |
 | Human actions in the cycle (WAY-140) | `**State: blocked** — waits for your actions outside the repository` | in *Needed from you*, each action as the task names it; each found effect, for the human to place | as an ordinary request |

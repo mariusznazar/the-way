@@ -20,7 +20,8 @@ worktree the session works in; in a product, it is the product's pinned `.the-wa
 - The dispatch: what is reviewed — a slice by its number, the whole change, a fix, the return step's
   commits, the reconciliation with the target branch or a later change — the base and head commits
   of the range, and the report path. The return step's commits are reviewed as section 2 gives,
-  against the task and the foundation entries the return step writes or corrects.
+  against the task, the foundation entries the return step writes or corrects and the findings it
+  took over, which your dispatch gives.
 - For the review of the whole change, read `whole_change.md` and follow it: what you read and
   what you check besides section 2. You alone among the reviewers select your
   own foundation and guidelines: the entries of the parts the change touches by "Reading the
@@ -81,6 +82,13 @@ scope are yours.
   a mention in *Verification* that it is unchecked (WAY-419). Open the test that the author's report
   gives for the part and see that it holds the part; the report's word is no evidence. Where no
   report lists it, find the test by its line `decision:` and open it.
+- In the review of the return step, check each finding it took over against the required outcome that
+  the finding's line **For the return step:** gives (WAY-162). Say whether the finding is **gone** or
+  **remains**. It remains where the return step changed nothing for it. It remains too where the step
+  named a part as unchecked and the line does not allow that. A finding that remains is Important at
+  the least, so that it blocks. Check also that the working code at the finding is right. Where it is
+  wrong, write under the finding the line `**The code is wrong here:** <the error>`. The cycle then
+  opens a blocked request with no fix.
 - Against the guidelines: compare each change that the guidelines concern, a change of text alone
   included, with each rule of each guideline file you read that has no invariant and that the change
   reaches, the rules of a file on writing and of every other file alike (WAY-168).
@@ -216,6 +224,8 @@ Write the full report to the dispatch's report path. Its first line is `PASS <he
   none;
 - for the review of a fix, each finding of the findings file as fixed or remains, and kept or
   withdrawn where contested; for a correction, each remark as made or not;
+- for the review of the return step, each finding it took over as gone or remains, with the evidence,
+  or `none` where it took over none (WAY-162);
 - **Declined to judge**;
 - in the review of the whole change, **Parts neither checked nor named:** each part that section 2
   has you check and for which you found no invariant, no test and no mention that it is unchecked,

@@ -59,8 +59,9 @@ remarks touch — the return step included — run the gate on the corrected tre
 as step 10 gives its local run, where CI does not run on the request and so is not its final gate,
 and repeat the record's pair of commits from step 12, preparing the copy before it as `implement-task`
 ("The record before it is committed") gives, with every report of the cycle in the record, the
-correction's own among them. For a request a remaining blocking finding
-blocked, the human's decision is the input: make the fix it calls for, or keep the code the human
+correction's own among them. For a request blocked by a
+remaining blocking finding, or by code that proved wrong at a finding the return step took over, the
+human's decision is the input: make the fix it calls for, or keep the code the human
 accepted despite the finding, then run what has not run on that code. For a request a question about
 a test blocked (WAY-410), the human's answer is the input: resume the author with it, and run what
 has not run on the code it leads to. For a request the question of a move where no part can be split
