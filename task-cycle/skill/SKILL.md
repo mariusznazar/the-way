@@ -349,6 +349,11 @@ all the same and names in the report the remainder, with its full path and the r
 removes a copy, as any directory, by its path written out in full in the command, never through a
 shell variable: an empty variable turns the removal on the directory the shell stands in.
 
+Never let a build run in a worktree while anything else builds or runs tests there, whoever started
+it: the build replaces the files the other loads. Before you dispatch an agent that will build while
+another still works in the task's worktree, wait for the first to return, or have the new one build
+in a checkout of its own.
+
 The handoff gives the directory as `.runs/<name>/`, where `<name>` is the agent's stage or role and,
 where the cycle dispatches that stage more than once, a counter, such as `author`, `planner`,
 `executor-3`, `review-whole` and `review-whole-2`. No two agents of one cycle share a name, a

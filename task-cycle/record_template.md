@@ -104,8 +104,9 @@ attempt.
 | Slice | Base | Class, executor and model | Risk | Head | Mechanical check and retry | Review, fix and review of the fix |
 |---|---|---|---|---|---|---|
 
-Only on the planned route, one row per slice, made in the plan's order. Where the plan lists
-foundation entries, a row `Foundation entries` comes first, with its agent and head; it shares
+Only on the planned route, one row per slice, made in the plan's order. On the route without a plan,
+leave the table with its header and no row: the check of unread material reads it. Where the plan
+lists foundation entries, a row `Foundation entries` comes first, with its agent and head; it shares
 slice 1's base, written before that agent is dispatched, so whichever review judges slice 1 covers
 the entries. Write each base before the slice's executor is dispatched. The class is the one the
 plan's *Model* sets, and *Risk* the plan's mark, which decides whether the slice gets a review of
